@@ -80,7 +80,7 @@ button, input { font: inherit; color: inherit; }
 .reset-button { border: 1px solid var(--ink); background: transparent; border-radius: 3px; padding: 8px 14px; cursor: pointer; }
 .reset-button:hover { background: var(--ink); color: var(--paper); }
 
-.about { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; padding: 56px 0 48px; }
+.about { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 32px; padding-block: 56px 48px; }
 .about h2 { font-size: 22px; }
 .about-body { max-width: 40em; color: #33414a; }
 .about-body p + p { margin-top: 12px; }
