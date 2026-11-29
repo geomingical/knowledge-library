@@ -3,161 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="值得反覆閱讀的演講與課程。從 Karpathy 的大型語言模型到 Grok Bot 的實作，一個收藏知識、連起想法的地方。">
+  <meta name="theme-color" content="#f3f5f2">
+  <meta name="description" content="值得反覆閱讀的演講、課程與研究，整理成繁體中文閱讀頁。從 Karpathy 的大型語言模型課程、Grok Bot 演講系列，到 AI 新創的起家研究。">
   <title>知識書庫 — Knowledge Library</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/home.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#collection">跳至所有內容</a>
+  <a class="skip-link" href="#collection">跳到書目</a>
   <header class="site-header wrap">
-    <a class="brand" href="index.html" aria-label="知識書庫首頁"><span class="brand-mark" aria-hidden="true">k.</span><span>知識書庫<small>KNOWLEDGE LIBRARY</small></span></a>
-    <nav aria-label="主導覽"><a href="#collection">探索書庫 <span aria-hidden="true">↗</span></a><a href="#about">關於這裡</a></nav>
+    <nav aria-label="主導覽"><a href="#collection">書目</a><a href="#about">關於這裡</a></nav>
   </header>
   <main>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="small-rule"></span> A PERSONAL COLLECTION OF IDEAS</p>
-        <h1 id="hero-title">好想法，<br>值得<span class="accent">一讀再讀。</span></h1>
-        <p class="hero-intro">收藏值得留下的演講與課程。<br>從理解一個觀念開始，慢慢建立自己的知識地圖。</p>
-        <a class="primary-link" href="#collection">找到下一個想學的主題 <span aria-hidden="true">↓</span></a>
-        <div class="hero-note"><span aria-hidden="true">01 — 15</span><span>15 篇閱讀內容 · 2 個系列、2 篇單篇訪談／演講與 1 篇研究整理 · 另附三天工作室紀錄</span></div>
+    <section class="intro wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title">知識書庫</h1>
+      <div class="intro-text">
+        <p>把值得反覆看的演講、課程與研究，整理成繁體中文的閱讀頁。每一篇都保留章節、時間點與來源，讀完可以回到原始影片深讀。</p>
+        <p>第一次來，可以從 <a href="2025_karpathy/index.html">Karpathy 的大型語言模型課程</a>開始。</p>
       </div>
-      <a class="featured" href="2025_karpathy/index.html" aria-labelledby="featured-title">
-        <div class="featured-top"><span class="eyebrow">START WITH THE FUNDAMENTALS</span><span class="featured-label">從這篇開始</span></div>
-        <div class="book-art" aria-hidden="true">
-          <div class="book-shadow"></div>
-          <div class="book-cover">
-            <div class="book-kicker">ANDREJ KARPATHY <span>2025</span></div>
-            <div class="book-title">Deep Dive<br>into <em>LLMs</em></div>
-            <svg class="book-illustration" viewBox="0 0 300 180" fill="none"><g stroke="currentColor" stroke-width="1"><ellipse cx="150" cy="90" rx="117" ry="53"/><ellipse cx="150" cy="90" rx="117" ry="53" transform="rotate(30 150 90)"/><ellipse cx="150" cy="90" rx="117" ry="53" transform="rotate(60 150 90)"/><ellipse cx="150" cy="90" rx="117" ry="53" transform="rotate(90 150 90)"/><ellipse cx="150" cy="90" rx="117" ry="53" transform="rotate(120 150 90)"/><ellipse cx="150" cy="90" rx="117" ry="53" transform="rotate(150 150 90)"/></g><circle cx="150" cy="90" r="7" fill="currentColor"/></svg>
-            <div class="book-bottom">理解模型，也理解它的邊界。<span>VOL. 01</span></div>
+    </section>
+
+    <section id="collection" aria-labelledby="collection-title">
+      <h2 id="collection-title" class="sr-only">書目</h2>
+      <div class="controls" id="controls" hidden>
+        <div class="controls-inner wrap">
+          <div class="filters" role="group" aria-label="依內容類型篩選">
+            <button type="button" data-filter="all" aria-pressed="true">全部<span class="n"></span></button>
+            <button type="button" data-filter="course" aria-pressed="false">課程<span class="n"></span></button>
+            <button type="button" data-filter="talk" aria-pressed="false">演講與訪談<span class="n"></span></button>
+            <button type="button" data-filter="research" aria-pressed="false">研究整理<span class="n"></span></button>
+          </div>
+          <label class="search-box"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">搜尋主題、講者或關鍵字</span><input id="search" type="search" placeholder="搜尋主題、講者、關鍵字" autocomplete="off"></label>
+        </div>
+      </div>
+      <div class="catalog wrap">
+        <p id="result-count" role="status" aria-live="polite" aria-atomic="true">顯示全部 15 篇</p>
+      <article class="entry reading-card" data-type="research" data-search="AI 實戰手冊 技巧 工作流程 workflow 提示詞 prompt 技能 skill 代理 agent Claude Code Codex Cursor 驗證 X Twitter YouTube Addy Osmani Matt Pocock Thariq Peter Steinberger Simon Willison Karpathy Ethan Mollick Emil Kowalski Peter Yang poteto Sentry WorkOS Spawn GEICO How I AI Latent Space 影片剪輯 內容創作">
+        <p class="added"><time datetime="2026-11">2026 年 11 月</time><span class="kind">手冊</span></p>
+        <div>
+          <h3><a href="2026_ai-practice-handbook/index.html">AI 實戰手冊：高手怎麼用 AI</a></h3>
+          <p class="desc">把 10 月在 X 與 YouTube 分享具體做法的人，拆成可照著做的技巧：什麼時候用、步驟、原文提示詞、會出什麼錯，每條附來源與影片時間點。</p>
+          <p class="meta"><span>18 章、X 與 YouTube</span><span>工作流程、代理、提示</span></p>
+        </div>
+      </article>
+      <article class="entry reading-card" data-type="research" data-search="AI 前沿手冊 研究 學術 論文 演講 幻覺 hallucination 推理 reasoning 可解釋性 interpretability 世界模型 world model 因果 causal LeCun JEPA 機器人 robot 評測 eval agent RLM AI 科學家 數學 Terence Tao Simons Institute Stanford CME295 預訓練 強化學習">
+        <p class="added"><time datetime="2026-11">2026 年 11 月</time><span class="kind">手冊</span></p>
+        <div>
+          <h3><a href="2026_ai-frontier-handbook/index.html">AI 前沿手冊：10 月的研究現場</a></h3>
+          <p class="desc">15 場大學課程、研討會演講與研究者訪談，先解釋要懂的名詞，再講發現、證據、還沒解決的問題，以及這些研究對每天用 AI 的人代表什麼。</p>
+          <p class="meta"><span>15 章、學術演講</span><span>AI 研究、模型原理</span></p>
+        </div>
+      </article>
+      <article class="entry reading-card" data-type="research" data-search="AI 新創 startup 創業 市場缺口 驗證 進入市場 go-to-market GTM 第一批客戶 Harvey EvenUp Abridge OpenEvidence Cursor Lovable Glean Hebbia Sierra Decagon ElevenLabs Gamma Perplexity 法律 醫療 客服 PLG 企業銷售 定價">
+        <p class="added"><time datetime="2026-11">2026 年 11 月</time><span class="kind">研究整理</span></p>
+        <div>
+          <h3><a href="2026_ai-startup-gtm/index.html">AI 新創怎麼拿下第一批客戶</a></h3>
+          <p class="desc">從 Harvey 到 Perplexity，13 家公司拆成同樣四步：看到什麼缺口、第一個產品、怎麼驗證、客戶從哪裡來，每點附創辦人訪談來源。</p>
+          <p class="meta"><span>13 家 AI 新創</span><span>創業實務、進入市場</span></p>
+        </div>
+      </article>
+      <article class="entry reading-card" data-type="talk" data-search="Felix Rieseberg Claire Vo How I AI Anthropic Claude Cowork Code Sonnet Opus 家具 平面圖 3D 信箱 郵件 儀表板 live artifacts 硬體 按鈕 核准 工作流程">
+        <p class="added"><time datetime="2026-10">2026 年 10 月</time><span class="kind">訪談筆記</span></p>
+        <div>
+          <h3><a href="2026_felix-claude-workflows/index.html">把麻煩交給 Claude，把心力留給創造</a></h3>
+          <p class="desc">從房屋 3D 規劃、持續更新的個人儀表板到實體核准按鈕，看 Felix 如何少做重複工作，也保留必要的判斷。</p>
+          <p class="meta"><span>Felix Rieseberg</span><span>生活實作、Claude Cowork</span></p>
+        </div>
+      </article>
+      <article class="entry reading-card" data-type="talk" data-search="lauren tan poteto Cursor SpaceX AI Grok Bot 代理 agent 信任 trust 驗證 verification 技能 skill pstack Dune lint 程式碼庫 codebase 米其林廚房 2000 PRs">
+        <p class="added"><time datetime="2026-09">2026 年 9 月</time><span class="kind">演講筆記</span></p>
+        <div>
+          <h3><a href="2026_poteto-agent-trust/index.html">讓 AI 代理值得信任</a></h3>
+          <p class="desc">一個月送出兩千個 PR 的關鍵：讓代理自己驗證、把經驗寫進程式碼庫，並學會糾正代理時先改哪一層。</p>
+          <p class="meta"><span>lauren（@poteto）</span><span>代理工程、程式碼品質</span></p>
+        </div>
+      </article>
+      <section class="series" data-group data-search="Grok Bot Galaxy 2026 系列 活動" aria-labelledby="grok-title">
+        <p class="added"><time datetime="2026-09">2026 年 9 月</time><span class="kind">演講系列</span></p>
+        <div>
+          <h3 id="grok-title">Grok Bot Galaxy 2026</h3>
+          <p class="series-desc">三天活動的 11 場演講筆記，從入門、工程、產品到銷售、客服與行銷，看團隊怎麼把 AI 代理當成同事分工。另有<a href="2026_grok-galaxy/index.html">活動總覽與三天工作室紀錄</a>。</p>
+          <div class="day">
+            <h4>第一天</h4>
+            <ol class="talks">
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Roman Ugarte AI 代理 agent 咖啡 問卷 記憶 協作 101"><a href="2026_grok-galaxy/day1/grok-bot-101.html">Grok Bot 101</a><span class="speaker">Roman Ugarte</span><p class="desc">從咖啡問卷到簡報與郵件，認識會記憶、能協作，也懂得請示的 AI 同事。</p></li>
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Lingxi Li engineering engineer 工程 開發 程式 coding 除錯 代理 agent"><a href="2026_grok-galaxy/day1/grok-bot-engineering.html">讓 AI 成為工程協作夥伴</a><span class="speaker">Lingxi Li</span><p class="desc">從重現故障、追蹤急件到附上修復證據，看工程代理如何分工與交接。</p></li>
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Kevin Niparko product managers PM 產品經理 航空 漏斗 原型 分析 設計 agent"><a href="2026_grok-galaxy/day1/grok-bot-product-managers.html">從數據洞察，到產品原型</a><span class="speaker">Kevin Niparko</span><p class="desc">以航空購票為例，串起資料分析、需求文件、設計稿與工程派工。</p></li>
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Shub Gaur founders 創辦人 創業 startup 競品 客戶 研究 agent"><a href="2026_grok-galaxy/day1/grok-bot-founders.html">一個創辦人，一隊 AI 同事</a><span class="speaker">Shub Gaur</span><p class="desc">把客戶準備、競品研究與產品追蹤，交給能長期累積經驗的 Bot 團隊。</p></li>
+            </ol>
+          </div>
+          <div class="day">
+            <h4>第二天</h4>
+            <ol class="talks">
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 2 第二天 Amrita Venkatraman Sales Engineering 售前工程 客戶證據 競品 程式碼"><a href="2026_grok-galaxy/day2/grok-bot-sales-engineering.html">把客戶證據，接成售前團隊</a><span class="speaker">Amrita Venkatraman</span><p class="desc">從案例投影片、程式碼查詢到競品實測，讓專職 Bot 共享證據、交付可用成果。</p></li>
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 2 第二天 SpaceXAI Sales Team 銷售 業務 客戶 商機 CRM 會議"><a href="2026_grok-galaxy/day2/grok-bot-sales.html">從找客戶，到更新商機</a><span class="speaker">SpaceXAI Sales Team</span><p class="desc">讓銷售 Bot 協助找聯絡人、準備會議與回寫客戶紀錄，寄信及更新前仍由人審閱。</p></li>
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 2 第二天 Simon Lackowski SDR SDRs 業務開發 客戶研究 排序 郵件草稿"><a href="2026_grok-galaxy/day2/grok-bot-sdrs.html">把客戶研究，變成聯繫策略</a><span class="speaker">Simon Lackowski</span><p class="desc">串起潛在客戶研究、資料補全、優先排序與郵件草稿，讓業務開發更有依據。</p></li>
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 2 第二天 David Gan Customer Support 客服 知識庫 交接 退款 Stripe 核准"><a href="2026_grok-galaxy/day2/grok-bot-customer-support.html">讓客服回覆，有依據可追溯</a><span class="speaker">David Gan</span><p class="desc">從知識庫查詢、例外交接到測試環境退款，建立保留人工核准與執行紀錄的流程。</p></li>
+            </ol>
+          </div>
+          <div class="day">
+            <h4>第三天</h4>
+            <ol class="talks">
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 3 第三天 Matthew Silberman Teresa Hsu Marketing Operations 行銷營運 營收營運 CRM 潛在客戶"><a href="2026_grok-galaxy/day3/grok-bot-marketing-operations.html">讓代理接手營運，不改亂工作流程</a><span class="speaker">Matthew Silberman</span><p class="desc">從潛在客戶審查到 CRM 更新，理解介面、連接工具與代理分工如何配合。</p></li>
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 3 第三天 Blake Schuller Post Sales 售後 客戶成功 會議 帳戶 代理 協作"><a href="2026_grok-galaxy/day3/grok-bot-post-sales.html">讓代理整理帳戶，把時間留給客戶</a><span class="speaker">Blake Schuller</span><p class="desc">用工作口述建立代理分工，串起會議、跟進與帳戶風險；真正的客戶關係仍由人經營。</p></li>
+              <li class="talk reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 3 第三天 Josh Kim Marketing 行銷 市場研究 品牌 廣告 分析 回饋 核准"><a href="2026_grok-galaxy/day3/grok-bot-marketing.html">用清楚的分工，組成 AI 行銷團隊</a><span class="speaker">Josh Kim</span><p class="desc">從研究、定位到既有活動分析，看行銷代理如何交接、接受回饋，以及哪些事情仍需人工核准。</p></li>
+            </ol>
           </div>
         </div>
-        <div class="featured-bottom"><div><span class="meta">精選課程 / 大型語言模型</span><h2 id="featured-title">文字框背後，AI 如何學會回答？</h2></div><span class="circle-arrow" aria-hidden="true">↗</span></div>
-      </a>
-    </section>
-
-    <section class="collection wrap" id="collection" aria-labelledby="collection-title">
-      <div class="section-heading"><div><p class="eyebrow">THE COLLECTION</p><h2 id="collection-title">從好奇的地方開始<span class="title-dot">。</span></h2></div><p>先讀懂，再往深處走。</p></div>
-      <nav class="source-links" aria-label="依來源探索"><span>依來源閱讀</span><a href="2025_karpathy/index.html">2025 · Karpathy 課程 ↗</a><a href="2026_grok-galaxy/index.html">2026 · Grok Galaxy 活動總覽 ↗</a><a href="2026_poteto-agent-trust/index.html">2026 · lauren 談代理信任 ↗</a><a href="2026_felix-claude-workflows/index.html">2026 · Felix 的 Claude 工作方法 ↗</a><a href="2026_ai-startup-gtm/index.html">2026 · AI 新創起家研究 ↗</a></nav>
-      <div class="browse-controls" id="browse-controls" hidden>
-        <div class="filters" role="group" aria-label="依內容類型篩選">
-          <button type="button" data-filter="all" aria-pressed="true">全部內容 <span>15</span></button>
-          <button type="button" data-filter="course" aria-pressed="false">課程 <span>1</span></button>
-          <button type="button" data-filter="talk" aria-pressed="false">演講筆記 <span>13</span></button>
-          <button type="button" data-filter="research" aria-pressed="false">研究整理 <span>1</span></button>
+      </section>
+      <article class="entry reading-card" data-type="course" data-search="Andrej Karpathy 卡帕西 LLM 大語言模型 大型語言模型 預訓練 SFT RL 強化學習 Deep Dive into LLMs">
+        <p class="added"><time datetime="2026-09">2026 年 9 月</time><span class="kind">課程</span></p>
+        <div>
+          <h3><a href="2025_karpathy/index.html">深入理解大型語言模型</a></h3>
+          <p class="desc">沿著 3 小時課程的教學順序，搭配完整中文整理與原影片配圖，理解模型如何回答及其限制。</p>
+          <p class="meta"><span>Andrej Karpathy</span><span>AI 基礎、訓練流程</span></p>
         </div>
-        <label class="search-box"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span class="sr-only">搜尋主題、講者或關鍵字</span><input id="search" type="search" placeholder="搜尋主題、講者、關鍵字…" autocomplete="off"></label>
+      </article>
+        <div class="empty-state" id="empty-state" hidden><h3>書庫裡還沒有符合的內容。</h3><p>試試「模型」、「客服」或講者的名字，或回到全部內容。</p><button class="reset-button" id="reset-filters" type="button">顯示全部內容</button></div>
+        <noscript><p>所有內容都列在上方；啟用 JavaScript 後即可使用搜尋與分類。</p></noscript>
       </div>
-      <div class="collection-meta"><p id="result-count" role="status" aria-live="polite" aria-atomic="true">顯示全部 15 篇</p><span>依系列排列</span></div>
-      <div class="card-grid" id="card-grid">
-        <article class="reading-card" data-type="course" data-search="Andrej Karpathy 卡帕西 LLM 大語言模型 大型語言模型 預訓練 SFT RL 強化學習 Deep Dive into LLMs">
-          <a class="card-link" href="2025_karpathy/index.html">
-            <div class="card-art art-model" aria-hidden="true"><span class="art-caption">THE SCIENCE OF LANGUAGE</span><div class="model-visual"><span>文字</span><i></i><span class="model-core">模型</span><i></i><span>回答</span></div><span class="art-volume">KARPATHY / 2025</span></div>
-            <div class="card-body"><div class="card-meta"><span>課程</span><span>01 / 模型原理</span></div><h3>深入理解大型語言模型</h3><p class="card-description">沿著 3 小時課程的教學順序，搭配完整中文整理與原影片配圖，理解模型如何回答及其限制。</p><div class="tags"><span>AI 基礎</span><span>訓練流程</span></div><div class="card-footer"><span>Andrej Karpathy</span><span class="read-action">開始閱讀 <span aria-hidden="true">↗</span></span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Roman Ugarte AI 代理 agent 咖啡 問卷 記憶 協作 101">
-          <a class="card-link" href="2026_grok-galaxy/day1/grok-bot-101.html">
-            <div class="card-art art-bot" aria-hidden="true"><span class="art-caption">MEET YOUR AI COLLEAGUE</span><div class="bot-visual"><span class="bot-node">記憶</span><span class="bot-center">g<span>·</span></span><span class="bot-node">協作</span></div><span class="art-volume">GROK GALAXY / 01</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>2026 / 入門</span></div><h3>Grok Bot 101</h3><p class="card-description">從咖啡問卷到簡報與郵件，認識會記憶、能協作，也懂得請示的 AI 同事。</p><div class="tags"><span>AI 代理</span><span>入門實作</span></div><div class="card-footer"><span>Roman Ugarte</span><span class="read-action">開始閱讀 <span aria-hidden="true">↗</span></span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Lingxi Li engineering engineer 工程 開發 程式 coding 除錯 代理 agent">
-          <a class="card-link" href="2026_grok-galaxy/day1/grok-bot-engineering.html">
-            <div class="card-art art-engineering" aria-hidden="true"><span class="art-caption">FROM ISSUE TO EVIDENCE</span><div class="engineering-visual"><span class="code-bracket">{</span><div><span>重現問題</span><span>修復 · 驗證</span></div><span class="code-bracket">}</span></div><span class="art-volume">GROK GALAXY / 02</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>2026 / 工程</span></div><h3>讓 AI 成為工程協作夥伴</h3><p class="card-description">從重現故障、追蹤急件到附上修復證據，看工程代理如何分工與交接。</p><div class="tags"><span>工程開發</span><span>代理協作</span></div><div class="card-footer"><span>Lingxi Li</span><span class="read-action">開始閱讀 <span aria-hidden="true">↗</span></span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Kevin Niparko product managers PM 產品經理 航空 漏斗 原型 分析 設計 agent">
-          <a class="card-link" href="2026_grok-galaxy/day1/grok-bot-product-managers.html">
-            <div class="card-art art-product" aria-hidden="true"><span class="art-caption">TURN INSIGHT INTO PRODUCT</span><div class="product-visual"><span>觀察</span><i>→</i><span>想法</span><i>→</i><span>原型</span></div><span class="art-volume">GROK GALAXY / 03</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>2026 / 產品</span></div><h3>從數據洞察，到產品原型</h3><p class="card-description">以航空購票為例，串起資料分析、需求文件、設計稿與工程派工。</p><div class="tags"><span>產品管理</span><span>工作流程</span></div><div class="card-footer"><span>Kevin Niparko</span><span class="read-action">開始閱讀 <span aria-hidden="true">↗</span></span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Shub Gaur founders 創辦人 創業 startup 競品 客戶 研究 agent">
-          <a class="card-link" href="2026_grok-galaxy/day1/grok-bot-founders.html">
-            <div class="card-art art-founders" aria-hidden="true"><span class="art-caption">SMALL TEAM, BIGGER POSSIBILITIES</span><div class="founder-visual"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="founder-core">1 + AI</span></div><span class="art-volume">GROK GALAXY / 04</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>2026 / 創業</span></div><h3>一個創辦人，一隊 AI 同事</h3><p class="card-description">把客戶準備、競品研究與產品追蹤，交給能長期累積經驗的 Bot 團隊。</p><div class="tags"><span>創業實務</span><span>知識累積</span></div><div class="card-footer"><span>Shub Gaur</span><span class="read-action">開始閱讀 <span aria-hidden="true">↗</span></span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 2 第二天 Amrita Venkatraman Sales Engineering 售前工程 客戶證據 競品 程式碼">
-          <a class="card-link" href="2026_grok-galaxy/day2/grok-bot-sales-engineering.html">
-            <div class="card-art art-engineering" aria-hidden="true"><span class="art-caption">CONNECT EVIDENCE TO ANSWERS</span><div class="engineering-visual"><span class="code-bracket">{</span><div><span>客戶證據</span><span>技術答案 · 競品體驗</span></div><span class="code-bracket">}</span></div><span class="art-volume">GROK GALAXY / DAY 2 · 01</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>Day 2 / 售前工程</span></div><h3>把客戶證據，接成售前團隊</h3><p class="card-description">從案例投影片、程式碼查詢到競品實測，讓專職 Bot 共享證據、交付可用成果。</p><div class="tags"><span>售前工程</span><span>競品研究</span></div><div class="card-footer"><span>Amrita Venkatraman</span><span class="read-action">開始閱讀 <span aria-hidden="true">↗</span></span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 2 第二天 SpaceXAI Sales Team 銷售 業務 客戶 商機 CRM 會議">
-          <a class="card-link" href="2026_grok-galaxy/day2/grok-bot-sales.html">
-            <div class="card-art art-product" aria-hidden="true"><span class="art-caption">FROM PROSPECT TO OPPORTUNITY</span><div class="product-visual"><span>客戶</span><i>→</i><span>會議</span><i>→</i><span>商機</span></div><span class="art-volume">GROK GALAXY / DAY 2 · 02</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>Day 2 / 銷售</span></div><h3>從找客戶，到更新商機</h3><p class="card-description">讓銷售 Bot 協助找聯絡人、準備會議與回寫客戶紀錄，寄信及更新前仍由人審閱。</p><div class="tags"><span>銷售流程</span><span>人工審閱</span></div><div class="card-footer"><span>SpaceXAI Sales Team</span><span class="read-action">開始閱讀 <span aria-hidden="true">↗</span></span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 2 第二天 Simon Lackowski SDR SDRs 業務開發 客戶研究 排序 郵件草稿">
-          <a class="card-link" href="2026_grok-galaxy/day2/grok-bot-sdrs.html">
-            <div class="card-art art-model" aria-hidden="true"><span class="art-caption">RESEARCH BEFORE REACHING OUT</span><div class="model-visual"><span>研究</span><i></i><span class="model-core">排序</span><i></i><span>草稿</span></div><span class="art-volume">GROK GALAXY / DAY 2 · 03</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>Day 2 / 業務開發</span></div><h3>把客戶研究，變成聯繫策略</h3><p class="card-description">串起潛在客戶研究、資料補全、優先排序與郵件草稿，讓業務開發更有依據。</p><div class="tags"><span>業務開發</span><span>客戶研究</span></div><div class="card-footer"><span>Simon Lackowski</span><span class="read-action">開始閱讀 <span aria-hidden="true">↗</span></span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 2 第二天 David Gan Customer Support 客服 知識庫 交接 退款 Stripe 核准">
-          <a class="card-link" href="2026_grok-galaxy/day2/grok-bot-customer-support.html">
-            <div class="card-art art-bot" aria-hidden="true"><span class="art-caption">HELPFUL ANSWERS, HUMAN APPROVAL</span><div class="bot-visual"><span class="bot-node">依據</span><span class="bot-center">g<span>·</span></span><span class="bot-node">核准</span></div><span class="art-volume">GROK GALAXY / DAY 2 · 04</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>Day 2 / 客服</span></div><h3>讓客服回覆，有依據可追溯</h3><p class="card-description">從知識庫查詢、例外交接到測試環境退款，建立保留人工核准與執行紀錄的流程。</p><div class="tags"><span>客服支援</span><span>授權與交接</span></div><div class="card-footer"><span>David Gan</span><span class="read-action">開始閱讀 <span aria-hidden="true">↗</span></span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 3 第三天 Matthew Silberman Teresa Hsu Marketing Operations 行銷營運 營收營運 CRM 潛在客戶">
-          <a class="card-link" href="2026_grok-galaxy/day3/grok-bot-marketing-operations.html">
-            <div class="card-art art-product" aria-hidden="true"><span class="art-caption">CONNECT AGENTS TO OPERATIONS</span><div class="product-visual"><span>審查</span><i>→</i><span>分工</span><i>→</i><span>跟進</span></div><span class="art-volume">GROK GALAXY / DAY 3 · 01</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>Day 3 / 行銷營運</span></div><h3>讓代理接手營運，不改亂工作流程</h3><p class="card-description">從潛在客戶審查到 CRM 更新，理解介面、連接工具與代理分工如何配合。</p><div class="tags"><span>行銷營運</span><span>工作流程</span></div><div class="card-footer"><span>Matthew Silberman</span><span class="read-action">開始閱讀 ↗</span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 3 第三天 Blake Schuller Post Sales 售後 客戶成功 會議 帳戶 代理 協作">
-          <a class="card-link" href="2026_grok-galaxy/day3/grok-bot-post-sales.html">
-            <div class="card-art art-bot" aria-hidden="true"><span class="art-caption">MORE TIME FOR CUSTOMERS</span><div class="bot-visual"><span class="bot-node">整理</span><span class="bot-center">g<span>·</span></span><span class="bot-node">關係</span></div><span class="art-volume">GROK GALAXY / DAY 3 · 02</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>Day 3 / 售後與客戶成功</span></div><h3>讓代理整理帳戶，把時間留給客戶</h3><p class="card-description">用工作口述建立代理分工，串起會議、跟進與帳戶風險；真正的客戶關係仍由人經營。</p><div class="tags"><span>客戶成功</span><span>代理協作</span></div><div class="card-footer"><span>Blake Schuller</span><span class="read-action">開始閱讀 ↗</span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Grok Bot Galaxy 2026 Day 3 第三天 Josh Kim Marketing 行銷 市場研究 品牌 廣告 分析 回饋 核准">
-          <a class="card-link" href="2026_grok-galaxy/day3/grok-bot-marketing.html">
-            <div class="card-art art-model" aria-hidden="true"><span class="art-caption">BUILD A MARKETING TEAM</span><div class="model-visual"><span>研究</span><i></i><span class="model-core">協作</span><i></i><span>回饋</span></div><span class="art-volume">GROK GALAXY / DAY 3 · 03</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>Day 3 / 行銷</span></div><h3>用清楚的分工，組成 AI 行銷團隊</h3><p class="card-description">從研究、定位到既有活動分析，看行銷代理如何交接、接受回饋，以及哪些事情仍需人工核准。</p><div class="tags"><span>行銷實作</span><span>回饋與核准</span></div><div class="card-footer"><span>Josh Kim</span><span class="read-action">開始閱讀 ↗</span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="lauren tan poteto Cursor SpaceX AI Grok Bot 代理 agent 信任 trust 驗證 verification 技能 skill pstack Dune lint 程式碼庫 codebase 米其林廚房 2000 PRs">
-          <a class="card-link" href="2026_poteto-agent-trust/index.html">
-            <div class="card-art art-model" aria-hidden="true"><span class="art-caption">TRUST BEFORE SCALE</span><div class="model-visual"><span>驗證</span><i></i><span class="model-core">信任</span><i></i><span>放手</span></div><span class="art-volume">POTETO / 2026</span></div>
-            <div class="card-body"><div class="card-meta"><span>演講筆記</span><span>2026 / 代理工程</span></div><h3>讓 AI 代理值得信任</h3><p class="card-description">一個月送出兩千個 PR 的關鍵：讓代理自己驗證、把經驗寫進程式碼庫，並學會糾正代理時先改哪一層。</p><div class="tags"><span>代理工程</span><span>程式碼品質</span></div><div class="card-footer"><span>lauren（@poteto）</span><span class="read-action">開始閱讀 ↗</span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="talk" data-search="Felix Rieseberg Claire Vo How I AI Anthropic Claude Cowork Code Sonnet Opus 家具 平面圖 3D 信箱 郵件 儀表板 live artifacts 硬體 按鈕 核准 工作流程">
-          <a class="card-link" href="2026_felix-claude-workflows/index.html">
-            <div class="card-art art-product" aria-hidden="true"><span class="art-caption">MAKE ROOM FOR CREATIVITY</span><div class="product-visual"><span>資料</span><i>→</i><span>工具</span><i>→</i><span>創造</span></div><span class="art-volume">FELIX RIESEBERG / 2026</span></div>
-            <div class="card-body"><div class="card-meta"><span>訪談筆記</span><span>2026 / Claude 工作方法</span></div><h3>把麻煩交給 Claude，把心力留給創造</h3><p class="card-description">從房屋 3D 規劃、持續更新的個人儀表板到實體核准按鈕，看 Felix 如何少做重複工作，也保留必要的判斷。</p><div class="tags"><span>生活實作</span><span>Claude Cowork</span></div><div class="card-footer"><span>Felix Rieseberg</span><span class="read-action">開始閱讀 ↗</span></div></div>
-          </a>
-        </article>
-        <article class="reading-card" data-type="research" data-search="AI 新創 startup 創業 市場缺口 驗證 進入市場 go-to-market GTM 第一批客戶 Harvey EvenUp Abridge OpenEvidence Cursor Lovable Glean Hebbia Sierra Decagon ElevenLabs Gamma Perplexity 法律 醫療 客服 PLG 企業銷售 定價">
-          <a class="card-link" href="2026_ai-startup-gtm/index.html">
-            <div class="card-art art-founders" aria-hidden="true"><span class="art-caption">FROM GAP TO FIRST CUSTOMERS</span><div class="product-visual"><span>缺口</span><i>→</i><span>驗證</span><i>→</i><span>客戶</span></div><span class="art-volume">13 AI STARTUPS / 2026</span></div>
-            <div class="card-body"><div class="card-meta"><span>研究整理</span><span>2026 / 創業</span></div><h3>AI 新創怎麼拿下第一批客戶</h3><p class="card-description">從 Harvey 到 Perplexity，13 家公司拆成同樣四步：看到什麼缺口、第一個產品、怎麼驗證、客戶從哪裡來，每點附創辦人訪談來源。</p><div class="tags"><span>創業實務</span><span>進入市場</span></div><div class="card-footer"><span>13 家 AI 新創</span><span class="read-action">開始閱讀 ↗</span></div></div>
-          </a>
-        </article>
-      </div>
-      <div class="empty-state" id="empty-state" hidden><span class="empty-symbol" aria-hidden="true">∅</span><h3>這個主題，書庫裡還沒找到。</h3><p>試試「模型」、「工程」或講者的名字，或回到全部內容。</p><button class="reset-button" id="reset-filters" type="button">顯示全部內容 <span aria-hidden="true">↗</span></button></div>
-      <noscript><p class="noscript-note">所有內容都列在上方；啟用 JavaScript 後即可使用搜尋與分類。</p></noscript>
     </section>
 
-    <section class="about wrap" id="about" aria-labelledby="about-title"><div><p class="eyebrow">A LIBRARY, NOT A FEED</p><h2 id="about-title">不是追逐更多，<br>而是理解更深。</h2></div><div class="about-copy"><p>有些演講值得停下來，有些課程值得重頭再讀。這裡把它們整理成可以慢慢消化的閱讀頁，讓好想法不只留在「稍後觀看」。</p><div class="about-notes"><span><b>01</b> 以主題探索</span><span><b>02</b> 以中文理解</span><span><b>03</b> 回到來源深讀</span></div><p class="source-note">目前收錄 Karpathy 大型語言模型課程、Grok Galaxy 演講筆記、lauren（@poteto）談代理信任，以及 Felix Rieseberg 的 Claude 工作方法訪談，另有一篇整理 13 家 AI 新創起家過程的研究。各篇依素材提供中文整理、圖解與來源導覽。Karpathy 課程另附完整中文整理稿與少量原影片教學畫面，方便依時間脈絡伴讀；其他內容維持編輯筆記。本站不提供錄影下載，原始內容與畫面權利仍屬各自作者。</p></div></section>
-    <section class="credits wrap" id="credits" aria-labelledby="credits-title">
-      <p class="eyebrow">WITH THANKS</p><h2 id="credits-title">致謝與工具來源</h2>
-      <div class="credits-grid">
-        <article><h3><a href="https://github.com/chenjackle45/html-visualizer">html-visualizer ↗</a></h3><p>感謝 Jackle Chen 分享 HTML 視覺化工具與閱讀頁設計方法，協助把長篇知識整理成更容易理解的網頁。</p><a class="license-link" href="licenses/html-visualizer-MIT.txt">檢視 MIT 授權聲明</a></article>
-        <article><h3><a href="https://github.com/shuotao/au2026">au2026 錄影排程 ↗</a></h3><p>感謝 shuotao 分享活動排程與錄影工具，作為本機錄影排程工作流程的基礎。本站不提供錄影檔，也不將工具授權視為演講內容的散布許可。</p></article>
+    <section class="about wrap" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">關於這裡</h2>
+      <div class="about-body">
+        <p>有些演講值得停下來，有些課程值得重頭再讀。這裡把它們整理成可以慢慢消化的閱讀頁，讓好想法不只留在「稍後觀看」。</p>
+        <p class="small">目前收錄 Karpathy 大型語言模型課程、Grok Galaxy 演講筆記、lauren（@poteto）談代理信任、Felix Rieseberg 的 Claude 工作方法訪談，一篇整理 13 家 AI 新創起家過程的研究，以及兩本 10 月的 AI 手冊：實戰手冊整理高手怎麼用 AI，前沿手冊整理學術演講。各篇依素材提供中文整理、圖解與來源導覽。Karpathy 課程另附完整中文整理稿與少量原影片教學畫面，方便依時間脈絡伴讀；其他內容維持編輯筆記。本站不提供錄影下載，原始內容與畫面權利仍屬各自作者。</p>
+        <div class="credits" id="credits">
+          <article><h3><a href="https://github.com/chenjackle45/html-visualizer">html-visualizer</a></h3><p>感謝 Jackle Chen 分享 HTML 視覺化工具與閱讀頁設計方法，協助把長篇知識整理成更容易理解的網頁。<a href="licenses/html-visualizer-MIT.txt">檢視 MIT 授權聲明</a></p></article>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="site-footer wrap"><a class="footer-brand" href="index.html">知識書庫 <span>/ Knowledge Library</span></a><span>留住值得反覆思考的事。</span><a href="#hero-title">回到頁首 ↑</a></footer>
+  <footer class="site-footer wrap"><span>知識書庫，留住值得反覆思考的事。</span><a href="#hero-title">回到頁首</a></footer>
 </body>
 </html>
