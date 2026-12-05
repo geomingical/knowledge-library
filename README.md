@@ -15,6 +15,7 @@
 | `2026_ai-practice-handbook/` | AI 實戰手冊：2026 年 10 月 18 位（組）高手在 X 與 YouTube 分享的 AI 工作技巧，附原文提示詞與來源 |
 | `2026_ai-frontier-handbook/` | AI 前沿手冊：2026 年 10 月 15 場學術演講與研究者訪談，給非研究者讀的整理 |
 | `2026_ai-startup-gtm/` | 13 家 AI 新創（Harvey、Cursor、Sierra 等）如何找到缺口、驗證需求、拿下第一批客戶 |
+| `2026_ntu-innovation-summit/` | 2026 臺大創新高峰論壇上午場：郭位、盧志遠、陳其宏、游直翰（Appier）、黃翠慧五場演講與綜合交流筆記 |
 
 ## 結構
 
