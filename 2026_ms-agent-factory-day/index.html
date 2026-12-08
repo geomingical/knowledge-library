@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Microsoft Agent Factory Day 筆記：GitHub 為代理流量重寫 Git 架構的數字、開源維護者面對 AI PR 的新工具、Copilot 自動選模型與 Stacked PR，以及五位講者對「還看不看 code」「顆粒度切多大」的座談交鋒。">
+  <title>Microsoft Agent Factory Day：GitHub 開源、Agent 與工程實務座談 — 知識書庫</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+  .article { width: min(92%, 880px); margin-inline: auto; }
+  .kicker { font: 11px/1.6 var(--mono); letter-spacing: .16em; color: var(--g700); margin: 0; }
+  .event-hero { padding-block: 54px 30px; }
+  .event-hero h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.25; margin: 18px 0 14px; }
+  .event-hero .sub { font: 500 clamp(17px, 2.2vw, 22px)/1.6 var(--serif); color: var(--g700); margin-bottom: 22px; }
+  .lead { font-size: 16px; line-height: 1.95; color: var(--g700); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
+  .meta-row li { background: var(--g100); border: 1px solid var(--g200); padding: 4px 10px; border-radius: 999px; }
+  .hero-figs { display: grid; grid-template-columns: 1fr 1.6fr; gap: 14px; margin-top: 30px; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--g200); background: var(--g100); }
+  figcaption { font-size: 12.5px; color: var(--g500); margin-top: 7px; line-height: 1.6; }
+  .note { background: var(--paper); border: 1px solid var(--g300); border-left: 3px solid var(--olive); padding: 14px 18px; font-size: 13.5px; line-height: 1.85; color: var(--g700); margin: 26px 0; border-radius: 4px; }
+  .note p:last-child { margin-bottom: 0; }
+  .toc { margin: 30px 0 10px; border-top: 1px solid var(--g300); border-bottom: 1px solid var(--g300); padding: 16px 0; }
+  .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .toc a { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: baseline; text-decoration: none; padding: 6px 0; }
+  .toc a:hover .t { color: var(--clay-d); }
+  .toc .no { font: 11px var(--mono); color: var(--clay-d); letter-spacing: .08em; }
+  .toc .t { font-weight: 600; }
+  .toc .s { font-size: 12.5px; color: var(--g500); }
+  .talk { padding-block: 46px 18px; border-bottom: 1px solid var(--g300); }
+  .talk:last-of-type { border-bottom: 0; }
+  .talk-head .kicker { color: var(--clay-d); }
+  .talk h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.4; margin: 10px 0 8px; }
+  .speaker { font-size: 14px; color: var(--g700); margin-bottom: 4px; }
+  .stamp { font: 11.5px var(--mono); color: var(--g500); }
+  .depth { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--g300); color: var(--g700); margin-left: 6px; vertical-align: 2px; }
+  .talk h3 { font: 600 19px/1.5 var(--serif); margin: 34px 0 10px; }
+  .talk p, .talk li { font-size: 15.5px; line-height: 1.95; }
+  .talk ul, .talk ol { padding-left: 1.3em; }
+  .talk li { margin-bottom: 6px; }
+  .summary { background: var(--g100); border: 1px solid var(--g200); border-radius: 6px; padding: 16px 20px; margin: 18px 0 8px; }
+  .summary p { margin: 0 0 6px; font-weight: 600; font-size: 14px; }
+  .summary ul { margin: 0; }
+  blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--clay); font: 500 17px/1.85 var(--serif); color: var(--slate); }
+  blockquote cite { display: block; font: 12px var(--sans); color: var(--g500); margin-top: 4px; font-style: normal; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 18px 0; }
+  .card { background: var(--paper); border: 1px solid var(--g300); border-radius: 6px; padding: 16px 18px; }
+  .card h4 { margin: 0 0 6px; font-size: 15.5px; }
+  .card p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--g700); }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+  .three .card h4 { color: var(--clay-d); }
+  .timeline { list-style: none; padding: 0 !important; margin: 18px 0; border-left: 2px solid var(--oat); }
+  .timeline li { position: relative; padding: 0 0 12px 20px; margin: 0; }
+  .timeline li::before { content: ""; position: absolute; left: -6px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--clay); }
+  .timeline b { font-family: var(--mono); font-size: 13px; color: var(--clay-d); margin-right: 8px; }
+  .figpair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+  .mine { background: color-mix(in srgb, var(--olive) 10%, var(--paper)); border: 1px solid color-mix(in srgb, var(--olive) 35%, var(--paper)); border-radius: 6px; padding: 18px 22px; margin: 28px 0 10px; }
+  .mine h3 { margin-top: 0; color: var(--olive); }
+  .uncertain { color: var(--g500); font-size: 13px; }
+  .sources { padding-block: 40px 30px; font-size: 13.5px; color: var(--g700); line-height: 1.9; }
+  .sources h2 { font-size: 24px; }
+  .back-top { display: inline-block; margin-top: 8px; font-size: 13px; }
+  @media (max-width: 720px) {
+    .hero-figs, .grid2, .three, .figpair { grid-template-columns: 1fr; }
+    .event-hero { padding-block: 34px 20px; }
+    .toc a { grid-template-columns: 44px 1fr; }
+    .toc .s { grid-column: 2; }
+    .talk p, .talk li { font-size: 15px; }
+  }
+    .data { width: 100%; border-collapse: collapse; font-size: 14px; margin: 16px 0; }
+  .data th, .data td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--g200); }
+  .data th { font: 11.5px var(--mono); color: var(--g500); letter-spacing: .04em; }
+  .data td.num { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .who { color: var(--clay-d); font-weight: 600; }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#talks">跳到筆記內容</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../index.html" aria-label="知識書庫首頁"><span class="brand-mark" aria-hidden="true">k.</span><span>知識書庫<small>KNOWLEDGE LIBRARY</small></span></a>
+    <nav aria-label="主導覽"><a href="../index.html#collection">回到書庫 ↗</a><a href="#sources">來源與說明</a></nav>
+  </header>
+  <main>
+    <section class="event-hero article" aria-labelledby="page-title">
+      <p class="kicker">EVENT NOTES / 2026.12 / MICROSOFT AGENT FACTORY DAY</p>
+      <h1 id="page-title">Microsoft Agent Factory Day<br><span class="accent">一日企業級 AI Agent 工程實戰</span></h1>
+      <p class="sub">從 GitHub 到 Copilot，一條治理式的 Agent 生命週期。</p>
+      <p class="lead">Microsoft 與 GitHub 在 2026 年 12 月合辦的一日活動。本頁整理其中三段：GitHub 亞太區技術總監帶來的平台數字與 Git 架構重寫、GitHub 解決方案工程師 Jacky Huang 談代理時代的開源維護與 Universe 新功能，以及一場五位講者的座談。座談是全頁最值得讀的部分：同一個問題，台上給出幾乎相反的答案。</p>
+      <ul class="meta-row" aria-label="活動資訊">
+        <li>2026 年 12 月</li>
+        <li>Microsoft × GitHub</li>
+        <li>2 場分享 + 1 場座談</li>
+        <li>繁體中文整理筆記</li>
+      </ul>
+      <figure style="margin-top:30px"><img src="assets/banner.jpg" width="1600" height="1200" alt="活動主視覺：Microsoft Agent Factory Day 一日企業級 AI Agent 工程實戰，從 GitHub 到 Copilot，一條治理式的 Agent 生命週期；三個主題為 Microsoft Ignite + GitHub Universe 重點精華一次掌握、企業級 Agent 生命週期解析、Hands-on Lab 親手實作工作坊" loading="eager"><figcaption>活動主視覺。三個主題：Microsoft Ignite + GitHub Universe 重點精華、企業級 Agent 生命週期解析、Hands-on Lab 親手實作工作坊。</figcaption></figure>
+      <div class="note">
+        <p><strong>怎麼讀這頁：</strong>內容根據現場分享與投影片整理，不是講者審定的講稿。引號內的句子是整理後的轉述，不是逐字引用。本頁略過 Agent、Copilot、MCP 的基本介紹，只留數字、新功能、做法與講者之間的分歧。座談講者以其自述的角色稱呼。</p>
+      </div>
+      <nav class="toc" aria-label="本頁目錄">
+        <ol>
+          <li><a href="#platform"><span class="no">分享 1</span><span class="t">GitHub 的規模，與為代理重寫的 Git 架構</span><span class="s">數字</span></a></li>
+          <li><a href="#opensource"><span class="no">分享 2</span><span class="t">Jacky Huang：智能體時代的 GitHub 開源</span><span class="s">功能與做法</span></a></li>
+          <li><a href="#panel"><span class="no">座談</span><span class="t">AI 之後，軟體開發到底變了什麼</span><span class="s">深入整理</span></a></li>
+          <li><a href="#takeaways"><span class="no">收束</span><span class="t">可以帶走的做法</span><span class="s">清單</span></a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <div id="talks">
+    <!-- ═════════ 平台數字 ═════════ -->
+    <section class="talk article" id="platform" aria-labelledby="platform-title">
+      <div class="talk-head">
+        <p class="kicker">分享 1</p>
+        <h2 id="platform-title">GitHub 的規模，與為代理重寫的 Git 架構</h2>
+        <p class="speaker">GitHub 亞太區技術總監（曾任微軟 DevOps 架構師），英文分享 <span class="depth">數字</span></p>
+      </div>
+      <figure><img src="assets/github-apac-about.jpg" width="1600" height="1200" alt="「關於我」投影片：GitHub 亞太區技術總監、曾任微軟 DevOps 架構師、兩隻貓還有兩個可愛的孫輩、業餘嗜好包括家庭自動化、ESP32 小裝置和 3D 列印；旅行統計 2,942,782 公里、326 趟、29 個國家或地區、213 個城市" loading="lazy"><figcaption>講者的「關於我」投影片：GitHub 亞太區技術總監、曾任微軟 DevOps 架構師。職涯累計飛行約 294 萬公里。</figcaption></figure>
+      <div class="summary"><p>三句話帶走</p><ul>
+        <li>代理把 GitHub 的流量推成曲棍球桿：PR、commit 與新 repo 的量在短時間內暴增。</li>
+        <li>GitHub 的回應不只是加硬體，而是重寫底層 Git 架構：簡化基本元件、儲存與運算解耦、降低協調成本。</li>
+        <li>壓力測試用 5,000 個代理同時寫入全球最忙的 repo 之一，做到 7,200 個並行寫入，是舊架構的 180 倍。</li>
+      </ul></div>
+
+      <h3>他挑出來的數字</h3>
+      <div class="three">
+        <div class="card"><h4>每秒一位</h4><p>連續第二年，每一秒都有一位新的開發者加入 GitHub。</p></div>
+        <div class="card"><h4>2.25 億</h4><p>把 GitHub 當成「家」的使用者數。</p></div>
+        <div class="card"><h4>25 億次</h4><p>過去 12 個月對開源 repo 的 commit 數（出自 Octoverse 2026）。這是他最喜歡的一個數字。</p></div>
+      </div>
+      <p>他另外放了一組趨勢圖：最近幾個月新增的 PR、commit 與新 repo，比過去所有年份加起來還多。他的說法是，如果你覺得事情好像越來越快，這些圖證明它真的越來越快。</p>
+
+      <h3>四個月內加了多少硬體</h3>
+      <ul>
+        <li>超過 <strong>400 萬</strong>個 CPU 核心。</li>
+        <li>超過 <strong>160 PB</strong> 的高速儲存。</li>
+      </ul>
+      <p>但他接著說，任何開發者都知道不能一直用硬體砸問題，得回頭看架構。</p>
+
+      <h3>重寫 Git 架構的三件事</h3>
+      <div class="three">
+        <div class="card"><h4>簡化基本元件</h4><p>把底層的 primitives 變單純。</p></div>
+        <div class="card"><h4>解耦</h4><p>把儲存和運算拆開。</p></div>
+        <div class="card"><h4>降低協調成本</h4><p>把節點之間協調的 overhead 壓到最小。</p></div>
+      </div>
+
+      <h3>壓力測試：5,000 個「憤怒的代理」</h3>
+      <p>GitHub 拿 5,000 個代理對準全球最忙的 repo 之一同時寫入，新架構撐住 <strong>7,200 個並行寫入</strong>，是舊架構的 <strong>180 倍</strong>。他特別澄清：這不代表你的 PR 會快 180 倍，重點是架構能隨負載擴張。</p>
+      <p>另一個展示是把最忙的開源 repo 一整天（24 小時）的流量壓縮成一分鐘重播：舊架構在負載還不算高時就出現一排逾時；新架構吞下更多流量，沒有任何一次逾時。</p>
+      <p>他也順口提到在 GitHub 工作的福利：token 用不完。</p>
+    </section>
+
+    <!-- ═════════ Jacky Huang ═════════ -->
+    <section class="talk article" id="opensource" aria-labelledby="opensource-title">
+      <div class="talk-head">
+        <p class="kicker">分享 2</p>
+        <h2 id="opensource-title">智能體時代的 GitHub 開源</h2>
+        <p class="speaker">Jacky Huang｜GitHub 亞太區解決方案工程師 <span class="depth">功能與做法</span></p>
+      </div>
+      <figure><img src="assets/jacky-huang.jpg" width="1600" height="1200" alt="Jacky Huang 在台上，投影片標題「智能體時代的 GitHub 開源 GitHub Open Source in the Agent Era」，右側為講者照片與職稱亞太區解決方案工程師" loading="lazy"><figcaption>Jacky Huang 的開場投影片：GitHub Open Source in the Agent Era。</figcaption></figure>
+      <div class="summary"><p>重點先看</p><ul>
+        <li>產生 PR 的成本趨近於零，維護者審 PR 的成本沒變。GitHub 的新功能大多在補這個落差。</li>
+        <li>評估一份貢獻看三個 C：理解、脈絡、持續。</li>
+        <li>維護者現在可以限制誰能開 PR、把擱置的 PR 封存。</li>
+        <li>Universe 之後值得試的三樣：Copilot 自動選模型、Stacked PR、AI 安全掃描加一鍵修復。</li>
+      </ul></div>
+
+      <h3>一、工作重心從寫，移到審</h3>
+      <p>他對「現在的開發流程」的描述很直接：有了 AI，你今天可能不寫程式，而是把大量時間花在審別人或 AI 寫的程式。GitHub Flow 原本是為遠距、非同步的人類協作設計的，現在協作對象多了代理：一個 issue 可以直接指派給 Copilot 或其他 coding agent 去做，也可以讓不同的代理替你做 code review。</p>
+      <ul>
+        <li><strong>PR 頁面改版：</strong>新的 PR 審查介面會直接告訴你這個 PR 的狀態：檢查是否跑完、有哪些留言待處理、能不能合併。他說這是很小的改動，但乘上幾億開發者，影響很大。設計原則是讓開發者不必切換工具就能把事情做完。</li>
+        <li><strong>成長的壓力：</strong>他說平台上的各種量，每過 12 個月大約是十倍的成長；而 GitHub 對開源專案的服務（包含 Actions 與安全功能）是免費的，對基礎設施的要求因此很高。</li>
+        <li><strong>平台的責任：</strong>今天在公司開一個新的軟體專案，最後跑起來的程式碼大約 80% 不是你寫的，而是第三方套件。所以把開源專案照顧好是 GitHub 的責任，例如對大型開源專案提供額外的免費額度。</li>
+      </ul>
+
+      <h3>二、開發者從哪裡來</h3>
+      <figure><img src="assets/octoverse-top10.jpg" width="1600" height="1200" alt="Octoverse 2025 投影片：Tracking the top developer populations on GitHub (2020-2025)，列出前十名國家的五年排名變化、開發者人數與五年年複合成長率" loading="lazy"><figcaption>投影片：GitHub 上開發者人數前十名的國家／地區（Octoverse 2025）。</figcaption></figure>
+      <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>#</th><th>國家</th><th>五年排名變化</th><th>開發者人數 2020 → 2025</th><th>五年 CAGR</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>美國</td><td>維持第 1</td><td class="num">10.2M → 28M</td><td class="num">20.96%</td></tr>
+          <tr><td>2</td><td>印度</td><td>+1</td><td class="num">4.5M → 21.9M</td><td class="num">34.36%</td></tr>
+          <tr><td>3</td><td>中國</td><td>−1</td><td class="num">6.1M → 10.7M</td><td class="num">10.83%</td></tr>
+          <tr><td>4</td><td>巴西</td><td>+1</td><td class="num">1.5M → 6.89M</td><td class="num">33.27%</td></tr>
+          <tr><td>5</td><td>英國</td><td>−1</td><td class="num">1.7M → 4.8M</td><td class="num">21.74%</td></tr>
+          <tr><td>6</td><td>日本</td><td>+2</td><td class="num">1.2M → 4.5M</td><td class="num">27.96%</td></tr>
+          <tr><td>7</td><td>德國</td><td>−1</td><td class="num">1.4M → 4.4M</td><td class="num">24.43%</td></tr>
+          <tr><td>8</td><td>印尼</td><td>+3</td><td class="num">0.9M → 4.37M</td><td class="num">33.23%</td></tr>
+          <tr><td>9</td><td>俄羅斯</td><td>−2</td><td class="num">1.4M → 4.16M</td><td class="num">23.14%</td></tr>
+          <tr><td>10</td><td>加拿大</td><td>−1</td><td class="num">1.2M → 3.46M</td><td class="num">22.18%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>成長最快的是印度、巴西、印尼，五年年複合成長率都在 33% 以上；印度的開發者人數五年內成長近五倍。</p>
+
+      <h3>三、AI PR 湧進來之後：維護成本沒有變便宜</h3>
+      <p>他講了一個老故事：早期 Usenet 掛在美國的大學校園網上，每年新生入學，就有一批不懂規矩的新人湧進來，社群得花力氣消化。今天的開源專案遇到同一件事的放大版：用 AI 寫一個「看起來挺對」的 PR 非常容易，但它對專案未必有幫助，而維護者審查的成本一點都沒少。GitHub 聽到的回饋是，有些專案的維護者已經撐不下去，因為 PR 太多。</p>
+      <p>GitHub 提出用三個 C 來看一份貢獻：</p>
+      <div class="three">
+        <div class="card"><h4>理解（Comprehension）</h4><p>提 PR 的人對這個專案有沒有足夠的理解。</p></div>
+        <div class="card"><h4>脈絡（Context）</h4><p>提 PR 或改進建議時，有沒有附上足夠的脈絡，讓維護者與其他人能一起把事情往前推。</p></div>
+        <div class="card"><h4>持續（Continuity）</h4><p>不是今天跑來用 AI 寫一個 PR 就走。要把這個人在專案裡的持續投入一起看。</p></div>
+      </div>
+      <p>對應的平台功能：</p>
+      <ul>
+        <li><strong>控制誰能開 PR：</strong>維護者可以限制哪些人能在自己的專案建立 PR，藉此守住進來的 PR 品質。</li>
+        <li><strong>封存擱置的 PR：</strong>長期沒有進展的 PR 可以封存，不再佔著清單。</li>
+      </ul>
+
+      <h3>四、開源安全：AI 讓找漏洞變快，供應鏈要跟上</h3>
+      <ul>
+        <li><strong>SBOM：</strong>GitHub 上的專案可以直接匯出 SBOM。這和歐盟《Cyber Resilience Act》的合規要求有關：企業提供軟體時，必須知道自己用了哪些元件、哪些有人維護。</li>
+        <li><strong>npm：</strong>AI 工具呼叫的 tool 生態主要落在 Node 和 Python。發一個 npm 套件很容易，近期也出現不少供應鏈攻擊；而 AI 的擴散速度很快，一個有問題的套件被某個 AI 工具用上就會迅速傳開。npm 在發佈與安全機制上因此持續更新。</li>
+        <li><strong>Attestation：</strong>在 pipeline 裡留下建置證明，記錄當時是哪一條流水線、哪個版本產出的。</li>
+        <li><strong>不要只靠 tag：</strong>引用第三方套件時只寫 tag 是有風險的，因為同一個 tag 底下的內容可能被人改過。</li>
+        <li><strong>Secret scanning 與 code scanning：</strong>針對程式碼本身的安全掃描。GitHub 也支持開源專案使用平台的安全功能，包含部分 AI 功能。</li>
+      </ul>
+
+      <h3>五、維護者的永續</h3>
+      <p>做開源常常是一種情懷，但有些被大量使用的專案，維護者其實已經沒有時間照顧。他舉了一個維護者公開喊話的例子，意思是：我要去休假了，如果你們需要我繼續維護，就付錢。GitHub Sponsors 是其中一條路；圍繞開源專案提供服務是另一條。他的結論是，把一個專案做好、讓它活得下去，有很多不同的方式，值得維護者認真想。</p>
+
+      <h3>六、GitHub Universe 之後值得試的三樣東西</h3>
+      <div class="grid2">
+        <div class="card"><h4>Copilot 自動選模型</h4><p>Copilot 本來就是多模型，現在可以讓它依任務自己挑模型，簡單的事用便宜的模型，省 token 也提升效率。企業管理者可以勾選允許使用哪些模型。</p></div>
+        <div class="card"><h4>Stacked PR</h4><p>一個功能常牽涉資料庫、後端、前端好幾層。全部塞進一個 PR 讓 AI 一次改完，審的人要花很久。Stacked PR 把相關聯的幾個 PR 疊起來，可以逐個審，也可以一次一起合併。</p></div>
+      </div>
+      <p>關於自動選模型，他分享了自己的測試：請模型做一個漂亮的儀表板。交給 Opus，成品很好，但跑很久、消耗也大；換另一個模型，成品一樣漂亮，用掉的 token 卻少得多。這種「該用哪個模型」的判斷，現在可以交給平台。</p>
+      <p><strong>AI 安全掃描：</strong>原本的 code scanning 靠規則；新的 AI 掃描能找出規則沒寫到的新型問題。他說用 AI 做安全是各家模型廠商都在投入的新興領域。發現問題後，可以在頁面上點一下，讓 Copilot 直接開一個修復的 PR。</p>
+    </section>
+
+    <!-- ═════════ 座談 ═════════ -->
+    <section class="talk article" id="panel" aria-labelledby="panel-title">
+      <div class="talk-head">
+        <p class="kicker">座談</p>
+        <h2 id="panel-title">AI 之後，軟體開發到底變了什麼</h2>
+        <p class="speaker">五位講者同台，問題由現場觀眾線上提問並投票選出 <span class="depth">深入整理</span></p>
+      </div>
+      <figure><img src="assets/panel.jpg" width="1600" height="1200" alt="五位講者坐在台上座談，背後投影著提問用的 QR code" loading="lazy"><figcaption>座談現場。觀眾掃 QR code 提問並投票，主持人從中挑題。</figcaption></figure>
+      <div class="summary"><p>重點先看</p><ul>
+        <li>「還看不看 code」沒有共識：有人完全不看、靠多輪驗證把關；有人主張依風險劃線。</li>
+        <li>Coding 只佔專案兩三成，所以寫得快十倍，專案不會快十倍。但也有人反駁：交付沒變快，是你的 DevOps 有問題。</li>
+        <li>顆粒度的爭論其實是「理解」與「驗證」之爭：一派說不能超過團隊能理解的量，一派說理解無法驗證，把驗收做扎實才是重點。</li>
+        <li>生產力最高的半年，也可能是最不快樂的半年。</li>
+      </ul></div>
+      <p>以下用講者自述的角色來稱呼：<span class="who">接案公司負責人</span>（自己開軟體公司、靠接案維生）、<span class="who">架構師</span>、<span class="who">敏捷講者</span>（從敏捷角度發言的資深前輩）、<span class="who">DevOps 團隊主管</span>（帶領自己開發也自己維運的團隊），以及一位自稱「今天負責來得罪人」的<span class="who">顧問講者</span>。</p>
+
+      <h3>暖身：用了 AI 之後，變忙還是變閒？</h3>
+      <p>台上的答案是變忙。有人形容現在是在「壓縮未來的時間」；也有已經退休的講者說，AI 出來之後反而事情全找上門。</p>
+
+      <h3>一、你還看 code 嗎？</h3>
+      <div class="grid2">
+        <div class="card"><h4>接案公司負責人：不看</h4><p>他自己養了一個照他個人標準審查的 code review agent。每個 PR 都先讓它看，審出的問題交給另一個 agent 修，一輪通常能再挑出三到五個問題，多的時候二十幾個；這個迴圈一直跑到乾淨為止才送出。</p></div>
+        <div class="card"><h4>另一種看法：依風險劃線</h4><p>天平兩端都有人，但都不適合所有情境。code 寫壞會出人命的公司，還是看一下。自動化驗證已經讓你有信心的部分可以放行；涉及核心的部分，企業要自己劃一條線，電信、金融等不同產業，線的位置不一樣。</p></div>
+      </div>
+      <p>敏捷講者把人與 AI 的協作分成三種模式，並強調應該在三者之間不斷切換，而不是選定一種：</p>
+      <ol>
+        <li><strong>全自動：</strong>交出去，由一群 agent 處理完。</li>
+        <li><strong>AI 做、人審後再整合：</strong>有時你會細看，有時改的只是五六個小地方，你根本不會看。</li>
+        <li><strong>人主導：</strong>人帶著做，AI 只負責零碎的小東西。跟錢有關、或你覺得是核心的地方，通常落在這一種。</li>
+      </ol>
+      <p>很有把握的任務就放手；碰到核心就靠近一點，甚至全程盯著。主持人的小結是：過去不得不看 code，現在多了幾種選擇，這本身就是思維的轉變。</p>
+
+      <h3>二、時程與報價怎麼估？</h3>
+      <p>觀眾問：開發與測試都被 AI 加速了，專案的時程和人天該怎麼估，和過去最大的差別是什麼？這一題台上分成三種立場。</p>
+      <p><span class="who">接案公司負責人：沒什麼不一樣。</span>Coding 在整個專案裡本來就只佔兩三成，就算是純軟體專案也不到五成；其餘是理解需求、讓使用者試用後再改。寫和改都變快了，但整體專案沒有快很多。所以今天來談案子，他估的工時和以前差不多，報價也不會因為有 AI 就降。變的是迭代的節奏變短。至於省下來的時間，他選擇用同樣的時間做三倍的事、把東西做得更好，但強調這是個人選擇。</p>
+      <p><span class="who">架構師：瓶頸不在 coding，就別再優化 coding。</span>他去年回頭分析自己的時間分配：2022 年以前，大約三成花在討論與確認需求，七成花在技術研究與 coding。AI 把 coding 加速十倍以上，他整體卻沒有快那麼多。結論是 coding 快十倍和快二十倍已經沒有差別，該把時間移到前面那三成。他的做法是用 AI 大量做微型 prototype：使用者要看到東西才知道自己要什麼，prototype 就是用來驗證方向對不對。</p>
+      <p>他還提了一個長期問題：一個系統通常撐十幾年，架構老了就得打掉重練。AI 讓產出快十倍之後，系統是不是也更快走到要重寫的那天？他認為關鍵是品質。品質有顧好，系統才會一直維持在健康的狀態，所以 AI 省下來的力氣應該投在品質上。敏捷講者隨即追問：品質從哪裡來？從你真的理解自己的產品來。</p>
+      <p><span class="who">顧問講者：每個環節都該加速，而且估人天本身就是錯的。</span></p>
+      <ul>
+        <li>有了 AI，需求訪談、code review、開發、測試，整個軟體開發生命週期都可以、也都應該加速。如果沒有，很可能是寫 code 變快之後，把省下的時間拿去看 YouTube 抵銷掉了。別人沒加速，正是你彎道超車的機會。</li>
+        <li><strong>判斷式：</strong>如果 AI 只讓開發人員變快，整個交付流程沒有變快，他「百分之百確定」你的 DevOps 有問題。DevOps 健全的話，開發加速，交付就會加速。</li>
+        <li>用人天估工時和成本，從敏捷的角度看一直都是錯的。資深和資淺工程師寫同樣三個功能，時間不可能一樣。軟體的價值應該由它替客戶帶來多少效益決定，而不是做了多少人天。</li>
+        <li>報價和成本是兩件事。開發變快不應該讓報價變低，否則整個產業會非常辛苦。</li>
+      </ul>
+      <p>被問到「那要怎麼說服客戶」時，顧問講者說他完全不打算說服任何客戶：客戶說老闆要這樣、合規要那樣，他都照做，因為真實世界就是這樣運作，接案公司負責人講的並沒有錯。只是他會特別珍惜願意溝通、懂軟體價值的客戶。接案公司負責人則補一句：要接案、要做專案，這就是能活下來的方法。DevOps 團隊主管補充：他的團隊早在十年前就不估工時，只看團隊能不能在自訂的 sprint 裡交付承諾的價值；需求延遲是整個團隊的問題，不是哪個人寫太慢。</p>
+
+      <h3>三、agent 在跑的時候，你在做什麼？</h3>
+      <p>主持人先請現場舉手：會盯著 agent 寫的人，和跑去看 YouTube、聽音樂的人都有。台上的答案分成兩派。</p>
+      <div class="grid2">
+        <div class="card"><h4>平行派</h4><p>能同時駕馭幾個 agent，決定了一個人的生產力。但人不擅長 context switch，所以這需要訓練，練久了才開得多。</p></div>
+        <div class="card"><h4>長跑派</h4><p>接案公司負責人曾經同時開七八個終端，做完一個接下一個，感覺很忙也很累。他現在改成：花半小時把一個需求想清楚、打幾百字，進 plan mode 展開規格，確認後讓它連續跑至少六小時，中間不再介入。前提是他的 harness 環境很完整。</p></div>
+      </div>
+      <blockquote>如果你一直在切換，其實就跟流水線上的工人沒有兩樣。<cite>— 接案公司負責人</cite></blockquote>
+      <p><span class="who">敏捷講者的碎片時間用法：</span>agent 開得越多，你的時間和思緒碎得越嚴重，所以要主動管理。</p>
+      <ul>
+        <li><strong>新任務：</strong>第一次交辦的事，可能出錯，盯著它。</li>
+        <li><strong>熟任務：</strong>已經跑過很多次的事，不要等，去做別的。</li>
+        <li><strong>高風險任務：</strong>去了解它中間在做什麼，把護欄建起來。</li>
+        <li><strong>等待的那幾分鐘</strong>最適合拿來定護欄和邊界限制：哪些地方可能漏掉、哪裡不准碰。因為這時候你對任務還很熟，短期記憶是熱的。</li>
+        <li>他自己用番茄鐘：把任務丟出去，專心做一件事 20 到 25 分鐘，時間到再回頭看結果、決定先處理哪一個。用碎片化的方法處理碎片化的時間。</li>
+      </ul>
+      <p><span class="who">顧問講者的反面意見：</span>比起做了多少事，他更在乎這樣工作快不快樂。大量 context switch 並不快樂。他的心流顆粒度還停在三小時，壓不到十分鐘，所以他無法建議大家這麼頻繁地切換。</p>
+      <blockquote>有一天我忘了自己有 AI，把 code 打開，自己抓一個問題抓了三小時。後來發現那三小時白花了，交給 agent 也許二十分鐘就做完。但那是我這半年來最快樂的三小時。這半年是我們生產力有史以來最高的半年，只是不快樂。<cite>— 顧問講者</cite></blockquote>
+      <p>他說自己入行不是為了結案或賺錢，就是喜歡早上坐三個小時敲鍵盤；現在早上坐在那裡，是用語音交代 Copilot 做事。他也不喜歡「軟體工廠」這個詞：在他眼裡軟體更接近畫家作畫、作家寫小說。</p>
+
+      <h3>四、功能要拆多小？理解與驗證之爭</h3>
+      <p>觀眾問：模型越來越強，功能還需要拆得很小嗎？要拆到什麼程度？這一題是整場交鋒最密集的地方。</p>
+      <p><span class="who">敏捷講者：產出已經從「程式」變成「理解」。</span>程式由 AI 產生之後，工程師真正的產出是理解。團隊每個人能理解的量加起來，就是節奏的上限；應該把節奏壓在這上面，而不是拚命讓 AI 產出。</p>
+      <p><span class="who">顧問講者：這是我對 SDD 保留的原因。</span>有些開發方式（他點名 Spec-Driven Development）會不小心把顆粒膨脹到超過人能理解的範圍。能控制這個風險就用；不能控制，他強烈建議把顆粒度變小。AI coding 時代，commit 和卡片的顆粒度都不應該比以前大。</p>
+      <p><span class="who">接案公司負責人：理解可能沒那麼要緊，驗證才要緊。</span></p>
+      <ul>
+        <li>客戶把案子發包給他們，從來沒有對他們的程式做過 code review，卻敢讓東西上線。因為客戶心裡有一把尺：輸入一筆資料，就知道對不對。那是客戶的專業。對 agent 應該是同一個道理。</li>
+        <li>所以交辦之後一定要有 validation loop，而且不只一輪。上下文一多，模型總會漏掉一兩件事，他的 code review 通常要跑兩三輪以上才驗收。</li>
+        <li>他不要求 agent「理解」需求，只要求它做到符合驗證條件。帶人也一樣：他手下有工程師，但他沒辦法量化、驗證任何一個人理解了多少。理解是對自己的要求，不是能拿來要求別人的東西。</li>
+        <li>實務上，多數人本來就常在對需求一知半解的狀態下把東西做出來。</li>
+      </ul>
+      <p><span class="who">敏捷講者的回應：什麼時候可以不逐行看 code。</span>你審的 PR 背後不知道有幾個 agent 參與。要能放心不逐行看，得滿足這五件事：</p>
+      <ol>
+        <li>你知道它改了什麼。</li>
+        <li>你知道哪裡最可能出錯。</li>
+        <li>你對系統架構非常熟，不怕它亂來。</li>
+        <li>出錯時你知道去哪裡找資料、解決問題，因為可觀測性已經埋進去了。</li>
+        <li>你能預測行為：使用者輸入這樣的資料，結果會是什麼。</li>
+      </ol>
+      <p>五項全到位很難，通常做到三四項就夠了。他同時從敏捷的角度補一句：價值切片要切對，讓客戶每看一次 demo 就更清楚自己要什麼。</p>
+      <p><span class="who">DevOps 團隊主管：拆顆粒一直是最難的事，和 AI 無關。</span></p>
+      <ul>
+        <li>他的團隊從需求梳理會議到上線是 <strong>1.5 週</strong>，一般團隊是 2 到 3 週。能做到是因為顆粒拆得夠好，這在有 AI 之前就是如此。</li>
+        <li>AI 的好處是把時間還給你：以前時間不夠，測試常被犧牲、需求也只能理解個大概；現在省下的時間正好拿去做這些以前做不到的事。</li>
+        <li>他的團隊自己開發也自己維運，出事時第一通電話就是打給他們。不理解需求就沒辦法維運，所以理解是必然的。</li>
+        <li>AI 的加速不只在 coding，從需求到維運每一段都有，只是每段縮短的幅度不同。</li>
+      </ul>
+      <p><span class="who">架構師：該切多大，取決於你敢放手到哪裡。</span></p>
+      <ul>
+        <li>他覺得台下的問題多半是拿過去的觀點問現在。顆粒大小、快十倍還是二十倍，都已經不是重點；瓶頸在你自己身上，解法不是讓自己更快，而是把時間留給只有你能做的事。</li>
+        <li><strong>練習：</strong>反覆測試「問題要定義到什麼程度，交給這個模型和這套 harness，我可以放心只看結果」。那個程度就是你該切的大小。</li>
+        <li><strong>先談清楚再動手：</strong>他花很多時間和 agent 用文字討論需求該怎麼做，先不要它寫 code。</li>
+        <li><strong>用提問代替測試：</strong>接著問 agent「如果是這個情境、給這樣的輸入，你覺得結果會是什麼」。幾個問題就能判斷它有沒有抓到重點。</li>
+        <li>做到這個程度再交出去，agent 可以連續跑三到五小時，回來驗收通常沒有大問題。</li>
+        <li>過去用工時來定義工作量，是因為寫 code 的產能有限；現在的限制變成 token 成本和你自己的時間。衡量效率的單位該換了。</li>
+      </ul>
+      <p><span class="who">接案公司負責人的最後一擊：顆粒不要太小，也不要追求滿分。</span></p>
+      <ul>
+        <li>顆粒太小，你的 context switch 只會更碎，還得一直等它回來才能下一個指令。要有野心一點，例如直接要求「把我的網站做到 Lighthouse 100 分」，這和理不理解沒有關係。敏捷講者當場提醒：這樣也最容易盲目相信、過度自信。</li>
+        <li>大家手上的模型都一樣，產出卻不同。主持人猜這和角色有關；他的回答是鼓勵大家都去當老闆，至少心態上是。</li>
+        <li>沒有 AI 能拿滿分，追求滿分是過度的完美主義，最後會變成「不逐行看就不放心、乾脆自己寫」。他接受 95 分：那 5% 會出錯的地方是可以預期的，用單元測試和端對端測試就能抓出來。</li>
+        <li>把需求想清楚、把該做的驗證做好，比選哪個工具、哪個模型更有價值。</li>
+      </ul>
+      <p><span class="who">最後有講者補上一個前提：</span>他引用 GitHub 網站上的一篇文章，問題是「每個團隊都應該大量導入 AI agent 嗎？」答案不是肯定的。基礎設施和日常工作流程本來就好的團隊，導入之後效益大幅提升；開發習慣和流程還不夠扎實的團隊，大量導入很可能在短時間內釀成更大的災難。建議是先把基礎設施、流程整理好。沙箱和環境都已經做得很完整的團隊，才適合放膽去試。</p>
+
+      <h3>五、接下來怎麼準備自己</h3>
+      <div class="grid2">
+        <div class="card"><h4>DevOps 團隊主管：花時間治理 agent</h4><p>未來更多的時間不是花在叫 AI 做事，而是治理這些 agent。不是每個人都有足夠的知識，下錯指令，agent 可能把資料庫砍掉，甚至闖進別人的資料庫。所以開發的基本知識還是要有；開發者體驗、架構、工作流程不完整的團隊，先把這些做好，做到能信賴 AI 再放手。他個人則用三台電腦分別跑處理生活、工作和報告的 agent。</p></div>
+        <div class="card"><h4>架構師：累積別人沒有的 context</h4><p>大家用的模型和 harness 都差不多，差別在你準備的 context。他常反思：為什麼老闆交代的事，AI 答錯，他卻猜得到老闆要什麼？不是他比 AI 聰明，而是他掌握了規格文件上沒有的脈絡。所以他到現在還持續寫文章，即使流量掉了很多：那是他自己的 context，餵給 AI，它就知道他做事的習慣。</p></div>
+      </div>
+      <blockquote>把實作交給 AI，把思考留給自己。不要覺得你的價值來自你的產出，不然你會過得很辛苦。<cite>— 顧問講者</cite></blockquote>
+      <p>顧問講者認為，從需求訪談到交付全程沒有人介入的全面自動化，現在已經一段一段在發生，只是時間早晚。他自己的習慣是：每當覺得某件事很煩，就試著從頭到尾交給 agent，像設定 DNS、寫 workflow 這類事都可以，剩下只是 token 夠不夠的問題。過去我們用貢獻和產出衡量自己的價值；當產出都是 AI 做的，就得另外找到一種讓自己快樂、覺得有價值的方式。</p>
+      <p>DevOps 團隊主管的結語則回到最老的一課：不管有沒有 AI，要學的都是怎麼面對改變，只是現在改變的週期更短。</p>
+    </section>
+
+    <!-- ═════════ 收束 ═════════ -->
+    <section class="talk article" id="takeaways" aria-labelledby="takeaways-title">
+      <div class="talk-head">
+        <p class="kicker">收束</p>
+        <h2 id="takeaways-title">可以帶走的做法</h2>
+        <p class="speaker">整理者從三段內容挑出、可以直接試的做法 <span class="depth">清單</span></p>
+      </div>
+      <ul>
+        <li><strong>review 迴圈自動化：</strong>一個照你標準審查的 agent 加一個負責修的 agent，跑到沒有新問題再送 PR。驗收至少兩三輪。</li>
+        <li><strong>交辦前先口試：</strong>不要 agent 寫 code，先問它「這個情境、這個輸入，結果會是什麼」，確認它抓到需求再放它長跑。</li>
+        <li><strong>找出自己的放手線：</strong>反覆測「定義到什麼程度可以只看結果」，那就是你的顆粒度。</li>
+        <li><strong>等待時間拿來定護欄：</strong>趁對任務還熟，寫下邊界限制與可能漏掉的地方。</li>
+        <li><strong>不逐行看 code 的五個條件：</strong>知道改了什麼、知道哪裡會錯、熟架構、有可觀測性、能預測行為。達到三四項再放手。</li>
+        <li><strong>交付沒變快就查 DevOps：</strong>開發加速沒有傳到交付，瓶頸在流程不在模型。</li>
+        <li><strong>先整基礎再擴大 agent：</strong>沙箱、測試、流程不扎實的團隊，大量導入只會放大問題。</li>
+        <li><strong>開源專案：</strong>限制可開 PR 的對象、封存擱置的 PR，用三個 C 看貢獻；引用第三方元件不要只靠 tag，並產出 attestation 與 SBOM。</li>
+        <li><strong>GitHub 新功能：</strong>Copilot 自動選模型、Stacked PR、AI 安全掃描加一鍵修復 PR。</li>
+      </ul>
+    </section>
+    </div>
+
+    <section class="sources article" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">來源與說明</h2>
+      <p><strong>來源：</strong>2026 年 12 月 Microsoft Agent Factory Day「一日企業級 AI Agent 工程實戰」（Microsoft、GitHub），根據現場分享與拍攝的投影片照片整理。</p>
+      <p><strong>整理方式：</strong>依現場順序整理兩場 GitHub 分享與一場座談，並對照投影片。數字以講者現場說法與投影片為準。不是講者審定的講稿；座談講者以自述的角色稱呼。</p>
+      <p><strong>公開範圍：</strong>本頁只公開中文整理筆記與現場照片。分享內容與投影片的權利屬於各講者及其所屬機構；如有錯誤或需要移除的內容，請以講者原意為準。</p>
+      <p>整理日期：2026 年 12 月 9 日。<a href="../licenses/html-visualizer-MIT.txt">html-visualizer MIT 授權聲明</a>（本書庫的頁面設計參考 <a href="https://github.com/chenjackle45/html-visualizer">Jackle Chen 的 html-visualizer</a>）。</p>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="footer-brand" href="../index.html">知識書庫 <span>/ Knowledge Library</span></a><a href="#page-title">回到頁首 ↑</a></footer>
+</body>
+</html>
