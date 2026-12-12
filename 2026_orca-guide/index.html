@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <meta name="description" content="Orca（stablyai/orca）教學：安裝、三個 agent 平行賽跑的核心流程、Bots 與 CLI、優勢比較，以及官方文件與社群的實際用法。">
+  <title>Orca 教學：用自己的訂閱，同時指揮一整隊 coding agents — 知識書庫</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <style>
+  .article { width: min(92%, 880px); margin-inline: auto; }
+  .kicker { font: 11px/1.6 var(--mono); letter-spacing: .16em; color: var(--g700); margin: 0; }
+  .event-hero { padding-block: 54px 30px; }
+  .event-hero h1 { font-size: clamp(34px, 5vw, 56px); line-height: 1.25; margin: 18px 0 14px; }
+  .lead { font-size: 16px; line-height: 1.95; color: var(--g700); }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 18px 0 0; padding: 0; list-style: none; font-size: 12.5px; }
+  .meta-row li { background: var(--g100); border: 1px solid var(--g200); padding: 4px 10px; border-radius: 999px; }
+  .toc { margin: 30px 0 10px; border-top: 1px solid var(--g300); border-bottom: 1px solid var(--g300); padding: 16px 0; }
+  .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+  .toc a { display: grid; grid-template-columns: 44px 1fr; gap: 12px; text-decoration: none; padding: 6px 0; }
+  .toc .no { font: 11px var(--mono); color: var(--clay-d); }
+  .toc .t { font-weight: 600; }
+  .talk { padding-block: 40px 14px; border-bottom: 1px solid var(--g300); }
+  .talk:last-of-type { border-bottom: 0; }
+  .talk h2 { font-size: clamp(26px, 3.4vw, 34px); line-height: 1.4; margin: 6px 0 12px; }
+  .talk h3 { font: 600 19px/1.5 var(--serif); margin: 30px 0 10px; }
+  .talk p, .talk li { font-size: 15.5px; line-height: 1.95; }
+  .talk ul, .talk ol { padding-left: 1.3em; }
+  .talk li { margin-bottom: 6px; }
+  .talk pre { background: var(--g100); border: 1px solid var(--g200); border-radius: 6px; padding: 12px 16px; overflow-x: auto; font: 13px/1.7 var(--mono); }
+  .talk code { font-family: var(--mono); font-size: .9em; }
+  blockquote { margin: 18px 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--clay); color: var(--slate); }
+  .data { width: 100%; border-collapse: collapse; font-size: 14px; margin: 16px 0; }
+  .data th, .data td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--g200); vertical-align: top; line-height: 1.7; }
+  .data th { font: 11.5px var(--mono); color: var(--g500); }
+  .table-wrap { overflow-x: auto; }
+  .sources { padding-block: 40px 30px; font-size: 13.5px; color: var(--g700); line-height: 1.9; }
+  .sources h2 { font-size: 24px; }
+  .talk a { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#s1">跳到內容</a>
+  <header class="site-header wrap">
+    <a class="brand" href="../index.html" aria-label="知識書庫首頁"><span class="brand-mark" aria-hidden="true">k.</span><span>知識書庫<small>KNOWLEDGE LIBRARY</small></span></a>
+    <nav aria-label="主導覽"><a href="../index.html#collection">回到書庫 ↗</a><a href="#sources">來源與說明</a></nav>
+  </header>
+  <main>
+    <section class="event-hero article" aria-labelledby="page-title">
+      <p class="kicker">TOOL GUIDE / 2026.12 / STABLYAI/ORCA</p>
+      <h1 id="page-title">Orca 教學<br>用自己的訂閱，同時指揮一整隊 coding agents</h1>
+      <ul class="meta-row" aria-label="資訊">
+        <li>2026 年 12 月</li><li>MIT 開源</li><li>約 17.6 萬 stars</li><li>v1.4.306</li>
+      </ul>
+      <div class="lead"><p>Orca（<a href="https://github.com/stablyai/orca">stablyai/orca</a>，Stably AI 開發，MIT 授權）是一個 Agent Development Environment（ADE）：在同一個桌面 app 裡，讓 Claude Code、Codex、OpenCode、Cursor CLI 等 CLI agents 各自在獨立的 git worktree 中並行工作，並附上 diff 審查、內建瀏覽器、SSH 遠端、手機 app 與可由 Slack／Linear／GitHub 觸發的 Bots。Agent 跑的是你自己的訂閱與帳號，Orca 本身免費。截至 2026 年 12 月 12 日，repo 約 17.6 萬 stars，最新版為 v1.4.306，幾乎每天發版。</p>
+<blockquote>
+<p>同名專案很多：OrcaSlicer（3D 列印切片）、hundredrabbits/Orca（esoteric 程式語言）、orca-app/orca（Wasm）等都和本文無關。本文只談 stablyai/orca。</p>
+</blockquote>
+</div>
+      <nav class="toc" aria-label="本頁目錄"><ol><li><a href="#s1"><span class="no">01</span><span class="t">安裝與設定</span></a></li><li><a href="#s2"><span class="no">02</span><span class="t">核心工作流程：三個 agent 賽跑同一個任務</span></a></li><li><a href="#s3"><span class="no">03</span><span class="t">主要功能</span></a></li><li><a href="#s4"><span class="no">04</span><span class="t">技巧與踩雷（來自官方文件與疑難排解）</span></a></li><li><a href="#s5"><span class="no">05</span><span class="t">優勢：和替代方案比</span></a></li><li><a href="#s6"><span class="no">06</span><span class="t">大家怎麼用</span></a></li><li><a href="#s7"><span class="no">07</span><span class="t">參考清單</span></a></li></ol></nav>
+    </section>
+    <div class="article"><section class="talk" id="s1"><h2>1. 安裝與設定</h2>
+<h3>桌面版（macOS／Windows／Linux）</h3>
+<ul>
+<li>官方下載頁：https://orca.dev/download ，或直接從 GitHub Releases 取得安裝檔。</li>
+<li>macOS 需要 13.4 以上；Windows 另有 ARM64 安裝檔；Linux 提供 AppImage、<code>.deb</code>、<code>.rpm</code>（x64、arm64）。</li>
+</ul>
+<p>官方 README 的套件管理器指令：</p>
+<pre><code class="language-bash"># macOS (Homebrew)
+# Always use the full name; bare `orca` is an unrelated Plotly cask.
+brew install --cask stablyai/orca/orca
+# Upgrade an existing install
+brew upgrade --cask stablyai/orca/orca
+# Release candidates (conflicts with the stable cask; uninstall it first)
+brew install --cask stablyai/orca/orca@rc
+
+# Arch Linux (AUR) — or stably-orca-git to build from source
+yay -S stably-orca-bin
+</code></pre>
+<p>Linux 注意事項：</p>
+<ul>
+<li>AppImage 會自我更新，但下載後要先 <code>chmod +x</code>；<code>.deb</code>、<code>.rpm</code> 不會自我更新，Orca 會給你一組要貼上的安裝指令，執行前要先關掉 Orca。</li>
+<li>Linux 上 CLI 指令叫 <code>orca-ide</code>，不是 <code>orca</code>（因為 GNOME 的螢幕閱讀器 Orca 已佔用 <code>/usr/bin/orca</code>）。</li>
+</ul>
+<h3>手機版</h3>
+<ul>
+<li>iOS：App Store 搜尋 Orca IDE；Android：Google Play（<code>dev.orca.app</code>），或從 GitHub Releases 下載 APK。</li>
+<li>手機 app 是桌面 Orca（或 Remote Orca Server）的遙控器，目前標示為 beta。</li>
+</ul>
+<h3>首次啟動</h3>
+<p>首次啟動時 Orca 會要求存取家目錄以便加入 repo，並提示是否匯入 <code>~/.claude</code>、<code>~/.codex</code> 與 Ghostty 終端設定。事前請先在一般終端機裡把要用的 agent CLI 裝好並登入；如果某個 agent 在一般終端機都跑不起來，在 Orca 裡也一樣不會成功。更新通道預設為 stable；RC 版需在「Check for Updates」時按住 Shift 點擊才會納入。</p>
+</section><section class="talk" id="s2"><h2>2. 核心工作流程：三個 agent 賽跑同一個任務</h2>
+<p>這是官方文件「Your first 3-agent session」的流程，官方稱它是整份文件最重要的一頁：add → worktree → agent → watch → diff → ship。</p>
+<ol>
+<li><strong>加入 repo</strong>：側邊欄按 Add Repo，指向本機 checkout。Orca 會讀取預設分支作為 base ref，之後每個新 worktree 都從它分出去。</li>
+<li><strong>建立 worktree</strong>：按 repo 名稱旁的 <code>+</code>，輸入任務名稱（留空則由 Orca 取一個海洋生物的名字），選 start-from ref（通常是 <code>origin/main</code>，也可以是其他分支、commit，或 PR 分支）。Orca 會建立真正的 <code>git worktree</code>，背景執行 <code>git fetch</code> 與 <code>git worktree add</code>，你可以繼續操作其他 worktree。</li>
+<li><strong>選 agent</strong>：在 workspace launcher 選 Claude Code、Codex、Cursor CLI 等，或開空白終端機。Orca 會在正確的目錄啟動 agent 並帶入你的訂閱憑證；支援的 agent 也可以選 Chat UI。</li>
+<li><strong>賽跑</strong>：重複 2–3 兩次，得到三個 worktree（例如 <code>fix-login-race</code> → Claude Code、<code>fix-login-race-2</code> → Codex、<code>fix-login-race-3</code> → Cursor CLI），貼上同一段 prompt。</li>
+<li><strong>監看</strong>：每個 worktree 有自己的 pane 版面，側邊欄的狀態指示會顯示 working／done／waiting。<code>Cmd-J</code>（macOS）或 <code>Ctrl-Shift-J</code>（Windows／Linux）可跳到需要你的那一個。</li>
+<li><strong>挑贏家、審查、出貨</strong>：開各自的 diff view，用 Annotate AI Diff 在特定行留言，一次批次送回給最接近的那個 agent；直接在 Orca 內 commit、push、開 PR；其餘兩個 worktree 一鍵刪除，分支一併移除。</li>
+</ol>
+<h3>新 worktree 缺少 <code>node_modules</code>、<code>.env</code> 怎麼辦</h3>
+<p>乾淨的 worktree 沒有 gitignored 的檔案。官方提供三種補法：</p>
+<ul>
+<li><strong>Worktree Shared Paths</strong>（Settings → Repository）：從主要 checkout 帶進新 worktree（macOS 優先用 APFS clone-copy，否則 symlink）。</li>
+<li><strong><code>orca.yaml</code> 的 <code>worktree.sharedDirectories</code></strong>：列出要用連結共享的 gitignored 目錄（例如 <code>node_modules</code>、<code>.cache</code>），目錄必須存在且已被 gitignore。</li>
+<li><strong><code>.worktreeinclude</code></strong>（repo 根目錄）：列出要「複製」進每個 worktree 的 gitignored 檔案（例如 <code>.env</code>），只支援字面路徑，不支援 glob 與否定。</li>
+</ul>
+</section><section class="talk" id="s3"><h2>3. 主要功能</h2>
+<ul>
+<li><strong>Parallel Worktrees</strong>：每個任務一份獨立的磁碟副本與分支，agent 之間不會踩到彼此的檔案。刪除 worktree 會一併移除目錄與分支。</li>
+<li><strong>Chat UI 或 Terminal</strong>：同一個 agent 對話可在聊天介面與原生 CLI 之間切換，不遺失上下文。</li>
+<li><strong>Annotate AI Diff</strong>：在 diff 任一行（或多行範圍）留言，一次批次 Send to agent。官方的理由是逐則送會讓 agent 來回擺盪，批次送出一輪修改命中率較高。</li>
+<li><strong>Git 整合</strong>：由 diff 草擬 commit message 與 PR；把失敗的 checks 或 PR review 留言送回 agent 修正；GitHub、Linear（文件另列 Jira、GitLab）任務可直接在 Orca 內開 workspace。</li>
+<li><strong>Design Mode</strong>：在內建瀏覽器按 Annotate，點選頁面元素，Orca 會把 HTML、computed CSS、元素截圖（有 source map 時還有檔案與行號）一併丟進 agent 的對話。</li>
+<li><strong>內建瀏覽器</strong>：每個 worktree 一個 Chromium，並有獨立 browser profile（隔離 cookie 與登入狀態）。</li>
+<li><strong>Orca CLI</strong>：人能做的事 agent 也能做——建立 worktree、啟動 worker、驅動瀏覽器與桌面 app、排程自動化。例如：
+  <code>bash
+  orca worktree create --repo id:&lt;repoId&gt; --name review-pr-123 --pr 123 --json
+  orca terminal send --text "npm test" --enter --json
+  orca goto --url https://example.com --json
+  orca snapshot --json</code>
+  讓 agent 學會使用它：<code>npx skills add https://github.com/stablyai/orca --skill orca-cli</code>（或 <code>orca skills install --skill orca-cli</code>）。</li>
+<li><strong>Orchestration（experimental）</strong>：把大任務交給一個 coordinator agent，它拆成 Task、派給在各自 worktree 的 worker，並收回結果。使用前要在 Settings → Experimental 開啟。支援 <code>--agent</code>、<code>--model</code>、<code>--effort</code> 逐 worker 指定。</li>
+<li><strong>Automations</strong>：用 <code>orca automations create</code> 排程 prompt，支援 <code>hourly/daily/weekdays/weekly</code>、cron 與 RRULE，建議先加 <code>--disabled</code> 調好 prompt 再開。
+  <code>bash
+  orca automations create \
+    --name "Weekday triage" \
+    --trigger weekdays \
+    --time 09:00 \
+    --prompt "Triage new issues and summarize blockers" \
+    --provider codex \
+    --repo my-repo \
+    --disabled \
+    --json</code></li>
+<li><strong>Bots</strong>：像一位有記憶與排程的 AI 同事，可從 Slack、Linear、GitHub、webhook 或排程接任務，在你自己的電腦上用你的 Claude Code／Codex 執行，需要決策時列在 <strong>Needs you</strong>。Bot 的 <code>SOUL.md</code>、<code>MEMORY.md</code> 是純 Markdown 檔，可直接閱讀與編輯。內建 24 個範本。</li>
+<li><strong>Run Anywhere</strong>：本機、SSH 主機、Remote Orca Server（<code>orca serve</code>，筆電睡著 agent 仍繼續跑）或每個 workspace 一台雲端 VM（用你自己的雲端帳號，Orca 不賣主機）。</li>
+<li><strong>Mobile</strong>：agent 需要你時推播，可在手機上回覆、看終端機輸出、檔案與 source control。</li>
+<li><strong>其他</strong>：用量與 rate-limit 追蹤（Claude Code、Codex 等，超過 80% 會警示並顯示重置時間）、帳號切換、語音輸入、Mobile Emulator（iOS Simulator／Android emulator 讓 agent 自己點擊驗證）、Computer Use、外掛目錄（主題、編輯器、語言、面板）。</li>
+</ul>
+<p>支援的 agent 包含 Claude Code、Codex、Grok、Cursor、GitHub Copilot、OpenCode、Amp、Antigravity、Hermes Agent、Devin、Goose、Cline、Kimi、Qwen Code 等；官方說法是「只要能在終端機跑的 CLI agent 都能在 Orca 跑」。</p>
+</section><section class="talk" id="s4"><h2>4. 技巧與踩雷（來自官方文件與疑難排解）</h2>
+<ul>
+<li><strong>Agent 起不來</strong>：先在 Orca 外的一般終端機執行該 CLI。外面也失敗就是安裝或登入問題；只有 Orca 內失敗，檢查 Settings → Agents 裡的 PATH，或按分頁上的 Restart。</li>
+<li><strong>Orca CLI 找不到指令</strong>：到 Settings → General → Orca CLI 註冊；macOS 會安裝 shim 到 <code>~/.local/bin</code>，要確認它在 <code>PATH</code> 內。</li>
+<li><strong>Worktree 建立失敗</strong>：多半是 start-from ref 還沒 fetch（先 <code>git fetch origin</code>），或該分支已存在 worktree。</li>
+<li><strong>Codex 報 <code>path must be shorter than SUN_LEN</code></strong>：更新到 Orca v1.4.212 以上。</li>
+<li><strong>SSH 連線</strong>：第一次連線 Orca 會在主機上安裝自己的 managed server 與所需的 Node.js；網路擋 nodejs.org 時可設定 Node.js 下載鏡像。</li>
+<li><strong>Orchestration 指令沒反應</strong>：它是 experimental，要先在 Settings → Experimental 開啟，並確認 <code>orca status --json</code> 成功。</li>
+<li><strong>Automation 先 <code>--disabled</code></strong>：確認目標 repo／workspace 與 prompt 後再啟用。</li>
+<li><strong>Bots 的資料流向</strong>：Bot 讀到的內容會送到你選的 agent 的模型供應商；Slack、GitHub、Linear、webhook 經由 Orca Cloud 轉送（你的電腦主動連出去取件，不需開 port），部分文字會在 Orca Cloud 暫存（例如 webhook 內容最多 7 天）。要開放給其他人詢問前，先讀官方 Bot security 頁。</li>
+<li><strong>自訂 worktree 初始化</strong>：把 setup 腳本與共享目錄寫進 <code>orca.yaml</code>，讓每個新 worktree 開箱即用。</li>
+</ul>
+</section><section class="talk" id="s5"><h2>5. 優勢：和替代方案比</h2>
+<div class="table-wrap"><table class="data">
+<thead>
+<tr>
+<th>面向</th>
+<th>Orca 的做法</th>
+<th>對你的意義</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>費用與帳號</td>
+<td>免費、MIT；agent 用你自己的 Claude Code／Codex 等訂閱</td>
+<td>沒有額外的 agent 帳單，也不必把 API key 交給新平台</td>
+</tr>
+<tr>
+<td>Agent 中立</td>
+<td>任何 CLI agent 都能跑，同一任務可讓 Claude Code、Codex、Cursor CLI 賽跑</td>
+<td>能直接用實際 diff 比較模型，不被單一廠商綁定</td>
+</tr>
+<tr>
+<td>隔離方式</td>
+<td>每個任務一個真正的 <code>git worktree</code></td>
+<td>平行 agent 不會互相覆蓋；對比「單一 checkout 上切分支與 stash」</td>
+</tr>
+<tr>
+<td>審查迴圈</td>
+<td>diff 行內批註、一次送回 agent；commit／PR／checks 都在同一個 app</td>
+<td>不必在編輯器、終端機、GitHub 之間複製貼上</td>
+</tr>
+<tr>
+<td>執行位置</td>
+<td>本機、SSH、Remote Server、每 workspace 雲端 VM，另有手機 app</td>
+<td>長任務可放在常駐機器，人離開座位仍能回覆 agent</td>
+</tr>
+<tr>
+<td>程式化</td>
+<td>Orca CLI 讓 agent 自己建 worktree、起 worker、操作瀏覽器</td>
+<td>可組出 coordinator + workers 的多 agent 流程與排程</td>
+</tr>
+<tr>
+<td>擴充</td>
+<td>外掛目錄（主題、編輯器、面板），社群已有 Agent Teams、Review Board 等外掛</td>
+<td>能依自己的流程加裝</td>
+</tr>
+<tr>
+<td>開放與透明</td>
+<td>原始碼開源；Bot 的 soul 與 memory 是純 Markdown</td>
+<td>行為可讀、可改、可版控</td>
+</tr>
+<tr>
+<td>遷移</td>
+<td>官方有「Migrate from Conductor」指南：Conductor 的 workspace 本來就是 git worktree，Orca 直接就地開啟，不複製</td>
+<td>Conductor Cloud 將於 2026 年 11 月 20 日關閉，Conductor 使用者可就地搬</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意：官方文件把 Orchestration 與手機 app 標為 experimental／beta，這些功能的行為仍在快速變動。Orca 的 Bots 與 Slack／GitHub／Linear 連線依賴 Orca Cloud，只在本機用 worktree 與 agent 並不需要登入。</p>
+<p>YouTube 上有多支影片直接把 Orca 拿來和其他多 agent 工具比較，例如「cmux vs Orca」、「Orca ADE Vs Herdr」，以及一支繁體中文影片「多 agent 工具怎麼選？Orca、Herdr、Paseo、T3 Code 同一任務都過關，差在開工、等待、審查」，要在這些工具間決定時可以直接看。</p>
+</section><section class="talk" id="s6"><h2>6. 大家怎麼用</h2>
+<h3>官方文件列出的 Bot 用法</h3>
+<p>每個案例的形式都是：在 Slack／Linear／GitHub／聊天／排程提出需求，Bot 在你的電腦上用 worker 在獨立 worktree 完成，結果回報到提問處，需要人決定的地方等在 Needs you。</p>
+<ul>
+<li><strong>修 Slack 上回報的 bug</strong>（Bug investigation 範本）：同事在 <code>#eng</code> 說「結帳在 Safari 壞了」，Bot 開一個 worker 在新 worktree 重現並記錄步驟、找出原因，<strong>修之前先問</strong>；你同意後另一個 worker 修復、跑測試並用你的 git 身分開 PR，原因、測試結果與 PR 回貼在 Slack thread。</li>
+<li><strong>分流 Linear 新 issue</strong>：描述一句話就好——新 issue 要檢查有沒有重現步驟、找重複、建議 label 與負責人，關閉前先問我。</li>
+<li><strong>盯 CI 並處理失敗的 check</strong>（CI failures 範本）：判斷是 flaky 還是真的失敗，每週一早上 9 點貼出 flaky 清單；真的失敗則詢問是否啟動修復 worker。</li>
+<li><strong>平日站會筆記</strong>（Daily standup notes 範本）：每個工作日早上 9 點整理你與 agents 昨天做了什麼、接下來要做什麼，可同步貼到 <code>#standup</code>。</li>
+<li>其他：PR review（被點名時才審）、release notes 草稿、讓文件與程式碼同步、回應 webhook。</li>
+</ul>
+<h3>Automations 的用法</h3>
+<p>官方 README 舉的排程例子是：夜間依賴升級、每週 triage、flaky test 掃描。</p>
+<h3>社群外掛</h3>
+<p>Orca 的外掛與周邊在 GitHub 上有一批作品，例如：</p>
+<ul>
+<li><a href="https://github.com/DueGin/orca-ensemble">DueGin/orca-ensemble</a>（約 119 stars）：agent teams，lead 與成員可用共用看板或委派模式協作，附資料流面板、團隊編輯器與執行報告。</li>
+<li><a href="https://github.com/ahang008/orca-review-board">ahang008/orca-review-board</a>（約 74 stars）：跨多 agent、多 workspace 的持久化「待我審查」佇列。</li>
+<li><a href="https://github.com/kloppers-labs/orca-azure-devops">kloppers-labs/orca-azure-devops</a>：非官方 Azure DevOps 外掛，含 work items、看板、PR 與 pipelines。</li>
+</ul>
+<p>（stars 數為 2026 年 12 月 12 日查詢結果。）</p>
+<h3>影片與社群的關注點</h3>
+<p>從影片標題可以看出大家關注的方向：在多個 worktree 裡平行跑 5 個 agent、讓 Claude Code 與 Codex 一起用、Automations、Design Mode、與其他多 agent 工具的比較。觀看數最高的是「The Best Agent IDE I've ever used (Orca)」（約 22 萬次）。</p>
+</section><section class="talk" id="s7"><h2>7. 參考清單</h2>
+<h3>官方</h3>
+<ul>
+<li>Repo：https://github.com/stablyai/orca</li>
+<li>官網與文件：https://orca.dev ／ https://orca.dev/docs</li>
+<li>首次三 agent 教學：https://orca.dev/docs/first-session</li>
+<li>Worktrees：https://orca.dev/docs/model/worktrees</li>
+<li>Orca CLI：https://orca.dev/docs/cli/overview</li>
+<li>Orchestration：https://orca.dev/docs/cli/orchestration</li>
+<li>Automations：https://orca.dev/docs/cli/automations</li>
+<li>Bots 快速入門：https://orca.dev/docs/bots ；用例：https://orca.dev/docs/bots/use-cases ；安全：https://orca.dev/docs/bots/security</li>
+<li>Ways to run：https://orca.dev/docs/ways-to-run</li>
+<li>Migrate from Conductor：https://orca.dev/docs/migrate-from-conductor</li>
+<li>Troubleshooting：https://orca.dev/docs/troubleshooting</li>
+<li>外掛目錄：https://orca.dev/plugins</li>
+</ul>
+<h3>YouTube（英文優先，觀看數為 2026-12-12 搜尋結果）</h3>
+<ul>
+<li>The Best Agent IDE I've ever used (Orca)（約 220,287 次）：https://www.youtube.com/watch?v=8QgBcI40VC8</li>
+<li>Testing Orca: Installation, Setup, Worktrees, &amp; Design Mode（約 72,102 次）：https://www.youtube.com/watch?v=Tg-6_3iFYPs</li>
+<li>Orca Dev: The Workspace for All Your Coding Agents (It's VERY Powerful)（約 59,294 次）：https://www.youtube.com/watch?v=_kOkx7y333Q</li>
+<li>Orca ADE: FREE Tool Running 5 Agents At Once, Claude Code + Codex + OpenCode（約 21,236 次）：https://www.youtube.com/watch?v=i2hw-Rjnqpo</li>
+<li>Orca Quick Start Guide for Beginners（約 20,676 次）：https://www.youtube.com/watch?v=hnQjuYhV1kY</li>
+<li>Orca - Agent Development Environment (ADE) Tutorial: Parallel Agents for Codex &amp; Claude Code（約 6,473 次）：https://www.youtube.com/watch?v=cwL9_EsOvZE</li>
+<li>Orca ADE Review: 100K Stars, Free, and Full Access by Default（約 4,686 次）：https://www.youtube.com/watch?v=G5eNLqFLUIM</li>
+<li>Orca Automations Tutorial for Beginners（約 1,747 次）：https://www.youtube.com/watch?v=xMHcxzvOw3M</li>
+<li>cmux vs Orca: which one should run your AI agents?（約 1,497 次）：https://www.youtube.com/watch?v=6wBqATwb9as</li>
+<li>中文：多 agent 工具怎麼選？Orca、Herdr、Paseo、T3 Code 同一任務都過關，差在開工、等待、審查（約 23,567 次）：https://www.youtube.com/watch?v=hlWzmtyr55Q</li>
+</ul></section></div>
+    <section class="sources article" id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">來源與說明</h2>
+      <p><strong>來源：</strong>stablyai/orca 的 README 與 repo、官方文件 orca.dev/docs（安裝、指令與功能描述以官方文件為準）、GitHub 上的社群外掛，以及 YouTube 上的 Orca 教學與評測（清單見第 7 節）。</p>
+      <p><strong>注意：</strong>Orca 幾乎每天發版，文件中的功能與介面名稱可能已變動；以官方文件與 changelog 為準。數字為 2026 年 12 月 12 日查詢結果。</p>
+      <p>整理日期：2026 年 12 月 12 日。</p>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><a class="footer-brand" href="../index.html">知識書庫 <span>/ Knowledge Library</span></a><a href="#page-title">回到頁首 ↑</a></footer>
+</body>
+</html>

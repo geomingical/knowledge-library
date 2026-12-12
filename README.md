@@ -17,6 +17,7 @@
 | `2026_ai-startup-gtm/` | 13 家 AI 新創（Harvey、Cursor、Sierra 等）如何找到缺口、驗證需求、拿下第一批客戶 |
 | `2026_ntu-innovation-summit/` | 2026 臺大創新高峰論壇上午場：郭位、盧志遠、陳其宏、游直翰（Appier）、黃翠慧五場演講與綜合交流筆記 |
 | `2026_ms-agent-factory-day/` | Microsoft Agent Factory Day：GitHub 平台數字與 Git 架構重寫、代理時代的開源維護、五位講者的工程實務座談 |
+| `2026_orca-guide/` | Orca（stablyai/orca）教學：安裝、多 agent 平行 worktree 流程、Bots 與 CLI、優勢比較與實際用法 |
 
 ## 結構
 
