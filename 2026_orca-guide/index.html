@@ -90,15 +90,13 @@ yay -S stably-orca-bin
 </ul>
 <h3>首次啟動</h3>
 <p>首次啟動時 Orca 會要求存取家目錄以便加入 repo，並提示是否匯入 <code>~/.claude</code>、<code>~/.codex</code> 與 Ghostty 終端設定。事前請先在一般終端機裡把要用的 agent CLI 裝好並登入；如果某個 agent 在一般終端機都跑不起來，在 Orca 裡也一樣不會成功。更新通道預設為 stable；RC 版需在「Check for Updates」時按住 Shift 點擊才會納入。</p>
-<h3>初次設定與上手建議</h3>
+<h3>初次設定的建議</h3>
 <ul>
-<li>引導畫面會依序問你：用 Chat UI 還是 Terminal、預設 agent、是否一開始就啟用 YOLO（略過權限確認）、明暗主題與通知。評測者之間的做法不一，有人第一次就開 YOLO，也有人選不開；權限問題見第 4 節。</li>
-<li>首次啟動 macOS 會跳出多個權限要求。授予 Full Disk Access 後，Orca 會為過去的 agent session 建立索引，讓你和你的 agent 都能搜尋歷史對話；若要讓 agent 幫你重排分頁、操作電腦畫面，還需要在系統設定授予 Accessibility 權限。</li>
-<li>在 Settings 的 AI provider accounts 可新增 Claude、Codex、Grok 等帳號；要和手機 app 配對，需要登入 Orca 帳號。部分使用者上手時會順手打開 Automations、Artifacts、Chat UI（Experimental）與瀏覽器自動化。</li>
-<li>加入專案有三種方式：瀏覽本機資料夾、從 URL clone、建立新專案。加入時如果 repo 已有其他 worktree，Orca 會列為「已發現」，讓你選擇顯示或隱藏。若預設專案指到家目錄，可直接刪掉。</li>
-<li>Orca 會偵測專案的設定檔（例如 <code>package-lock.json</code>），建議把 <code>npm install</code> 存成 setup script，之後每個新 worktree 建立時自動執行；對 pnpm 等其他套件管理器也可自行填寫。</li>
-<li>建立 workspace 時，start-from 可以是 base ref、另一條本機分支（疊在審查中的 PR 上開發時很實用）、特定 commit，或由 Orca 代為 fetch 的遠端分支；在名稱欄直接貼上 GitHub、Linear、Jira 或 GitLab 的連結，分支名稱會從該 ticket 帶出來。送出後對話框立刻關閉，fetch 與 <code>git worktree add</code> 在背景執行。</li>
-<li>層級關係常讓新手混淆：workspace 屬於 project，一個 project 有多個 workspace，不是反過來；預設每個 workspace 對應一個獨立 worktree，主要 checkout 則是 primary worktree。</li>
+<li>macOS 首次啟動會跳出多個權限要求。授予 Full Disk Access 後，Orca 會為過去的 agent session 建立索引，你和你的 agent 都能搜尋歷史對話；要讓 agent 幫你重排分頁、操作電腦畫面，還需要 Accessibility 權限。</li>
+<li>在 Settings 的 AI provider accounts 新增 Claude、Codex 等帳號；要和手機 app 配對，需要登入 Orca 帳號。</li>
+<li>加入專案時，Orca 會偵測 <code>package-lock.json</code> 並建議把 <code>npm install</code> 存成 setup script，之後每個新 worktree 建立時自動執行。</li>
+<li>建立 workspace 時，在名稱欄貼上 GitHub、Linear、Jira 或 GitLab 的連結，分支名稱會從該 ticket 帶出來；送出後對話框立刻關閉，fetch 與 <code>git worktree add</code> 在背景執行。</li>
+<li>層級關係常讓新手混淆：一個 project 有多個 workspace，不是反過來；每個 workspace 預設對應一個獨立 worktree。</li>
 </ul>
 </section><section class="talk" id="s2"><h2>2. 核心工作流程：三個 agent 賽跑同一個任務</h2>
 <p>這是官方文件「Your first 3-agent session」的流程，官方稱它是整份文件最重要的一頁：add → worktree → agent → watch → diff → ship。</p>
@@ -119,15 +117,11 @@ yay -S stably-orca-bin
 </ul>
 <h3>評測者實際示範過的做法</h3>
 <ul>
-<li><strong>一個 worktree 放多個 agent，或多個 worktree 各放一個 agent</strong>：用 <code>Cmd-D</code> 分割或在同一個 worktree 開多個分頁，Claude Code、Codex、Hermes、Grok 都能並排；不同 agent 的分頁會顯示各自的圖示與進度。想比較結果時，通常是每個 agent 一個 worktree，再貼同一段 prompt。</li>
-<li><strong>Lead + workers</strong>：先請一個 lead agent 在主分支建立四個 worktree，兩個 Claude Code、兩個 Codex，競爭同一頁首頁設計，並要求 lead 把自己的分頁改名為 lead agent、其餘命名為 workers，最後回報各版本的網址並清掉停掉的 worktree。要讓 agent 能開分頁、互相溝通，必須先在 Settings → General 安裝 Orca skill；沒裝時，agent 只會建 worktree，不會照指示把它們開在別的分頁。</li>
-<li><strong>Orchestration 的示範</strong>：在 Settings 安裝相關 skill 後，提示中明確要求「同時使用 Claude 與 Codex」，Orca 就會另開兩個分頁各跑一家。評測者說明，這個示範是為了強制展示才在 prompt 裡點名；理想用法是讓 Orca 自己把後端、前端等工作分給不同 agent，或讓兩家做同一功能再比較。</li>
-<li><strong>不同 agent 失敗的方式不同</strong>：一位評測者的觀察是，同一個「資料表加篩選」任務中，Codex 的狀態邏輯寫得較精簡，Claude 的元件結構較好，要實際讀完兩份 diff 才知道誰勝出，所以他把賽跑的重點放在比較而非速度。</li>
-<li><strong>前端微調走 Design Mode</strong>：在內建瀏覽器開啟 dev server，用 grab page element 點元素，按 <code>C</code> 複製、按 <code>S</code> 截圖；也可以用 annotate 加多則標註（類型可選「要改」或「提問」）、在截圖上直接塗鴉，再一次批次送給同一個 workspace 裡的任何一個 agent，即使它還在工作，下一輪就會處理。實測遇到的限制：Claude 產生的 artifact 預覽頁不是真正的 HTML，抓不到元素。</li>
-<li><strong>匯入 cookie</strong>：內建瀏覽器可以從其他瀏覽器匯入 cookie，省去重複登入。</li>
-<li><strong>檔案面板</strong>：可以把檔案直接拖進 agent 對話（例如拖一張 logo 再說「把它加到頁面上」）；Markdown 有富文字編輯器與原始碼兩種檢視，圖片、影片、PDF 也能預覽。</li>
-<li><strong>遠端與手機</strong>：加入第二台機器（例如 Mac mini）時，可用 SSH 主機直接設定成另一個 Orca host，專案列表能依主機分組；遠端機器上要有專案目錄，可 clone 公開 repo 或選遠端資料夾。手機 app 用 QR code 配對，同網路或 Tailscale 可直連，否則使用 Orca relay，並且能同時看到本機與遠端機器上的所有 workspace。評測者提醒：若要從手機持續操作，電腦的保持喚醒要設成「持續」。</li>
-<li><strong>重開機後還原</strong>：關閉 Orca 再開啟，session 與瀏覽器分頁會回到原狀。</li>
+<li><strong>Lead + workers</strong>：請一個 lead agent 在主分支建立四個 worktree，兩個 Claude Code、兩個 Codex，競爭同一頁首頁設計，並要求回報各版本網址、清掉停掉的 worktree。要讓 agent 能開分頁、互相溝通，必須先在 Settings → General 安裝 Orca skill；沒裝時，agent 只會建 worktree，不會照指示開在別的分頁。Orchestration 的 skill 也是在設定中安裝。</li>
+<li><strong>不同 agent 失敗的方式不同</strong>：一位評測者的觀察是，同一個「資料表加篩選」任務中，Codex 的狀態邏輯較精簡，Claude 的元件結構較好，要讀完兩份 diff 才知道誰勝出，所以賽跑的重點是比較而非速度。</li>
+<li><strong>前端微調</strong>：在內建瀏覽器用 Design Mode 點元素，按 <code>C</code> 複製、<code>S</code> 截圖；也可以加多則標註（「要改」或「提問」）、在截圖上塗鴉，再一次批次送給同一個 workspace 裡的任何 agent，即使它還在工作，下一輪就會處理。內建瀏覽器可從其他瀏覽器匯入 cookie，省去重複登入。</li>
+<li><strong>檔案面板</strong>：可以把檔案直接拖進 agent 對話；Markdown 有富文字編輯器與原始碼兩種檢視。</li>
+<li><strong>遠端與手機</strong>：第二台機器（例如 Mac mini）可用 SSH 主機設成另一個 Orca host，專案列表能依主機分組。手機 app 用 QR code 配對，同網路或 Tailscale 可直連，否則使用 Orca relay。若要從手機持續操作，電腦的保持喚醒要設成「持續」。</li>
 </ul>
 </section><section class="talk" id="s3"><h2>3. 主要功能</h2>
 <ul>
@@ -164,15 +158,11 @@ yay -S stably-orca-bin
 <p>支援的 agent 包含 Claude Code、Codex、Grok、Cursor、GitHub Copilot、OpenCode、Amp、Antigravity、Hermes Agent、Devin、Goose、Cline、Kimi、Qwen Code 等；官方說法是「只要能在終端機跑的 CLI agent 都能在 Orca 跑」。</p>
 <h3>日常好用的小功能</h3>
 <ul>
-<li><strong>終端機</strong>：<code>Cmd-\</code> 向右分割、<code>Cmd-Shift-\</code> 向下分割、<code>Cmd-F</code> 以 regex 搜尋整份 scrollback；終端機引擎與 VS Code 相同（xterm.js），並支援 Kitty keyboard protocol，所以 <code>Shift-Enter</code>、<code>Ctrl-Enter</code> 能正確傳給 agent。</li>
-<li><strong>狀態一眼看穿</strong>：分頁與側邊欄會顯示 working、waiting for input、completed、completed but unread；有未讀結果的 worktree 會粗體顯示。<code>Cmd-J</code> 的跳轉面板可依名稱過濾所有 worktree，開十個以上時特別有用。</li>
-<li><strong>Workspace 看板與 Agent 儀表板</strong>：workspace 看板依 todo、in progress、in review、done 排列，可釘選而不改狀態；agent 儀表板（experimental，要在設定中開啟）把所有 agent 依「工作中」「需要你」「已完成」分類，點進去就能回答它的問題，並可依 project 或狀態分組、改用精簡卡片。</li>
-<li><strong>Diff 審查</strong>：diff 預設與 worktree 的起點 ref 比較，並有歸屬追蹤，標出哪些行來自 agent、哪些是你自己打的。PR 與 checks 支援 GitHub、GitLab、Bitbucket、Azure DevOps。</li>
-<li><strong>用量列</strong>：底部狀態列讀取各 agent 寫在本機的用量資料（不另外呼叫 API，所以新鮮度取決於 agent 自己的記錄），涵蓋 5 小時、每日、每週視窗，最緊的供應商排最前，超過 80% 出現警示。Codex 帳號可以不登出直接切換。</li>
-<li><strong>保持喚醒</strong>：右下角的咖啡圖示可設成永遠保持喚醒或僅在 agent 工作時，不必再自己跑 caffeinate。</li>
-<li><strong>Ports 面板</strong>：底部可看到所有 agent 起的 dev server port，能一鍵開啟或停止行程；同時有四個 agent 在不同 port 跑頁面時特別方便。目前點開會用系統瀏覽器，而不是 Orca 內建瀏覽器。</li>
-<li><strong>資源管理</strong>：Resource manager 顯示每個終端機的 CPU 與記憶體；Chat UI 是 Orca 的子行程，不是終端機，展開 Orca 項目才看得到。worktree 很多時，用 cleanup workspaces 清理，或用 Space（beta）掃描並以方塊圖看各 workspace 占多少 GB。</li>
-<li><strong>社群外掛</strong>：外掛目錄已有主題、程式語言支援、圖示、編輯器、命令、面板，甚至可以在 Orca 裡玩的小遊戲。</li>
+<li><strong>狀態一眼看穿</strong>：分頁與側邊欄會顯示 working、waiting for input、completed、completed but unread；<code>Cmd-J</code> 跳轉面板可依名稱過濾所有 worktree，開十個以上時特別有用。</li>
+<li><strong>Workspace 看板與 Agent 儀表板</strong>：workspace 看板依 todo、in progress、in review、done 排列；agent 儀表板（experimental，要在設定中開啟）依「工作中」「需要你」「已完成」分類，點進去就能回答 agent 的問題。</li>
+<li><strong>用量列與保持喚醒</strong>：底部狀態列讀取各 agent 寫在本機的用量資料，不另外呼叫 API，所以新鮮度取決於 agent 自己的記錄；咖啡圖示可設成永遠保持喚醒或僅在 agent 工作時，不必自己跑 caffeinate。</li>
+<li><strong>Ports 面板</strong>：底部可看到所有 agent 起的 dev server port，能一鍵開啟或停止行程；目前點開會用系統瀏覽器，而不是 Orca 內建瀏覽器。</li>
+<li><strong>資源與磁碟</strong>：Resource manager 顯示每個終端機的 CPU 與記憶體；worktree 很多時，用 cleanup workspaces 清理，或用 Space（beta）掃描各 workspace 占多少 GB。</li>
 </ul>
 </section><section class="talk" id="s4"><h2>4. 技巧與踩雷（官方文件、疑難排解與評測者經驗）</h2>
 <ul>
@@ -188,14 +178,13 @@ yay -S stably-orca-bin
 </ul>
 <h3>評測者提醒的踩雷與限制</h3>
 <ul>
-<li><strong>預設的權限很寬鬆</strong>：Orca 為每個 agent 預填略過權限確認的旗標（Claude Code 是 <code>--dangerously-skip-permissions</code>，Codex 是對應的 bypass 旗標），理由是 worktree 可以隨時丟棄，agent 不必問你四十次。評測者一致的建議：個人小專案可以接受，公司或重要 repo 請到 Settings → Agents → Agent permissions 改成較嚴格的模式；對已自行設定啟動參數的 agent，這個開關不會覆寫。官方文件也寫明，worktree 是隔離的 checkout，不是安全沙箱。</li>
-<li><strong>「Share this computer」要小心</strong>：它會產生連結，持有者可以透過 Orca 在你的電腦上執行指令，等於把電腦交給對方；只在你確定要這麼做時使用，跨自己多台機器請改用設定 Orca host 的方式。</li>
-<li><strong>Worktree 吃硬碟</strong>：評測者的環境中，單一專案主分支就占 15.5 GB，開了幾十個 worktree 後可達數十 GB；不定期清理是必要的功課，不是選項。</li>
-<li><strong>用量消耗變快</strong>：每個 agent 都吃你自己的訂閱額度，五個一起跑，限額會更快用完；Anthropic 方案的限額也是以一般個人使用為前提，開太多並行前先確認自己的方案條款。</li>
+<li><strong>預設權限很寬鬆</strong>：Orca 為每個 agent 預填略過權限確認的旗標（Claude Code 是 <code>--dangerously-skip-permissions</code>，Codex 是對應的 bypass 旗標），理由是 worktree 可以隨時丟棄。個人小專案可以接受，公司或重要 repo 請到 Settings → Agents → Agent permissions 改成較嚴格的模式；已自行設定啟動參數的 agent 不會被這個開關覆寫。官方文件也寫明，worktree 是隔離的 checkout，不是安全沙箱。</li>
+<li><strong>「Share this computer」要小心</strong>：它會產生連結，持有者可以透過 Orca 在你的電腦上執行指令；跨自己多台機器請改用設定 Orca host 的方式。</li>
+<li><strong>Worktree 吃硬碟、額度消耗變快</strong>：評測者的環境中，單一專案主分支就占 15.5 GB，開了幾十個 worktree 後可達數十 GB，要定期清理；每個 agent 都吃你自己的訂閱額度，五個一起跑會更快用完，開太多並行前先確認自己方案的條款。</li>
 <li><strong>遙測預設開啟</strong>：新安裝預設送匿名遙測，可在設定中關閉。</li>
-<li><strong>Orchestration 不一定划算</strong>：有使用者發現，開啟編排後 Codex 的 computer use 比直接用 Codex app 慢很多，且編排會產生大量 worktree，需要自己手動清掉。</li>
-<li><strong>缺少或不順手的地方</strong>：沒辦法在沒有專案的情況下開一個臨時聊天；側邊面板不能像 Claude、Codex 的 app 那樣展開成全螢幕；設定項目很多、側邊欄資訊密集，在 13 吋螢幕上尤其擁擠；手機 relay 等部分功能還很年輕。</li>
-<li><strong>效能回報</strong>：Reddit 上有使用者回報 Orca 閒置時 CPU 達 100%，也有人覺得遠端使用時偏慢、有延遲；評測者自己的測試則多半沒遇到卡頓。</li>
+<li><strong>Orchestration 不一定划算</strong>：有使用者發現，開啟編排後 Codex 的 computer use 比直接用 Codex app 慢很多，編排也會產生大量 worktree，需要手動清掉。</li>
+<li><strong>不順手的地方</strong>：不能在沒有專案的情況下開臨時聊天；側邊面板無法展開成全螢幕；設定項目多、側邊欄資訊密集，在 13 吋螢幕上尤其擁擠。</li>
+<li><strong>效能回報</strong>：Reddit 上有使用者回報 Orca 閒置時 CPU 達 100%，也有人覺得遠端使用時偏慢；評測者自己的測試多半沒遇到卡頓。</li>
 </ul>
 </section><section class="talk" id="s5"><h2>5. 優勢：和替代方案比</h2>
 <div class="table-wrap"><table class="data">
@@ -256,19 +245,10 @@ yay -S stably-orca-bin
 </table></div>
 <p>注意：官方文件把 Orchestration 與手機 app 標為 experimental／beta，這些功能的行為仍在快速變動。Orca 的 Bots 與 Slack／GitHub／Linear 連線依賴 Orca Cloud，只在本機用 worktree 與 agent 並不需要登入。</p>
 <p>YouTube 上有多支影片直接把 Orca 拿來和其他多 agent 工具比較，例如「cmux vs Orca」、「Orca ADE Vs Herdr」，以及一支繁體中文影片「多 agent 工具怎麼選？Orca、Herdr、Paseo、T3 Code 同一任務都過關，差在開工、等待、審查」，要在這些工具間決定時可以直接看。</p>
-<h3>cmux 與 Orca：兩種取向</h3>
-<p>同時用過兩者的評測者認為，兩者幾乎什麼都能做，差別在品味與細節：</p>
+<h3>與 cmux、Herdr 比較</h3>
 <ul>
-<li><strong>組織方式</strong>：cmux 以 workspace 為中心，可重新命名、換顏色、釘選，並有分割視窗、內建瀏覽器、對話 fork（<code>Cmd-Shift-P</code> 後選 fork 到右側，複製整段歷史後從同一點試兩種想法），以及跨所有 session 的全文搜尋（<code>Option-Cmd-F</code>）。Orca 則是每個任務一個 worktree，各帶自己的 agent、終端機與瀏覽器。</li>
-<li><strong>平台與行動版</strong>：cmux 僅限 macOS、原生開發；Orca 有 macOS、Windows、Linux，手機版免費（iOS 與 Android，beta）。評測者提到 cmux 的 iPhone app 需要付費方案（他查到的是 Pro 每月 40 美元、按年計費），價格請以官方最新資訊為準。</li>
-<li><strong>設計與輔助功能</strong>：Orca 有 Design Mode（點元素把 HTML 資訊貼給 agent）、用量視窗、保持喚醒、agent 看板與行動模擬器；評測者個人覺得內建模擬器不如 macOS 原生的順手，一般截圖多半已足夠。</li>
-<li><strong>整體感受</strong>：評測者覺得 Orca 有點過度設計，設定裡有很多自己用不到的東西；cmux 原生、可能略快，但實際差距很小。</li>
-</ul>
-<h3>與 Herdr、T3 Code 等相比</h3>
-<ul>
-<li>原本用 Herdr（以終端機為主的多工工具）的評測者說，Herdr 在有子 agent 或 bash 指令時進度追蹤不準，常在背景還在跑時就顯示 agent 已完成，而且所有 UI 都塞在終端機裡太擠；Orca 在終端機與圖形介面之間取得更好的平衡，因此他改用 Orca 當日常工具。</li>
-<li>另一位仍以 Herdr 為主力的評測者試用後覺得 Orca 流暢、介面乾淨，功能比 T3 Code 等同類工具多，也像 Codex app；但他自述換工具很慢，所以先和 Herdr 並用。</li>
-<li>手機端的差別：以往要分別開 Claude 與 ChatGPT 的 app，現在一個 Orca app 可以統一看所有 provider 的 agent。</li>
+<li><strong>cmux</strong>：以 workspace 為中心，有分割視窗、內建瀏覽器、對話 fork（複製整段歷史後從同一點試兩種想法）與跨 session 全文搜尋，僅限 macOS；評測者提到它的 iPhone app 需付費方案，價格請以官方為準。Orca 則是每個任務一個 worktree，有 Windows、Linux 版，手機版免費（beta）。同時用過兩者的評測者認為，兩者幾乎什麼都能做，差別在品味；他覺得 Orca 有點過度設計。</li>
+<li><strong>Herdr</strong>：原本用 Herdr 的評測者說，它在有子 agent 或 bash 指令時進度追蹤不準，常在背景還在跑時就顯示已完成，且 UI 全塞在終端機裡太擠；Orca 在終端機與圖形介面之間更平衡，他因此改用 Orca。另一位仍以 Herdr 為主力的評測者覺得 Orca 流暢、功能比 T3 Code 等同類工具多，打算先並用。</li>
 </ul>
 </section><section class="talk" id="s6"><h2>6. 大家怎麼用</h2>
 <h3>官方文件列出的 Bot 用法</h3>
@@ -294,16 +274,12 @@ yay -S stably-orca-bin
 <p>社群關注的方向包括：在多個 worktree 裡平行跑 5 個 agent、同時用 Claude Code 與 Codex、Automations、Design Mode，以及與 cmux、Herdr、T3 Code 等其他多 agent 工具的比較。觀看數最高的是「The Best Agent IDE I've ever used (Orca)」（約 22 萬次）。</p>
 <h3>使用者怎麼搭配</h3>
 <ul>
-<li><strong>多模型互相檢查</strong>：評測者的看法是不要把所有工作押在同一個模型，讓 Codex 等其他模型當對手去驗證 Claude 說「已修好」的東西，避免同一個模型既是學生又是老師。</li>
-<li><strong>賽跑與選優</strong>：同一個任務開三到五個 worktree，各給一個 agent，讀完 diff 後只留一個，其餘一鍵刪除。</li>
-<li><strong>把 Orca 當作遠端指揮台</strong>：把長任務與重運算（例如本機影片生成）放到另一台 Mac mini，從主機或手機監看；一位評測者同時在同一個分支開兩個 agent 做不同的事（一個改 UI，一個生圖再生成短影片），因為檔案不衝突所以不必分 worktree。</li>
+<li><strong>多模型互相檢查</strong>：評測者的看法是不要把工作押在同一個模型，讓 Codex 等其他模型去驗證 Claude 說「已修好」的東西，避免同一個模型既是學生又是老師。</li>
+<li><strong>遠端指揮台</strong>：把長任務與重運算放到另一台機器，從主機或手機監看。</li>
 <li><strong>重度使用的規模</strong>：Stably 執行長在訪談中描述，自己的環境有超過 400 個 worktree，其中 200 多個在跑排程的 automations。</li>
 </ul>
 <h3>評測者怎麼評價</h3>
-<ul>
-<li><strong>優點</strong>：免費、不綁 agent 廠商、什麼都是終端機所以沿用原本的 CLI 習慣、Design Mode 與 diff 批註讓前端迭代很快、狀態一眼可見、重開機後 session 不丟、手機與遠端整合完整。多位評測者認為這是他們用過最完整的 agent 工作環境，其中一位說它是他用過進步最大的一個。</li>
-<li><strong>批評</strong>：介面與設定過度複雜、預設權限過寬、worktree 與磁碟用量、用量消耗、少數人遇到的閒置 CPU 高與遠端延遲、編排功能在某些情境反而拖慢，以及沒有「無專案臨時聊天」。有評測者也指出，ADE 這個說法並非 Orca 首創，Cursor、Conductor、Herdr 也能做類似的事，各家重疊很多，選擇多半取決於個人品味。</li>
-</ul>
+<p>多位評測者認為這是他們用過最完整的 agent 工作環境：免費、不綁 agent 廠商、全是終端機所以沿用原本的 CLI 習慣、Design Mode 與 diff 批註讓前端迭代很快、重開機後 session 不丟。批評集中在預設權限、磁碟與額度消耗、介面過度複雜（見第 4 節）。也有評測者指出，ADE 這個說法並非 Orca 首創，Cursor、Conductor、Herdr 也能做類似的事，選擇多半取決於個人品味。</p>
 </section><section class="talk" id="s7"><h2>7. 參考清單</h2>
 <h3>官方</h3>
 <ul>
@@ -335,7 +311,7 @@ yay -S stably-orca-bin
 </ul></section></div>
     <section class="sources article" id="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">來源與說明</h2>
-      <p><strong>來源：</strong>stablyai/orca 的 README 與 repo、官方文件 orca.dev/docs（安裝、指令與功能描述以官方文件為準）、GitHub 上的社群外掛，以及 YouTube 上的 Orca 教學與評測（清單見第 7 節；其中三支影片取不到字幕，只列在清單）。評測者的看法屬個人經驗，與官方文件有出入時以文件為準。</p>
+      <p><strong>來源：</strong>stablyai/orca 的 README 與 repo、官方文件 orca.dev/docs（安裝、指令與功能描述以官方文件為準）、GitHub 上的社群外掛，以及 YouTube 上的 Orca 教學與評測（清單見第 7 節）。評測者的看法屬個人經驗，與官方文件有出入時以文件為準。</p>
       <p><strong>注意：</strong>Orca 幾乎每天發版，文件中的功能與介面名稱可能已變動；以官方文件與 changelog 為準。數字為 2026 年 12 月 12 日查詢結果。</p>
       <p>整理日期：2026 年 12 月 12 日。</p>
     </section>
