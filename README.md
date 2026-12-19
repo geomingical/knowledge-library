@@ -1,41 +1,41 @@
 # 知識書庫 Knowledge Library
 
-收藏值得反覆閱讀的演講與課程，整理成繁體中文的閱讀頁。
+[開啟知識書庫](https://geomingical.github.io/knowledge-library/) · 依主題、講者或關鍵字搜尋繁體中文的課程伴讀、演講筆記與研究整理。
 
-網站：https://geomingical.github.io/knowledge-library/
+## 百度世界 2026 進階選讀
 
-## 目前收錄
+**[每週百萬件「有效任務」，公司得到了什麼？](https://geomingical.github.io/knowledge-library/2026_baidu-world/)**
 
-| 資料夾 | 內容 |
-|---|---|
-| `2025_karpathy/` | Andrej Karpathy〈Deep Dive into LLMs〉完整中文伴讀 |
-| `2026_grok-galaxy/` | Grok Bot Galaxy 三天活動的演講筆記與工作室紀錄 |
-| `2026_poteto-agent-trust/` | lauren（@poteto）談如何讓 AI 程式設計代理值得信任 |
-| `2026_felix-claude-workflows/` | Felix Rieseberg 的 Claude 工作方法：房屋規劃、個人儀表板與硬體核准按鈕 |
-| `2026_ai-practice-handbook/` | AI 實戰手冊：2026 年 10 月 18 位（組）高手在 X 與 YouTube 分享的 AI 工作技巧，附原文提示詞與來源 |
-| `2026_ai-frontier-handbook/` | AI 前沿手冊：2026 年 10 月 15 場學術演講與研究者訪談，給非研究者讀的整理 |
-| `2026_ai-startup-gtm/` | 13 家 AI 新創（Harvey、Cursor、Sierra 等）如何找到缺口、驗證需求、拿下第一批客戶 |
-| `2026_ntu-innovation-summit/` | 2026 臺大創新高峰論壇上午場：郭位、盧志遠、陳其宏、游直翰（Appier）、黃翠慧五場演講與綜合交流筆記 |
-| `2026_ms-agent-factory-day/` | Microsoft Agent Factory Day：GitHub 平台數字與 Git 架構重寫、代理時代的開源維護、五位講者的工程實務座談 |
-| `2026_orca-guide/` | Orca（stablyai/orca）教學：安裝、多 agent 平行 worktree 流程、Bots 與 CLI、評測者的實用技巧與批評、與 cmux 等工具的比較 |
+如果改成每章各算一次任務，任務數增加了，讀者仍只收到一份報告。要衡量 AI 的貢獻，可以先算一份通過驗收的報告花了多少模型費、覆核工時與重做成本。
 
-## 結構
+這八個選段把同一個問題帶到不同現場。需求預測提早了，採購還來得及改單嗎？電網故障分析加快了，住戶能提早復電嗎？文末用一份山崩事件清單，練習逐筆核對來源。
 
-- `index.html`：書庫首頁，列出所有內容，可搜尋與分類。
-- `<年份>_<主題>/`：每個來源一個資料夾，頁面都是單一 HTML 檔，直接用瀏覽器開啟即可。
-- `assets/`：首頁共用的樣式與腳本。
-- `licenses/`：使用工具的授權聲明。
+> 本篇依 [TechNode 原片](https://www.youtube.com/watch?v=UShjn-ygM5E) 的預覽畫面、李彥宏開場講稿與案例報導整理。未取得音訊與語音字幕，19 個時間連結指向相關段落附近。成效數字由大會或案例方提供，未經獨立驗證。
 
-沒有建置步驟。網站由 GitHub Pages 直接發布 `main` 分支。
+## 更多閱讀
 
-## 新增一篇
+| 主題 | 內容 |
+| --- | --- |
+| [Orca 教學](https://geomingical.github.io/knowledge-library/2026_orca-guide/) | 安裝 stablyai/orca，以 Git worktree 讓多個代理平行工作，涵蓋 Bots、CLI、實測評價與 cmux 比較。 |
+| [Microsoft Agent Factory Day](https://geomingical.github.io/knowledge-library/2026_ms-agent-factory-day/) | GitHub 平台數據、Git 架構重寫、開源維護與五位講者的工程實務座談。 |
+| [臺大創新高峰論壇 2026](https://geomingical.github.io/knowledge-library/2026_ntu-innovation-summit/) | 上午場郭位、盧志遠、陳其宏、游直翰（Appier）、黃翠慧五場演講與綜合交流。 |
+| [AI 實戰手冊](https://geomingical.github.io/knowledge-library/2026_ai-practice-handbook/) | 2026 年 10 月，18 位（組）實作者在 X 與 YouTube 分享的工作技巧，附原文提示詞與來源。 |
+| [AI 前沿手冊](https://geomingical.github.io/knowledge-library/2026_ai-frontier-handbook/) | 以非研究者也能讀懂的方式整理 2026 年 10 月的 15 場學術演講與研究者訪談。 |
+| [AI 新創如何拿下第一批客戶](https://geomingical.github.io/knowledge-library/2026_ai-startup-gtm/) | Harvey、Cursor、Sierra 等 13 家新創如何找到市場缺口、驗證需求並取得客戶。 |
+| [Felix Rieseberg 的 Claude 工作方法](https://geomingical.github.io/knowledge-library/2026_felix-claude-workflows/) | 房屋規劃、個人儀表板與硬體核准按鈕。 |
+| [讓 AI 代理值得信任](https://geomingical.github.io/knowledge-library/2026_poteto-agent-trust/) | lauren（@poteto）談如何判斷 AI 程式設計代理的工作是否可靠。 |
+| [Grok Bot Galaxy](https://geomingical.github.io/knowledge-library/2026_grok-galaxy/) | 三天活動的 11 場演講與工作室紀錄，涵蓋工程、產品、銷售、客服與行銷。 |
+| [深入理解大型語言模型](https://geomingical.github.io/knowledge-library/2025_karpathy/) | Andrej Karpathy〈Deep Dive into LLMs〉完整中文伴讀。 |
 
-1. 建立 `<年份>_<主題>/index.html`。
-2. 在首頁 `index.html` 加一張卡片，並更新篇數與分類數字。
-3. 開 PR，合併後網站自動更新。
+## 本機閱讀與新增筆記
 
-完整的字幕取得、來源核對、視覺化、瀏覽器驗證與發布流程，見 [AGENTS.md](AGENTS.md)。原始素材留在本機，不隨文章提交。
+用瀏覽器開啟根目錄的 `index.html` 即可閱讀，無須建置。首頁共用樣式與腳本放在 `assets/`，工具授權聲明放在 `licenses/`。
+
+1. 在 `<年份>_<主題>/index.html` 建立閱讀頁，標明來源與資料限制。原始素材留在本機。
+2. 在首頁加入 `reading-card`，填寫 `data-search` 關鍵字與 `data-type` 分類（`course`、`talk` 或 `research`）。更新 `#result-count` 的預設篇數與書庫介紹。分類數字由 `assets/home.js` 自動計算。
+3. 更新這份 README 的閱讀連結，確認搜尋、分類、文章連結及返回書庫都能使用。
+4. 從內容分支開啟 PR。合併至 `main` 後，GitHub Pages 會自動發布網站。
 
 ## 內容與權利
 
-各頁是中文學習筆記與整理者自製圖解。原始演講、影片與畫面的權利屬於各自作者；本站不提供錄影下載。頁面以 [html-visualizer](https://github.com/chenjackle45/html-visualizer)（MIT）製作。
+各頁為中文學習筆記與自製圖解，使用 [html-visualizer](https://github.com/chenjackle45/html-visualizer)（MIT）製作。原始演講、影片與畫面的權利屬於各自作者。本站不提供錄影下載。
