@@ -2,20 +2,11 @@
 
 [開啟知識書庫](https://geomingical.github.io/knowledge-library/) · 依主題、講者或關鍵字搜尋繁體中文的課程伴讀、演講筆記與研究整理。
 
-## 百度世界 2026 進階選讀
-
-**[每週百萬件「有效任務」，公司得到了什麼？](https://geomingical.github.io/knowledge-library/2026_baidu-world/)**
-
-如果改成每章各算一次任務，任務數增加了，讀者仍只收到一份報告。要衡量 AI 的貢獻，可以先算一份通過驗收的報告花了多少模型費、覆核工時與重做成本。
-
-這八個選段把同一個問題帶到不同現場。需求預測提早了，採購還來得及改單嗎？電網故障分析加快了，住戶能提早復電嗎？文末用一份山崩事件清單，練習逐筆核對來源。
-
-> 本篇依 [TechNode 原片](https://www.youtube.com/watch?v=UShjn-ygM5E) 的預覽畫面、李彥宏開場講稿與案例報導整理。未取得音訊與語音字幕，19 個時間連結指向相關段落附近。成效數字由大會或案例方提供，未經獨立驗證。
-
-## 更多閱讀
+## 目前收錄
 
 | 主題 | 內容 |
 | --- | --- |
+| [百度世界 2026 進階選讀](https://geomingical.github.io/knowledge-library/2026_baidu-world/) | 從供應鏈預測、電網故障排查與製造排程，檢視 AI 節省的時間如何影響實際成果，附山崩事件清單練習。 |
 | [Orca 教學](https://geomingical.github.io/knowledge-library/2026_orca-guide/) | 安裝 stablyai/orca，以 Git worktree 讓多個代理平行工作，涵蓋 Bots、CLI、實測評價與 cmux 比較。 |
 | [Microsoft Agent Factory Day](https://geomingical.github.io/knowledge-library/2026_ms-agent-factory-day/) | GitHub 平台數據、Git 架構重寫、開源維護與五位講者的工程實務座談。 |
 | [臺大創新高峰論壇 2026](https://geomingical.github.io/knowledge-library/2026_ntu-innovation-summit/) | 上午場郭位、盧志遠、陳其宏、游直翰（Appier）、黃翠慧五場演講與綜合交流。 |
