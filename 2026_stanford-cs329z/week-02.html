@@ -1,0 +1,2140 @@
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Week 2｜語言模型如何讀取上下文與生成答案・Stanford CS329Z</title>
+    <meta name="description" content="代理多讀一份文件和多寫一段推理，各自會讓哪一段等待時間變長？">
+    <meta name="html-visualizer-mode" content="teaching-companion">
+    <style>
+      /* ════════════════════════════════════════════ */
+      /* Anthropic / Claude 官方品牌風 design tokens     */
+      /* ════════════════════════════════════════════ */
+      :root {
+        --wrap-max: 1760px; /* 內容寬度：設定檔 tokens.layout.maxWidth 與「風格設定」改的就是它 */
+        --ivory: #faf9f5;
+        --paper: #ffffff;
+        --slate: #141413;
+        --clay: #d97757;
+        --clay-d: #b85c3e;
+        --oat: #e3dacc;
+        --olive: #788c5d;
+        --g100: #f0eee6;
+        --g200: #e6e3da;
+        --g300: #d1cfc5;
+        --g500: #87867f;
+        --g700: #3d3d3a;
+
+        --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+        --sans:
+          system-ui, -apple-system, "Segoe UI", Roboto, "PingFang TC",
+          "Noto Sans TC", Helvetica, Arial, sans-serif;
+        --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+        /* 狀態 semantic（warm-aligned，低調用） */
+        --green: #788c5d;
+        --green-soft: #eff1e8;
+        --green-border: #c8d2b8;
+        --red: #b85c3e;
+        --red-soft: #faebe3;
+        --red-border: #e8c4af;
+        --yellow: #c49845;
+        --yellow-soft: #f8efd9;
+        --yellow-border: #e8d4a0;
+        --olive-soft: #eff1e8;
+        --olive-border: #c8d2b8;
+        --clay-soft: #fbe9df;
+        --orange: #c9740a;
+        --orange-soft: #fbeedc;
+        --orange-border: #eccfa3;
+        --purple: #9333ea;
+        --purple-soft: #faf5ff;
+        --purple-border: #e9d5ff;
+
+        /* ── 兼容舊 component-library snippet ─────────── */
+        /* 通用元件用 --bg / --accent / --text 等命名、alias 到 Anthropic palette */
+        --bg: var(--ivory);
+        --bg-card: var(--paper);
+        --bg-soft: var(--g100);
+        --bg-soft-2: var(--g200);
+        --border: var(--g300);
+        --border-strong: var(--g500);
+        --text: var(--slate);
+        --text-muted: var(--g700);
+        --text-soft: var(--g500);
+        --accent: var(--clay);
+        --accent-soft: #fbe9df;
+        --accent-strong: var(--clay-d);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--ivory);
+        color: var(--slate);
+        font-family: var(--sans);
+        font-size: calc(16px * var(--fs, 1));
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        /* 保險絲：擋掉合成斜體與合成粗體。中文字體沒有義大利體與部分字重，
+           瀏覽器會機械傾斜／加粗漢字，筆畫變形。寧可不強調也不要變形字。 */
+        font-synthesis: none;
+      }
+
+      /* ════════════════════════════════════════════ */
+      /* Layout                                       */
+      /* ════════════════════════════════════════════ */
+      .wrap {
+        width: min(94vw, var(--wrap-max, 1760px)); /* --wrap-max：設定檔或「風格設定」的內容寬度 */
+        margin: 0 auto;
+        padding: 0 calc(32px * var(--dens, 1)) calc(140px * var(--dens, 1));
+      }
+      /* 長段落文字護欄：寬容器下避免一行上百字難讀（grid/卡片/表格不受限、吃滿寬） */
+      .intro,
+      p.prose,
+      .body-text {
+        max-width: 72ch;
+      }
+      /* 排印細節：pretty 讓段落尾行不留孤字、balance 讓多行標題長度接近。
+         現代瀏覽器都支援，成本為零。 */
+      p,
+      li,
+      td {
+        text-wrap: pretty;
+      }
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
+      }
+
+      /* ════════════════════════════════════════════ */
+      /* Masthead / Hero                              */
+      /* ════════════════════════════════════════════ */
+      header.masthead {
+        padding: calc(80px * var(--dens, 1)) 0 calc(56px * var(--dens, 1));
+        border-bottom: 1.5px solid var(--g300);
+        margin-bottom: calc(12px * var(--dens, 1));
+      }
+      .eyebrow {
+        font-family: var(--mono);
+        font-size: calc(12px * var(--fs, 1));
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--g500);
+        margin-bottom: calc(18px * var(--dens, 1));
+        display: flex;
+        align-items: center;
+        gap: calc(12px * var(--dens, 1));
+      }
+      .eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 1.5px;
+        background: var(--clay);
+      }
+      /* ⚠️ 選擇器要比 Tailwind preflight 高一級。它的 reset 把 h1 的 font-size
+         與 font-weight 設成 inherit，而它的樣式是 JS 動態注入、排在本區塊之後，
+         同優先級下會蓋過來——裸 `h1` 選擇器的字級會整個失效退回 16px。 */
+      body h1 {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: calc(clamp(38px, 5.4vw, 62px) * var(--fs, 1));
+        line-height: 1.06;
+        letter-spacing: -0.018em;
+        margin: 0 0 calc(8px * var(--dens, 1));
+        max-width: 17ch;
+        color: var(--slate);
+      }
+      /* 中文標題強調 — 不要用斜體（漢字沒有斜體傳統，見上方 font-synthesis 註解）。
+         兩種手法依語氣選：B 換字重（預設、安靜）／ C 螢光筆（重、一頁最多一兩次）。 */
+      h1 em,
+      h2 em,
+      h3 em {
+        font-style: normal;
+        font-weight: 700;
+        color: var(--clay);
+      }
+      .hl {
+        background: linear-gradient(transparent 58%, #f7d9a0 58%);
+        font-style: normal;
+      }
+      /* 內文的 <em>：保險絲擋掉合成斜體後，中文 em 會跟正文一模一樣（強調消失）。
+         補字重讓它看得出來；英文字體有真的義大利體，斜體照樣保留。
+         （標題的 em 另有 700 ＋ clay，選擇器較具體、不受這條影響） */
+      em {
+        font-weight: 600;
+      }
+      .intro {
+        font-size: calc(16.5px * var(--fs, 1));
+        color: var(--g700);
+        margin: calc(22px * var(--dens, 1)) 0 0;
+        max-width: 620px;
+      }
+      .intro a {
+        color: var(--clay);
+        text-decoration-color: var(--oat);
+        text-underline-offset: 3px;
+      }
+      .intro a:hover {
+        text-decoration-color: var(--clay);
+      }
+
+      /* ════════════════════════════════════════════ */
+      /* TOC pills                                    */
+      /* ════════════════════════════════════════════ */
+      nav.toc {
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(8px * var(--dens, 1));
+        padding: calc(26px * var(--dens, 1)) 0 0;
+      }
+      nav.toc a {
+        font-size: calc(12.5px * var(--fs, 1));
+        padding: calc(7px * var(--dens, 1)) calc(14px * var(--dens, 1));
+        border: 1.5px solid var(--g300);
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--g700);
+        background: var(--paper);
+        transition:
+          border-color 120ms,
+          color 120ms;
+        display: inline-flex;
+        align-items: center;
+        gap: calc(7px * var(--dens, 1));
+      }
+      nav.toc a .n {
+        font-family: var(--mono);
+        font-size: calc(10px * var(--fs, 1));
+        color: var(--g500);
+      }
+      nav.toc a:hover {
+        border-color: var(--slate);
+        color: var(--slate);
+      }
+      nav.toc a:hover .n {
+        color: var(--clay);
+      }
+
+      /* ════════════════════════════════════════════ */
+      /* Section                                      */
+      /* ════════════════════════════════════════════ */
+      section {
+        margin-top: calc(72px * var(--dens, 1));
+        scroll-margin-top: 28px;
+      }
+      .sec-head {
+        display: flex;
+        align-items: baseline;
+        gap: calc(16px * var(--dens, 1));
+        margin-bottom: calc(10px * var(--dens, 1));
+      }
+      .sec-head .idx {
+        font-family: var(--mono);
+        font-size: calc(13px * var(--fs, 1));
+        color: var(--clay);
+        font-weight: 600;
+        width: 34px;
+        flex-shrink: 0;
+      }
+      .sec-head h2 {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: calc(27px * var(--fs, 1));
+        margin: 0;
+        letter-spacing: -0.012em;
+        color: var(--slate);
+      }
+      .sec-head .count {
+        font-family: var(--mono);
+        font-size: calc(11px * var(--fs, 1));
+        color: var(--g500);
+        background: var(--g100);
+        padding: calc(2px * var(--dens, 1)) calc(8px * var(--dens, 1));
+        border-radius: 999px;
+      }
+      .sec-intro {
+        font-size: calc(14.5px * var(--fs, 1));
+        color: var(--g700);
+        max-width: 700px;
+        margin: 0 0 calc(24px * var(--dens, 1)) calc(50px * var(--dens, 1));
+      }
+      /* ── 窄螢幕溢出防護 ─────────────────────────
+         grid／flex 子項的 min-width 預設是 auto，裡面放 pre 或 table 會被內容
+         撐開 → 整頁橫向溢出。自訂 grid 容器時對子項加 min-width: 0，
+         或直接用 .grid-safe。（跑版不在標記裡，一定要用版面健檢量。） */
+      .grid-safe > * {
+        min-width: 0;
+      }
+      pre,
+      table {
+        max-width: 100%;
+      }
+      pre {
+        overflow-x: auto;
+      }
+
+      @media (max-width: 900px) {
+        .sec-intro {
+          margin-left: 0;
+        }
+        /* 區段內容的 50px 視覺軸縮排在手機上是純浪費 */
+        div[style*="margin-left: 50px"], /* 區段內容的 50px 視覺軸縮排在手機上是純浪費 */
+        div[style*="margin-left: calc(50px"] {
+          margin-left: 0 !important;
+        }
+        /* 長指令改換行而非橫捲：手機上捲軸比斷行難用 */
+        pre {
+          white-space: pre-wrap;
+          word-break: break-word;
+          font-size: calc(11px * var(--fs, 1));
+        }
+        /* 固定佈局讓表格文字換行，不把版面撐破 */
+        table {
+          table-layout: fixed;
+          width: 100%;
+        }
+        table th,
+        table td {
+          word-break: break-word;
+          overflow-wrap: anywhere;
+        }
+      }
+
+      /* ════════════════════════════════════════════ */
+      /* Cards                                        */
+      /* ════════════════════════════════════════════ */
+      .card {
+        background: var(--paper);
+        border: 1.5px solid var(--g300);
+        border-radius: 14px;
+        padding: calc(24px * var(--dens, 1));
+      }
+      .card-soft {
+        background: var(--g100);
+        border: 1.5px solid var(--g200);
+        border-radius: 10px;
+        padding: calc(16px * var(--dens, 1));
+      }
+
+      /* link card with hover */
+      a.link-card {
+        display: flex;
+        flex-direction: column;
+        background: var(--paper);
+        border: 1.5px solid var(--g300);
+        border-radius: 14px;
+        text-decoration: none;
+        color: inherit;
+        transition:
+          transform 150ms ease,
+          box-shadow 150ms ease,
+          border-color 150ms ease;
+        overflow: hidden;
+      }
+      a.link-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(20, 20, 19, 0.1);
+        border-color: var(--slate);
+      }
+      .link-card .body {
+        padding: calc(18px * var(--dens, 1)) calc(20px * var(--dens, 1)) calc(16px * var(--dens, 1));
+      }
+      .link-card .title {
+        font-family: var(--serif);
+        font-size: calc(19px * var(--fs, 1));
+        font-weight: 500;
+        line-height: 1.22;
+        color: var(--slate);
+        margin-bottom: calc(7px * var(--dens, 1));
+        letter-spacing: -0.008em;
+      }
+      .link-card .desc {
+        font-size: calc(13.5px * var(--fs, 1));
+        color: var(--g700);
+        line-height: 1.5;
+      }
+      .link-card .file {
+        font-family: var(--mono);
+        font-size: calc(11px * var(--fs, 1));
+        color: var(--g500);
+        border-top: 1px solid var(--g100);
+        padding-top: calc(11px * var(--dens, 1));
+        margin-top: calc(14px * var(--dens, 1));
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .link-card .file .arrow {
+        transition: transform 150ms ease;
+        color: var(--g300);
+      }
+      a.link-card:hover .file {
+        color: var(--clay);
+      }
+      a.link-card:hover .file .arrow {
+        transform: translateX(3px);
+        color: var(--clay);
+      }
+
+      /* ════════════════════════════════════════════ */
+      /* Pills / Badges                               */
+      /* ════════════════════════════════════════════ */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(6px * var(--dens, 1));
+        padding: calc(4px * var(--dens, 1)) calc(10px * var(--dens, 1));
+        border: 1.5px solid var(--g300);
+        border-radius: 999px;
+        font-size: calc(11.5px * var(--fs, 1));
+        color: var(--g700);
+        background: var(--paper);
+      }
+      .pill.clay {
+        border-color: var(--clay);
+        color: var(--clay);
+      }
+      .pill.olive {
+        border-color: var(--olive);
+        color: var(--olive);
+      }
+
+      /* status badge — warm-aligned semantic */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: calc(4px * var(--dens, 1));
+        padding: calc(3px * var(--dens, 1)) calc(10px * var(--dens, 1));
+        font-size: calc(11px * var(--fs, 1));
+        font-weight: 600;
+        font-family: var(--mono);
+        border-radius: 9999px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      .badge-green {
+        background: var(--green-soft);
+        color: var(--green);
+        border: 1px solid var(--green-border);
+      }
+      .badge-red {
+        background: var(--red-soft);
+        color: var(--red);
+        border: 1px solid var(--red-border);
+      }
+      .badge-yellow {
+        background: var(--yellow-soft);
+        color: var(--yellow);
+        border: 1px solid var(--yellow-border);
+      }
+      .badge-clay {
+        background: #fbe9df;
+        color: var(--clay-d);
+        border: 1px solid #f0c9b5;
+      }
+      .badge-oat {
+        background: var(--oat);
+        color: var(--g700);
+        border: 1px solid var(--g300);
+      }
+
+      /* ════════════════════════════════════════════ */
+      /* Footer                                       */
+      /* ════════════════════════════════════════════ */
+      footer.foot {
+        margin-top: calc(100px * var(--dens, 1));
+        border-top: 1.5px solid var(--g300);
+        padding-top: calc(36px * var(--dens, 1));
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: calc(20px * var(--dens, 1));
+        flex-wrap: wrap;
+        font-size: calc(13px * var(--fs, 1));
+        color: var(--g500);
+      }
+      footer.foot .k {
+        font-family: var(--serif);
+        font-style: italic;
+        color: var(--g700);
+        font-size: calc(15px * var(--fs, 1));
+      }
+      footer.foot a {
+        color: var(--clay);
+        text-decoration-color: var(--oat);
+        text-underline-offset: 3px;
+      }
+          /* ── 手機：收掉桌機的水平留白 ─────────────────
+         390px 螢幕上，容器 32px ＋ 卡片 24px 的左右內距吃掉 112px，加上 94vw
+         的寬度限制，文字只剩七成八。桌機上那是呼吸空間，手機上是純損失。
+         （2026-09-21 實測：清單項在 390px 只剩 218px 寬。）*/
+      @media (max-width: 640px) {
+        .wrap {
+          width: 100%;
+          padding-left: calc(14px * var(--dens, 1));
+          padding-right: calc(14px * var(--dens, 1));
+        }
+        .card {
+          padding-left: calc(16px * var(--dens, 1));
+          padding-right: calc(16px * var(--dens, 1));
+        }
+        ul,
+        ol {
+          padding-left: calc(20px * var(--dens, 1));
+        }
+      }
+    </style>
+<style>
+:root { --serif: Georgia, "Songti TC", "Noto Serif TC", serif; --wrap-max: 902px; --g500:#645f54; --clay:#a24429; --clay-d:#913a24; }
+body{overflow-wrap:anywhere}
+main.wrap{font-size:calc(17px * var(--fs, 1));line-height:1.88}
+p{margin:calc(16px * var(--dens, 1)) 0}
+a{color:var(--clay-d);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button,textarea{font:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:3px solid var(--clay-d);outline-offset:4px}
+.return{display:inline-block;margin-top:calc(22px * var(--dens, 1));font-size:calc(14px * var(--fs, 1))}
+header.masthead{padding:calc(20px * var(--dens, 1)) 0 calc(12px * var(--dens, 1))}
+body h1{font-size:calc(clamp(30px,5vw,54px) * var(--fs,1));line-height:1.28;max-width:none;letter-spacing:.005em}
+.eyebrow{font-family:var(--sans);font-weight:600;letter-spacing:.08em;color:var(--clay-d);font-size:calc(14px * var(--fs, 1))}
+.deck{font-size:calc(20px * var(--fs, 1));margin:calc(24px * var(--dens, 1)) 0 calc(18px * var(--dens, 1))}
+.f-small,.metadata,.foot{font-size:calc(14px * var(--fs, 1));color:var(--g700);line-height:1.8}
+.metadata,.f-time,.f-actions{display:flex;gap:calc(8px * var(--dens, 1)) calc(20px * var(--dens, 1));flex-wrap:wrap;align-items:center}
+.f-actions{margin:calc(22px * var(--dens, 1)) 0 calc(8px * var(--dens, 1));gap:calc(12px * var(--dens, 1))}
+.f-actions a,.f-actions button{padding:calc(7px * var(--dens, 1)) calc(15px * var(--dens, 1));border-radius:7px;font-size:calc(15px * var(--fs, 1));border:1px solid var(--clay-d);text-decoration:none;color:var(--clay-d);background:transparent}
+.f-actions button:first-child{background:var(--clay-d);color:white}
+.f-actions button:hover,.f-actions a:hover{background:var(--slate);color:white}
+nav.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 calc(24px * var(--dens, 1));padding-top:calc(10px * var(--dens, 1))}
+nav.toc a{border:none;border-bottom:1px solid var(--g300);border-radius:0;background:transparent;padding:calc(12px * var(--dens, 1)) 0;gap:calc(14px * var(--dens, 1));font-size:calc(16px * var(--fs, 1));min-width:0}
+nav.toc a .n,.sec-head .idx{font-size:calc(13px * var(--fs, 1));color:var(--clay-d)}
+nav.toc a:hover{color:var(--clay-d)}
+.wrap>section{margin-top:calc(48px * var(--dens, 1));padding-top:calc(32px * var(--dens, 1));border-top:1px solid var(--g300)}
+.sec-head{display:block;position:relative}
+.sec-head .idx{position:absolute;right:calc(100% + 4px);top:6px}
+.sec-head h2{font:650 calc(27px * var(--fs,1))/1.45 var(--sans);letter-spacing:0;margin:0}
+.f-time{font-size:calc(14px * var(--fs, 1));margin:calc(10px * var(--dens, 1)) 0 calc(22px * var(--dens, 1))}
+.wrap h3{font-size:calc(20px * var(--fs, 1));line-height:1.55;margin:calc(28px * var(--dens, 1)) 0 calc(10px * var(--dens, 1));font-weight:650}
+.lens p,.f-grid p{margin:0}
+.lens{margin:calc(24px * var(--dens, 1)) 0 0;padding:calc(18px * var(--dens, 1)) calc(22px * var(--dens, 1));background:var(--g100);border-left:3px solid var(--clay);font-size:calc(16px * var(--fs, 1))}
+.lens h3,.f-grid h3{font-size:calc(18px * var(--fs, 1));margin:0 0 calc(8px * var(--dens, 1))}
+.f-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(16px * var(--dens, 1));margin:calc(22px * var(--dens, 1)) 0 calc(8px * var(--dens, 1))}
+.f-grid .card{padding:calc(20px * var(--dens, 1));border-radius:8px}
+.f-grid .card p{font-size:calc(16px * var(--fs, 1));line-height:1.82;color:var(--slate)}
+.f-details{margin:calc(22px * var(--dens, 1)) 0 0;border:1px solid var(--g300);border-radius:8px;padding:calc(16px * var(--dens, 1)) calc(20px * var(--dens, 1));font-size:calc(16px * var(--fs, 1))}
+.f-details summary{font-weight:600;color:var(--clay-d)}
+.f-details p:last-child{margin-bottom:0}
+.principles,.refs{margin:calc(18px * var(--dens, 1)) 0;padding-left:calc(24px * var(--dens, 1))}
+.principles li,.refs li{margin:calc(12px * var(--dens, 1)) 0}
+.principles li::marker{color:var(--clay-d);font-weight:650}
+.refs li span{display:block;font-size:calc(14px * var(--fs, 1));color:var(--g700)}
+footer.foot{margin-top:calc(48px * var(--dens, 1));padding-top:calc(26px * var(--dens, 1))}
+.f-dialog{width:min(760px,94vw);max-height:85vh;border:1px solid var(--g300);border-radius:10px;padding:calc(24px * var(--dens, 1));background:var(--ivory);color:var(--slate)}
+.f-dialog::backdrop{background:rgba(20,20,19,.45)}
+.f-dialog textarea{width:100%;height:43vh;resize:vertical;padding:calc(12px * var(--dens, 1));color:var(--slate);border:1px solid var(--g500);background:white}
+.f-dialog h2{font-size:calc(22px * var(--fs, 1));margin:0 0 calc(14px * var(--dens, 1))}
+body .vt-comment-item .item-quote{font-style:normal}
+body .vt-comment-popup{max-width:calc(100vw - 16px)}
+body .vt-comment-list{max-width:calc(100vw - 32px)}
+@media(max-width:1020px){
+ .sec-head .idx{position:static;display:block;width:auto;margin-bottom:calc(4px * var(--dens, 1))}
+}
+@media(max-width:800px){
+ .f-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:640px){
+ main.wrap{padding-inline:calc(20px * var(--dens, 1));font-size:calc(16px * var(--fs, 1))}
+ nav.toc{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(14px * var(--dens, 1))}
+ nav.toc a{font-size:calc(15px * var(--fs, 1));gap:calc(8px * var(--dens, 1))}
+ .wrap>section{margin-top:calc(36px * var(--dens, 1));padding-top:calc(24px * var(--dens, 1))}
+ .sec-head h2{font-size:calc(23px * var(--fs, 1))}
+ .deck{font-size:calc(18px * var(--fs, 1))}
+ .f-time,.metadata{gap:calc(5px * var(--dens, 1)) calc(12px * var(--dens, 1))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.f-actions,.f-dialog,.vt-comment-pill,.vt-comment-trigger,nav.toc{display:none!important}.wrap{width:100%;padding:0}.card,.lens{break-inside:avoid}}
+.masthead .vt-session-badge{background:none;color:var(--g500);padding:0;letter-spacing:.04em}
+.masthead .vt-session-badge .dot{background:var(--vt-session-color);opacity:1}
+.masthead .vt-session-badge .id{margin:0;opacity:1}
+.masthead .vt-session-badge .lb{font-weight:500}
+.f-actions button#preview-btn{background:var(--clay-d);color:white}
+.f-actions button#preview-btn:hover{background:var(--slate)}
+.f-actions button.vt-tw-launch.vt-tw-docked{order:1;background:transparent;color:var(--g700);border-color:var(--g500);box-shadow:none}
+.f-actions button.vt-tw-launch.vt-tw-docked:hover{color:var(--clay-d);background:var(--paper)}
+@media(min-width:641px) and (max-width:800px){nav.toc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:801px){nav.toc{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 calc(12px * var(--dens, 1))}nav.toc a{font-size:calc(15px * var(--fs, 1));gap:calc(6px * var(--dens, 1))}}
+@media(max-width:640px){body h1{font-size:calc(7.05vw * var(--fs,1));letter-spacing:0}.f-actions{gap:calc(8px * var(--dens, 1))}.f-actions button,.f-actions a{padding:calc(8px * var(--dens, 1)) calc(12px * var(--dens, 1))}}
+:root{--wrap-max:936px;--slate:#202320;--clay-d:#88351f;--clay:#9c4028;--leaf:#365846;--rule:#d9d7cc;--soft:#eeede5;--g700:#54564f}
+main.wrap{padding-bottom:calc(90px * var(--dens,1))}
+#top{border:0;padding-bottom:0;margin-bottom:0}
+.masthead .vt-session-badge{display:none}
+main .eyebrow{font:600 calc(14px * var(--fs,1))/1.5 var(--sans);letter-spacing:.05em;text-transform:none;margin:0 0 calc(15px * var(--dens,1))}
+.crumbs,.week-switch,.pager,.reading,.refbar,.f-actions,.end-actions{display:flex;align-items:center;flex-wrap:wrap}
+.crumbs{justify-content:space-between;gap:calc(8px * var(--dens,1));margin:0;padding:calc(20px * var(--dens,1)) 0;border-bottom:1px solid var(--rule)}
+.crumbs a,.crumbs .return{margin:0;font-size:calc(14px * var(--fs,1));font-weight:550}
+.crumbs a:not(:hover),.pager a:not(:hover),.week-switch a:not(:hover),.reading a:not(:hover){text-decoration:none}
+.crumbs .brand{color:var(--g700);font-size:calc(14px * var(--fs,1))}
+.hub #top{padding-top:calc(36px * var(--dens,1))}
+main h1{font-weight:620;font-size:calc(clamp(32px,4vw,44px) * var(--fs,1));line-height:1.32;letter-spacing:0}
+.hub h1{font-size:calc(clamp(38px,5.5vw,56px) * var(--fs,1))}
+main .deck{font-size:calc(19px * var(--fs,1));line-height:1.8;margin:calc(16px * var(--dens,1)) 0}
+.hub .deck{max-width:41em}
+main p{overflow-wrap:anywhere}
+.course-source{margin:calc(12px * var(--dens,1)) 0 0}
+.course-source a{white-space:normal}
+main .f-actions{margin-top:calc(18px * var(--dens,1))}
+main .f-actions button,main .f-actions a,.status-btn{line-height:1.5;border-radius:6px;text-decoration:none;font-weight:550;padding:calc(9px * var(--dens,1)) calc(14px * var(--dens,1));font-size:calc(15px * var(--fs,1))}
+main .f-actions a{color:var(--clay-d);border:1px solid var(--clay-d)}
+main .f-actions a:hover{color:white;background:var(--clay-d)}
+main.hub .f-actions #preview-btn{background:transparent;color:var(--g700);border:1px solid var(--g500)}
+main.hub .f-actions #preview-btn:hover{background:var(--slate);color:white}
+main .f-actions a.primary{background:var(--clay-d);color:white}
+main .f-actions a.primary:hover{background:var(--slate)}
+.wrap>section#weeks{border:0;padding-top:0;margin-top:calc(35px * var(--dens,1))}
+.reading{justify-content:space-between;gap:calc(12px * var(--dens,1));margin:0 0 calc(11px * var(--dens,1))}
+.reading h2{font:650 calc(24px * var(--fs,1))/1.52 var(--sans);margin:0}
+.record{display:flex;align-items:center;gap:calc(12px * var(--dens,1));color:var(--leaf);font-size:calc(14px * var(--fs,1))}
+.record[hidden],.status-btn[hidden]{display:none}
+.record progress{height:7px;width:min(24vw,110px);accent-color:var(--leaf);border:0}
+.record progress::-webkit-progress-bar{background:var(--rule);border-radius:4px}
+.record progress::-webkit-progress-value{background:var(--leaf);border-radius:4px}
+.week-list{padding:0;list-style:none;border-top:2px solid var(--slate);margin:0}
+.week-list li{border-bottom:1px solid var(--rule);margin:0}
+.week-link{display:grid;grid-template-columns:6.6em minmax(0,1fr) auto;align-items:start;gap:calc(12px * var(--dens,1));padding:calc(19px * var(--dens,1)) 0;color:var(--slate);text-decoration:none}
+.week-link strong,.week-link span{display:block;min-width:0}
+.week-link .week-id{font:600 calc(16px * var(--fs,1))/1.8 var(--mono);color:var(--clay-d)}
+.week-link strong{font-size:calc(20px * var(--fs,1));line-height:1.5}
+.week-link .mission{color:var(--g700);font-size:calc(16px * var(--fs,1));margin-top:calc(3px * var(--dens,1));line-height:1.65}
+.week-link .arr{font-size:calc(23px * var(--fs,1));color:var(--clay-d);line-height:1.35}
+.week-link:hover strong,.week-link:focus-visible strong{color:var(--clay-d);text-decoration:underline;text-underline-offset:.2em}
+.week-link .done{display:none}
+.week-link.complete .done{display:inline-block;color:var(--leaf);font:550 calc(13px * var(--fs,1))/1.6 var(--sans)}
+.week-switch{gap:calc(7px * var(--dens,1));padding-top:calc(16px * var(--dens,1));font-size:calc(14px * var(--fs,1))}
+.week-switch a,.week-switch span{display:flex;align-items:center;justify-content:center;min-width:2.4em;min-height:2.4em;font-family:var(--mono);border-radius:5px}
+.week-switch .active{color:white;background:var(--clay-d)}
+.week-switch a:hover{background:var(--soft)}
+.week-switch .index-link{font-family:var(--sans);margin-right:calc(10px * var(--dens,1));font-weight:600}
+main.wrap nav.toc{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 calc(24px * var(--dens,1));margin:calc(20px * var(--dens,1)) 0 0;padding-top:0;border-top:1px solid var(--rule)}
+main.wrap nav.toc a{font-size:calc(16px * var(--fs,1));line-height:1.55;gap:calc(12px * var(--dens,1));padding:calc(11px * var(--dens,1)) 0}
+main.wrap nav.toc .n{color:var(--clay-d);font-family:var(--mono)}
+main.wrap section{scroll-margin-top:calc(12px * var(--dens,1))}
+.sec-head .idx{font-family:var(--mono)}
+.sec-head h2{line-height:1.45}
+.refbar{gap:calc(6px * var(--dens,1)) calc(18px * var(--dens,1));margin:calc(8px * var(--dens,1)) 0 calc(14px * var(--dens,1));font-size:calc(14px * var(--fs,1))}
+main code{font:500 .92em/1.55 var(--mono);color:#673622;background:#f1efe6;padding:.08em .21em;border-radius:.18em;white-space:normal}
+table.compare{border-spacing:0;border-collapse:collapse;width:100%;font-size:calc(16px * var(--fs,1));line-height:1.68;margin:calc(24px * var(--dens,1)) 0;table-layout:fixed;text-align:left}
+.compare th,.compare td{padding:calc(11px * var(--dens,1)) calc(13px * var(--dens,1));border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}
+.compare thead{color:var(--leaf);background:#e9ede4}
+.compare tbody th{font-weight:600}
+.compare th:first-child{width:26%}
+.compare .label{display:none}
+.listen{padding:calc(20px * var(--dens,1)) 0;border-bottom:1px solid var(--rule)}
+.listen:first-of-type{margin-top:calc(8px * var(--dens,1))}
+.wrap .listen h3{font-size:calc(18px * var(--fs,1));margin:0}
+.listen h3 a{display:flex;align-items:baseline;gap:calc(18px * var(--dens,1));text-decoration:none}
+.listen h3 a:hover{text-decoration:underline}
+.listen .time{font:600 calc(15px * var(--fs,1))/1.7 var(--mono);color:var(--clay-d);flex:0 0 5.2em}
+.listen p{margin:calc(8px * var(--dens,1)) 0 0}
+.pager,.end-actions{gap:calc(14px * var(--dens,1));justify-content:space-between}
+.end-actions{margin-top:calc(28px * var(--dens,1));justify-content:flex-start}
+.pager{font-size:calc(16px * var(--fs,1));padding-top:calc(18px * var(--dens,1));border-top:1px solid var(--rule);margin-top:calc(28px * var(--dens,1))}
+.status-btn{color:var(--leaf);border:1px solid var(--leaf);background:transparent}
+.status-btn[aria-pressed=true]{color:white;background:var(--leaf)}
+.end-actions span,.credit{color:var(--g700);font-size:calc(14px * var(--fs,1))}
+.credit{margin-bottom:0}
+.wrap .foot{display:flex;align-items:baseline;gap:calc(14px * var(--dens,1));flex-wrap:wrap;justify-content:space-between;font-size:calc(14px * var(--fs,1))}
+.foot div{flex-basis:100%;line-height:1.8}
+@media(max-width:720px){
+ main.wrap nav.toc{grid-template-columns:minmax(0,1fr)}
+ main .deck{font-size:calc(17px * var(--fs,1))}
+ .week-link{grid-template-columns:minmax(0,1fr) auto;gap:calc(4px * var(--dens,1)) calc(12px * var(--dens,1));padding:calc(16px * var(--dens,1)) 0}
+ .week-link .week-id{font-size:calc(14px * var(--fs,1));grid-column:1/-1}
+ .week-link strong{font-size:calc(18px * var(--fs,1))}
+ .week-link .mission{font-size:calc(15px * var(--fs,1))}
+ .week-switch{justify-content:space-between;gap:calc(4px * var(--dens,1))}
+ .week-switch .index-link{display:none}
+ .week-switch a,.week-switch span{flex:1 0 1.95em;min-width:0;min-height:2.55em}
+ .listen h3 a{display:block}
+ .listen .time{display:block;margin-bottom:calc(5px * var(--dens,1))}
+ .compare,.compare tbody,.compare tr,.compare th,.compare td{display:block}
+ .compare thead{display:none}
+ .compare tr{margin:calc(14px * var(--dens,1)) 0;border-bottom:1px solid var(--rule)}
+ .compare tbody th:first-child{width:auto;background:#e9ede4;color:var(--leaf)}
+ .compare th,.compare td{border:0}
+ .compare td{padding-top:calc(6px * var(--dens,1))}
+ .compare .label{display:block;font-size:.88em;font-weight:600;color:var(--g700)}
+ main .f-actions{gap:calc(9px * var(--dens,1))}
+ main .f-actions button,main .f-actions a{font-size:calc(14px * var(--fs,1));padding:calc(9px * var(--dens,1)) calc(10px * var(--dens,1))}
+}
+@media print{.crumbs,.week-switch,.pager,.record,.arr,.end-actions{display:none}.compare tr,.listen{break-inside:avoid}details>*{display:block}}
+.hub h1{display:flex;flex-wrap:wrap;column-gap:.6em}
+.hub h1 span,.hub h1 em{min-width:0}
+@media(max-width:720px){
+ .hub h1{font-size:calc(clamp(24px,7.8vw,36px) * var(--fs,1));column-gap:.45em}
+ .unit .f-actions{gap:calc(7px * var(--dens,1))}
+ .unit .f-actions a,.unit .f-actions button{padding-inline:calc(8px * var(--dens,1))}
+}
+
+</style>
+<style id="vt-profile" data-profile-hash="da39a3ee5e"></style>
+</head>
+<body>
+<main class="wrap unit">
+<nav class="crumbs" aria-label="課程導覽"><a href="index.html#weeks">← 十週目錄</a><a class="return" href="../index.html#collection">回到知識書庫</a></nav>
+<nav class="week-switch" aria-label="選擇自修週次"><a class="index-link" href="index.html">CS329Z</a><a href="week-01.html" aria-label="Week 1" title="Week 1">1</a><span aria-current="page" class="active" aria-label="Week 2">2</span><a href="week-03.html" aria-label="Week 3" title="Week 3">3</a><a href="week-04.html" aria-label="Week 4" title="Week 4">4</a><a href="week-05.html" aria-label="Week 5" title="Week 5">5</a><a href="week-06.html" aria-label="Week 6" title="Week 6">6</a><a href="week-07.html" aria-label="Week 7" title="Week 7">7</a><a href="week-08.html" aria-label="Week 8" title="Week 8">8</a><a href="week-09.html" aria-label="Week 9" title="Week 9">9</a><a href="week-10.html" aria-label="Week 10" title="Week 10">10</a></nav>
+<header class="masthead" id="top"><p class="eyebrow">Week 2　／　LLMs for Builders</p><h1>語言模型如何讀取上下文與生成答案</h1>
+<p class="deck">在「The class was about」前面加一個 Actually，原來的字全都還在，模型卻不能直接沿用先前算好的結果。對反覆讀取工具回傳資料的代理來說，新資訊放在哪裡，會影響舊內容得重算多少。等模型開始回答，生成速度又受另一種限制。</p><div class="metadata"><span>原課程第 2 週・第 2 講</span><time datetime="2026-09-28">2026/09/28</time><span>176 頁投影片</span></div></header>
+<div class="f-actions"><button id="preview-btn" type="button">預覽重點</button><a href="#recording">課堂選段 ↓</a><a href="#review">回想題 ↓</a></div>
+<nav class="toc" aria-label="本週章節">
+<a href="#part-1"><span class="n">01</span>機率最高的詞為何沒被選中</a>
+<a href="#part-2"><span class="n">02</span>保留每個位置，或把歷史壓進固定狀態</a>
+<a href="#part-3"><span class="n">03</span>訓練如何改變模型偏好的答案</a>
+<a href="#part-4"><span class="n">04</span>等第一個字和等整段回答</a>
+<a href="#part-5"><span class="n">05</span>多想幾步和多抽幾個答案</a>
+<a href="#part-6"><span class="n">06</span>輸出格式在哪一步受到限制</a>
+<a href="#part-7"><span class="n">07</span>上下文要留什麼，放在哪裡</a>
+</nav>
+<section id="part-1"><div class="sec-head"><span class="idx">01</span><h2>機率最高的詞為何沒被選中</h2></div><div class="refbar"><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=7" target="_blank" rel="noopener noreferrer">投影片第 7–22 頁 ↗</a></div>
+<p>語言模型根據前文，預測下一個文字單位（token）的機率分布。整段文字的機率是各步條件機率的乘積。連乘容易得到極小的數，實務上可以改用對數相加，降低數值下溢的風險。</p>
+<p>第 16–19 頁示範如何續寫 The class was about。模型給 to 的機率最高。選了 to，條件跟著改變，下一步 be 排第一，begin 排第二。示範挑了 begin，整句就變成「課快開始了」。若用貪婪解碼，每一步都選機率最高的詞，這裡就會選 be。</p>
+<p>解數學和程式題時常用低溫度。需要多樣性時，可提高溫度讓分布較平坦，再用 top-k 固定候選數，或用 top-p 按機率由高到低累加到指定門檻。束搜尋（beam search）同時保留多條候選序列，需多花時間與記憶體。</p>
+</section>
+<section id="part-2"><div class="sec-head"><span class="idx">02</span><h2>保留每個位置，或把歷史壓進固定狀態</h2></div><div class="refbar"><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28" target="_blank" rel="noopener noreferrer">投影片第 28–91 頁 ↗</a></div>
+<p>在純解碼器架構的 Transformer 裡，模型結合文字和位置資訊，算出查詢向量 Q、鍵向量 K 與值向量 V。每個位置用 Q 比對各個 K，用 softmax 把分數轉成權重，再加權合併 V。因果遮罩擋住右側的內容，讓模型訓練時能平行計算各位置，又不會提前看到後文。</p>
+<p>代價在於位置之間要兩兩比對。固定向量維度時，完整自注意力處理長度為 n 的序列，計算量隨 n 的平方成長。第 66–78 頁的簡化線性注意力拿掉 softmax 後，矩陣乘法可以改變結合順序，先用每一步的 K 和 V 更新固定大小的狀態，再用 Q 讀取。</p>
+<p>一旦歷史只剩壓縮後的狀態，新查詢就無法回頭逐筆比對舊資料。需要回查遠處細節時，可以像第 88 頁的混合架構，在線性注意力層之間穿插全域注意力層。模型還得在訓練中學會使用相應的位置資訊，記憶體裝得下只是其中一項條件。</p>
+<table class="compare"><thead><tr><th scope="col">第 87 頁的比較</th><th scope="col">完整自注意力</th><th scope="col">線性注意力</th></tr></thead><tbody>
+<tr><th scope="row"><span class="label">第 87 頁的比較</span>處理 n 個位置的計算量</th><td><span class="label">完整自注意力</span>O(n²)</td><td><span class="label">線性注意力</span>O(n)</td></tr>
+<tr><th scope="row"><span class="label">第 87 頁的比較</span>生成時保留的歷史</th><td><span class="label">完整自注意力</span>各位置的 K、V，隨 n 增長</td><td><span class="label">線性注意力</span>固定大小的狀態</td></tr>
+<tr><th scope="row"><span class="label">第 87 頁的比較</span>新查詢能讀到什麼</th><td><span class="label">完整自注意力</span>各個先前位置</td><td><span class="label">線性注意力</span>更新規則留下的資訊</td></tr>
+</tbody></table>
+</section>
+<section id="part-3"><div class="sec-head"><span class="idx">03</span><h2>訓練如何改變模型偏好的答案</h2></div><div class="refbar"><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=94" target="_blank" rel="noopener noreferrer">投影片第 94–117 頁 ↗</a></div>
+<p>同一段 The class was about 在訓練資料裡接的是 how。第 96–100 頁中，模型給 to 的機率是 0.3171，給 how 的只有 0.0124。這個位置的交叉熵損失只看 how 的預測機率 p。損失等於 −log(p)，機率越低，損失越大。</p>
+<p>準備預訓練語料時，先從網頁擷取文字，辨識語言、篩選品質、移除重複內容，再決定各類語料的比例。中期訓練可以提高數學、程式等目標領域的比重，縮小和後訓練資料的差距。</p>
+<p>後訓練可先用示範微調模型，教它遵循指令。人類回饋強化學習（RLHF）用人對回答的排序訓練獎勵模型，據此調整生成策略。偏好因人而異，也可能鼓勵模型迎合使用者。若能用單元測試、證明檢查或系統狀態判定結果，就能改用可驗證獎勵做強化學習（RLVR）。</p>
+<p>SWE-smith 從真實程式庫建立能跑測試的環境，再引入錯誤，將問題描述、出錯的程式碼和驗證過的測試組成修復任務。這類訓練的回饋取決於測試能分辨哪些行為。</p>
+</section>
+<section id="part-4"><div class="sec-head"><span class="idx">04</span><h2>等第一個字和等整段回答</h2></div><div class="refbar"><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=120" target="_blank" rel="noopener noreferrer">投影片第 120–137 頁 ↗</a></div>
+<p>收到提示詞時，所有輸入位置都已知。模型在預填（prefill）階段平行處理整段輸入，把鍵和值存入 KV 快取。生成開始後，解碼（decode）每一步要等前一步選出 token，讀取舊快取，再加入新位置的鍵和值。</p>
+<p>多讀一份文件會增加預填的運算量，多寫一段推理則會增加解碼步數。前者較容易受算力限制，後者反覆讀取資料，較容易受記憶體頻寬限制。</p>
+<p>投機解碼讓草稿模型接著 Once 寫出 upon a time there，再由目標模型一次檢查整段。第 136 頁中，目標模型接受 upon a time，拒絕 there。第 137 頁比較生成 128 個 token 的平均時間，隨著草稿拉長，HumanEval 的耗時持續縮短，XSum 卻先降後升。後者的草稿接受率下降得更快。</p>
+<table class="compare"><thead><tr><th scope="col">觀察到的等待</th><th scope="col">對應階段</th><th scope="col">先量哪個指標</th></tr></thead><tbody>
+<tr><th scope="row"><span class="label">觀察到的等待</span>輸入送出後等很久才開始回答</th><td><span class="label">對應階段</span>預填</td><td><span class="label">先量哪個指標</span>到第一個 token 的時間</td></tr>
+<tr><th scope="row"><span class="label">觀察到的等待</span>已開始回答，後續文字出現得慢</th><td><span class="label">對應階段</span>解碼</td><td><span class="label">先量哪個指標</span>每個輸出 token 的平均耗時</td></tr>
+</tbody></table>
+</section>
+<section id="part-5"><div class="sec-head"><span class="idx">05</span><h2>多想幾步和多抽幾個答案</h2></div><div class="refbar"><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=138" target="_blank" rel="noopener noreferrer">投影片第 138–148 頁 ↗</a></div>
+<p>第 140 頁的外套原價 80 美元，先漲價 25%，再按新價格打七五折。推理模型起初以為兩次變動會抵銷，接著發現計算基準變了。先加 20 美元得到 100 美元，再減 25 美元，結果是 75 美元。同頁短解也算出 75 美元。這個例子展示了自我修正，無法證明多寫幾步就更準。</p>
+<p>另一種做法是重複抽樣。候選裡有沒有至少一個正解？系統能不能把它挑出來？第 146 頁的 pass@k 衡量抽樣 k 次至少一次成功的比例。即使曲線上升，最後交付的答案仍取決於選擇方法。</p>
+<p>程式可以跑測試，形式化證明可以交給檢查器。缺少這類驗證器時，自我一致性會比較多條推理路徑的最終答案，選出現最多的結果。票數只反映答案有多一致。</p>
+</section>
+<section id="part-6"><div class="sec-head"><span class="idx">06</span><h2>輸出格式在哪一步受到限制</h2></div><div class="refbar"><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=151" target="_blank" rel="noopener noreferrer">投影片第 151–159 頁 ↗</a></div>
+<p>模型把結果交給下一個元件時，雙方要先約定欄位和格式。約束解碼可以用有限狀態機記錄目前已生成到哪裡，只允許符合規則的 token 接在後面。第 153 頁把固定的欄名與標點合併成一段，讓解碼器省下逐一處理固定字元的步驟。</p>
+<p>DSPy 的例子從一則邀約訊息擷取姓名、電子郵件和意圖。展開欄位宣告後，提示詞指定了欄位的輸出順序。電子郵件欄位要保留，沒有地址時可填 <code>null</code>。意圖則限定為邀約、介紹或後續聯繫。若只需決定類別，還可以在文字向量上接一個小型分類器，直接預測標籤。</p>
+<p>中文講義提醒，即使解碼器排除了所有不合法的格式，模型仍可能選錯意圖。診斷時先看下游程式能否讀取欄位，再核對欄位值是否符合原訊息。</p>
+</section>
+<section id="part-7"><div class="sec-head"><span class="idx">07</span><h2>上下文要留什麼，放在哪裡</h2></div><div class="refbar"><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=162" target="_blank" rel="noopener noreferrer">投影片第 162–173 頁 ↗</a></div>
+<p>要比較兩個月份的經濟新聞篇數，模型得逐篇辨認月份和主題，再彙整計數。第 163–164 頁的 OOLONG 評測中，多個模型隨著輸入變長而失分。代理還得容納系統提示詞、訊息、記憶、工具結果和附件，可以用檢索取回相關片段，再用評測確認是否漏掉必要資訊。</p>
+<p>資料放哪裡也影響成本。第 169 頁在句首插入 Actually，原有 token 的位置全部改變，原來的 KV 快取就無法直接沿用。把新內容接在尾端，則能保留相同前綴，讓支援快取重用的系統省下重算。</p>
+<p>壓縮歷史時，留太多很快又要壓縮，刪太多則可能遺失限制。據第 171 頁引用的貼文，使用者只請代理列出建議刪除的信件，刪除前須等確認。貼文把代理自行刪信歸因於壓縮時遺失了這項限制。</p>
+<p>遞迴語言模型（RLM）把長文留在外部環境，用程式按章節拆開原文，分別發出子查詢找線索，再合併答案。這樣還能回查原文細節。</p>
+</section>
+<section id="recording"><div class="sec-head"><span class="idx">▶</span><h2>課堂選段</h2></div><p class="f-small">依英文自動字幕摘述。點選時間可從該段開始聽，字幕未逐字聽校。</p>
+<article class="listen"><h3><a href="https://youtu.be/Vr1NzH8bT44?t=824" target="_blank" rel="noopener noreferrer"><span class="time">13:44</span><span>束搜尋有好幾條路徑，該沿著哪條走 ↗</span></a></h3><p>有同學追問，束搜尋同時保留幾條候選路徑，靠什麼判斷哪條值得繼續？老師舉例，可以讓各條路徑再往後寫五個 token，然後比較整段序列的機率。若在解數學題，也可以引入外部驗證器，或用價值函數引導搜尋。評分方式得看任務。</p></article>
+<article class="listen"><h3><a href="https://youtu.be/Vr1NzH8bT44?t=2733" target="_blank" rel="noopener noreferrer"><span class="time">45:33</span><span>同樣兩個回答，隔幾週為什麼換了選擇 ↗</span></a></h3><p>老師談到個人化研究時舉例，同一個人第一次選某個回答，理由是喜歡它的文風。幾週後再看同一對回答，卻選了另一個，因為這次覺得它更切中要點。用這些排序訓練獎勵模型時，除了不同人的喜好有差異，還得考慮同一個人的判準也可能改變。</p></article>
+<article class="listen"><h3><a href="https://youtu.be/Vr1NzH8bT44?t=3509" target="_blank" rel="noopener noreferrer"><span class="time">58:29</span><span>投機解碼在第二個詞就分歧，後面還能用嗎 ↗</span></a></h3><p>同學追問大模型怎麼檢查小模型的草稿。老師以貪婪解碼為例，目標模型一次檢查多個位置，看草稿在每個位置選的詞，是否也是自己會選的第一名。圖中到第四個詞 there 才遭拒。假如第二個詞 a 就遭拒，能保留的草稿只剩 upon，後面得重新起草。</p></article>
+</section><section id="review"><div class="sec-head"><span class="idx">？</span><h2>回想題</h2></div>
+<p>投機解碼的草稿寫得越長，目標模型每次就能多驗幾個詞。為什麼回答仍可能變慢？</p><details class="f-details"><summary>對照解答與依據</summary><p>草稿模型得先花時間逐步起草，目標模型也只接受通過檢查的前段。示例中它接受 upon a time，卻拒絕 there。圖中每輪耗時隨草稿變長而增加，XSum 的草稿接受率卻下降。當多寫的部分很少被採用，平均生成時間反而會回升。</p><div class="refbar"><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=136" target="_blank" rel="noopener noreferrer">投影片第 136–137 頁 ↗</a></div></details>
+<div class="end-actions"><button hidden class="status-btn" type="button" id="finish-week" data-current="2" aria-pressed="false">標記本週已讀</button><span id="finish-note" aria-live="polite"></span></div>
+<nav class="pager" aria-label="接續閱讀">
+<a href="week-01.html">← Week 1</a>
+<a href="index.html#weeks">十週目錄</a>
+<a href="week-03.html">Week 3 →</a>
+</nav></section>
+<section id="sources"><div class="sec-head"><span class="idx">↗</span><h2>本週教材</h2></div>
+<p class="refbar"><a href="https://web.stanford.edu/class/cs329z/slides/lecture02.pdf" target="_blank" rel="noopener noreferrer">投影片 PDF ↗</a> <a href="https://youtu.be/Vr1NzH8bT44" target="_blank" rel="noopener noreferrer">課堂錄影 ↗</a> <a href="https://github.com/xbsheng/stanford-cs329z/blob/c38fed5526d4430c39585ccf01aaf590a40b057a/docs/notes/lecture-02-llms-for-builders.md" target="_blank" rel="noopener noreferrer">中文講義 ↗</a> <a href="https://github.com/xbsheng/stanford-cs329z/blob/c38fed5526d4430c39585ccf01aaf590a40b057a/docs/essence/lecture-02-llms-for-builders.md" target="_blank" rel="noopener noreferrer">速讀卡 ↗</a> <a href="https://cs329z.stanford.edu/" target="_blank" rel="noopener noreferrer">官方課表 ↗</a></p>
+<p class="credit">依 xbsheng 整理的講義與課程投影片編寫，另參照錄影字幕。回想題與解答由書庫整理。整理於 2026/12/19。頁碼以 GitHub 收錄的 PDF 封面為第 1 頁，可能與頁尾編號不同。<a href="https://github.com/xbsheng/stanford-cs329z/blob/c38fed5526d4430c39585ccf01aaf590a40b057a/slides/lecture02.pdf" target="_blank" rel="noopener noreferrer">查閱該版 PDF ↗</a></p>
+<p class="credit storage-note">選取文字可加評論。評論和線上版的已讀進度只存於此瀏覽器，複製重點時會一併帶出本頁評論。</p></section>
+<footer class="foot"><a href="../index.html#collection">← 回到知識書庫</a><a href="#top">回到頁首 ↑</a><div>閱讀頁採用 <a href="https://github.com/chenjackle45/html-visualizer" target="_blank" rel="noopener noreferrer">html-visualizer ↗</a> · <a href="../licenses/html-visualizer-MIT.txt">MIT 授權</a><br>教材、錄影與講義權利歸各自作者。</div></footer>
+</main>
+<dialog id="export-dialog" class="f-dialog" aria-labelledby="export-title"><h2 id="export-title">本頁重點與評論</h2><textarea id="export-text" aria-label="待複製的本頁重點"></textarea><p id="export-status" aria-live="polite"></p><div class="f-actions"><button id="copy-export" type="button">確認複製</button><button id="close-export" type="button">關閉</button></div></dialog>
+<script id="summary-data" type="application/json">"Stanford CS329Z　Week 2｜語言模型如何讀取上下文與生成答案\nhttps://geomingical.github.io/knowledge-library/2026_stanford-cs329z/week-02.html\n代理多讀一份文件和多寫一段推理，各自會讓哪一段等待時間變長？\n\n01　機率最高的詞為何沒被選中\n先看給定前文後有哪些候選，再看解碼策略怎麼選。即使拿到相同的機率分布，貪婪解碼與抽樣也可能走向不同的句子。\nhttps://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=7\n\n02　保留每個位置，或把歷史壓進固定狀態\n需要精確回查長文時，要確認模型能直接比對哪些位置。線性注意力節省記憶體，能找回的細節受狀態更新方式限制。\nhttps://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=28\n\n03　訓練如何改變模型偏好的答案\n比較訓練方式時，先問模型收到什麼回饋。語料中的下一個詞、人類偏好的回答、能通過測試的修復，各自提供不同的判準。\nhttps://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=94\n\n04　等第一個字和等整段回答\n把等到第一個 token 的時間和後續每個 token 的耗時分開量，才能分辨是輸入處理負擔大，還是生成速度慢。\nhttps://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=120\n\n05　多想幾步和多抽幾個答案\n重複抽樣時，分別統計有多少題曾產生正解、有多少題最後選對。兩者相減，就知道多少題在挑選答案時錯失了正解。\nhttps://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=138\n\n06　輸出格式在哪一步受到限制\n先分辨格式由提示詞約定、解碼器強制，或由分類器限定選項。格式正確之後，仍要看選出的意圖是否符合原訊息。\nhttps://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=151\n\n07　上下文要留什麼，放在哪裡\n追加內容可保留相同前綴，壓縮則要檢查任務限制是否還在。若答案依賴分散的細節，還得保留回查原文的方法。\nhttps://web.stanford.edu/class/cs329z/slides/lecture02.pdf#page=162\n\n13:44　束搜尋有好幾條路徑，該沿著哪條走\nhttps://youtu.be/Vr1NzH8bT44?t=824\n\n45:33　同樣兩個回答，隔幾週為什麼換了選擇\nhttps://youtu.be/Vr1NzH8bT44?t=2733\n\n58:29　投機解碼在第二個詞就分歧，後面還能用嗎\nhttps://youtu.be/Vr1NzH8bT44?t=3509\n\n講義　https://github.com/xbsheng/stanford-cs329z/blob/c38fed5526d4430c39585ccf01aaf590a40b057a/docs/notes/lecture-02-llms-for-builders.md\n錄影　https://youtu.be/Vr1NzH8bT44"</script>
+    <style>
+      .vt-comment-trigger {
+        position: fixed;
+        z-index: 9998;
+        background: var(--paper);
+        border: 1.5px solid var(--clay);
+        border-radius: 999px;
+        padding: calc(6px * var(--dens, 1)) calc(12px * var(--dens, 1));
+        font-size: calc(12px * var(--fs, 1));
+        color: var(--clay);
+        font-family: var(--mono);
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(20, 20, 19, 0.12);
+        display: none;
+        align-items: center;
+        gap: calc(6px * var(--dens, 1));
+        transition: all 0.15s;
+      }
+      .vt-comment-trigger:hover {
+        background: var(--clay);
+        color: var(--paper);
+      }
+      .vt-comment-popup {
+        position: fixed;
+        z-index: 9999;
+        background: var(--paper);
+        border: 1.5px solid var(--g300);
+        border-radius: 12px;
+        box-shadow: 0 12px 32px rgba(20, 20, 19, 0.15);
+        padding: calc(14px * var(--dens, 1)) calc(16px * var(--dens, 1));
+        width: 340px;
+        display: none;
+      }
+      .vt-comment-popup .quote {
+        background: var(--g100);
+        border-left: 3px solid var(--clay);
+        padding: calc(8px * var(--dens, 1)) calc(10px * var(--dens, 1));
+        font-size: calc(12.5px * var(--fs, 1));
+        color: var(--g700);
+        line-height: 1.45;
+        margin-bottom: calc(10px * var(--dens, 1));
+        max-height: 80px;
+        overflow-y: auto;
+      }
+      .vt-comment-popup textarea {
+        width: 100%;
+        border: 1.5px solid var(--g300);
+        border-radius: 8px;
+        padding: calc(8px * var(--dens, 1)) calc(10px * var(--dens, 1));
+        font-size: calc(13px * var(--fs, 1));
+        font-family: var(--sans);
+        resize: vertical;
+        min-height: 60px;
+        color: var(--slate);
+        box-sizing: border-box;
+      }
+      .vt-comment-popup textarea:focus {
+        outline: none;
+        border-color: var(--clay);
+      }
+      .vt-comment-popup .actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: calc(10px * var(--dens, 1));
+        font-size: calc(11.5px * var(--fs, 1));
+      }
+      .vt-comment-popup .hint {
+        color: var(--g500);
+        font-family: var(--mono);
+      }
+      .vt-comment-popup button.send {
+        background: var(--clay);
+        color: var(--paper);
+        border: none;
+        border-radius: 8px;
+        padding: calc(6px * var(--dens, 1)) calc(14px * var(--dens, 1));
+        font-size: calc(12.5px * var(--fs, 1));
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .vt-comment-popup button.send:hover {
+        background: var(--clay-d);
+      }
+      .vt-comment-popup button.cancel {
+        background: transparent;
+        border: 1px solid var(--g300);
+        color: var(--g500);
+        border-radius: 8px;
+        padding: calc(6px * var(--dens, 1)) calc(12px * var(--dens, 1));
+        font-size: calc(12.5px * var(--fs, 1));
+        cursor: pointer;
+        margin-right: calc(8px * var(--dens, 1));
+      }
+      mark.vt-comment-mark {
+        background: var(--oat);
+        padding: 0 calc(2px * var(--dens, 1));
+        border-radius: 2px;
+        cursor: pointer;
+      }
+      mark.vt-comment-mark:hover {
+        background: #d5c4a8;
+      }
+      .vt-comment-pill {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 9990;
+        background: var(--paper);
+        border: 1.5px solid var(--clay);
+        border-radius: 999px;
+        padding: calc(8px * var(--dens, 1)) calc(14px * var(--dens, 1));
+        font-family: var(--mono);
+        font-size: calc(12px * var(--fs, 1));
+        color: var(--clay);
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(20, 20, 19, 0.1);
+        display: none;
+        align-items: center;
+        gap: calc(6px * var(--dens, 1));
+        transition: all 0.15s;
+      }
+      .vt-comment-pill.is-active {
+        display: inline-flex;
+      }
+      .vt-comment-pill:hover {
+        background: var(--clay);
+        color: var(--paper);
+      }
+      .vt-comment-pill strong {
+        font-weight: 600;
+      }
+      .vt-comment-list {
+        position: fixed;
+        right: 16px;
+        bottom: 60px;
+        width: 360px;
+        max-height: 60vh;
+        z-index: 9991;
+        background: var(--paper);
+        border: 1.5px solid var(--g300);
+        border-radius: 14px;
+        box-shadow: 0 12px 32px rgba(20, 20, 19, 0.15);
+        display: none;
+        flex-direction: column;
+      }
+      .vt-comment-list.is-open {
+        display: flex;
+      }
+      .vt-comment-list-header {
+        background: var(--paper);
+        border-bottom: 1.5px solid var(--g200);
+        padding: calc(12px * var(--dens, 1)) calc(16px * var(--dens, 1));
+        font-family: var(--mono);
+        font-size: calc(11px * var(--fs, 1));
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--g500);
+        font-weight: 600;
+        border-radius: 14px 14px 0 0;
+      }
+      .vt-comment-list-items {
+        overflow-y: auto;
+        flex: 1;
+      }
+      .vt-comment-item {
+        padding: calc(12px * var(--dens, 1)) calc(16px * var(--dens, 1));
+        border-bottom: 1px solid var(--g200);
+      }
+      .vt-comment-item:last-child {
+        border-bottom: none;
+      }
+      .vt-comment-item .item-quote {
+        font-size: calc(11.5px * var(--fs, 1));
+        color: var(--g500);
+        font-style: italic;
+        border-left: 2px solid var(--oat);
+        padding-left: calc(8px * var(--dens, 1));
+        line-height: 1.4;
+        margin-bottom: calc(6px * var(--dens, 1));
+      }
+      .vt-comment-item .item-body {
+        font-size: calc(13px * var(--fs, 1));
+        color: var(--slate);
+        line-height: 1.5;
+      }
+      .vt-comment-item .item-del {
+        font-size: calc(11px * var(--fs, 1));
+        color: var(--g500);
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin-top: calc(4px * var(--dens, 1));
+        padding: 0;
+        font-family: inherit;
+      }
+      .vt-comment-item .item-del:hover {
+        color: var(--red);
+      }
+      .vt-comment-list-footer {
+        border-top: 1.5px solid var(--g200);
+        padding: calc(10px * var(--dens, 1)) calc(16px * var(--dens, 1));
+        display: flex;
+        justify-content: space-between;
+        gap: calc(8px * var(--dens, 1));
+        border-radius: 0 0 14px 14px;
+        background: var(--g100);
+      }
+      .vt-comment-list-footer button {
+        background: transparent;
+        border: 1.5px solid var(--g300);
+        border-radius: 8px;
+        padding: calc(6px * var(--dens, 1)) calc(12px * var(--dens, 1));
+        font-size: calc(12px * var(--fs, 1));
+        color: var(--g700);
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .vt-comment-list-footer button:hover {
+        border-color: var(--slate);
+        color: var(--slate);
+      }
+      .vt-comment-list-footer button.copy {
+        background: var(--clay);
+        color: var(--paper);
+        border-color: var(--clay);
+      }
+      .vt-comment-list-footer button.copy:hover {
+        background: var(--clay-d);
+      }
+      body.vt-has-existing-export .vt-comment-list-footer button.copy {
+        display: none;
+      }
+    </style>
+    <button class="vt-comment-trigger" id="vt-comment-trigger">💬 評論</button>
+    <div class="vt-comment-popup" id="vt-comment-popup">
+      <div class="quote" id="vt-popup-quote"></div>
+      <textarea
+        id="vt-popup-textarea"
+        placeholder="對這段文字的評論 / 疑問 / 補充..."
+      ></textarea>
+      <div class="actions">
+        <span class="hint">⌘ + Enter 送出 · Esc 取消</span>
+        <div>
+          <button class="cancel" id="vt-popup-cancel">取消</button
+          ><button class="send" id="vt-popup-send">送出</button>
+        </div>
+      </div>
+    </div>
+    <button class="vt-comment-pill" id="vt-comment-pill">
+      💬 <strong id="vt-count">0</strong>
+    </button>
+    <div class="vt-comment-list" id="vt-comment-list">
+      <div class="vt-comment-list-header">— 我的評論</div>
+      <div class="vt-comment-list-items" id="vt-comment-list-items"></div>
+      <div class="vt-comment-list-footer">
+        <button id="vt-clear-all">全部清除</button>
+        <button class="copy" id="vt-copy-fallback">📋 複製評論</button>
+      </div>
+    </div>
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- 共用複製工具 — file:// 下瀏覽器停用 navigator.clipboard，   -->
+    <!-- 一定會落到 execCommand 備援；備援也可能失敗，必須誠實回報   -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <script>
+      // 三段式：clipboard API → execCommand 備援 → 都失敗回 false（不假報成功）
+      window.vtCopyText = async function (text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (err) {
+            // 落到 execCommand 備援
+          }
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        try {
+          ta.select();
+          ta.setSelectionRange(0, ta.value.length);
+          return document.execCommand("copy") === true;
+        } catch (err) {
+          return false;
+        } finally {
+          ta.remove();
+        }
+      };
+
+      // 複製失敗時的出路：把文字放進可選取區域並全選，使用者按一次 Cmd+C 即可
+      // target 有給就用頁面既有的預覽區（wrap 為它的外層、會自動展開）；
+      // 沒有預覽區就建一個臨時可選取區（雙擊可關閉）。
+      window.vtSelectForManualCopy = function (text, target, wrap) {
+        let node = target;
+        if (node) {
+          node.textContent = text;
+          if (wrap) wrap.classList.remove("hidden");
+        } else {
+          node = document.getElementById("vt-manual-copy-box");
+          if (!node) {
+            node = document.createElement("pre");
+            node.id = "vt-manual-copy-box";
+            node.title = "雙擊關閉";
+            node.style.cssText =
+              "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;" +
+              "max-width:min(720px,92vw);max-height:40vh;overflow:auto;white-space:pre-wrap;" +
+              "background:#fff;color:#111;border:1.5px solid #999;border-radius:10px;" +
+              "padding:14px 16px;font-size:12.5px;line-height:1.6;" +
+              "box-shadow:0 12px 40px rgba(0,0,0,.28)";
+            node.addEventListener("dblclick", function () {
+              node.remove();
+            });
+            document.body.appendChild(node);
+          }
+          node.textContent = text;
+        }
+        node.scrollIntoView({ block: "nearest" });
+        const sel = window.getSelection();
+        if (sel) {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        return node;
+      };
+    </script>
+
+    <script>
+      (function () {
+        const S = "vt-comments-" + location.pathname.replace(/\/$/, "/index.html"),
+          L = 80;
+        let c = (()=>{ try { const a = JSON.parse(localStorage.getItem(S) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } })(),
+          sel = null;
+        const $ = (i) => document.getElementById(i),
+          tr = $("vt-comment-trigger"),
+          p = $("vt-comment-popup"),
+          pq = $("vt-popup-quote"),
+          pt = $("vt-popup-textarea"),
+          pi = $("vt-comment-pill"),
+          ce = $("vt-count"),
+          le = $("vt-comment-list"),
+          li = $("vt-comment-list-items");
+        window.vtCollectComments = function () {
+          if (!c.length) return "";
+          return (
+            "\n\n---\n\n" +
+            c
+              .map((x) => {
+                const q =
+                  x.quote.length > L ? x.quote.slice(0, L) + "…" : x.quote;
+                return `@評論「${q}」\n  → ${x.body}`;
+              })
+              .join("\n\n")
+          );
+        };
+        function hs(e) {
+          if (
+            e.target.closest(
+              ".vt-comment-popup,.vt-comment-trigger,.vt-comment-pill,.vt-comment-list,button,input,select,textarea",
+            )
+          )
+            return;
+          setTimeout(() => {
+            const s = getSelection(),
+              t = s.toString().trim();
+            if (!t || t.length < 2) {
+              tr.style.display = "none";
+              return;
+            }
+            const r = s.getRangeAt(0),
+              b = r.getBoundingClientRect();
+            sel = { text: t, range: r.cloneRange() };
+            tr.style.display = "inline-flex";
+            tr.style.top = Math.max(8, b.top - 38) + "px";
+            tr.style.left = Math.max(8, b.left + b.width / 2 - 40) + "px";
+          }, 10);
+        }
+        document.addEventListener("mouseup", hs);
+        document.addEventListener("touchend", hs);
+        tr.addEventListener("click", op);
+        function op() {
+          if (!sel) return;
+          const q = sel.text.length > L ? sel.text.slice(0, L) + "…" : sel.text;
+          pq.textContent = q;
+          pt.value = "";
+          const t = tr.getBoundingClientRect();
+          let l = t.left;
+          if (l + 340 > innerWidth - 16) l = innerWidth - 356;
+          let to = t.bottom + 6;
+          if (to + 220 > innerHeight) to = t.top - 230;
+          p.style.left = Math.max(8, l) + "px";
+          p.style.top = Math.max(8, to) + "px";
+          tr.style.display = "none";
+          p.style.display = "block";
+          setTimeout(() => pt.focus(), 50);
+        }
+        $("vt-popup-cancel").addEventListener("click", cp);
+        $("vt-popup-send").addEventListener("click", sc);
+        pt.addEventListener("keydown", (e) => {
+          if (e.isComposing || e.keyCode === 229) return;
+          if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+            e.preventDefault();
+            e.stopPropagation();
+            sc();
+          }
+          if (e.key === "Escape") cp();
+        });
+        function cp() {
+          p.style.display = "none";
+          sel = null;
+        }
+        function sc() {
+          const b = pt.value.trim();
+          if (!b || !sel) return cp();
+          const id = "c-" + Date.now(),
+            q = sel.text;
+          try {
+            const m = document.createElement("mark");
+            m.className = "vt-comment-mark";
+            m.dataset.commentId = id;
+            sel.range.surroundContents(m);
+          } catch (e) {}
+          c.push({ id, quote: q, body: b, ts: Date.now() });
+          ps();
+          rn();
+          cp();
+          getSelection().removeAllRanges();
+        }
+        function ps() {
+          try { localStorage.setItem(S, JSON.stringify(c)); } catch { document.querySelector(".storage-note").textContent = "瀏覽器無法儲存評論，離開前請複製重點備份。"; }
+        }
+        function rn() {
+          ce.textContent = c.length;
+          pi.classList.toggle("is-active", c.length > 0);
+          if (!c.length) le.classList.remove("is-open");
+          li.innerHTML = c
+            .map((x) => {
+              const q =
+                x.quote.length > 60 ? x.quote.slice(0, 60) + "…" : x.quote;
+              return `<div class="vt-comment-item" data-id="${x.id}"><div class="item-quote">「${eh(q)}」</div><div class="item-body">${eh(x.body)}</div><button class="item-del" data-del="${x.id}">刪除</button></div>`;
+            })
+            .join("");
+          li.querySelectorAll("[data-del]").forEach((b) =>
+            b.addEventListener("click", () => dc(b.dataset.del)),
+          );
+        }
+        function dc(id) {
+          c = c.filter((x) => x.id !== id);
+          document
+            .querySelectorAll(`mark.vt-comment-mark[data-comment-id="${id}"]`)
+            .forEach((m) => {
+              const pr = m.parentNode;
+              while (m.firstChild) pr.insertBefore(m.firstChild, m);
+              pr.removeChild(m);
+              pr.normalize();
+            });
+          ps();
+          rn();
+        }
+        function eh(s) {
+          return String(s).replace(
+            /[&<>"']/g,
+            (ch) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[ch],
+          );
+        }
+        pi.addEventListener("click", () => le.classList.toggle("is-open"));
+        $("vt-clear-all").addEventListener("click", () => {
+          if (!c.length) return;
+          if (!confirm("確定清除全部 " + c.length + " 條評論？")) return;
+          document.querySelectorAll("mark.vt-comment-mark").forEach((m) => {
+            const pr = m.parentNode;
+            while (m.firstChild) pr.insertBefore(m.firstChild, m);
+            pr.removeChild(m);
+            pr.normalize();
+          });
+          c = [];
+          ps();
+          rn();
+        });
+        $("vt-copy-fallback").addEventListener("click", async (e) => {
+          if (!c.length) return;
+          const t = window.vtCollectComments().replace(/^\n\n---\n\n/, ""),
+            b = e.currentTarget,
+            o = b.textContent;
+          const ok = await window.vtCopyText(t);
+          if (ok) {
+            b.textContent = "✅ 已複製";
+          } else {
+            // 複製不到就不假報成功：把評論放進臨時區域並全選
+            window.vtSelectForManualCopy(t);
+            b.textContent = "已選取 → 請按 Cmd+C";
+          }
+          setTimeout(() => (b.textContent = o), ok ? 2000 : 6000);
+        });
+        setTimeout(() => {
+          if (typeof window.vtBuildDecisionExport === "function")
+            document.body.classList.add("vt-has-existing-export");
+        }, 100);
+        document.addEventListener("click", (e) => {
+          if (
+            p.style.display === "block" &&
+            !e.target.closest(".vt-comment-popup,.vt-comment-trigger")
+          )
+            cp();
+        });
+        rn();
+      })();
+    </script>
+
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <!-- Session 識別 — 多視窗並行時分辨這份是哪個 session 產的     -->
+    <!-- 產出時把 scripts/session-label.sh 的結果填進下面兩個值      -->
+    <!-- 留空 = 整段停用（範本原檔即此狀態）                        -->
+    <!-- 完整說明見 references/session-identity.md                 -->
+    <!-- ═══════════════════════════════════════════════════════ -->
+    <script>
+      window.VT_SESSION = { label: "knowledge-library", id: "local", project: "knowledge-library" };
+    </script>
+    <style>
+      .vt-session-badge {
+        display: flex;
+        align-items: center;
+        gap: calc(9px * var(--dens, 1));
+        padding: calc(5px * var(--dens, 1)) calc(16px * var(--dens, 1));
+        background: var(--vt-session-color, #666);
+        color: #fff;
+        font-family: var(--mono, ui-monospace, monospace);
+        font-size: calc(11.5px * var(--fs, 1));
+        letter-spacing: 0.06em;
+      }
+      .vt-session-badge .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #fff;
+        opacity: 0.85;
+        flex-shrink: 0;
+      }
+      .vt-session-badge .lb {
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .vt-session-badge .id {
+        margin-left: auto;
+        opacity: 0.75;
+      }
+    </style>
+    <script>
+      (function () {
+        const s = window.VT_SESSION || {};
+        if (!s.label) return;
+        const seed = s.id || s.label;
+        let hue = 7;
+        for (const c of seed) hue = (hue * 31 + c.charCodeAt(0)) % 360;
+        const col = `hsl(${hue} 58% 42%)`;
+        document.title = `${s.label} · ${document.title}`;
+        try {
+          const cv = document.createElement("canvas");
+          cv.width = cv.height = 64;
+          const g = cv.getContext("2d");
+          g.fillStyle = col;
+          if (g.roundRect) {
+            g.beginPath();
+            g.roundRect(2, 2, 60, 60, 14);
+            g.fill();
+          } else {
+            g.fillRect(2, 2, 60, 60);
+          }
+          g.fillStyle = "#fff";
+          g.font = '700 38px ui-sans-serif, system-ui, "PingFang TC"';
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          const ch = (s.label.match(/[A-Za-z0-9\u4e00-\u9fff]/) || ["?"])[0];
+          g.fillText(ch.toUpperCase(), 32, 36);
+          const link = document.createElement("link");
+          link.rel = "icon";
+          link.href = cv.toDataURL();
+          document.head.appendChild(link);
+        } catch (e) {}
+        const b = document.createElement("div");
+        b.className = "vt-session-badge";
+        b.style.setProperty("--vt-session-color", col);
+        b.innerHTML =
+          '<span class="dot"></span><span class="lb"></span><span class="id"></span>';
+        b.querySelector(".lb").textContent = s.label;
+        b.querySelector(".id").textContent = s.id || "";
+        const host = document.querySelector("header") || document.body;
+        host.insertBefore(b, host.firstChild);
+      })();
+    </script>
+  <script>
+const exportDialog=document.getElementById('export-dialog');
+const exportText=document.getElementById('export-text');
+const exportStatus=document.getElementById('export-status');
+function buildSummary(){return JSON.parse(document.getElementById('summary-data').textContent)+(window.vtCollectComments?.()||'');}
+window.vtBuildDecisionExport=buildSummary;
+document.getElementById('preview-btn').addEventListener('click',()=>{exportText.value=buildSummary();exportStatus.textContent='先確認內容，再按複製。';exportDialog.showModal();exportText.setSelectionRange(0,0);exportText.scrollTop=0;});
+document.getElementById('close-export').addEventListener('click',()=>exportDialog.close());
+document.getElementById('copy-export').addEventListener('click',async()=>{const ok=await window.vtCopyText(exportText.value);exportStatus.textContent=ok?'已複製重點與本頁評論。':'已選取文字，請按 Cmd+C 或 Ctrl+C 手動複製。';if(!ok){exportText.focus();exportText.select();}});
+</script>
+<script>
+(() => {
+  const key = 'knowledge-library:cs329z:read-v1';
+  const get = s => document.querySelector(s);
+  const button = get('#finish-week');
+  const note = get('#finish-note');
+  const record = get('.record');
+  const resume = get('#begin');
+  const links = [...document.querySelectorAll('a[data-week]')];
+  const file = location.protocol === 'file:';
+  // file:// storage varies across browsers. Use one origin for cross-page progress.
+  if (file) return;
+  function state(){
+    const items = JSON.parse(localStorage.getItem(key) || '[]');
+    return new Set(Array.isArray(items) ? items.filter(n=>Number.isInteger(n) && n>0 && n<=10) : []);
+  }
+  function refresh(){
+    try {
+      const done = state();
+      if (button) {
+        const on = done.has(Number(button.dataset.current));
+        button.setAttribute('aria-pressed',String(on));
+        button.textContent = on ? '✓ 已讀，可取消' : '標記本週已讀';
+        button.hidden = false;
+        note.textContent = '已讀 '+done.size+' / 10 週';
+      }
+      if (record) {
+        record.hidden = false;
+        get('#progress-text').textContent = '已讀 '+done.size+' / 10 週';
+        record.querySelector('progress').value = done.size;
+        for(const a of links) a.classList.toggle('complete',done.has(Number(a.dataset.week)));
+        const next = links.find(a=>!done.has(Number(a.dataset.week)));
+        if(next) {
+          resume.href = next.getAttribute('href');
+          resume.textContent = (done.size ? '接著讀' : '開始讀')+' Week '+next.dataset.week+' →';
+        } else {
+          resume.href = '#weeks';
+          resume.textContent = '複習十週內容 ↓';
+        }
+      }
+    } catch {
+      if(record) record.hidden = true;
+      if(button) button.hidden = true;
+    }
+  }
+  if(button) button.addEventListener('click',()=>{
+    try {
+      const done = state(), n = Number(button.dataset.current);
+      if(done.has(n)) done.delete(n);
+      else done.add(n);
+      localStorage.setItem(key,JSON.stringify([...done]));
+      refresh();
+    } catch {
+      note.textContent = '瀏覽器無法保存閱讀進度。';
+    }
+  });
+  refresh();
+  window.addEventListener('pageshow',refresh);
+  window.addEventListener('storage',refresh);
+})();
+
+</script>
+<!-- vt-tweaks:begin v=c10c74fa98 -->
+<style id="vt-tweaks-css">
+/* 風格設定面板 — 與 tweaks.js 成對，由 scripts/stamp.py 在 verify 時注入頁尾（作者不用複製）。
+   字級與間距的倍率靠兩個變數：--fs（字級）、--dens（間距）。stamp.py 會把頁面裡寫死的
+   px 字級與間距改成 calc(原值 * var(--fs|--dens, 1))，這裡只負責「哪些區塊不吃倍率」。 */
+
+/* 不吃倍率：結構圖、畫面樣張（它們是示意畫面，照比例縮放才對）、頁面介面本身
+   （風格設定面板、評論工具、session 徽章；字放到 200% 時還得能把它調回來）、作者手動鎖定的區塊。
+   ⚠️ 要逐一列出，不能用「class 以 vt- 開頭」：評論工具會在 body 加 vt-has-existing-export，
+   前綴比對會把整頁鎖死；被評論標記的文字（vt-comment-mark）也該跟著內文縮放。 */
+svg,
+.mock,
+[data-tw-lock],
+.vt-tw-root,
+.vt-comment-trigger,
+.vt-comment-popup,
+.vt-comment-pill,
+.vt-comment-list,
+.vt-session-badge {
+  --fs: 1;
+  --dens: 1;
+}
+/* 沒宣告字級的頁面（spec-alignment 範本就是）：零權重，任何頁面規則都蓋得過它 */
+:where(body) {
+  font-size: calc(16px * var(--fs, 1));
+}
+/* Tailwind 文字 class 的覆寫由 stamp.py 視頁面需要產生（只在有 Tailwind、倍率≠1 時生效），不放這裡 */
+
+/* ── 面板本體（按鈕與面板都掛 vt-tw-root → 在上面的排除清單裡，不吃倍率）── */
+/* 沒有底部列可停的頁：浮在左下角（右下角是評論工具） */
+.vt-tw-launch {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 9100;
+  display: flex;
+  align-items: center;
+  gap: calc(5px * var(--dens, 1));
+  font: 600 calc(12px * var(--fs, 1)) var(--sans, system-ui, sans-serif);
+  padding: calc(5px * var(--dens, 1)) calc(10px * var(--dens, 1));
+  border-radius: 999px;
+  border: 1.5px solid var(--slate, #141413);
+  background: var(--slate, #141413);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(20, 20, 19, 0.2);
+}
+.vt-tw-launch svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+/* 停在底部列「預覽摘要」左邊：外觀跟旁邊的次要按鈕一致，各寬度都停（窄螢幕只顯示圖示，見檔尾） */
+.vt-tw-launch.vt-tw-docked {
+  position: static;
+  display: inline-flex; /* 父層是一般區塊時才不會獨佔一行、把列撐高 */
+  font: 500 calc(14px * var(--fs, 1)) var(--sans, system-ui, sans-serif);
+  padding: calc(10px * var(--dens, 1)) calc(16px * var(--dens, 1));
+  border-radius: 10px;
+  border: 1.5px solid var(--g300, #d1cfc5);
+  background: #fff;
+  color: var(--slate, #141413);
+  box-shadow: none;
+}
+.vt-tw-launch.vt-tw-docked:hover {
+  border-color: var(--slate, #141413);
+}
+/* 位置（bottom、left／right、max-height）由 tweaks.js 依按鈕位置算 */
+.vt-tw-pop {
+  position: fixed;
+  width: min(330px, 92vw);
+  overflow: auto;
+  z-index: 9100;
+  background: #fff;
+  color: var(--slate, #141413);
+  border: 1.5px solid var(--g300, #d1cfc5);
+  border-radius: 12px;
+  box-shadow: 0 16px 44px rgba(20, 20, 19, 0.22);
+  padding: calc(14px * var(--dens, 1)) calc(16px * var(--dens, 1)) calc(16px * var(--dens, 1));
+  font: calc(13px * var(--fs, 1))/1.5 var(--sans, system-ui, sans-serif);
+  text-align: left;
+}
+.vt-tw-pop[hidden] {
+  display: none;
+}
+.vt-tw-sec {
+  font: 600 calc(10.5px * var(--fs, 1)) var(--mono, ui-monospace, monospace);
+  color: var(--g500, #87867f);
+  letter-spacing: 0.06em;
+  margin: calc(12px * var(--dens, 1)) 0 calc(6px * var(--dens, 1));
+  padding-top: calc(10px * var(--dens, 1));
+  border-top: 1px solid var(--g200, #e6e3da);
+}
+.vt-tw-sec.vt-tw-first {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+/* 中英切換：面板頂端那行的右邊 */
+.vt-tw-lang {
+  font: 600 calc(11px * var(--fs, 1)) var(--sans, system-ui, sans-serif);
+  letter-spacing: 0;
+  padding: calc(2px * var(--dens, 1)) calc(8px * var(--dens, 1));
+  border-radius: 6px;
+  border: 1.5px solid var(--g300, #d1cfc5);
+  background: #fff;
+  color: var(--g700, #3d3d3a);
+  cursor: pointer;
+}
+.vt-tw-lang:hover {
+  border-color: var(--slate, #141413);
+}
+.vt-tw-item {
+  margin: calc(8px * var(--dens, 1)) 0;
+}
+.vt-tw-label {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(8px * var(--dens, 1));
+  font-weight: 600;
+  margin-bottom: calc(4px * var(--dens, 1));
+}
+.vt-tw-val {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-weight: 500;
+  color: var(--clay-d, #b85c3e);
+}
+.vt-tw-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--clay, #d97757);
+}
+.vt-tw-seg {
+  display: flex;
+  border: 1.5px solid var(--g300, #d1cfc5);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.vt-tw-seg button {
+  flex: 1;
+  font: calc(12.5px * var(--fs, 1)) var(--sans, system-ui, sans-serif);
+  padding: calc(5px * var(--dens, 1)) calc(4px * var(--dens, 1));
+  border: 0;
+  border-right: 1px solid var(--g300, #d1cfc5);
+  background: #fff;
+  color: var(--g700, #3d3d3a);
+  cursor: pointer;
+}
+.vt-tw-seg button:last-child {
+  border-right: 0;
+}
+.vt-tw-seg button.vt-tw-on {
+  background: var(--slate, #141413);
+  color: #fff;
+}
+.vt-tw-hint {
+  font-size: calc(11.5px * var(--fs, 1));
+  color: var(--g500, #87867f);
+  line-height: 1.5;
+  margin-top: calc(5px * var(--dens, 1));
+}
+.vt-tw-actions {
+  display: flex;
+  gap: calc(8px * var(--dens, 1));
+  margin-top: calc(14px * var(--dens, 1));
+}
+.vt-tw-actions button {
+  flex: 1;
+  font: calc(12.5px * var(--fs, 1)) var(--sans, system-ui, sans-serif);
+  padding: calc(7px * var(--dens, 1)) calc(8px * var(--dens, 1));
+  border-radius: 8px;
+  border: 1.5px solid var(--g300, #d1cfc5);
+  background: #fff;
+  cursor: pointer;
+}
+.vt-tw-actions button.vt-tw-pri {
+  border-color: var(--clay, #d97757);
+  color: var(--clay-d, #b85c3e);
+  font-weight: 600;
+}
+.vt-tw-actions button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.vt-tw-manual {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: calc(8px * var(--dens, 1));
+  padding: calc(6px * var(--dens, 1)) calc(8px * var(--dens, 1));
+  font: calc(11px * var(--fs, 1))/1.5 var(--mono, ui-monospace, monospace);
+  border: 1.5px solid var(--g300, #d1cfc5);
+  border-radius: 8px;
+  resize: vertical;
+}
+.vt-tw-manual[hidden] {
+  display: none;
+}
+.vt-tw-actions button[aria-pressed="true"] {
+  background: var(--clay-d, #b85c3e);
+  border-color: var(--clay-d, #b85c3e);
+  color: #fff;
+}
+@media (max-width: 760px) {
+  .vt-tw-launch {
+    padding: calc(8px * var(--dens, 1));
+  }
+  .vt-tw-lbl {
+    display: none; /* 手機只留圖示，少蓋一點內容 */
+  }
+}
+/* 範本底部列在 900px 以下擠不下帶字的第三顆鈕：只留圖示、縮內距，高度跟旁邊的按鈕拉齊。
+   約 360px 以下、以及 700px 前後一小段寬度，列仍可能折成兩行（範圍依列上的文字與按鈕字數而定；等於更窄螢幕的版型），接受 */
+@media (max-width: 900px) {
+  .vt-tw-docked .vt-tw-lbl {
+    display: none;
+  }
+  .vt-tw-launch.vt-tw-docked {
+    padding: calc(10px * var(--dens, 1)) calc(11px * var(--dens, 1));
+    align-self: stretch;
+  }
+}
+
+</style>
+<script id="vt-tweaks-js" data-profile-tool="$HOME/.agents/skills/html-visualizer/scripts/profile.py">
+/* 風格設定面板 — 與 tweaks.css 成對，由 scripts/stamp.py 在 verify 時注入頁尾（作者不用複製）。
+ * 按鈕「風格設定」：頁面有範本底部列的「預覽摘要」（#preview-btn）就停在它左邊，各寬度都是（窄螢幕只顯示圖示）；
+ * 沒有底部列就固定在左下角（右下角是評論工具的位置）。面板從按鈕上方打開。
+ * 底部列一律用範本的，按鈕不偵測、不閃避頁面自己做的固定列。
+ * （本檔任何地方都不能出現 script 的結尾標籤字樣，否則內嵌時瀏覽器會在那裡把腳本切斷。）
+ *
+ * 固定層（每頁都有）：字級 90%–200%、密度、內容寬度，寫在 <html> 的 --fs／--dens／--wrap-max。
+ * 內容層（作者選配，預設 0 項）：頁面放一個 type 為 application/json、id 為 vt-tweaks 的 script 區塊，
+ *   內容是 [{id,label,options:[[值,顯示],...],hint}]。
+ * 選了之後在 <html> 設 data-tw-<id>="值"，作者只寫對應的 CSS，不寫 JS。hint 必填（這項會改到頁面上的什麼）。
+ * 調過的值只改畫面、不進複製摘要。讀者按「存成我的預設」才產生「設定檔變更」段落（給 AI 執行的一行
+ * profile.py 指令，使用者不用自己跑）：有拍板摘要的頁經 window.vtCollectComments 接進摘要，沒有的頁直接複製。
+ * 介面有中英兩種，面板頂端可切換（「設定檔變更」段落也跟著換語言）。
+ */
+(function () {
+  var root = document.documentElement;
+  var me = document.currentScript;
+  var tool = (me && me.getAttribute("data-profile-tool")) || "profile.py";
+  // 介面語言：讀者切換過就記在瀏覽器、之後的頁沿用；沒切過跟頁面的 lang 走。
+  // 沙盒 iframe（沒開 allow-same-origin）一碰 localStorage 就丟錯，所以包 try
+  var lang = null;
+  try {
+    lang = localStorage.getItem("vt-tw-lang");
+  } catch (e) {}
+  if (lang !== "zh" && lang !== "en") lang = /^en/i.test(root.lang) ? "en" : "zh";
+  var LANG = {
+    zh: {
+      name: "風格設定",
+      short: "風格設定",
+      title: "風格設定（字級、密度、寬度）",
+      fixed: "固定層 · 每頁都有",
+      content: "內容層 · 這頁專屬",
+      swap: "EN",
+      reset: "全部還原",
+      save: "存成我的預設",
+      added: "已加進複製摘要",
+      copied: "已複製，貼回對話即可",
+      select: "已選取，請按 Cmd+C",
+      need: function (n) {
+        return "調過" + n.slice(0, -1).join("、") + "或" + n[n.length - 1] + "，才能存成你的預設。";
+      },
+      undo: "存檔指令已加進這頁的複製摘要，複製後貼回對話即可；再按一次取消。",
+      toSummary: "按下後，存檔指令會加進這頁的複製摘要；貼回對話，AI 會寫進你的設定檔，之後的頁都用這組。",
+      toCopy: "按下後會複製一段指令；貼回對話，AI 會寫進你的設定檔，之後的頁都用這組。",
+      head: "## 設定檔變更\n給 AI：使用者要把這頁的顯示設定存成預設（",
+      pair: "：",
+      join: "、",
+      tail: "）。請執行下面這行寫入 html-visualizer 設定檔，完成後回報前後差異；使用者不用自己跑。\n",
+    },
+    en: {
+      name: "Style settings",
+      short: "Style",
+      title: "Style settings (text size, density, width)",
+      fixed: "Every page",
+      content: "This page only",
+      swap: "中文",
+      reset: "Reset all",
+      save: "Save as my default",
+      added: "Added to summary",
+      copied: "Copied",
+      select: "Press Cmd+C",
+      need: function (n) {
+        n = n.map(function (x) {
+          return x.toLowerCase();
+        });
+        return "Change the " + n.slice(0, -1).join(", ") + " or " + n[n.length - 1] + " to save it as your default.";
+      },
+      undo: "The save command is in this page's copy summary. Copy the summary and paste it into the chat. Click again to remove it.",
+      toSummary: "Adds a save command to this page's copy summary. Paste it into the chat and the AI writes it to your profile; later pages use these settings.",
+      toCopy: "Copies a save command. Paste it into the chat and the AI writes it to your profile; later pages use these settings.",
+      head: "## Profile changes\nFor the AI: the user wants to save this page's display settings as their default (",
+      pair: ": ",
+      join: ", ",
+      tail: "). Run the line below to write them to the html-visualizer profile, then report the before and after values. The user doesn't need to run it.\n",
+    },
+  };
+  var L = LANG[lang];
+  // 固定層的名稱與選項是 {zh, en}；作者寫的內容層（字串或數字）原樣顯示
+  function txt(x) {
+    return x && typeof x === "object" ? x[lang] : x;
+  }
+  var cs = getComputedStyle(root);
+  function cssNum(name, fallback) {
+    var v = parseFloat(cs.getPropertyValue(name));
+    return isNaN(v) ? fallback : v;
+  }
+  var baseFs = cssNum("--fs", 1);
+  var DENS = [
+    ["0.75", { zh: "緊湊", en: "Compact" }, "compact"],
+    ["1", { zh: "標準", en: "Standard" }, "standard"],
+    ["1.3", { zh: "寬鬆", en: "Relaxed" }, "relaxed"],
+  ];
+  var baseDens = String(cssNum("--dens", 1));
+  if (!DENS.some(function (d) { return d[0] === baseDens; })) baseDens = "1";
+  // 內容寬度只在頁面有用 --wrap-max 時提供（範本在 :root 宣告它）；沒宣告的頁按了也不會動，乾脆不顯示
+  var rawWrap = cs.getPropertyValue("--wrap-max").trim();
+  var baseWrap = parseFloat(rawWrap) || 1760;
+  var wrapOpts = [
+    ["1760px", { zh: "滿版", en: "Full" }, "1760"],
+    ["1080px", { zh: "閱讀寬", en: "Reading" }, "1080"],
+  ];
+  if (baseWrap !== 1760 && baseWrap !== 1080) wrapOpts.unshift([baseWrap + "px", { zh: "預設", en: "Default" }, String(baseWrap)]);
+  var FIXED = [
+    { id: "fs", label: { zh: "字級", en: "Text size" }, kind: "range", min: 0.9, max: 2, step: 0.05, def: String(baseFs), css: "--fs", profile: "tokens.type.scale" },
+    { id: "dens", label: { zh: "密度", en: "Density" }, css: "--dens", def: baseDens, profile: "tokens.layout.density", options: DENS },
+  ];
+  if (rawWrap) {
+    FIXED.push({ id: "width", label: { zh: "內容寬度", en: "Width" }, css: "--wrap-max", def: baseWrap + "px", profile: "tokens.layout.maxWidth", options: wrapOpts });
+  }
+  // html.vt-fs：倍率≠1 時才讓 Tailwind 文字 class 的覆寫生效（stamp.py 產生的規則都掛在它底下）
+  root.classList.toggle("vt-fs", baseFs !== 1);
+  var content = [];
+  // 用 querySelector：沒有內容層的頁面本來就沒有這個元素，不該被 verify 的元素參照檢查報成缺漏
+  var decl = document.querySelector("script#vt-tweaks");
+  if (decl) {
+    try {
+      content = JSON.parse(decl.textContent);
+    } catch (e) {
+      console.error("vt-tweaks 宣告不是合法 JSON", e);
+    }
+  }
+  content = content.filter(function (c) {
+    var ok =
+      c && c.id && c.label && Array.isArray(c.options) && c.options.length >= 2;
+    if (!ok) console.error("vt-tweaks 項目缺 id／label／options", c);
+    else if (!c.hint)
+      console.error(
+        "vt-tweaks 項目缺 hint（要寫這項會改到頁面上的什麼）",
+        c.id,
+      );
+    return ok;
+  });
+  if (content.length > 3) {
+    console.error("vt-tweaks 最多 3 項，多的不顯示");
+    content = content.slice(0, 3);
+  }
+  content.forEach(function (c) {
+    c.attr = "data-tw-" + c.id;
+    c.def = String(c.options[0][0]);
+  });
+  var ALL = FIXED.concat(content);
+  var saved = false; // 按過「存成我的預設」（只在有拍板摘要的頁用得到）
+  var state = {};
+  ALL.forEach(function (t) {
+    state[t.id] = t.def;
+  });
+
+  function label(t, v) {
+    if (t.kind === "range") return Math.round(parseFloat(v) * 100) + "%";
+    for (var i = 0; i < t.options.length; i++)
+      if (String(t.options[i][0]) === v) return txt(t.options[i][1]);
+    return v;
+  }
+  function apply(t) {
+    if (t.css) root.style.setProperty(t.css, state[t.id]);
+    if (t.attr) root.setAttribute(t.attr, state[t.id]);
+    if (t.id === "fs") root.classList.toggle("vt-fs", parseFloat(state.fs) !== 1);
+  }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  // 切換語言時要重寫的文字：登記時先畫一次，切換時全部重跑
+  var paint = [];
+  function painted(fn) {
+    paint.push(fn);
+    fn();
+  }
+  // 頁面自己的介面文字（範本底部列的按鈕等）也跟著換：元素寫 data-en="英文"，原本的中文第一次換掉前先存進 data-zh。
+  // <html data-vt-lang> 給頁面腳本讀，組執行期文字（例如「已複製」）時用
+  painted(function () {
+    root.setAttribute("data-vt-lang", lang);
+    document.querySelectorAll("[data-en]").forEach(function (e) {
+      if (!e.hasAttribute("data-zh")) e.setAttribute("data-zh", e.textContent);
+      e.textContent = e.getAttribute(lang === "en" ? "data-en" : "data-zh");
+    });
+  });
+
+  var launch = el("button", "vt-tw-launch vt-tw-root");
+  launch.type = "button";
+  launch.setAttribute("aria-expanded", "false");
+  launch.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>';
+  var lbl = launch.appendChild(el("span", "vt-tw-lbl"));
+  var pop = el("aside", "vt-tw-pop vt-tw-root");
+  pop.hidden = true;
+  painted(function () {
+    launch.setAttribute("aria-label", L.name);
+    launch.title = L.title;
+    lbl.textContent = L.short;
+    pop.setAttribute("aria-label", L.name);
+  });
+
+  function control(t) {
+    var wrap = el("div", "vt-tw-item");
+    var lab = el("div", "vt-tw-label");
+    var name = lab.appendChild(el("span"));
+    var val = el("span", "vt-tw-val");
+    lab.appendChild(val);
+    wrap.appendChild(lab);
+    function sync() {
+      val.textContent = label(t, state[t.id]);
+    }
+    if (t.kind === "range") {
+      var r = el("input");
+      r.type = "range";
+      r.min = t.min;
+      r.max = t.max;
+      r.step = t.step;
+      r.value = state[t.id];
+      r.addEventListener("input", function () {
+        state[t.id] = r.value;
+        apply(t);
+        sync();
+        refreshSave();
+      });
+      wrap.appendChild(r);
+      t.reset = function () {
+        r.value = t.def;
+      };
+    } else {
+      var seg = el("div", "vt-tw-seg");
+      t.options.forEach(function (o) {
+        var b = el("button");
+        b.type = "button";
+        painted(function () {
+          b.textContent = txt(o[1]);
+        });
+        b.setAttribute("data-v", String(o[0]));
+        b.addEventListener("click", function () {
+          state[t.id] = String(o[0]);
+          apply(t);
+          mark();
+          sync();
+          refreshSave();
+        });
+        seg.appendChild(b);
+      });
+      function mark() {
+        seg.querySelectorAll("button").forEach(function (b) {
+          b.classList.toggle(
+            "vt-tw-on",
+            b.getAttribute("data-v") === state[t.id],
+          );
+        });
+      }
+      mark();
+      t.reset = mark;
+      wrap.appendChild(seg);
+    }
+    if (t.hint) wrap.appendChild(el("div", "vt-tw-hint", t.hint));
+    t.sync = sync;
+    painted(function () {
+      name.textContent = txt(t.label);
+      if (r) r.setAttribute("aria-label", txt(t.label));
+      sync();
+    });
+    return wrap;
+  }
+  var first = pop.appendChild(el("div", "vt-tw-sec vt-tw-first"));
+  var firstText = first.appendChild(el("span"));
+  var langBtn = first.appendChild(el("button", "vt-tw-lang"));
+  langBtn.type = "button";
+  painted(function () {
+    firstText.textContent = L.fixed;
+    langBtn.textContent = L.swap;
+  });
+  FIXED.forEach(function (t) {
+    pop.appendChild(control(t));
+  });
+  if (content.length) {
+    var sec = pop.appendChild(el("div", "vt-tw-sec"));
+    painted(function () {
+      sec.textContent = L.content;
+    });
+    content.forEach(function (t) {
+      pop.appendChild(control(t));
+    });
+  }
+  var actions = el("div", "vt-tw-actions");
+  var resetBtn = el("button");
+  resetBtn.type = "button";
+  painted(function () {
+    resetBtn.textContent = L.reset;
+  });
+  var saveBtn = el("button", "vt-tw-pri");
+  saveBtn.type = "button";
+  actions.appendChild(resetBtn);
+  actions.appendChild(saveBtn);
+  pop.appendChild(actions);
+  var saveHint = el("div", "vt-tw-hint");
+  pop.appendChild(saveHint);
+  // 複製不到時的出路：指令放進這裡並全選，使用者按 Cmd+C（純展示頁沒有頁面自帶的複製函式）
+  var manual = el("textarea", "vt-tw-manual");
+  manual.readOnly = true;
+  manual.rows = 4;
+  manual.hidden = true;
+  pop.appendChild(manual);
+  var flashTimer = null;
+
+  function changedFixed() {
+    return FIXED.filter(function (t) {
+      return state[t.id] !== t.def;
+    });
+  }
+  function profileValue(t, v) {
+    if (t.options) {
+      for (var i = 0; i < t.options.length; i++)
+        if (String(t.options[i][0]) === v) return t.options[i][2];
+    }
+    return String(Math.round(parseFloat(v) * 100) / 100);
+  }
+  function hasSummary() {
+    return typeof window.vtBuildDecisionExport === "function";
+  }
+  function saveText(ch) {
+    return (
+      L.head +
+      ch
+        .map(function (t) {
+          return txt(t.label) + L.pair + label(t, state[t.id]);
+        })
+        .join(L.join) +
+      L.tail +
+      // 雙引號：路徑以 $HOME 開頭，單引號裡不會展開
+      'python3 "' +
+      tool +
+      '" set ' +
+      ch
+        .map(function (t) {
+          return t.profile + "=" + profileValue(t, state[t.id]);
+        })
+        .join(" ")
+    );
+  }
+  function refreshSave() {
+    var n = changedFixed().length;
+    // 只看目前的值：拖滑桿途中經過預設值那一格不該把已存取消
+    var on = saved && n > 0;
+    // 失敗時留下的文字框：設定一變，裡面的指令就過時了
+    if (!manual.hidden && manual.value !== saveText(changedFixed())) manual.hidden = true;
+    saveBtn.disabled = !n;
+    if (hasSummary()) saveBtn.setAttribute("aria-pressed", String(on));
+    saveBtn.textContent = on ? L.added : L.save;
+    saveHint.textContent = !n
+      ? L.need(FIXED.map(function (t) {
+          return txt(t.label);
+        }))
+      : on
+        ? L.undo
+        : hasSummary()
+        ? L.toSummary
+        : L.toCopy;
+  }
+  window.vtCollectTweaks = function () {
+    var ch = changedFixed();
+    return saved && ch.length ? "\n\n" + saveText(ch) : "";
+  };
+  resetBtn.addEventListener("click", function () {
+    saved = false;
+    ALL.forEach(function (t) {
+      state[t.id] = t.def;
+      apply(t);
+      t.reset();
+      t.sync();
+    });
+    refreshSave();
+  });
+  saveBtn.addEventListener("click", async function () {
+    if (hasSummary()) {
+      saved = !saved;
+      refreshSave();
+      return;
+    }
+    // 沒有拍板摘要的頁：按鈕本身就是出口，直接複製
+    var text = saveText(changedFixed());
+    var ok = false;
+    manual.hidden = true;
+    if (window.vtCopyText) ok = await window.vtCopyText(text);
+    // 沒有頁面的複製函式就直接走下面：在點擊當下同步複製，不先 await 別的 API 把使用者手勢耗掉
+    if (!ok) {
+      manual.value = text;
+      manual.hidden = false;
+      manual.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {}
+      if (ok) manual.hidden = true;
+    }
+    saveBtn.textContent = ok ? L.copied : L.select;
+    clearTimeout(flashTimer); // 連點時舊計時器不能提早蓋掉新回饋
+    flashTimer = setTimeout(refreshSave, ok ? 2000 : 6000);
+  });
+  // 面板開在按鈕上方：按鈕在右半就右緣對齊、左半就左緣對齊；
+  // 按鈕上方不到 200px（視窗矮、底部列展開）就改貼畫面頂端，不讓面板頂端跑出畫面
+  function place() {
+    var r = launch.getBoundingClientRect();
+    var w = Math.min(330, window.innerWidth * 0.92);
+    var x = r.left + r.width / 2 > window.innerWidth / 2 ? r.right - w : r.left;
+    // 預覽鈕在列中間時（非範本的列）對齊邊緣會出界，夾回畫面內
+    pop.style.left = Math.max(8, Math.min(x, window.innerWidth - w - 8)) + "px";
+    var low = r.top - 24 < 200;
+    pop.style.top = low ? "12px" : "auto";
+    pop.style.bottom = low ? "auto" : window.innerHeight - r.top + 10 + "px";
+    pop.style.maxHeight = (low ? window.innerHeight - 24 : r.top - 24) + "px";
+  }
+  langBtn.addEventListener("click", function () {
+    lang = lang === "zh" ? "en" : "zh";
+    L = LANG[lang];
+    try {
+      localStorage.setItem("vt-tw-lang", lang);
+    } catch (e) {}
+    paint.forEach(function (f) {
+      f();
+    });
+    refreshSave();
+  });
+  function setOpen(open) {
+    if (open) place();
+    pop.hidden = !open;
+    launch.setAttribute("aria-expanded", String(open));
+  }
+  launch.addEventListener("click", function () {
+    setOpen(pop.hidden);
+  });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape" && !pop.hidden) setOpen(false);
+  });
+  document.addEventListener("click", function (ev) {
+    // 用事件當下的路徑判斷（按鈕若在點擊後被重畫移除，closest 會找不到而誤關）
+    var inside = ev.composedPath().some(function (el) {
+      return el.classList && el.classList.contains("vt-tw-root");
+    });
+    if (!pop.hidden && !inside) setOpen(false);
+  });
+  // 把「設定檔變更」段接進評論收集函式：所有複製摘要都已經照規定拼接它，不必逐一改寫
+  function hook() {
+    var orig = window.vtCollectComments;
+    window.vtCollectComments = function () {
+      return window.vtCollectTweaks() + (orig ? orig() : "");
+    };
+  }
+  if (document.readyState === "loading")
+    document.addEventListener("DOMContentLoaded", hook);
+  else hook();
+  // querySelector：頁面沒有預覽鈕是正常的，不該讓 verify 的元素參照檢查報缺漏（同上方 vt-tweaks 的寫法）
+  var dock = document.querySelector("#preview-btn");
+  document.body.appendChild(pop);
+  if (dock) {
+    launch.classList.add("vt-tw-docked");
+    dock.parentNode.insertBefore(launch, dock);
+  } else document.body.insertBefore(launch, pop); // Tab 順序：按鈕→面板
+  // 縮放、捲動時按鈕會跟著列移動（捲到頁尾，列會被頁尾往上推），開著的面板要跟著對齊
+  function follow() {
+    if (!pop.hidden) place();
+  }
+  window.addEventListener("resize", follow);
+  window.addEventListener("scroll", follow, { passive: true });
+  refreshSave();
+})();
+
+</script>
+<!-- vt-tweaks:end -->
+</body>
+</html>
