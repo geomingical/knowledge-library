@@ -6,6 +6,7 @@
 
 | 主題 | 內容 |
 | --- | --- |
+| [Stanford CS329Z｜AI 代理工程十週選讀](https://geomingical.github.io/knowledge-library/2026_stanford-cs329z/) | 依前 10 講安排 Week 1–10，從檢索、工具呼叫與記憶，讀到多代理協作、最佳化與 Terminal-Bench 評測。附投影片頁碼及課堂錄影選段。 |
 | [百度世界 2026 進階選讀](https://geomingical.github.io/knowledge-library/2026_baidu-world/) | 李彥宏談 Builder 與 Seller、組織進化三原則與未來機會，另收錄楊元慶對談及企業案例。 |
 | [Orca 教學](https://geomingical.github.io/knowledge-library/2026_orca-guide/) | 安裝 stablyai/orca，以 Git worktree 讓多個代理平行工作，涵蓋 Bots、CLI、實測評價與 cmux 比較。 |
 | [Microsoft Agent Factory Day](https://geomingical.github.io/knowledge-library/2026_ms-agent-factory-day/) | GitHub 平台數據、Git 架構重寫、開源維護與五位講者的工程實務座談。 |
