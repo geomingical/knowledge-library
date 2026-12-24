@@ -6,7 +6,7 @@
 
 | 主題 | 內容 |
 | --- | --- |
-| [Boris Cherny 怎麼用 AI](https://geomingical.github.io/knowledge-library/2026_boris-cherny-ai-timeline/) | Claude Code 創造者從 2024 年底到 2026 年 12 月的用法演變，依 24 支影片與 X 貼文整理成七個階段，附前後對照、過期的建議與練習提示詞。 |
+| [五位高手怎麼用 AI](https://geomingical.github.io/knowledge-library/2026_ai-masters-timeline/) | 陶哲軒、Andrej Karpathy、Simon Willison、Boris Cherny、Peter Steinberger 的 AI 用法時間軸，依 80 支影片、文章與貼文整理。每人一頁，另有五人比較與推薦影片。 |
 | [AI 實戰手冊（11–12 月）](https://geomingical.github.io/knowledge-library/2026_ai-practice-handbook-nov-dec/) | 2026 年 11 月至 12 月 22 日，18 章、166 個技巧，涵蓋研究與資料分析、地理圖資、論文檢查、代理工作流程與入門教學，附原文提示詞與來源。 |
 | [AI 前沿手冊（11–12 月）](https://geomingical.github.io/knowledge-library/2026_ai-frontier-handbook-nov-dec/) | 2026 年 11 月至 12 月 22 日，13 章研究演講與訪談，涵蓋 AI 天氣預報、地球觀測、AI 做科學、推理、評測、安全與機器人。 |
 | [Stanford CS329Z｜AI 代理工程十週選讀](https://geomingical.github.io/knowledge-library/2026_stanford-cs329z/) | 依前 10 講安排 Week 1–10，從檢索、工具呼叫與記憶，讀到多代理協作、最佳化與 Terminal-Bench 評測。附投影片頁碼及課堂錄影選段。 |
