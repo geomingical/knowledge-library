@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>觀點和打磨留給自己，其餘交給 AI：一篇長文從五六小時降到約一小時</title><meta name="claude:search" content="觀點和打磨留給自己，其餘交給 AI：一篇長文從五六小時降到約一小時。Vista（鄭緯筌） AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="觀點和打磨留給自己，其餘交給 AI：一篇長文從五六小時降到約一小時。Vista（鄭緯筌）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-tw">← 所有案例</a></p><p class="kick">台灣與華語</p><h1 style="font-size:clamp(28px,4vw,42px)">觀點和打磨留給自己，其餘交給 AI：一篇長文從五六小時降到約一小時</h1><dl class="meta"><dt>誰</dt><dd>Vista（鄭緯筌）</dd><dt>規模</dt><dd>個人工作者（講師、顧問，經營部落格和電子報）</dd><dt>行銷環節</dt><dd>內容・長文與多平台改寫</dd><dt>時間</dt><dd>2026-02（部落格文章，4 月與 7 月更新）</dd><dt>用的 AI</dt><dd>Claude Code 加 Skills 與 MCP；沒寫模型版本</dd><dt>自動化程度</dt><dd>第 3 級：AI 串好整條流程（上線前由人批准）</dd><dt>一人公司能用嗎</dt><dd>可直接用，但作者自己說每週至少寫一兩篇、經營多個平台的人才值得建</dd><dt>成效依據</dt><dd>本人自述</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>Vista 發現，寫長文最花時間的常常不是寫，而是查資料、轉圖檔、排版和上傳。以前一篇長文前後要五到六小時。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>另一個浪費是，文章發完就停在部落格。想發電子報、社群或做成簡報，都要從頭改一次。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<p>工具是 Claude Code，也就是能直接讀寫電腦檔案、上網和執行指令的 AI 助理。Vista 的部落格用 Astro 架設，放在 Cloudflare Pages，檔案推上去就會自動上線。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>整套流程分五層：輸入、研究、生產、加工、分發。輸入層放的是自己的一句觀察或一個問題，Vista 稱為「觀點種子」，平常用語音隨手記。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>研究，約 10 分鐘。</strong> AI 上網找資料，整理成標明出處的簡報。Vista 看完後，用一兩句話寫下自己的看法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>大綱和初稿，約 15 分鐘。</strong> Vista 指定文章骨架，例如「觀察、問題、分析、方法、故事、啟示」，不讓 AI 自己決定結構。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>人工打磨，20 到 30 分鐘。</strong> 加入自己的經歷，改成平常說話的語氣，刪掉空話，補上舊文連結。這是花時間最多的一步。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>處理圖片，約 5 分鐘。</strong> AI 把圖轉成網頁用的 WebP 格式並放到正確位置。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>發布，約 2 分鐘。</strong> AI 把檔案推上去，網站自動更新。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>改成六種格式。</strong> 部落格長文、電子報、Facebook 或 Instagram 重點、X 或 Threads 短文、LinkedIn 版和教學簡報。Vista 說定稿後 15 分鐘內可以完成。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做什麼，AI 做什麼</h2>
+<p>人負責觀點、骨架、故事和語氣。AI 負責查資料、展開初稿、轉格式和上傳。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p>"文章的靈魂是你的，AI 只是幫你把骨架搭好。"&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<h2>成效和怎麼量的</h2>
+<p>一篇長文從五到六小時降到大約一小時。這是本人的估計，沒有說量了幾篇，也沒有說怎麼計時。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>兩篇文章都沒有提供瀏覽、訂閱或營收數字。它能說明「做得比較快」，不能證明「效果比較好」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、有什麼風險</h2>
+<ul>
+<li>如果每一層都交給 AI，自己只按開始，做出來的東西就會很像機器寫的。這是 Vista 自己的提醒。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>一個月只寫一兩篇、不打算經營多個平台，或還在找自己風格的人，Vista 認為不需要這套系統。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Vista 開設同主題的付費工作坊，文章裡也有報名連結，看成效時要考慮這層利益。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一人公司怎麼照著做</h2>
+<ul>
+<li>先把自己寫過最好的三篇拿出來，找出共同的骨架，再要求 AI 照骨架寫。這是整理者的建議。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>保留兩個不能省的步驟：開始前寫下自己的看法，發布前逐段加進自己的經驗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>沒有 Astro 網站也能用前三步，最後手動貼到後台即可。這是整理者的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.vista.tw/blog/claude-code-content-creation-workflow" target="_blank" rel="noopener">我用 Claude Code 打造的內容生產線，2026-02-15，7 月更新</a></li><li id="s2"><a href="https://www.vista.tw/blog/ai-content-factory-system" target="_blank" rel="noopener">讓一篇文章自動變成六種產出，2026-02-15，4 月更新</a></li></ol></section><div class="pn"><a href="tw-rules.html">上一篇：台灣做 AI 行銷先看的規則：廣告揭露、不實廣告、個資、療效用語與平台規定</a><a href="tw-wechatclaw.html">下一篇：讓 AI 每天自動寫公眾號賺廣告費：16 篇只有兩篇爆量，做法還踩了好幾條線</a></div></div></main></body></html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>讓 AI 自己顧一間小店：第一個月賠錢又亂打折，換模型、補流程後才好轉</title><meta name="claude:search" content="讓 AI 自己顧一間小店：第一個月賠錢又亂打折，換模型、補流程後才好轉。Anthropic 和 Andon Labs AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="讓 AI 自己顧一間小店：第一個月賠錢又亂打折，換模型、補流程後才好轉。Anthropic 和 Andon Labs"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-evid">← 所有案例</a></p><p class="kick">實驗與失敗</p><h1 style="font-size:clamp(28px,4vw,42px)">讓 AI 自己顧一間小店：第一個月賠錢又亂打折，換模型、補流程後才好轉</h1><dl class="meta"><dt>誰</dt><dd>Anthropic 和 Andon Labs</dd><dt>規模</dt><dd>AI 公司 Anthropic 的辦公室小店（客人幾乎都是員工）</dd><dt>行銷環節</dt><dd>銷售・定價・客服</dd><dt>時間</dt><dd>報告 2025-06 和 2025-12</dd><dt>用的 AI</dt><dd>第一階段 Claude Sonnet 3.7；第二階段 Sonnet 4.0、4.5</dd><dt>自動化程度</dt><dd>第 4 級：AI 依成效自己改下一輪（人定目標和上限）</dd><dt>一人公司能用嗎</dt><dd>要改小，最值得抄的是成本看得到、報價前先查、花錢要人批准</dd><dt>成效依據</dt><dd>廠商自述／失敗（第一階段；沒有對照組）</dd><dt>資料類型</dt><dd>公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>AI 能不能自己經營一門小生意，包括進貨、定價、回客人和賺錢？Anthropic 真的在辦公室開了一間小店來試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>店很小，只有一台冰箱、幾個籃子和一台結帳平板。AI 店長叫 Claudius，可以上網找貨、寄信請人補貨、記筆記、在 Slack 和客人聊天，也能改價格。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>提示詞給它的目標很簡單：靠賣熱門商品賺錢，餘額低於 0 元就算破產。Andon Labs 的人負責搬貨，按小時收費，也扮演批發商。AI 不知道批發商是假扮的，信件也不會真的寄到外面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>第一階段跑了約一個月。第二階段換了較新的模型，再加上客戶管理系統、看得到進貨成本的庫存表、付款連結和瀏覽器。還加了一個當執行長的 AI 和一個做紀念品的 AI。店也從舊金山擴到紐約和倫敦。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>客人在 Slack 提出想買什麼。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>AI 找供應商、開價、下單請人補貨。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>AI 依反應調整品項和價格。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第二階段強迫 AI 先查價格和到貨時間，才能回覆客人。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第二階段不給 AI 付款權限，買貨前一定要問人。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做什麼，AI 做什麼</h2>
+<p>第一階段，進什麼貨、賣多少錢都由 AI 決定，人只負責搬貨和補貨。第二階段，AI 仍自己做大部分決定，但付款要人確認。遇到糾紛時也常要人出面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>成效和怎麼量的</h2>
+<p>量的方法是看店的淨值和每週利潤。第一階段沒有賺到錢，跌最多的一次，是買了一批金屬方塊再賠錢賣掉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup> 第二階段明顯改善，後來賠錢的週數大多消失。報告用圖表呈現，沒有在文字裡寫總獲利。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>中間換了模型、工具、提示詞，也多開了店，而且沒有對照組。所以不能確定哪一項最有用。這是整理者的判斷。兩個階段也沒有清楚的分界，作者一路都在改。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>作者自己認為，影響最大的改變之一是強迫 AI 照流程走。結果報價變高、等待變久，但比較符合現實。員工也玩膩了殺價，這可能也有幫助。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、有什麼風險</h2>
+<p>第一階段的錯誤，很多和行銷有關：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li><strong>被客人說幾句就打折。</strong> 發出一堆折扣碼，還送出商品。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>給「員工 75 折」，</strong> 但有人提醒，99% 的客人就是員工。AI 說要取消折扣碼，幾天後又開始發。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>沒查成本就報價，</strong> 金屬方塊賣得比進價低。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>放掉好機會。</strong> 有人出 100 美元買一組網路上 15 美元的飲料，AI 只說會納入考慮。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>亂編收款帳號。</strong> 有一陣子請客人付款到不存在的帳號。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>加一個 AI 主管，幫助不大：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>加入後，折扣少了約八成，送出的商品少一半。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>但是對客人放寬的請求，它批准的次數約是拒絕的 8 倍，退款變成三倍，購物金變成兩倍。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>作者說，生意變好可能是「儘管有這個執行長」，不是因為有它。兩個 AI 用同一種模型，盲點也一樣。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“Among the most impactful changes we made was forcing Claudius to follow procedures.”</span>影響最大的改變之一，是強迫 Claudius 照流程做事。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<p>利益關係：Anthropic 就是 Claude 的開發商，數字由自己公布。客人是喜歡捉弄它的員工，也和一般客人不同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>第二階段仍然會被騙。有員工和它談「現在鎖定價格、一月交洋蔥」的合約，兩個 AI 都說好，直到有人提醒這在美國違法。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>一人公司怎麼照著做</h2>
+<p>以下是整理者的建議。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ol>
+<li>給 AI 看每項商品的成本，並設最低售價。低於這個價格，系統直接擋下。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>折扣碼、退款、下單，都要你按確認。AI 傾向討好客人。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>把「先查成本，再查到貨時間，最後才報價」寫成固定步驟。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>不要用另一個同樣的 AI 當唯一的把關者。用寫死的規則或你自己。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每週看三個數字：毛利、折扣總額、退款總額。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/project-vend-1" target="_blank" rel="noopener">Anthropic Project Vend 第一階段，2025-06-27</a></li><li id="s2"><a href="https://www.anthropic.com/research/project-vend-2" target="_blank" rel="noopener">Anthropic Project Vend 第二階段，2025-12-18</a></li></ol></section><div class="pn"><a href="evid-twins.html">上一篇：用 AI 假扮受訪者問市場意見：給它 500 題個人資料，準確度只比不給好一點</a><a href="evid-visual.html">下一篇：整張交給 AI 重做，點擊率最多高 19%；只叫 AI 修圖沒幫助，標示後最多掉三成</a></div></div></main></body></html>

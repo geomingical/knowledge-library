@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google 官方廣告連接器悄悄開了寫入功能，當時說明文件還寫著唯讀</title><meta name="claude:search" content="Google 官方廣告連接器悄悄開了寫入功能，當時說明文件還寫著唯讀。Thomas Wismer（實測）、Luis Rijo（報導） AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="Google 官方廣告連接器悄悄開了寫入功能，當時說明文件還寫著唯讀。Thomas Wismer（實測）、Luis Rijo（報導）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-loop">← 所有案例</a></p><p class="kick">自動成長與廣告</p><h1 style="font-size:clamp(28px,4vw,42px)">Google 官方廣告連接器悄悄開了寫入功能，當時說明文件還寫著唯讀</h1><dl class="meta"><dt>誰</dt><dd>Thomas Wismer（實測）、Luis Rijo（報導）</dd><dt>規模</dt><dd>瑞士顧問公司 Wismer Marketing；媒體 PPC Land</dd><dt>行銷環節</dt><dd>廣告・Google Ads 連接與權限</dd><dt>時間</dt><dd>2026-11（0.0.6 版），12 月下旬查閱時指南已到 0.0.7</dd><dt>用的 AI</dt><dd>Google Ads MCP 0.0.6 與 0.0.7、Claude Code（模型版本來源沒寫）</dd><dt>自動化程度</dt><dd>第 2 級：AI 做完一個步驟（人每次都看）</dd><dt>一人公司能用嗎</dt><dd>可直接用。安裝前先關寫入、鎖版本，再加一道自己按的確認。</dd><dt>成效依據</dt><dd>本人自述；工具實測，沒有廣告成效</dd><dt>資料類型</dt><dd>報導／官方文件</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>很多人敢把 AI 接上廣告帳號，是因為官方說「只能讀」。2026 年 11 月 2 日的 0.0.6 版第一次加入會改帳號的工具，而且預設打開。當時沒有公告，開發者指南也還寫著唯讀。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>指南後來更新了。現在寫明可以讀，也可以做部分修改，新的 0.0.7 版還多了批次新增和刪除否定關鍵字（指定哪些搜尋不要出現廣告）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<p>安裝前要有：Python 3.11 以上、pipx（安裝 Python 工具的程式）、gcloud 指令工具，以及已啟用 Google Ads API 的 Google Cloud 專案。以前要申請的開發者權杖，2026 年 9 月 9 日起不再需要。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>先用 <code>gcloud auth application-default login</code> 登入，並帶上自己的 OAuth 用戶端檔案和 Google Ads 授權範圍。接著在 AI 工具的連接器設定裡填指定的版本，Claude Code 的設定檔是 <code>~/.claude/settings.json</code>：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<pre><code>&quot;command&quot;: &quot;pipx&quot;,
+&quot;args&quot;: [&quot;run&quot;, &quot;--spec&quot;, &quot;google-ads-mcp==0.0.7&quot;, &quot;google-ads-mcp&quot;]
+</code></pre>
+<p>0.0.6 版的寫入工具有四個：建立素材、上傳影片到 YouTube、管理標籤、把標籤掛到活動或關鍵字上。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>仍然不能做的事：建立或暫停活動和廣告、改預算、改出價。建好的素材也不會自動掛到活動上。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>要回到唯讀，照目前指南要在 <code>tools_config.yaml</code> 列出全部六類：讀取的 <code>customers</code>、<code>search</code>、<code>metadata</code> 設為 <code>true</code>，會寫入的 <code>labels</code>、<code>assets</code>、<code>criteria</code> 設為 <code>false</code>。指南提醒，只寫關掉的那幾類，連讀取也會一起關掉。檔案內容如下：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<pre><code class="language-yaml">namespaces:
+  customers: true
+  search: true
+  metadata: true
+  labels: false
+  assets: false
+  criteria: false
+</code></pre>
+<p>再用環境變數 <code>GOOGLE_ADS_MCP_TOOLS_CONFIG</code> 指到這個檔的完整路徑。路徑指錯或檔案格式不對，伺服器會拒絕啟動，不會偷偷改用全開的預設值。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<p>寫入分兩步：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ol>
+<li>第一次呼叫只驗證不執行，回傳「會改哪些東西」和一組檢查碼。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第二次帶同樣的參數和檢查碼，才真的寫入。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>例外是上傳影片：YouTube 上傳沒有試跑功能，第一步只檢查電腦裡的檔案。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>0.0.7 版加否定關鍵字時，一批最多 5,000 個，而且不能刪正向關鍵字。第一步會警告三件事：單一字的廣泛比對、和正在跑的關鍵字衝突、共用清單會影響哪些活動。看到警告先停下來。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Wismer 在客戶同意後，用 Claude Code 在真帳號上試 0.0.6 版：先驗證一個標籤和一則說明文字，只寫入標籤，再查一次確認它存在，然後用同樣兩步刪掉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>預算和狀態這類改動，Wismer 用自己寫的腳本，流程是試跑、明確確認、回讀結果、寫改動紀錄。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做什麼，AI 做什麼</h2>
+<p>AI 提出改動並執行，人看過才放行。問題在於檢查碼只能證明「內容沒被換掉」，無法證明「有人看過」。等人同意只是寫在工具說明裡的一句話，伺服器查不出來。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup> 官方指南也寫明，檢查碼不能取代權限控管，要硬擋就把那幾類工具關掉。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>每次呼叫都會留下紀錄，寫明是提案還是確認、檢查碼、有沒有成功。預設只寫進紀錄檔，要長期保存得另外設定。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“If you want a hard stop, add your own.”</span>想要真的擋得住，就自己加一道。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>Wismer 的做法是在 Claude Code 加一個掛鉤（hook，特定動作前自動執行的檢查），只要是真的要寫入，就停下來等自己同意。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>成效和怎麼量的</h2>
+<p>這是功能實測，沒有廣告成效。確認到的是：標籤可以建立、讀回、刪除；網站連結素材會進素材庫，但沒有掛到任何活動。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>哪裡出錯、有什麼風險</h2>
+<ul>
+<li>工具會變多。0.0.6 版時，官方指南的安裝指令會抓程式庫最新內容，你可能在不知情時多了寫入權。目前指南已改成指定版本號。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>授權從一開始就能寫。Google Ads 沒有唯讀的授權範圍，以前唯讀是因為工具沒做寫入功能，不是權限擋住。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>工具名稱加了前綴，例如 <code>search</code> 變成 <code>search_search</code>，舊的允許清單會悄悄失效。Wismer 有兩份技能因此失去權限。PPC Land 查套件發現，前綴從 9 月的 0.0.2 版就有，所以主要影響從更早版本升級的人。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>標籤看起來無害，但很多報表、自動規則和腳本靠標籤運作。AI 改了標籤，可能連帶影響這些東西。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>0.0.5 版修掉一個上游套件的問題：登入權杖可能被寫進紀錄檔。整理者的提醒：不要用更舊的版本。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>架到雲端給多人用時，漏設登入用的兩個變數，會讓沒登入的人用到你的帳號權限。整理者的提醒：一人公司裝在自己電腦就好。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Wismer 提醒，第三方連接器能做的更多，但會拿到你管理帳戶底下所有帳號的權限。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一人公司怎麼照著做</h2>
+<ul>
+<li>整理者的建議：第一個月只讀。安裝後先請 AI 列出它看得到的所有工具名稱，出現建立、上傳、管理這類字就先關掉。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>整理者的建議：安裝時指定版本號，每次升級前讀更新紀錄，再重列一次工具清單。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>整理者的建議：不會寫掛鉤的人，就把寫入工具設成「每次都要問我」，不要按「永遠允許」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://ppc.land/google-ads-mcp-server-gains-4-write-tools-still-cant-change-budgets/" target="_blank" rel="noopener">PPC Land，Google Ads MCP server gains 4 write tools，2026-11-09</a></li><li id="s2"><a href="https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server" target="_blank" rel="noopener">Google，Google Ads MCP server 開發者指南（2026-12 查閱，內容為 0.0.7 版）</a></li></ol></section><div class="pn"><a href="loop-giorgio.html">上一篇：給代理 1,500 美元管 Meta 廣告 31 天，每筆名單比目標貴一倍多</a><a href="loop-isenberg-engineer.html">下一篇：EP122 提到的「行銷自動成長」原始出處：六套系統、一個資料夾、30 天計畫</a></div></div></main></body></html>

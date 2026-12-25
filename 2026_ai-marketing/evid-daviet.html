@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>讓 AI 先猜哪張圖會紅、再投放學習：點擊率 0.98% 對 0.65%，一年半後差距不明顯</title><meta name="claude:search" content="讓 AI 先猜哪張圖會紅、再投放學習：點擊率 0.98% 對 0.65%，一年半後差距不明顯。Remi Daviet、Yohei Nishimura AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="讓 AI 先猜哪張圖會紅、再投放學習：點擊率 0.98% 對 0.65%，一年半後差距不明顯。Remi Daviet、Yohei Nishimura"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-evid">← 所有案例</a></p><p class="kick">實驗與失敗</p><h1 style="font-size:clamp(28px,4vw,42px)">讓 AI 先猜哪張圖會紅、再投放學習：點擊率 0.98% 對 0.65%，一年半後差距不明顯</h1><dl class="meta"><dt>誰</dt><dd>Remi Daviet、Yohei Nishimura</dd><dt>規模</dt><dd>威斯康辛大學的研究者（Daviet 後轉往 INSEAD），合作對象是一家戶外活動公司</dd><dt>行銷環節</dt><dd>廣告・素材測試</dd><dt>時間</dt><dd>2023 年第四季訓練與測試，18 個月後再測一次（論文 2026-05 上線）</dd><dt>用的 AI</dt><dd>作者自己訓練的產圖模型（VAE-GAN 排版面，擴散模型修飾），加兩個預測模型；不是 ChatGPT 或 Midjourney 這類現成工具</dd><dt>自動化程度</dt><dd>第 3 級：AI 串好整條流程（上線前由人批准）</dd><dt>一人公司能用嗎</dt><dd>要改小，自己訓練模型不實際，但「先篩、再測、再學」的順序可以照做</dd><dt>成效依據</dt><dd>對照實驗</dd><dt>資料類型</dt><dd>論文／報導</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>AI 一天可以做出幾百張圖，難的是挑出哪幾張會有效，而且不會偏離品牌。論文把這兩件事叫做「搜尋問題」和「對齊問題」。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<p>系統有三個部分：一個產圖的 AI，加上兩個預測模型。一個猜點擊好不好，一個猜品牌能不能接受。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li><strong>投放位置：</strong> Instagram 的動態、探索和搜尋頁。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>對象：</strong> 18 到 55 歲、有 3 到 12 歲小孩的家長。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>只換背景圖：</strong> 商標、文字和版面由一位有五年以上經驗的設計師先排好，每則廣告都一樣。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>每張圖的量：</strong> 約 4,000 次曝光，每千次曝光約 7 美元。一批約花 340 美元。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>整套費用：</strong> 完整跑一輪，媒體費約 3,000 美元。作者自己估計，找代理商做類似的事約要 13,000 美元，這個數字不是實測。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>先教品牌模型。人看 60 批、每批 12 張圖，標出合不合品牌，花不到兩小時。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>AI 產生大量背景圖，兩個模型先挑，每批選 12 張去投放。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>看點擊，把結果餵回預測模型，再挑下一批。這叫「主動學習」，意思是模型自己選最值得測的樣本。前後做了九輪，每輪一週。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>最後比賽：AI 系統、只追求好看的 AI、專業設計師，各出 10 張圖。同一週、同樣預算、同樣對象一起跑。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>18 個月後，不重新訓練，再和公司當時的廣告比一次。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>整個過程用了 1,417 張圖教品牌模型，但教「會不會被點」的只有 125 張。每輪重新訓練約 15 分鐘，用的是一台筆電。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>人做什麼，AI 做什麼</h2>
+<p>AI 產圖並預測哪些有機會。人審核品牌、決定投放。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>成效和怎麼量的</h2>
+<p>第一次比賽，每組 10 張圖的平均點擊率：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>這套系統：0.98%（標準差 0.26%）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>只追求「好看」的 AI：0.78%（標準差 0.41%）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>專業設計師：0.65%（標準差 0.31%）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<p>標準差是同一組圖之間差多少，數字小代表表現比較平均。這裡只算點連結，不算點開貼文。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>研究者用重複抽樣估計把握度，結果要分開看：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li><strong>對設計師：</strong> 有 99.59% 的抽樣是 AI 系統贏（p 值 0.0041），相當明顯。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>對好看的 AI：</strong> 90.76% 贏（p 值 0.0924），沒有過 0.05 的常用門檻。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>好看的 AI 對設計師：</strong> 80.29% 贏（p 值 0.1971），看不出明顯差別。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<p>18 個月後再測，AI 系統是 3.38%，公司當時的真人廣告是 3.24%。新聞稿標題說「優勢維持」，但論文裡只有 67.7% 的抽樣是 AI 贏（單尾 p 值 0.323）。白話說，這次分不出輸贏。公司的平均被一張特別好的廣告（5.39%）拉高，AI 這邊也有一張特別差的（1.86%）。只有幾張圖時，一張就能改變結論。最後一句是整理者的提醒。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>兩次的季節不同，不能拿 0.98% 和 3.38% 相比，說成「進步三倍」。後半句是整理者的提醒。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>論文經同行審查，經費由作者的學校支付。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、有什麼風險</h2>
+<ul>
+<li><strong>雜訊很大。</strong> 同一批圖換一段時間再跑，點擊率的相關只有 0.43（1 是完全一致）。其中一輪碰到國定假日，點擊整批變高。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>樣本小。</strong> 每組只有 10 張圖，設計師只有一位。作者也提醒不要推得太遠，所以不能說成「AI 勝過所有設計師」。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>會被點，不等於合品牌。</strong> 兩項預測都在前四分之一的圖，只占 5.3%。所以才需要兩個模型一起挑。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>不是純粹的圖片效果。</strong> 平台演算法會挑觀眾，作者說預測的是「在平台投放之下」的成績。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>沒有銷售資料。</strong> 只有點擊，不知道有沒有多賣。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>技術門檻高。</strong> 產圖模型是自己訓練的，作者也承認需要不少專業能力。結果不能直接套到一般現成的產圖工具。後半句是整理者的提醒。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>一人公司怎麼照著做</h2>
+<p>以下是整理者的建議，把論文的做法縮小成手動版。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li>先寫下 5 條品牌底線，例如不能出現哪些畫面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>請 AI 做 20 張差異很大的圖，先刪掉踩線的，再挑 4 張。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用一樣的文案、版面和預算，在同一週測這 4 張。記下每張的特徵，例如有沒有人、遠景或近景。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>下一輪保留表現好的特徵，再加入一兩個新方向。不要只留「自己覺得最美」的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不要急著下結論。論文每張圖約 4,000 次曝光，換一段時間再跑，名次還是會大變。同一張圖至少跑兩個不同的星期再決定去留。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.eurekalert.org/news-releases/1141025" target="_blank" rel="noopener">INFORMS 新聞稿，2026-08-21</a></li><li id="s2"><a href="https://drive.google.com/uc?export=download&amp;id=18Uhe1JT3jnnGKqwDLyt3mgf6KehbZX_r" target="_blank" rel="noopener">Marketing Science 論文全文，2026-05-05</a></li></ol></section><div class="pn"><a href="evid-backlash.html">上一篇：麥當勞、韓國炸雞、中國品牌的 AI 廣告被罵下架：內容和「用 AI」都挨罵</a><a href="evid-disguise.html">下一篇：AI 廣告圖點擊率和真人圖打平；「看起來不像 AI」的那批才比較好</a></div></div></main></body></html>

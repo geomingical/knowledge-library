@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anthropic 讓 Claude 找點子、做、測、分析成長實驗，勝率約像年資兩三年的 PM</title><meta name="claude:search" content="Anthropic 讓 Claude 找點子、做、測、分析成長實驗，勝率約像年資兩三年的 PM。Amol Avasare（受訪）、Alexey Komissarouk（推動者） AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="Anthropic 讓 Claude 找點子、做、測、分析成長實驗，勝率約像年資兩三年的 PM。Amol Avasare（受訪）、Alexey Komissarouk（推動者）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-loop">← 所有案例</a></p><p class="kick">自動成長與廣告</p><h1 style="font-size:clamp(28px,4vw,42px)">Anthropic 讓 Claude 找點子、做、測、分析成長實驗，勝率約像年資兩三年的 PM</h1><dl class="meta"><dt>誰</dt><dd>Amol Avasare（受訪）、Alexey Komissarouk（推動者）</dd><dt>規模</dt><dd>Anthropic 成長團隊；參與人數來源沒寫</dd><dt>行銷環節</dt><dd>產品成長・小型實驗</dd><dt>時間</dt><dd>2026-04 受訪，當時啟動約幾個月</dd><dt>用的 AI</dt><dd>Claude Opus 4.5 之後、Opus 4.6</dd><dt>自動化程度</dt><dd>第 3 級：AI 串好整條流程（上線前由人批准）</dd><dt>一人公司能用嗎</dt><dd>要改小。四步拆開打分的方法可以抄，但一般小網站流量不夠跑很多實驗。</dd><dt>成效依據</dt><dd>本人自述；沒有公布實驗數或勝率數字</dd><dt>資料類型</dt><dd>訪談</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>成長團隊有一大堆很小的改善，例如換一句文案、調一個按鈕。每個都要有人想、有人做、有人看結果，加起來很花人力。Anthropic 成長團隊想看看，這種小實驗能不能交給 Claude 從頭跑到尾。</p>
+<p>這個計畫叫 CASH。Avasare 說由團隊裡的 Alexey Komissarouk 推動，也自嘲名字有點尷尬。</p>
+<h2>怎麼設定</h2>
+<p>把一個實驗拆成四段，每一段分開打分：</p>
+<ul>
+<li>找機會：從趨勢和過去結果裡，挑出值得試的點。</li>
+<li>做出來：寫好改動、準備上線。</li>
+<li>測品質：確認功能沒壞，也符合品牌。</li>
+<li>看結果：上線後分析數據、記下學到什麼。</li>
+</ul>
+<p>品牌檢查可以寫成技能檔，把該做和不該做的事列清楚，讓模型先擋一輪。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>先只讓 Claude 做文案和很小的介面調整。</li>
+<li>Claude 提出點子並做好，人批准後才上線。</li>
+<li>測完由 Claude 整理結果。</li>
+<li>團隊每週看三件事：四個階段的表現有沒有變好、人花的時間有沒有變少、實驗結果有沒有變好。都在進步才放大。</li>
+</ol>
+<p>這套實驗流程更細的工具設定、提示和上線步驟，來源沒有說明。</p>
+<p>Avasare 另外講了幾個自己固定在跑的 Claude Cowork（桌面版代理）工作，設定比較具體：</p>
+<ul>
+<li>每天早上：看約 20 到 25 張圖表，回報哪些要注意、哪些令人擔心。圖表網址先存好，部分用 Chrome 擴充功能開，部分用連接器讀。</li>
+<li>每週：讀 Slack，對照自己手上的專案，找出「各組可能沒對齊」的地方。做法是裝 Cowork 桌面版、接上 Slack 連接器，再直接用平常的話問。公司帳號可能要管理員先開權限。</li>
+<li>每週：依主管公開寫過的文章和內部發言，請 Claude 用主管的角度給自己意見。Avasare 說品質時好時壞，有時明顯說錯。</li>
+</ul>
+<h2>人做什麼，AI 做什麼</h2>
+<p>AI 負責四段的執行。訪談當時仍由人批准，而且會看有沒有違反品牌。Avasare 預期人工審查會越來越少，但那是預測，不是現況。</p>
+<p>大型專案要協調很多部門，Avasare 認為這部分短期內還是人的工作。</p>
+<h2>成效和怎麼量的</h2>
+<p>Avasare 說計畫有帶來成果，勝率大約是自己對年資兩三年的初級產品經理（PM，決定產品要做什麼的人）的期待，還不到資深的水準。這是口頭評價，沒有公布跑了幾個實驗、贏幾個。</p>
+<blockquote>
+<p><span class="en" lang="en">“It is still very very small. It's still very very early.”</span>現在規模還非常小，也還非常早期。</p>
+</blockquote>
+<p>Avasare 還說，Opus 4.5 之前看不到成果，換到 Opus 4.6 才覺得方向對了。</p>
+<h2>哪裡出錯、有什麼風險</h2>
+<ul>
+<li>訪談沒有談到具體失敗案例，也沒有說明實驗的統計標準。</li>
+<li>Avasare 說過這套做法「按下去，最後就是在印錢」，但同一段又說規模很小，兩句要一起看。</li>
+<li>有些實驗不該跑。Avasare 把有爭議的測試分兩種：違反品牌、價值或安全的，結果再好也不會上線，所以乾脆不測；只是有點不舒服的，可以測，但要看到很高的回報才留。</li>
+<li>不要榨乾每一塊錢。Avasare 說成長團隊常犯的錯，是只追短期數字；自己的團隊願意放棄一些成效，換取安全、品牌和使用體驗。</li>
+<li>利益關係：Avasare 是 Anthropic 成長主管，談的是自家模型。</li>
+<li>外界常把這個計畫說成「成長已經全自動」。訪談裡說的是小範圍測試，而且有人批准。</li>
+</ul>
+<h2>一人公司怎麼照著做</h2>
+<ul>
+<li>可以直接學的是「四段分開打分」。整理者的建議：用一張表記每次實驗，四欄各給一到五分，連續看一個月，就知道該把時間花在哪一段。</li>
+<li>整理者的建議：流量小就不要追求很多對照測試。讓 AI 每週提三個改動，你挑一個上線，記下前後變化，並寫明「沒有對照組」。</li>
+<li>整理者的建議：先寫一張「不測清單」，例如假倒數、藏起取消鈕、誇大效果。AI 提的點子先過這張表，再談要不要做。</li>
+<li>整理者的建議：每天早上的圖表摘要最容易先做。只給它三個數字：流量、詢問、訂單，請它只回報異常。頭兩週自己也看一次原圖，確認它沒漏。</li>
+<li>整理者的建議：放寬權限要有條件，例如連續 20 次你都沒有改它的稿，才讓同一類小改動自動上線。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.youtube.com/watch?v=k-H4nsOTuxU" target="_blank" rel="noopener">Lenny&#x27;s Podcast 訪談 Amol Avasare，2026-04-05</a></li></ol></section><div class="pn"><a href="loop-cascader.html">上一篇：拿六個真帳號考 AI：報表幾乎全對，但「該砍什麼」的建議常常有害</a><a href="loop-cody.html">下一篇：讓代理每天上新廣告、三天後關輸家：Cody Schneider 的 Meta 廣告機器</a></div></div></main></body></html>

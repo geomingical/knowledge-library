@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HubSpot 改用 AI 猜「客人想完成什麼」，自述信件轉換率提高 82%</title><meta name="claude:search" content="HubSpot 改用 AI 猜「客人想完成什麼」，自述信件轉換率提高 82%。Kipp Bodnar、Emmy Jonassen AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="HubSpot 改用 AI 猜「客人想完成什麼」，自述信件轉換率提高 82%。Kipp Bodnar、Emmy Jonassen"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-cont">← 所有案例</a></p><p class="kick">內容、搜尋、社群、電子報</p><h1 style="font-size:clamp(28px,4vw,42px)">HubSpot 改用 AI 猜「客人想完成什麼」，自述信件轉換率提高 82%</h1><dl class="meta"><dt>誰</dt><dd>Kipp Bodnar、Emmy Jonassen</dd><dt>規模</dt><dd>HubSpot（行銷軟體公司），AI 團隊加郵件自動化團隊</dd><dt>行銷環節</dt><dd>電子報與名單・個人化推薦</dd><dt>時間</dt><dd>2025-10（更新日），實驗日期沒寫</dd><dt>用的 AI</dt><dd>來源沒寫語言模型名稱；有用向量資料庫</dd><dt>自動化程度</dt><dd>第 3 級：AI 串好整條流程（上線前由人批准）</dd><dt>一人公司能用嗎</dt><dd>要改小，用三到五種「目的」分類就好，不用建向量資料庫</dd><dt>成效依據</dt><dd>廠商自述（沒有樣本數、期間和對照細節）</dd><dt>資料類型</dt><dd>公司文章／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>HubSpot 原本把名單分群，再寄相近的內容。例如下載行銷資料的人，就繼續收到行銷資料。多年來一直微調，每次只進步幾個百分點。</p>
+<p>Bodnar 認為，這只是在猜「像你這樣的人通常要什麼」，不知道這個人現在想完成什麼事。</p>
+<h2>怎麼設定</h2>
+<p>下載表單本來就會收公司網址、公司規模和有興趣的內容。系統用這些資料，加上對方在網站的行為。</p>
+<p>公司既有的內容庫放進向量資料庫。這是一種可以按「意思相近」找東西的資料庫，不必字字相同。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>AI 看對方的公司網站，了解是做什麼的。</li>
+<li>看對方下載了什麼、做過哪些動作。</li>
+<li>寫一段摘要，猜測對方現在想完成的工作。</li>
+<li>先想像一份最適合的內容，不管公司有沒有。</li>
+<li>拿這份想像去內容庫找最接近的真實內容。</li>
+<li>寫信說明，這份內容怎麼幫助對方。</li>
+</ol>
+<p>文中的例子是一家冷萃咖啡公司，下載過網紅行銷資料，最近又看內容規劃。AI 推測對方在準備季節活動，就推薦內容策略課程。</p>
+<h2>人做什麼，AI 做什麼</h2>
+<p>AI 做研究、猜目的、配對和寫信。AI 團隊建流程、調整推薦；郵件團隊確認符合使用者需要和行銷目標。文章沒有說每封信寄出前有沒有人看。</p>
+<h2>成效和怎麼量的</h2>
+<p>文章說轉換率提高 82%，開信率提高 30%，點擊率提高 50%。</p>
+<p>但沒有寫實驗寄給多少人、跑了多久、和哪一組比較，也沒有寫原本的轉換率。82% 是相對增加，例如從 1% 到 1.82% 也算。所以只能當成廠商自述。</p>
+<h2>哪裡出錯、有什麼風險</h2>
+<p>第一次只讓 AI 把信寫得更個人化，效果普通。團隊後來才發現，關鍵不在文案，而在有沒有猜對需求；之後又調整了幾個月。</p>
+<blockquote>
+<p><span class="en" lang="en">“Our initial attempt focused on optimizing the email copy to make it more personalized and engaging. The results? Meh.”</span>第一次只想把信寫得更個人化、更吸引人，結果普普通通。</p>
+</blockquote>
+<p>HubSpot 賣的就是這類郵件和 AI 工具，文章也推薦自家報告。</p>
+<p>整理者的提醒：猜得太細會讓人覺得被監視。信裡只提對方主動告訴你的事，不要列出瀏覽紀錄。文章沒有談到這個風險。</p>
+<h2>一人公司怎麼照著做</h2>
+<ul>
+<li>整理者的建議：在下載表單加一題「你現在最想解決哪件事？」給三到五個選項。直接問，比讓 AI 猜便宜又準。</li>
+<li>整理者的建議：把手上文章各標一個目的，再請 AI 替每種目的選一篇、寫一封草稿，你看過再設成自動寄送。</li>
+<li>整理者的建議：一半的人收舊信，一半收新信，記下兩邊人數和回覆數。人少時，至少累積到每邊一百人再看趨勢，仍不要下定論。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://blog.hubspot.com/marketing/ai-email-conversions" target="_blank" rel="noopener">HubSpot 部落格，Kipp Bodnar，2025-10-08 更新</a></li></ol></section><div class="pn"><a href="cont-historysaid.html">上一篇：3 萬個套版頁幾乎被 Google 全部移除，收錄掉到 5 頁；尚無恢復證據</a><a href="cont-hunter.html">下一篇：開發信平均只有 4.5% 會回；小名單、有人改過的信，回覆率比較高</a></div></div></main></body></html>

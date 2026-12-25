@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LangChain 的廣告代理：算數交給程式、改動要人批准，每筆合格名單成本降三成</title><meta name="claude:search" content="LangChain 的廣告代理：算數交給程式、改動要人批准，每筆合格名單成本降三成。Amal Irgashev、Danny Lambert、Jan Gomez AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="LangChain 的廣告代理：算數交給程式、改動要人批准，每筆合格名單成本降三成。Amal Irgashev、Danny Lambert、Jan Gomez"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-loop">← 所有案例</a></p><p class="kick">自動成長與廣告</p><h1 style="font-size:clamp(28px,4vw,42px)">LangChain 的廣告代理：算數交給程式、改動要人批准，每筆合格名單成本降三成</h1><dl class="meta"><dt>誰</dt><dd>Amal Irgashev、Danny Lambert、Jan Gomez</dd><dt>規模</dt><dd>AI 開發工具公司 LangChain；自稱小型行銷團隊，人數來源沒寫</dd><dt>行銷環節</dt><dd>廣告・跨平台分析與提案</dd><dt>時間</dt><dd>2026-01 開始投廣告，2026-09-13 發表</dd><dt>用的 AI</dt><dd>LangChain Deep Agents、LangSmith；語言模型名稱來源沒寫</dd><dt>自動化程度</dt><dd>第 3 級：AI 串好整條流程（上線前由人批准）</dd><dt>一人公司能用嗎</dt><dd>要改小。架構太大，但「程式算、AI 判斷、人批准」和公司筆記分兩類可以照抄。</dd><dt>成效依據</dt><dd>本人自述；有前後數字，沒有對照組</dd><dt>資料類型</dt><dd>本人撰寫／公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>LangChain 前三年靠內容和社群成長，2026 年 1 月才開始認真投廣告，半年內要擴到五個平台。每個平台的數據格式不同，小團隊很難看清楚什麼在跑、什麼有效、下一步試什麼。</p>
+<p>目標是做出會學習的迴圈：分析成效、改一件事、看結果、記下學到什麼、用在下一檔。</p>
+<h2>怎麼設定</h2>
+<p>代理住在 Slack 裡。它需要的知識分開放：</p>
+<ul>
+<li>開場指令：很短，只告訴它角色和去哪裡找資料。</li>
+<li>技能：六個資料夾，寫「怎麼做事」，換一家公司也能用。</li>
+<li>公司百科：19 頁，寫每檔活動的目的、哪個數字以誰為準、做過什麼決定和原因。</li>
+<li>即時工具：花費、設定、商機天天變，需要時才抓。</li>
+<li>固定程式：計算、日期範圍、硬性限制。例如不准因為一週表現差，就砍掉最會帶商機的活動，AI 改不了這條。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>每週一自動把廣告數據和公司的名單、商機資料合在一起。</li>
+<li>程式先算好花費、週變化，AI 只負責解釋原因和建議下一步。</li>
+<li>在 Slack 貼摘要，每個平台附一份報告。</li>
+<li>團隊在討論串追問，AI 可以提案加關鍵字、改地區、開新的搜尋活動。</li>
+<li>提案做成批准卡，並列現在和改後的數值。只有指定的人能改或批准。</li>
+<li>批准後由程式執行，再回平台確認真的改好了。</li>
+</ol>
+<p>兩個讓它更穩的做法：</p>
+<ul>
+<li><strong>工具用查的，不要全部載入。</strong> 廣告平台有 200 多個工具，光說明就吃掉約 3.8 萬個 token（AI 讀字的單位）。改成先搜尋、再讀那一個的說明、最後執行，第一輪降到約 1.2 萬。</li>
+<li><strong>一個平台交給一個子代理。</strong> 各看各的數據，再由上層合成一份。每個平台要有自己的存檔位置和完成記號，否則一個做完，另一個會以為自己也做完了。</li>
+</ul>
+<h2>人做什麼，AI 做什麼</h2>
+<p>AI 分析和提案，人決定要不要做。其他部門可以問問題，但不能批准改動。目前代理主要是照排程跑或被叫才動，主動監測還在計畫中。</p>
+<h2>成效和怎麼量的</h2>
+<ul>
+<li>廣告帶來的商機占比，六個月從 0 到 20%。這也包含「從沒投到開始投」的效果，不能全算給代理。</li>
+<li>6 月到 8 月，每筆合格名單成本降 30%，同時每月花費多約 60%。LinkedIn 的成本比 1 月低 40%。</li>
+<li>不再請代理商做分析報告，每月省約 5,000 美元。</li>
+<li>代理本身也變快：計算改由程式做，早期報告流程從 18 分鐘降到 85 秒，便宜約 40 倍。</li>
+</ul>
+<p>文章沒有給名單數、實際金額，也沒有對照組。新帳號投幾個月後本來就可能變好，不能斷定是代理造成的。後面這句是整理者的判斷。</p>
+<h2>哪裡出錯、有什麼風險</h2>
+<ul>
+<li>第一版把所有原始資料丟給 AI 自己算，一份報告跑 1,112 秒、花 3 美元多，數字也比較難信任。</li>
+<li>約 10% 的 Google 花費沒出現在自家資料庫，因為影片廣告沒有關鍵字可對。後來規定：花費看平台，名單和商機看自家資料。</li>
+<li>一開始做成兩個代理，每個新功能要寫兩次，五週後合併。</li>
+<li>有子代理無法確認報告做好沒，一直重查，燒掉大量用量。後來只給它三個工具，做完就停。</li>
+<li>開始處理大型活動和大量素材後，Slack 變得不好用，團隊正在做專用介面。</li>
+<li>利益關係：LangChain 賣的就是做代理的工具，文章也在推廣產品。</li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“a human controls whether that action is actually taken”</span>要不要真的執行，由人控制。</p>
+</blockquote>
+<h2>一人公司怎麼照著做</h2>
+<p>LangChain 已把這套代理開放原始碼，包括廣告工具、技能、範例百科、報告和批准流程，連結在原文裡。它需要會架設程式的人。後面這句是整理者的提醒。</p>
+<ul>
+<li>整理者的建議：筆記分兩份。一份寫「怎麼看廣告」，一份寫「我這門生意的事」，例如哪檔活動只是打知名度，不要用訂單評斷。</li>
+<li>整理者的建議：用試算表公式算花費和週變化，再把算好的小表交給 AI 解釋，不要叫 AI 加總。</li>
+<li>整理者的建議：先寫一張「數字以誰為準」表：花費看廣告後台，訂單看金流後台。</li>
+<li>整理者的建議：每次改廣告前，請 AI 寫出「現在是多少、要改成多少、為什麼」，你回覆同意後才改。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.langchain.com/blog/paid-media-agent" target="_blank" rel="noopener">LangChain，How we built LangChain&#x27;s Paid Media Agent，2026-09-13</a></li></ol></section><div class="pn"><a href="loop-isenberg-engineer.html">上一篇：EP122 提到的「行銷自動成長」原始出處：六套系統、一個資料夾、30 天計畫</a><a href="loop-lehmann.html">下一篇：登陸頁文案技能自動改 4 輪，檢查表通過率從 56% 到 92%</a></div></div></main></body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>七個 AI 流程實測：沒人回的客服換成 AI，銷售多 16%；AI 改廣告標題看不出幫助</title><meta name="claude:search" content="七個 AI 流程實測：沒人回的客服換成 AI，銷售多 16%；AI 改廣告標題看不出幫助。Lu Fang、Zhe Yuan、Kaifu Zhang、Dante Donati、Miklos Sarvary AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="七個 AI 流程實測：沒人回的客服換成 AI，銷售多 16%；AI 改廣告標題看不出幫助。Lu Fang、Zhe Yuan、Kaifu Zhang、Dante Donati、Miklos Sarvary"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-evid">← 所有案例</a></p><p class="kick">實驗與失敗</p><h1 style="font-size:clamp(28px,4vw,42px)">七個 AI 流程實測：沒人回的客服換成 AI，銷售多 16%；AI 改廣告標題看不出幫助</h1><dl class="meta"><dt>誰</dt><dd>Lu Fang、Zhe Yuan、Kaifu Zhang、Dante Donati、Miklos Sarvary</dd><dt>規模</dt><dd>中國與哥倫比亞大學研究者，合作對象是一家大型跨境電商平台</dd><dt>行銷環節</dt><dd>銷售客服・搜尋・商品文案・推播・廣告</dd><dt>時間</dt><dd>2023-09 至 2024-06 實驗（論文版本 2026-06）</dd><dt>用的 AI</dt><dd>來源沒寫模型名稱，只說是生成式 AI</dd><dt>自動化程度</dt><dd>第 3 級：AI 串好整條流程（上線前由人批准）</dd><dt>一人公司能用嗎</dt><dd>可直接用其中一個結論：先把 AI 放在「現在沒人做」的地方</dd><dt>成效依據</dt><dd>對照實驗（五項）／平台內部數據（兩項）</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>公司花錢導入 AI，到底有沒有多賣東西？這篇在同一家公司裡一次測七個地方，所以可以比較哪裡有用、哪裡沒用。</p>
+<h2>怎麼設定</h2>
+<p>七個地方分別是：售前客服、搜尋字詞、商品描述、推播訊息、Google 廣告標題、爭議扣款申訴、即時聊天翻譯。前五個有隨機分組的完整資料，對照組照公司原本的做法。後兩個只有平台自己算的結果，沒有附統計檢定。</p>
+<p>「原本的做法」很重要，因為各不相同。售前客服的對照組，是自動回覆「目前沒有服務」；其他多半是真人寫的內容或舊系統。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>選一個環節，例如「客人買之前問問題」。客服實驗只收真的來問問題的人，三分之二分到 AI。</li>
+<li>隨機分組，一組用 AI，一組照舊，價格和其他條件不變。</li>
+<li>記錄每個人花多少錢、有沒有買、買完有沒有退貨、給幾顆星。</li>
+<li>七個環節分開做，再放在一起比。例如搜尋是三次 9 天的測試（阿拉伯文、日文、波蘭文），商品描述是五次一週的測試（約 45,000 件商品）。</li>
+</ol>
+<h2>人做什麼，AI 做什麼</h2>
+<p>依環節不同。售前客服由 AI 直接回答客人，另外也測了「AI 先答、解決不了再轉真人」。商品描述、推播和廣告標題由 AI 產生文字。人設計流程並決定要不要全面上線。</p>
+<h2>成效和怎麼量的</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>放 AI 的地方</th>
+<th>樣本</th>
+<th>銷售變化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>售前客服，原本沒人回</td>
+<td>44,614 人</td>
+<td>多 16.3%，明顯</td>
+</tr>
+<tr>
+<td>搜尋字詞改寫</td>
+<td>1,849,382 人</td>
+<td>多 2.9%，明顯</td>
+</tr>
+<tr>
+<td>商品描述</td>
+<td>4,772,937 人</td>
+<td>多 2.1%，明顯</td>
+</tr>
+<tr>
+<td>推播訊息</td>
+<td>13,715,528 人</td>
+<td>多 1.6%，不明顯</td>
+</tr>
+<tr>
+<td>Google 廣告標題</td>
+<td>1,244,016 件商品</td>
+<td>少 4.5%，不明顯</td>
+</tr>
+</tbody>
+</table></div>
+<p>表中數字都來自論文。「明顯」指 p 值低於 0.05，客服那項低於 0.01。各項的分母不同：客服只算來發問的人，推播算所有被分組的人，所以百分比不能直接比大小。後一句是整理者的提醒。</p>
+<p>推播那組只有約 40% 的人真的收到 AI 訊息。購買的比例多 3.0%，這項有過門檻，但總銷售沒有。</p>
+<p>商品描述那組也有背景：近一半的自營商品原本沒有文字說明，或只有很少的文字。AI 的說明是加在原本說明的上面，不是取代真人寫的。原本少於 50 字的商品，銷售多 6.5%；原本就寫得長的，看不出增加。所以它比較像「補上缺的東西」。最後一句是整理者的解讀。</p>
+<p>Google 廣告標題則是把賣家原本寫的標題改寫，以商品為單位分組，測了 12 天。瀏覽少 7.7%、點擊少 10.3%，這兩項都明顯；銷售少 4.5% 則不明顯。</p>
+<p>沒有統計檢定的兩項：爭議扣款申訴的成功率多 15%，聊天翻譯的滿意度多 5.2%。這是平台自己的數字，參考就好。最後一句是整理者的建議。</p>
+<p>客服還做了補充比較：</p>
+<ul>
+<li>AI 對真人客服：銷售和轉換沒有明顯差別。</li>
+<li>AI 加真人對沒人回：銷售多 25%。</li>
+<li>AI 加真人對只有真人：銷售多 11.5%，但只是勉強明顯（p 值低於 0.1，未低於常用的 0.05）。</li>
+</ul>
+<p>增加的銷售主要來自「更多人買」，不是「每人買更多」。以客服為例，購買比例多了 21.7%。較沒經驗的消費者受益較多。退貨率和評分沒有變差。</p>
+<h2>哪裡出錯、有什麼風險</h2>
+<ul>
+<li><strong>廣告標題的曝光輸給賣家自己寫的。</strong> AI 標題的瀏覽和點擊都比較少，銷售差距則不明顯。作者認為，模型沒學過這個行業的廣告，漏掉了客人會搜尋的關鍵字。</li>
+<li><strong>時間短。</strong> 每個實驗從幾天到幾個月，看不到回購和信任的長期變化。</li>
+<li><strong>沒算成本。</strong> 論文沒有把省下的人力或導入花費算進去，也說資料不足以算投資報酬。所以是「多賣」，不是「多賺」。最後一句是整理者的提醒。</li>
+<li><strong>挑過的環節。</strong> 這七個是平台認為可行、有機會多賣才做的，不代表 AI 放哪裡都有用。</li>
+<li><strong>利益關係。</strong> 五位作者中，兩位在研究期間擔任該平台顧問，一位是平台員工，另兩位聲明沒有利益衝突。</li>
+<li><strong>單一平台。</strong> 規模是數億買家的平台，小店的數字不會一樣。</li>
+</ul>
+<h2>一人公司怎麼照著做</h2>
+<p>以下是整理者的建議。</p>
+<ol>
+<li>先找「客人問了卻沒人回」的時段，例如深夜。這裡放 AI 最有機會有用，因為原本是零。</li>
+<li>給 AI 真實的商品、庫存、運費資料，再設一條「不確定就轉給我」。和「沒人回」比，AI 加真人的增幅（25%）比只有 AI（16.3%）大，但兩者沒有直接對測。</li>
+<li>你已經寫得不錯的廣告標題，不要急著全換成 AI。至少把客人常搜尋的字列給它。</li>
+<li>不要預期自己也會多 16.3%。那是和「完全沒人回」比出來的。</li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/html/2510.12049v5" target="_blank" rel="noopener">Generative AI and Sales Productivity，arXiv 第五版，2026-06-01</a></li></ol></section><div class="pn"><a href="evid-pairit.html">上一篇：和 AI 搭檔的人多做 50% 廣告，文案較好、圖較差；實際投放整體沒有輸贏</a><a href="evid-rlads.html">下一篇：Meta 用真實點擊訓練文案 AI，點擊率比自家舊版高 6.7%，但沒和真人比</a></div></div></main></body></html>

@@ -6,6 +6,7 @@
 
 | 主題 | 內容 |
 | --- | --- |
+| [AI 行銷實戰：怎麼讓行銷自己成長](https://geomingical.github.io/knowledge-library/2026_ai-marketing/) | 118 個實戰案例，涵蓋自動成長與廣告、一人公司、內容與社群、台灣、實驗與失敗。另有一人公司的導入步驟，以及流量小時怎麼量成效。 |
 | [頂尖科學家怎麼用 AI 做研究](https://geomingical.github.io/knowledge-library/2026_scientists-with-ai/) | 173 個案例，涵蓋物理、數學、生物、化學、地球科學、社會與人文、研究方法。每個一頁，寫明設定、步驟、分工、檢查與失敗，另有十五個方法。 |
 | [五位世界級人物怎麼看未來](https://geomingical.github.io/knowledge-library/2026_future-thinkers/) | 哈拉瑞、辛頓、哈薩比斯、艾塞默魯、達利歐對未來的預測，依 65 支影片與書籍、論文整理。每人一頁，附過去預測的檢查，另有五人比較與推薦影片。 |
 | [五位高手怎麼用 AI](https://geomingical.github.io/knowledge-library/2026_ai-masters-timeline/) | 陶哲軒、Andrej Karpathy、Simon Willison、Boris Cherny、Peter Steinberger 的 AI 用法時間軸，依 80 支影片、文章與貼文整理。每人一頁，另有五人比較與推薦影片。 |

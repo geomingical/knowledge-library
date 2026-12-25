@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>開發信每 4 小時自動出題、比輸贏、再改寫的實驗迴圈</title><meta name="claude:search" content="開發信每 4 小時自動出題、比輸贏、再改寫的實驗迴圈。Nick Saraev AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="開發信每 4 小時自動出題、比輸贏、再改寫的實驗迴圈。Nick Saraev"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-loop">← 所有案例</a></p><p class="kick">自動成長與廣告</p><h1 style="font-size:clamp(28px,4vw,42px)">開發信每 4 小時自動出題、比輸贏、再改寫的實驗迴圈</h1><dl class="meta"><dt>誰</dt><dd>Nick Saraev</dd><dt>規模</dt><dd>個人經營者，替自己和客戶發開發信，也賣課程；規模來源沒寫</dd><dt>行銷環節</dt><dd>開發信・文案自動實驗</dd><dt>時間</dt><dd>2026-03 左右</dd><dt>用的 AI</dt><dd>Claude Code、Claude Opus 4.6、Instantly API、GitHub Actions、Slack</dd><dt>自動化程度</dt><dd>第 4 級：AI 依成效自己改下一輪（人定目標和上限）</dd><dt>一人公司能用嗎</dt><dd>要改小。迴圈的寫法值得學，陌生開發信本身有法規和信譽風險，建議換成自己的訂閱名單。</dd><dt>成效依據</dt><dd>本人自述；才跑幾天，沒有完整成效</dd><dt>資料類型</dt><dd>本人影片</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>Saraev 用陌生開發信（寄給沒往來過的人，邀對方談合作）幫自己和客戶找生意。以前要手動改文案、搬名單、看結果，一天做不了幾次測試，所以想讓代理整天接著測。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>只盯一個數字：回覆率。Saraev 說更準的指標是「正面回覆率」，影片裡為了簡單才用回覆率。</li>
+<li>只改一個東西：信件文案。</li>
+<li><code>orchestrator.py</code> 放給主代理的提示，負責開新活動、比較、改寫。</li>
+<li><code>resource.md</code> 累積每次學到的事。代理每次都是新開的，靠這份檔案接上前面的經驗。</li>
+<li>用 GitHub Actions（雲端定時執行程式的服務）排程，自己的版本每 4 小時跑一次，影片示範改成每小時。</li>
+<li>每次開新測試或結算，會用 Slack 發通知，讓人知道它在做什麼。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>收成：抓上一次實驗的結果，看哪一版的回覆率高。</li>
+<li>生成：現任冠軍叫 baseline，挑戰者叫 challenger。代理先寫下假設，再寫一封挑戰信。</li>
+<li>上線：建立兩個活動、從名單池拿人、同時寄出。</li>
+<li>挑戰者贏了就變成新的冠軍，輸了就丟掉，學到的事寫進筆記，再來一輪。</li>
+</ol>
+<p>影片裡有一個實際的假設：原信太長、提案埋太後面、沒有具體時間。挑戰版因此縮到 75 個英文字以內，把「你沒有風險」提前，最後給一個明確的通話時間。</p>
+<h2>人做什麼，AI 做什麼</h2>
+<p>人寫第一封信、給 API 金鑰和名單、放進自己的寫信教材、決定指標。之後的比較、改寫、上線都由 AI 做。Saraev 說自己已經不在迴圈裡。</p>
+<blockquote>
+<p><span class="en" lang="en">“in my experience most challengers are not up to the task of the baseline”</span>依我的經驗，多數挑戰者都贏不了原版。</p>
+</blockquote>
+<h2>成效和怎麼量的</h2>
+<p>沒有完整成效。Saraev 說這套系統才跑了幾天。片中「第一次 1.5%，第十二次 2.7%」是用「可能」的口氣舉例，不能當成實測結果。</p>
+<p>Saraev 也說，若自己下去判斷，決定大概會比 AI 好；AI 的優勢是不用睡、可以一直測。</p>
+<h2>哪裡出錯、有什麼風險</h2>
+<ul>
+<li>影片沒有交代每一輪寄多少封、差多少才算贏。整理者的提醒：回覆率只有百分之二左右時，幾百封信的差距多半是運氣，每 4 小時就換冠軍很容易選錯。</li>
+<li>筆記會越來越長。Saraev 估計跑 500 到 1,000 次後要整理合併。</li>
+<li>整理者的提醒：自動大量寄信給陌生人，可能違反各地的垃圾信規定，也會傷寄件網域的信譽。影片沒有討論這一點。</li>
+<li>利益關係：Saraev 販售 Maker School 課程，影片也示範把課程教材餵給代理。</li>
+</ul>
+<h2>一人公司怎麼照著做</h2>
+<ul>
+<li>Saraev 給的適用條件有三個：回饋夠快、指標夠清楚、可以用 API 改內容。像「溫暖的感覺」這種量不到的東西就不適合。</li>
+<li>整理者的建議：改用自己的電子報主旨。每期分兩組，只測一個假設，累積五期再下結論，不要每期都換冠軍。</li>
+<li>整理者的建議：沿用三個檔案就好，分別放「現任版本」「學到的事」「規則和上限」。寄出前保留人按下確認的步驟。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.youtube.com/watch?v=4Cb_l2LJAW8" target="_blank" rel="noopener">Nick Saraev 影片，Claude Code + Karpathy Autoresearch，2026-03 左右</a></li></ol></section><div class="pn"><a href="loop-ramp-vertical.html">上一篇：Ramp 把一位行銷人的建築業打法拆成小技能，用來打下一個產業</a><a href="loop-siu.html">下一篇：上線前先讓五個模擬專家評分，分數夠了才拿去見真客戶</a></div></div></main></body></html>

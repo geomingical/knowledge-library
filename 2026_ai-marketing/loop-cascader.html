@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拿六個真帳號考 AI：報表幾乎全對，但「該砍什麼」的建議常常有害</title><meta name="claude:search" content="拿六個真帳號考 AI：報表幾乎全對，但「該砍什麼」的建議常常有害。Rick Hecker AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="拿六個真帳號考 AI：報表幾乎全對，但「該砍什麼」的建議常常有害。Rick Hecker"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-loop">← 所有案例</a></p><p class="kick">自動成長與廣告</p><h1 style="font-size:clamp(28px,4vw,42px)">拿六個真帳號考 AI：報表幾乎全對，但「該砍什麼」的建議常常有害</h1><dl class="meta"><dt>誰</dt><dd>Rick Hecker</dd><dt>規模</dt><dd>Cascader，賣 Google Ads 帳號掃描服務</dd><dt>行銷環節</dt><dd>廣告・Google Ads 帳號診斷</dd><dt>時間</dt><dd>2026-11 測試，2026-12 發表</dd><dt>用的 AI</dt><dd>Claude Code（Claude Opus 5.5，medium）、Codex（GPT-6.2-Sol，low）、Google Ads MCP 0.0.6 唯讀設定</dd><dt>自動化程度</dt><dd>第 1 級：人問，AI 答（查資料、想點子、分析）</dd><dt>一人公司能用嗎</dt><dd>可直接用。讓 AI 讀報表很划算，但任何「砍掉」的建議先問三個問題。</dd><dt>成效依據</dt><dd>廠商自述；六帳號一日測試，不是線上實際損失</dd><dt>資料類型</dt><dd>公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>把 Claude 或 Codex 接上 Google Ads 後，有兩件事要分開看：它說的數字對不對，以及照它的建議做會不會出事。多數教學只叫你拿數字去對後台，Cascader 認為這只查到一半。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>用 Google 官方的 Google Ads MCP（讓 AI 讀廣告帳號的連接器）0.0.6 版，把會寫入的標籤和素材兩類關掉。</li>
+<li>六個真實帳號，類型不同，最大的每月花費超過 15 萬美元。</li>
+<li>兩個助理都用預設設定，一次對話只問一題，不追問，全部用同一天的數據。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>閱讀測驗：每個帳號八題，各跑三次，共 288 個答案。正確答案由團隊自己從 Google Ads API 抓。</li>
+<li>改善測驗：用六種提示請 AI 提建議，共 168 個答案、約 1,430 條發現。其中一種是 GoMarble 公開的 2,100 字稽核提示。</li>
+<li>由 Claude 模型當評審，用過去 90 天的帳號數據判斷每條建議有沒有害。</li>
+</ol>
+<h2>人做什麼，AI 做什麼</h2>
+<p>AI 讀報表、找問題、提建議，也負責評分。人出題、訂評分標準、抽查。這個設定下 AI 沒有權限改帳號，所有改動都得由人動手。</p>
+<h2>成效和怎麼量的</h2>
+<ul>
+<li>標準報表能回答的題目：180 個答案對了 179 個，另 1 個不完整。</li>
+<li>標準報表沒寫的題目（浪費的搜尋字詞、轉換追蹤、預算進度）：108 個答案只有 43 個對，63 個不完整、2 個錯。</li>
+<li>約 1,430 條發現裡，67 條被判定有害。其中 49 條來自那份 2,100 字稽核提示。</li>
+<li>每題中位數約 40 秒，Claude 每個答案約 29 美分。</li>
+</ul>
+<p>「有害」的意思是，照做後在那 90 天裡很可能虧錢，或擋掉想要的流量。這是推估，不是真的發生損失。</p>
+<h2>哪裡出錯、有什麼風險</h2>
+<ul>
+<li>沒說出口的漏洞：這六個帳號的搜尋字詞報告，有 20% 到 64% 的搜尋花費沒有顯示。36 個答案裡只有 9 個提到。</li>
+<li>固定金額的規則很傷。稽核提示寫「花 50 美元沒轉換就算浪費」，結果砍掉一些前兩個月其實有轉換的字。</li>
+<li>調高 AI 的思考強度，算錯變少，有害建議卻沒有明顯變少。規則本身有問題，跑幾次都一樣。</li>
+<li>測試本身的限制：評審也是 Claude；評分標準中途改過三次；只有六個帳號、一天。作者主動寫出來，也說明自己賣類似服務。</li>
+</ul>
+<h2>一人公司怎麼照著做</h2>
+<p>文章建議，砍任何搜尋字詞、關鍵字或商品前先問三件事：</p>
+<ol>
+<li>過去 90 天花了多少、轉換多少？不要只看 30 天。</li>
+<li>它的成本比自己所屬的活動貴還是便宜？不要跟整個帳號的平均比。</li>
+<li>砍掉後，還有沒有別的廣告會接住這些人？</li>
+</ol>
+<p>作者的經驗法則是，自上次轉換後花到所屬活動每筆轉換成本的 3 倍，才考慮叫它浪費，而且仍要先看 90 天。</p>
+<ul>
+<li>整理者的建議：把這三問寫進提示，要求 AI 每提一個「暫停」或「排除」都附上三個答案，缺一個就不處理。</li>
+<li>整理者的建議：每次都加問一句「哪些資料你沒有看到？」逼它說出漏洞。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://cascader.io/blog/google-ads-mcp-how-far-to-trust-ai-assistants/" target="_blank" rel="noopener">Cascader Research，Google Ads MCP tested，2026-12-03</a></li></ol></section><div class="pn"><a href="loop-banditd.html">上一篇：自動挑廣告贏家之前先防運氣：兩則一樣的廣告也常被判成有輸贏</a><a href="loop-cash.html">下一篇：Anthropic 讓 Claude 找點子、做、測、分析成長實驗，勝率約像年資兩三年的 PM</a></div></div></main></body></html>

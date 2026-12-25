@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>廣告後台的 A/B 測試不公平：18 萬個測試裡，22% 的觀眾特徵比較差距明顯</title><meta name="claude:search" content="廣告後台的 A/B 測試不公平：18 萬個測試裡，22% 的觀眾特徵比較差距明顯。Gordon Burtch、Robert Moakler、Brett Gordon 等；另附 Michael Braun、Eric Schwartz AI 行銷實戰案例與一人公司導入步驟，附出處。繁體中文筆記。"><meta name="description" content="廣告後台的 A/B 測試不公平：18 萬個測試裡，22% 的觀眾特徵比較差距明顯。Gordon Burtch、Robert Moakler、Brett Gordon 等；另附 Michael Braun、Eric Schwartz"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+
+.case td code{white-space:nowrap;background:none;padding:0;font-family:inherit;font-size:1em;font-variant-numeric:tabular-nums}
+@media(max-width:700px){.case table{display:block;overflow-x:auto}.case th,.case td{min-width:5.5em;padding:10px 10px}.case th:first-child,.case td:first-child{min-width:8em}}
+</style></head><body><header><p class="back"><a href="index.html#f-evid">← 所有案例</a></p><p class="kick">實驗與失敗</p><h1 style="font-size:clamp(28px,4vw,42px)">廣告後台的 A/B 測試不公平：18 萬個測試裡，22% 的觀眾特徵比較差距明顯</h1><dl class="meta"><dt>誰</dt><dd>Gordon Burtch、Robert Moakler、Brett Gordon 等；另附 Michael Braun、Eric Schwartz</dd><dt>規模</dt><dd>Meta 研究人員和大學教授；另一組是南方衛理公會大學、密西根大學</dd><dt>行銷環節</dt><dd>廣告・A/B 測試</dd><dt>時間</dt><dd>2025-08（另一篇 2025-01）</dd><dt>用的 AI</dt><dd>Meta 的廣告投放演算法</dd><dt>自動化程度</dt><dd>第 4 級：AI 依成效自己改下一輪（人定目標和上限）</dd><dt>一人公司能用嗎</dt><dd>可直接用，改變的是你怎麼解讀結果</dd><dt>成效依據</dt><dd>平台數據</dd><dt>資料類型</dt><dd>論文／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>很多人用後台的 A/B 測試比兩張廣告，贏的就留下。但平台的 AI 會替每張廣告找它認為最合適的人。所以兩張廣告可能是給不同的人看。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Braun 和 Schwartz 舉的例子：園藝公司做兩則廣告，一則講環保、一則講美觀。喜歡戶外的人看到前者，喜歡居家布置的人看到後者。最後贏的那則，可能只是遇到比較愛點的人。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<p>Meta 的研究比較兩種測試：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li><strong>Lift 測試：</strong> 一組人有機會看到廣告，一組人完全看不到。共 3,204 個，155 億筆資料，2025 年 3 月 15 日到 6 月 10 日。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>A/B 測試：</strong> 兩組都有廣告，只是版本不同。共 181,890 個，270 億筆資料，從 2025 年 3 月 22 日開始。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>每個測試都比較兩組人的 86 項特徵，例如年齡、性別和使用習慣。其中 72 項是模型算出來的興趣代碼。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每項算一個「標準化差距」，也就是兩組平均差多少個標準差。超過 0.2 就算明顯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>算出超過 0.2 的比較占全部比較的比例。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>再一步步挑出設定越來越一致的 A/B 測試，看不公平會不會消失。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做什麼，AI 做什麼</h2>
+<p>人設定兩個版本。平台的 AI 決定每個版本給誰看。人以為在比廣告，其實是在比「廣告加上 AI 挑的觀眾」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>成效和怎麼量的</h2>
+<ul>
+<li>Lift 測試的兩組人很接近，只有 0.16% 的特徵差距超過警戒線。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>A/B 測試有 22% 的特徵差距超過警戒線。注意，這是 22% 的「特徵比較」，不是 22% 的測試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>有一部分是廣告主自己造成的，例如兩邊設了不同對象或預算。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>但把目標、對象、預算和出價都設成一樣（46,912 個測試），以轉換為目標的廣告仍有 14.4% 的特徵差距明顯。以知名度為目標的（612 個）是 5.07%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>要再加上「以觸及或知名度為目標、只有一張靜態圖、每人大約只看一次」，差距才幾乎消失。這種測試很少，先找到 3 個，後來再找到 17 個。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>結果顯著的測試，和不顯著的測試一樣不平衡。所以「後台說贏了」不能證明比較公平。後半句是整理者的解讀。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“The 'winning' ad may have performed better simply because the algorithm showed it to users who were more prone to respond to the ad”</span>贏的廣告，可能只是因為演算法把它給了比較容易有反應的人。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<h2>哪裡出錯、有什麼風險</h2>
+<ul>
+<li><strong>這不是程式壞掉。</strong> Meta 的作者說這是刻意的設計，反映真實投放時會發生的事。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>利益關係。</strong> 論文多位作者是 Meta 員工並持有股票，Burtch 也在 Meta 兼職。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>A/B 測試沒有「不投廣告」組。</strong> 它只能比哪則較好，不能告訴你廣告多帶來多少訂單。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>沒說損失多少。</strong> 論文量的是「觀眾不一樣」，沒有算出有多少測試因此選錯廣告。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>兩邊說法的重點不同。</strong> Braun 和 Schwartz 認為平台沒有動機把廣告內容和演算法的效果拆開；Meta 作者強調對廣告主仍有用。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一人公司怎麼照著做</h2>
+<p>以下第 1、2 點來自研究者的建議，其他是整理者的建議。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ol>
+<li>只想知道「在同一個平台、同樣設定下，哪則廣告成績好」，後台 A/B 測試可以照用。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>不要把結論搬到別的地方。例如「環保訴求贏了」，不代表網站首頁或包裝也該改講環保。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>只把對象和預算設成一樣，還不夠公平。論文裡最接近公平的示範，用的是觸及目標、手動指定同一個版位、每人每週最多看一次。這樣測的是「被看到時的反應」，仍不保證完全平衡。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>想比較標題或賣點，可以改用電子報隨機分兩半來測。名單由你抽籤，沒有演算法挑人。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/html/2508.21251v1" target="_blank" rel="noopener">arXiv 2508.21251，2025-08</a></li><li id="s2"><a href="https://www.ama.org/2025/01/07/can-you-trust-your-ad-data-a-new-study-exposes-a-hidden-flaw-in-a-b-testing-on-digital-ad-platforms/" target="_blank" rel="noopener">美國行銷協會，作者撰文，2025-01-07</a></li></ol></section><div class="pn"><a href="evid-disguise.html">上一篇：AI 廣告圖點擊率和真人圖打平；「看起來不像 AI」的那批才比較好</a><a href="evid-fakereview.html">下一篇：用 ChatGPT 寫假評論被新加坡抓到；美國工具商 Rytr 的禁令則在隔年撤銷</a></div></div></main></body></html>
