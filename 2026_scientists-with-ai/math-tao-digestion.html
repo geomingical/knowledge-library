@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>陶哲軒怎麼「消化」AI 給的證明：把 Jacobian 反例和不變子空間反例改寫成人能懂的故事</title><meta name="claude:search" content="陶哲軒怎麼「消化」AI 給的證明：把 Jacobian 反例和不變子空間反例改寫成人能懂的故事。陶哲軒（Terence Tao）、Levent Alpöge（反例公布者）、Akhil Mathew（提出要問這題）、Arthur Freitas Ramos、David Barros Hulak、Ruy Jose Guerra Barretto de Queiroz（獨立驗證） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="陶哲軒怎麼「消化」AI 給的證明：把 Jacobian 反例和不變子空間反例改寫成人能懂的故事。陶哲軒（Terence Tao）、Levent Alpöge（反例公布者）、Akhil Mathew（提出要問這題）、Arthur Freitas Ramos、David Barros Hulak、Ruy Jose Guerra Barretto de Queiroz（獨立驗證）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">陶哲軒怎麼「消化」AI 給的證明：把 Jacobian 反例和不變子空間反例改寫成人能懂的故事</h1><dl class="meta"><dt>誰</dt><dd>陶哲軒（Terence Tao）、Levent Alpöge（反例公布者）、Akhil Mathew（提出要問這題）、Arthur Freitas Ramos、David Barros Hulak、Ruy Jose Guerra Barretto de Queiroz（獨立驗證）</dd><dt>團隊</dt><dd>UCLA；Anthropic；獨立驗證團隊</dd><dt>領域</dt><dd>代數幾何、泛函分析、數學寫作</dd><dt>時間</dt><dd>2026/7/20–21（Jacobian）、2026/12（不變子空間）</dd><dt>用的 AI</dt><dd>Claude Fable（找到 Jacobian 反例）、AI（不變子空間反例，陶哲軒沒有寫模型名稱，論文放在 Anthropic 的 GitHub）、AI 聊天機器人（協助核對計算）、Isabelle/HOL、Lean</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>Jacobian 反例（三維以上）已獨立形式驗證；二維仍未解；解說文為本人撰寫</dd><dt>資料類型</dt><dd>本人撰寫／論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>AI 常丟出「對，但看不出怎麼想到的」證明。陶哲軒的工作是把它變成人能理解、能再用的東西。這裡收兩個例子。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>第一個是 Jacobian 猜想。它問：一個多項式變換如果在每個點附近都可以倒回去，是不是整體也能倒回去？2026 年 7 月出現三維的反例，答案是否定的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>第二個是不變子空間問題，屬於泛函分析（研究無限維空間上的運算）。AI 給出否定答案，論文只有 5 頁，但極度濃縮，完全不說動機。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼設定</h2>
+<p>Jacobian 的反例可以寫成三條明確的 7 次多項式。公布者是 Alpöge，並說明是 Mathew 提議問這題、Claude Fable 做出通往答案的工作。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>來源沒有說明 Fable 是用什麼提示詞、試了多久才找到的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<p><strong>Jacobian：把奇蹟拆小</strong>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li>先看為什麼它像奇蹟：7 次的三變數變換，算出來的行列式本來可能有很高的次數，結果所有非常數項全部消失。這種東西不太可能靠亂試找到。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>換一個等價的說法，把目標拆成三個獨立條件：局部不會重疊；整體會重疊；所在的空間其實就是普通三維空間。這樣可以逐一達成。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>找一個自然的來源：把一次多項式和二次多項式相乘，得到三次多項式。一個三次式有三個根，挑哪一個當一次式就有三種拆法，所以自然是「三對一」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用對稱性去掉多餘的自由度，再切一個三維的截面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>選截面時只有三種情況（三根全不同、兩根相同、三根相同），只有「兩根相同」會成功。陶哲軒直接承認，對這一點還沒有滿意的幾何解釋。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用自己熟悉的分析語言（大 O 記號）取代現代代數幾何的語言，把剩下的部分算完，最後得回原來的反例。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p><strong>不變子空間：寫出有岔路的故事</strong>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<ol>
+<li>花將近一小時讀那 5 頁，讀到懂整體策略。小步驟先不細究。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>掌握大方向後，自己重建論證，並寫出一個「如果是人，會怎麼想到」的合理過程。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>花幾天寫成 35 頁。每到岔路就停下來，說明為什麼選這條。有時故意先走錯路，讓讀者看到那條路能得到什麼、為何不夠。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ol>
+<p>岔路的例子：要用有限維的例子去逼近無限維，該選「可對角化」的還是「冪零」的（乘幾次就變零）？陶哲軒說後者比較自然，因為它的不變子空間比較少，受到小擾動時也比較不穩定，更接近想要的反例。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>AI 找到反例和原始證明。人負責理解、找出自然的想法、寫成別人能讀的文章。寫 Jacobian 那篇時，陶哲軒也用 AI 聊天機器人討論和核對計算，並在文末註明。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>Jacobian 的驗證門檻很低。反例是明確的式子，算行列式、代入三個點就能查。另一個團隊在公布當天就用 Isabelle（另一種證明檢查程式）獨立確認：行列式恆等於 −2，三個不同的有理點跑到同一個地方，而且三維以上都有反例。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>該團隊也說明，這份驗證沒有對二維的情況做任何宣稱。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>不變子空間那篇，來源沒有說明是否有形式驗證。陶哲軒說自己讀懂了策略，當時還有幾個小步驟沒仔細查。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>沒有報告錯誤。要注意的是，讀懂和逐步驗證是兩回事，陶哲軒把兩者分開講。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Jacobian 二維的情況仍未解，一維則很容易。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>陶哲軒的看法是，原始證明已經變得非常便宜，之後論文裡更有價值的，會是敘事的部分，例如沒走的路為什麼不走。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從兩篇文章的寫法歸納，不是陶哲軒列出的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<ul>
+<li>拿到 AI 證明，先只求看懂大策略，小步驟標記起來之後補。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>問自己：哪裡最像奇蹟？再想辦法換個角度，讓奇蹟變少、變小。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把一個大條件拆成幾個可以分別達成的小條件。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用自己領域的語言重寫，不必跟著 AI 的語言走。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>掌握大方向後，自己重建一次論證。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>寫作時保留錯的岔路，並說它差在哪裡。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>還沒弄懂的「奇蹟」就明白寫出來，不要假裝有解釋。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://terrytao.wordpress.com/2026/07/21/a-digestion-of-the-jacobian-conjecture-counterexample/" target="_blank" rel="noopener">陶哲軒部落格，2026/7/21</a></li><li id="s2"><a href="https://isa-afp.org/entries/Jacobian_Counterexample.html" target="_blank" rel="noopener">Isabelle 形式證明庫，2026/7/20</a></li><li id="s3"><a href="https://terrytao.wordpress.com/2026/12/15/a-motivated-explanation-of-the-negative-solution-to-the-invariant-subspace-problem/" target="_blank" rel="noopener">陶哲軒部落格，2026/12/15</a></li></ol></section><div class="pn"><a href="math-unit-distance.html">上一篇：OpenAI 的通用推理模型推翻 Erdős 近 80 年的「單位距離」猜想，九位數學家驗證並重寫證明</a><a href="math-riemann-hypothesis.html">下一篇：Alpöge 和 Claude 交出黎曼猜想的 Lean 證明，1,737 萬行通過多套檢查程式，但還沒有人真正讀懂</a></div></div></main></body></html>

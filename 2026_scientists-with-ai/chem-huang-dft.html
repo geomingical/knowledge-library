@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 重算 111 篇論文，沒被要求挑錯，也在約 42% 的論文中提出方法問題</title><meta name="claude:search" content="AI 重算 111 篇論文，沒被要求挑錯，也在約 42% 的論文中提出方法問題。Haonan Huang 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="AI 重算 111 篇論文，沒被要求挑錯，也在約 42% 的論文中提出方法問題。Haonan Huang"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">AI 重算 111 篇論文，沒被要求挑錯，也在約 42% 的論文中提出方法問題</h1><dl class="meta"><dt>誰</dt><dd>Haonan Huang</dd><dt>團隊</dt><dd>普林斯頓大學物理系</dd><dt>領域</dt><dd>計算物理・重算與檢查已發表的論文</dd><dt>時間</dt><dd>2026（第二版 2026/7/2）</dd><dt>用的 AI</dt><dd>Claude Opus 4.6，用 Claude Code 執行</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本（ICML 2026 工作坊接受；疑慮的分類主要由作者一人制定與檢查）</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>讀論文不一定能看出計算是否可靠。作者想測試：AI 能不能讀論文、重新計算，並在過程中發現問題。</p>
+<p>題材是密度泛函理論，簡稱 DFT。它用量子力學近似方法計算材料性質。</p>
+<h2>怎麼設定</h2>
+<p>這項研究分兩種做法：</p>
+<ul>
+<li>大範圍：每篇論文交給一個新的 AI，共 111 篇。論文出版年是 2010 到 2024，都可公開取得，而且主要使用開源軟體 Quantum ESPRESSO。</li>
+<li>深入：只挑一篇 2016 年關於極薄電晶體的論文，做更完整的檢查。</li>
+</ul>
+<p>大範圍測試中，每篇給 2 到 4 小時，但不是硬性時限。AI 可以說明哪些部分不在這次重算範圍內。</p>
+<p>論文是一層一層篩出來的。先找到 30,779 篇引用過 Quantum ESPRESSO 的論文，再留下有全文和補充資料、可公開取得的。接著用 Claude Sonnet 4.6 逐篇判斷，找出 708 篇以這套軟體為主要工具的論文，再從中分層隨機抽樣。前四批用來調整提示和說明檔，第五批才是定稿後的正式測試，在兩台電腦上各跑 50 篇。111 篇是各批去掉重複後的總數，也包含開發時用過的論文。</p>
+<p>工具刻意用得很少：</p>
+<ul>
+<li>一台工作站，約 12 個 CPU 核心、64 GB 記憶體。</li>
+<li>AI 只能透過 bash（終端機指令）操作電腦。沒有 MCP，也沒有另外包好的工具。作者說，這樣才看得出模型只靠終端機能做到什麼。</li>
+<li>外層用一個 Python 迴圈，把論文一篇一篇交給全新的 AI。AI 之間不溝通。</li>
+</ul>
+<p>主提示只有約 30 行。它列出四個步驟、指定每篇論文一個輸出資料夾，並說明時間預算。提示要求 AI 重現結果，沒有要求它批評論文。</p>
+<p>提示另外指定五份必讀檔案：</p>
+<ul>
+<li>HOUSE_RULES.md，約 30 行：一次只跑一項計算、遵守核心數限制、整篇論文都要讀進去、一定要交比較圖。不確定就寫明「不在範圍內」，不能默默略過。</li>
+<li>READING_GUIDE.md，約 40 行：規定閱讀摘要的格式。要逐節摘要，列出想重算的目標，並標明每項做不做得到。</li>
+<li>VERDICT_FORMAT.md，約 50 行：規定最後的 JSON 格式。每項都要寫論文數值、AI 數值、差距、是否在範圍內和理由。</li>
+<li>INDEX.md 與指令說明，合計約 600 行：寫明軟體有哪些功能、怎麼下指令、哪裡容易出錯。</li>
+<li>PSEUDOPOTENTIALS.md，約 200 行：說明怎麼選贗勢。贗勢是用來簡化原子內層電子的計算檔。</li>
+</ul>
+<p>深入測試用同一套環境，但沒有外層迴圈。檢查階段的提示約 150 行，寫評論階段約 120 行。</p>
+<h2>一步一步怎麼做</h2>
+<ul>
+<li>讀完整篇論文。</li>
+<li>寫下要重算哪些結果，以及怎麼做。</li>
+<li>一次執行一項計算，持續寫工作紀錄。</li>
+<li>把結果和論文比較，再交出固定格式的判斷。</li>
+</ul>
+<p>作者分析了一台電腦上的工作紀錄。AI 的前 20 次工具呼叫中，57.5% 是直接讀檔，沒有一次一開始就跑計算。開始計算後，50 次中有 49 次沒有再回頭讀論文。</p>
+<p>有 10 次工作因為對話太長，前面的內容被壓縮。AI 沒有重讀論文，而是靠硬碟上的輸入檔、輸出檔和工作紀錄接著做。提示沒有要求這種做法。</p>
+<p>深入測試分三段：</p>
+<ul>
+<li>人和 AI 先花約一週重建計算工具。舊模擬軟體需要修理，這部分主要由人處理。</li>
+<li>新的 AI 先寫出 14 項物理疑慮，才開始使用工具。它不能看原論文的審稿意見，也不能看後來的文獻。接著依嚴重程度和可行性排序，做了四項主要檢查和九項交叉核對。這段花 2 小時 11 分，用了 239 次工具呼叫。</li>
+<li>再換一個新的 AI，核對前一段、補計算，寫成六頁評論。它也會讀自己編出的 PDF，再修改。這段花 53.7 分鐘，用了 234 次工具呼叫，編譯 4 次，讀回 PDF 2 次。</li>
+</ul>
+<p>第一段修工具時，遇到這些問題：</p>
+<ul>
+<li>舊程式靠 Python 2 執行，要另外建立環境並修補。</li>
+<li>舊程式多算了一個 2 倍，而且影響每一輪計算。</li>
+<li>有些錯不會跳出警告。例如記憶體問題，或算到 600 輪上限就停，仍會交出不可信的數字。團隊改了原始碼，讓這些情況寫進紀錄。</li>
+<li>幾個錯剛好互相抵消，讓部分結果看起來接近論文。團隊改用不同尺寸的元件重算，才把它們分開。</li>
+<li>卡住時，團隊常要求從頭重讀程式或論文。作者說，好幾次突破是這樣來的。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人選論文、設計固定提示、準備軟體說明與評分規則。深入測試也由人選題，並一起修工具。</p>
+<p>AI 讀論文、選計算設定、執行、寫判斷。深入測試後兩段沒有人在中途介入。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>在 AI 自己列入範圍的 571 個數字中，75.8% 與論文相差不到 5%，83.2% 相差不到 10%。中位差距是 0.9%。</p>
+<p>排除在範圍外的項目不算進這個比例。</p>
+<p>晶格常數是晶體中原子排列的間距。24 篇論文共有 63 個這類數字，62 個與論文相差不到 5%，中位差距 0.25%。</p>
+<p>論文評分分四級：T4 是全部在自訂誤差內重現；T3 是大致重現，只有小的數值差距；T2 是部分重現；T1 是都沒有重現。111 篇中，110 篇可以評分。90.9% 大致或完全重現列入範圍的結果，但完全重現的只有 6 篇。</p>
+<p>AI 在 47 篇中提出至少一個實質方法問題，約 42%。總共有 88 個問題。如果只看定稿後單台電腦跑的 50 篇，則是 30 篇，占 60.0%。</p>
+<p>88 個問題中，22 個在計算失敗後出現，49 個在算完並和論文比較後出現，14 個在再次交叉核對後出現。AI 自己計算沒有收斂的 60 個情況沒有算進去。</p>
+<p>舉一個例子：某篇論文說 WS2 的一項能量分裂是 571 meV，AI 算出 429 meV。它用同樣方法算 MoS2，與論文相差不到 2%，表示流程大致可靠。作者事後補上的實驗值是 400 到 410 meV，比較接近 AI 的結果。</p>
+<p>另有 12 篇在兩台不共用資料的電腦上各跑一次。其中 7 篇提出的問題類別有重疊。</p>
+<p>依作者的分類，85 個在開始計算後才出現，占 96.6%。只有 3 個在讀論文時出現，而且其中 1 個其實是檔案損壞。</p>
+<p>這個比例很受分類方法影響。另一組看不到原分類的 AI 重新標記後，只有 71.6% 算是執行後才發現。兩種標記的一致程度很低。</p>
+<p>作者也說，「先計算、後提出」只說明順序，不能證明計算一定是發現問題的原因。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>早期 AI 常太快說「軟體做不到」。作者加了兩份簡短說明，並要求先查說明才能放棄。在同一批 15 篇中，嘗試振動計算的論文從 3 篇增加到 5 篇。嘗試的數字從 44 個增加到 47 個，平均差距從 2.2% 降到 1.3%。</li>
+<li>深入測試中，AI 原本猜測，較大的能隙會讓電晶體關閉得更乾淨。能隙確實增加 68.7%，但代表關閉不乾淨程度的數字反而上升 11.5%，導通電流減少 4.1%。它就在紀錄中修正看法，也沒有把這個結果推到其他檢查。</li>
+<li>第一次檢查有語氣過重、算術錯誤，也把結論說得太絕對。第二個 AI 改成分級結論：7 奈米可靠、6 奈米勉強、5 奈米不成立。</li>
+<li>工作坊審稿人只靠閱讀，就在 AI 的評論中發現一個物理解釋錯誤，也發現引用問題。作者後來更正。</li>
+<li>在檢查的 61 份工作紀錄中，沒有一次是 AI 看過自己剛畫的圖、發現問題後再重畫。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>AI 能重做一部分材料計算，也能找出原論文值得再檢查的地方。它提出問題，不代表每個問題都已被原作者或其他團隊證實。</p>
+<p>深入測試只有一篇，而且是作者挑選的。不能用它推算 AI 一般有多會審稿。</p>
+<p>原論文的人類審稿有 21 項意見。AI 的 14 項中，2 項直接相同、2 項有些相近、10 項沒有對應。這是依作者的分類方式。</p>
+<p>這項研究只用一個模型、一套操作方式和一類軟體。全部都是計算，沒有新的材料實驗。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>作者的做法：請 AI 真的重算，再和論文比較，不只請它讀。</li>
+<li>作者的做法：先列物理疑慮，再打開工具。另一種先看工具的順序只列出 5 項，這次列出 14 項。這只在同一篇論文上比較過。</li>
+<li>作者的做法：要 AI 說「做不到」以前，先查工具說明。</li>
+<li>作者的做法：由一個新的 AI 檢查前一個 AI 的結論。</li>
+<li>整理者的建議：最後仍請懂題目的人讀一遍。這次的物理解釋錯誤就是人找到的。</li>
+<li>整理者的建議：如果結果靠分類得到比例，請不同的人獨立分類。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2604.12198" target="_blank" rel="noopener">Haonan Huang, Grounded autonomous scrutiny at scale, arXiv 2604.12198 v2, 2026/7/2</a></li></ol></section><div class="pn"><a href="chem-chanlam-tempo.html">上一篇：GPT-5.4 提議加一種添加劑，讓一個難做的製藥反應平均產率從 16.6% 升到 25.2%</a><a href="chem-alab-2023.html">下一篇：自動實驗室說做出 41 種新材料，外部專家認為沒有一種是新的，兩年後論文更正</a></div></div></main></body></html>

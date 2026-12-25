@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>橡樹嶺國家實驗室讓人和 AI 共用一套控制介面，AI 寫程式量出材料長多快</title><meta name="claude:search" content="橡樹嶺國家實驗室讓人和 AI 共用一套控制介面，AI 寫程式量出材料長多快。Anamika Sen、Daniel T. Yimam、Kai Xiao、Sumner B. Harris 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="橡樹嶺國家實驗室讓人和 AI 共用一套控制介面，AI 寫程式量出材料長多快。Anamika Sen、Daniel T. Yimam、Kai Xiao、Sumner B. Harris 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">橡樹嶺國家實驗室讓人和 AI 共用一套控制介面，AI 寫程式量出材料長多快</h1><dl class="meta"><dt>誰</dt><dd>Anamika Sen、Daniel T. Yimam、Kai Xiao、Sumner B. Harris 等</dd><dt>團隊</dt><dd>橡樹嶺國家實驗室 奈米材料科學中心</dd><dt>領域</dt><dd>二維材料・自動化 CVD 長晶設備</dd><dt>時間</dt><dd>2026/12（預印本）</dd><dt>用的 AI</dt><dd>Codex（GPT-5.6-sol，高推理強度）；另用現成的影像模型 DINOv3</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本／本人報告（影像分析示範在一次長晶實驗上）</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>CVD 是把原料加熱成氣體，在底材上長出薄膜。要看懂薄膜怎麼長，必須同時記錄溫度、氣流、影像和光譜。</p>
+<p>很多實驗室的儀器各自獨立，靠人操作，時間也對不起來。團隊想做一套系統，讓專家和 AI 都能操作，也看到同一份紀錄。</p>
+<h2>怎麼設定</h2>
+<p>設備包括兩個加熱區的爐子、氣流控制、顯微鏡、相機和拉曼光譜儀。還有一隻機器手臂，可以重複放置原料和底材。</p>
+<p>同一組儀器功能開了兩個入口。人用圖形介面，AI 用 MCP。MCP 是一種讓 AI 呼叫外部工具的共同格式。</p>
+<blockquote>
+<p><span class="en" lang="en">“a GUI for expert operators and an MCP server that exposes the same instrument functions to AI agents as callable tools”</span>「專家用圖形介面；AI 代理用 MCP 伺服器，把同樣的儀器功能當成工具呼叫。」</p>
+</blockquote>
+<p>設備的「配方」是一份步驟表，寫明每一步的溫度、氣流和錄影時間。專家可以在圖形介面編寫，AI 也可以透過工具編寫。在本機執行的 AI（例如 Codex）能讀以前的實驗資料，把口語目標改成配方修改和工具呼叫。</p>
+<p>執行時，控制儀器、拍照、錄影和寫紀錄分開進行，避免畫面卡住。另有一個自動對焦程式一直調整鏡頭，因為裝樣品的容器受熱會移動。</p>
+<p>系統同時記錄設定值、實測溫度、實測氣流、系統狀態和每張影格的時間，全部用同一個時鐘。實驗完成後，配方、紀錄、影片和使用者填寫的資料會自動打包成一個 HDF5 檔。</p>
+<p>作者強調，語言模型沒有取代原本的控制系統。它是透過工具規劃實驗，並協助事後分析。</p>
+<h2>一步一步怎麼做</h2>
+<p>論文示範三件事，主導者不同。</p>
+<p>第一件，AI 寫影像分析程式：</p>
+<ul>
+<li>長晶實驗約 1,749 秒，依照事先寫好的步驟執行。</li>
+<li>人先看影片，找出晶體正在長的那一段。</li>
+<li>AI 抽出影格，看過後列出可以量哪些東西。專家從中挑選。</li>
+<li>AI 寫程式，依顏色和明暗分出晶體，再算出它佔畫面多少。分析用了 960 到 1,030 秒之間的 30 張影格。</li>
+</ul>
+<p>AI 寫的程式依序做這些事：</p>
+<ul>
+<li>每張影格保留原本亮度，不做整體亮度調整。</li>
+<li>以每個點周圍 151 × 151 像素的範圍，估計當地的背景顏色。</li>
+<li>某個點與背景的顏色差夠大、比背景暗、顏色也夠飽和，三項都符合才算晶體。</li>
+<li>清掉小雜點、補上小縫，再刪掉小於 1 平方微米或太細長的區塊。</li>
+<li>用顯微鏡的比例尺換算面積，算出覆蓋率、區塊數量和平均大小。</li>
+</ul>
+<p>這套方法沒有另外訓練影像模型。提示和部分對話放在論文的補充資料。</p>
+<p>第二件，用現成模型找轉變時間：</p>
+<ul>
+<li>影片長 29.2 分鐘，共 25,078 張影格。團隊每 4 張取 1 張，得到 6,270 張。</li>
+<li>把這些影格交給 DINOv3，每張轉成 384 個數字，再濃縮成 10 個，最後自動分群。</li>
+<li>團隊比較分成 2 到 10 群，評分顯示分 2 群最合適。</li>
+<li>分群結果在 1,006 秒明顯改變。這和第一件分析看到的快速生長時間接近。人不需要先指定時間段，也不用標記影格。</li>
+</ul>
+<p>第三件，由人研究原料怎麼變化：</p>
+<ul>
+<li>專家先選出要看的顆粒，再逐步加溫。每到選定的溫度就短暫停留，量一次拉曼光譜，也拍同一個位置的影像。</li>
+<li>專家比較光譜和影像何時一起改變，推測原料在長出 WS2 以前先變成另一種物質。論文說，這部分從提出假說到量測都由人完成。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人提出科學問題、選時間段、選要量什麼、解釋化學變化。AI 寫影像分析程式並執行。</p>
+<p>補充影片也示範 AI 讀取舊資料、操作系統、監看進度和找出錯誤。但影像分析用的那次長晶，照的是事先寫好的步驟；主文沒有說那次是 AI 決定的。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>994 秒以前，算出的覆蓋率在 8.1% 到 9.5% 之間變動，主要是原料顆粒。998.6 秒升到 11.0%，1,010.7 秒是 22.4%，1,030 秒約 28.5%。</li>
+<li>覆蓋面積最快每秒增加約 1.14%，出現在 1,008.3 秒。當時畫面有 228 個區塊。團隊再推算，晶體邊緣每秒約長 0.09 到 0.12 微米。</li>
+<li>這個範圍和部分文獻值接近。作者提醒要小心比較，因為各研究的量法不同。</li>
+<li>長出的材料另外用拉曼光譜確認是 WS2。</li>
+<li>論文沒有拿人工逐張標記的結果，來計算 AI 分割的準確率（這是整理者在主文沒有找到）。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>畫面裡的原料顆粒也會被算進覆蓋面積。作者認為它大致不變，計算生長速率時會抵消。</li>
+<li>顆粒連在一起後，數目會變得不準，所以主要看總面積。</li>
+<li>論文圖上的平滑曲線加過限制和調整，例如不准下降。作者說它只幫助閱讀，數值和解釋都以原本的分割結果為準。</li>
+<li>DINOv3 的數字用不同方法合併，超過 99.7% 的影格仍分到同一群。但它只看整張畫面。光線改變或小範圍事件，可能讓分群不好解釋。</li>
+<li>只靠拉曼光譜和影像，無法確定每一種短暫出現的物質。作者說還需要標準光譜或其他化學分析。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>現在做到的是：機器執行固定步驟，AI 幫忙分析，專家決定研究問題和解釋。</p>
+<p>還沒做到的是：AI 看著結果，自己選下一次實驗。作者把這件事列為未來目標。機器手臂也是為將來自動換樣做準備。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>團隊的做法：人和 AI 用同一組儀器功能，不另外做兩套系統。</li>
+<li>團隊的做法：不只存設定值，也存實際溫度、氣流和每張影格的時間。</li>
+<li>團隊的做法：先問 AI「這些影格能量出什麼」，再由專家挑選。</li>
+<li>團隊的做法：長影片先用現成模型找出變化點，再仔細分析。</li>
+<li>整理者的建議：正式使用 AI 寫的分割程式前，先人工標記幾十張影格，算一次準確率。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2612.12292" target="_blank" rel="noopener">Sen et al., An agentic CVD platform for human–AI collaborative investigation of 2D material growth, arXiv 2612.12292, 2026/12</a></li></ol></section><div class="pn"><a href="chem-openai-astra-hw.html">上一篇：OpenAI 用 Astra 設計一台小裝置並做出少量原型，但量產細節仍要多輪修改</a><a href="chem-periodic-neon.html">下一篇：Periodic Labs 訓練 AI 看 X 光圖譜，自家難題測驗答對率 55.3%</a></div></div></main></body></html>

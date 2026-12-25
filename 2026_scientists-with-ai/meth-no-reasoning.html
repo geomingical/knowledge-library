@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>兩萬五千次測試發現：AI 科學家常常做得出結果，但過程不像科學推理，68% 的紀錄忽略了自己找到的證據</title><meta name="claude:search" content="兩萬五千次測試發現：AI 科學家常常做得出結果，但過程不像科學推理，68% 的紀錄忽略了自己找到的證據。Martiño Ríos-García、Nawaf Alampara、N. M. Anoop Krishnan、Kevin Maik Jablonka 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="兩萬五千次測試發現：AI 科學家常常做得出結果，但過程不像科學推理，68% 的紀錄忽略了自己找到的證據。Martiño Ríos-García、Nawaf Alampara、N. M. Anoop Krishnan、Kevin Maik Jablonka 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">兩萬五千次測試發現：AI 科學家常常做得出結果，但過程不像科學推理，68% 的紀錄忽略了自己找到的證據</h1><dl class="meta"><dt>誰</dt><dd>Martiño Ríos-García、Nawaf Alampara、N. M. Anoop Krishnan、Kevin Maik Jablonka 等</dd><dt>團隊</dt><dd>耶拿大學、印度理工學院德里分校</dd><dt>領域</dt><dd>跨領域方法・AI 科學家的推理品質（化學、材料、電路）</dd><dt>時間</dt><dd>2026/4</dd><dt>用的 AI</dt><dd>GPT-4o、Claude Sonnet 4.5、GPT-OSS-120B</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本／評估研究</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>大多數測試只看 AI 有沒有答對。這篇論文問的是另一件事：它是怎麼得到答案的？有沒有像科學家那樣，提出假設、設計實驗、看到相反的證據就改變想法？</p>
+<p>作者認為這很重要。只看結果，你不知道它為什麼成功、什麼時候會失敗，也不能放心讓它做沒測過的題目。</p>
+<h2>怎麼設定</h2>
+<p>團隊做了八個領域的測試環境，分成三類。多數是電腦模擬或計算，原子力顯微鏡用的是真的儀器。</p>
+<ul>
+<li>照流程做：分子模擬、表面結構、機器學習預測、原子力顯微鏡。步驟大致固定，做對就好。</li>
+<li>要規劃策略：逆合成規劃，也就是從目標分子往回推怎麼做。</li>
+<li>要提假設再驗證：從光譜推分子結構、從反應判斷溶液裡有哪些離子、推測電路怎麼接。</li>
+</ul>
+<p>三個模型各配兩種「外殼」。外殼是包在模型外面的程式，負責安排提示、呼叫工具、重複執行。總共跑了超過 25,000 次。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>讓代理解題，把每一步的完整紀錄存下來。</li>
+<li>替每一步貼標籤：這是假設、測試、證據、判斷、更新想法，還是下定論。</li>
+<li>把步驟之間的關係畫成一張圖，例如「這個證據和那個假設相反」「這個想法因此更新」。</li>
+<li>在圖上找好的和壞的模式，算各出現幾次。</li>
+<li>另外請兩位專家人工標註一部分紀錄，對照是否得到一樣的趨勢。</li>
+<li>做一個補救實驗：把之前成功的步驟先放進代理的對話紀錄，看能不能改善。</li>
+</ol>
+<p>下面是整理者的建議：這套方法可以縮小來用。拿 AI 給你的分析紀錄，自己貼上這六種標籤，就看得出它有沒有真的測試假設。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人設計環境、標籤和分析方法。解題的是 AI 代理。替紀錄貼標籤的也是 AI，用的是 Claude Sonnet 4.5，它同時是受測的模型之一。</p>
+<p>貼標籤的工具本身也可能有偏差。作者請專家抽查 25 份紀錄，和 AI 標籤的一致率是 95.7%。另外有兩位專家人工標註 773 份紀錄。三種分析一致的地方，是「表現主要由模型決定」。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>主要發現如下，百分比是「有出現這種情況的紀錄」占全部的比例。</p>
+<ul>
+<li>找到證據卻沒有拿來用：68%。</li>
+<li>提出說法卻沒有設計測試：53%，在需要提假設的題目裡是 63%。</li>
+<li>從頭到尾沒有更新想法：71%。</li>
+<li>看到反證後有修正想法：26%。</li>
+<li>用好幾個獨立測試來支持同一個假設：7%。</li>
+</ul>
+<p>不管題目需要哪種思考，代理的推理方式都差不多。作者認為，科學家會依題目換方法，代理不會。</p>
+<p>成績主要由模型決定。統計模型裡，在能解釋的差異裡，模型占 41.4%，外殼只占 1.5%，題目的環境和範圍另外占 30.1%。</p>
+<blockquote>
+<p><span class="en" lang="en">“current LLM-based agents execute scientific workflows but do not exhibit the epistemic patterns that characterize scientific reasoning”</span>目前的語言模型代理能執行科學流程，但沒有表現出科學推理特有的那種求證方式。</p>
+</blockquote>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>照流程做的題目，先給一兩個成功步驟就有幫助。需要提假設的題目，要幾乎把整個成功過程都給它才有用，等於先告訴它答案。</p>
+<p>重複跑也救不了。在光譜和離子分析的題目裡，連續 4 到 6 次都成功的機率低於 5%。</p>
+<p>作者的結論是，光靠改外殼修不好，要從模型訓練著手。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>步驟明確、範圍又小的工作，最好的組合已經接近滿分。離子分析和光譜題放到最大範圍時，最強的組合也不到 60%。</p>
+<p>限制：大多數測試在電腦裡進行，不能直接代表整個真實實驗室。受測的模型是 2025 年或更早推出的，比較新的模型是否改善，這篇沒有回答。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>把工作分兩類。步驟明確的可以放手；要提假設、要判斷的，人要在旁邊。（整理者的建議）</li>
+<li>看 AI 的分析時問五個問題：這個說法有測試嗎？找到的證據有用上嗎？有沒有反證？看到反證有改變想法嗎？有沒有第二種獨立的測試？（整理者的建議）</li>
+<li>要求它把「假設、測試、證據、判斷」分開寫，才看得出缺哪一塊。（整理者的建議）</li>
+<li>重要的題目重複跑好幾次，看答案是否一致。只成功一次不算數。（整理者的建議）</li>
+<li>不要因為結果是對的就跳過過程。這篇的重點正是：答對了，過程也可能站不住腳。（整理者的建議）</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2604.18805" target="_blank" rel="noopener">Ríos-García 等，AI scientists produce results without reasoning scientifically，arXiv 2604.18805，2026/4</a></li></ol></section><div class="pn"><a href="meth-model-building.html">上一篇：圖賓根團隊主張讓 AI 交出「一整群可能的模型」，不要只交最合的那一個</a><a href="meth-prereg-superpowers.html">下一篇：替 AI 代理裝上「先登記預測再分析」的流程，再用同一套流程檢查自己有沒有用</a></div></div></main></body></html>

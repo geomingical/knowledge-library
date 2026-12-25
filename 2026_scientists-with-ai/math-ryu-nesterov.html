@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ernest Ryu 用 GPT‑5 Pro 三天約 12 小時，證出 Nesterov 加速法會收斂到一點；八成的 AI 論證是錯的</title><meta name="claude:search" content="Ernest Ryu 用 GPT‑5 Pro 三天約 12 小時，證出 Nesterov 加速法會收斂到一點；八成的 AI 論證是錯的。Uijeong Jang、Ernest K. Ryu 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Ernest Ryu 用 GPT‑5 Pro 三天約 12 小時，證出 Nesterov 加速法會收斂到一點；八成的 AI 論證是錯的。Uijeong Jang、Ernest K. Ryu"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Ernest Ryu 用 GPT‑5 Pro 三天約 12 小時，證出 Nesterov 加速法會收斂到一點；八成的 AI 論證是錯的</h1><dl class="meta"><dt>誰</dt><dd>Uijeong Jang、Ernest K. Ryu</dd><dt>團隊</dt><dd>加州大學洛杉磯分校（UCLA）</dd><dt>領域</dt><dd>最佳化理論</dd><dt>時間</dt><dd>2025/10</dd><dt>用的 AI</dt><dd>ChatGPT（GPT‑5 Pro）；事後重測用 GPT‑5.2 Pro</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本，審查中（2025/11 的說法）；本人報告</dd><dt>資料類型</dt><dd>論文／公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>Nesterov 加速法是 1983 年提出的最佳化方法，能更快找到函數的最低點。它一邊走一邊帶著慣性。大家看到它又快又穩，卻說不清楚為什麼。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>具體的問題是：如果最低點不只一個，這個方法會不會停在其中一點，還是一直在幾個點之間晃。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Ryu 和其他幾位研究者以前試過，都沒找到關鍵。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係：第二份來源是 OpenAI 的宣傳文章。過程細節以論文為主。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<p>只用一般的 ChatGPT 對話，沒有寫代理程式。論文寫明用的是 2025 年 10 月的 GPT‑5 Pro。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Ryu 有 15 年應用數學和最佳化的經驗，挑這題是因為直覺認為可能有簡單的解，只是還沒人看到。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>先換成簡化版</strong>：把一步一步走的演算法改寫成連續時間的微分方程，先證這個版本。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>大量要點子</strong>：反覆請 ChatGPT 提論證。大約八成是錯的，但有幾個想法很新。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>抽出有用的部分</strong>：每次出現新想法，不管全對還是半對，都由作者整理出重點，再叫模型往下推。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>快速放棄死路</strong>：前後試了將近十二種做法，花了三天、約十二小時。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>轉折</strong>：模型提出一種改寫方程式的方式。寫出來的版本不對，但 Ryu 看出其中的結構有意義，自己整理嚴謹，再用針對性的問題測試。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>搬回原本的演算法</strong>：把連續版證明的 LaTeX 貼給模型，寫好離散版的定理，請模型照同樣想法證明。這一步相對簡單。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>自己寫論文</strong>：Ryu 照傳統方式把證明重寫。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p><strong>事後發現一次就能問出來</strong>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>成果公布後，James R. Lee 提供一段提示詞，能讓 GPT‑5 Pro 直接給出完整證明。提示詞做了幾件事：先寫清楚題目，要模型先說題目合不合理，禁止上網搜尋，最後給一個很輕的提示。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“I suggest considering pairs of possible cluster points a, b and analyzing what happens along the dynamics.”</span>我建議考慮成對的可能聚點 a、b，分析沿著動態過程會發生什麼。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>作者自己試，第三次才得到正確證明，不是每次都成功。完整對話放在論文附錄。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li><strong>作者</strong>：濾掉錯的論證，把確定成立的事實整理成一套，判斷哪條路有希望，決定什麼時候算試完了。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>ChatGPT</strong>：產生候選論證，很快排除沒有用的方向，最後也給出最終的證明論證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>兩份來源對最後一步的說法有一點不同。論文說 ChatGPT 產生了最終證明論證。OpenAI 文章說模型給了幾個關鍵步驟，但沒辦法自己組成完整證明。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Ryu 把模型當工具，沒有列為共同作者。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>主要靠作者自己逐步檢查。Ryu 發現，要模型檢查證明時，開一個新對話比在原對話裡問有效，因為舊的錯誤不會一直累積。之後還是要自己坐下來看每個細節。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>來源沒有提到形式化驗證。OpenAI 文章說論文正在審查，通常要 12 到 18 個月。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>錯的論證看起來常常很合理，所以每一條都要檢查。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>直接要模型證離散版，即使是 GPT‑5 之後的版本也做不到。成功靠的是先換成連續版。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>這個實驗已經不能完全重現。原來的 GPT‑5 Pro 已下架。GPT‑5.2 Pro 會先上網找到這篇論文。禁止上網後它仍能解出，但沒辦法知道答案是否已經進了訓練資料。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>作者很坦白：事後看，連續版的證明很簡單，人不靠 AI 也可能找到。但關鍵那一步並不明顯，作者和幾位同行以前都錯過了。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>至於從連續版推到離散版，作者有信心不用 AI 也能在一兩天內完成。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Ryu 認為最大的差別是能撐下去。自己做的話，三天沒進展就會放棄。模型一直給新想法，讓問題看起來還有希望。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>開新對話檢查、只在熟悉的領域使用，是 Ryu 自己的建議。其餘由整理者從過程歸納。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>先把難題換成較好處理的簡化版，證出來再搬回去。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把模型當成點子來源。預期大多數是錯的，只留其中的關鍵想法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>自己維護一份「已經確定成立」的事實清單，不讓錯的東西混進去。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>檢查時開新對話。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>提示詞先問模型「題目合不合理、需不需要補充」，再給一個很小的方向提示。同一段提示詞多試幾次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>只在自己熟到能分辨對錯的領域這樣做。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2510.23513" target="_blank" rel="noopener">Jang、Ryu，Point Convergence of Nesterov’s Accelerated Gradient Method，arXiv</a></li><li id="s2"><a href="https://openai.com/index/gpt-5-mathematical-discovery/" target="_blank" rel="noopener">OpenAI 專訪，2025/11/24</a></li></ol></section><div class="pn"><a href="phys-yin.html">上一篇：布魯克海文物理學家引導 o3-mini 解出最小的例子，再自己看出規律、解決一般情況</a><a href="math-unit-distance.html">下一篇：OpenAI 的通用推理模型推翻 Erdős 近 80 年的「單位距離」猜想，九位數學家驗證並重寫證明</a></div></div></main></body></html>

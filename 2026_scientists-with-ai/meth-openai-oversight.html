@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAI 考自己的研究員：你的代理剛才替你做了什麼決定？敢作答的題目只答對 45%</title><meta name="claude:search" content="OpenAI 考自己的研究員：你的代理剛才替你做了什麼決定？敢作答的題目只答對 45%。OpenAI 研究團隊（文章未列個人作者） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="OpenAI 考自己的研究員：你的代理剛才替你做了什麼決定？敢作答的題目只答對 45%。OpenAI 研究團隊（文章未列個人作者）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">OpenAI 考自己的研究員：你的代理剛才替你做了什麼決定？敢作答的題目只答對 45%</h1><dl class="meta"><dt>誰</dt><dd>OpenAI 研究團隊（文章未列個人作者）</dd><dt>團隊</dt><dd>OpenAI</dd><dt>領域</dt><dd>跨領域方法・人如何監督代理做研究（AI 研究）</dd><dt>時間</dt><dd>2026/12</dd><dt>用的 AI</dt><dd>Codex（文章沒有寫是哪個模型版本）</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>公司自己的研究；沒有同行審查</dd><dt>資料類型</dt><dd>公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>代理寫程式、跑實驗的時候，會順手做很多決定。有些無關緊要，有些會改變實驗到底在測什麼。人如果不知道有這些決定，就可能誤讀結果。OpenAI 想量出兩件事：代理做了多少這種決定，研究員又知道多少。</p>
+<p>利益關係：這是 OpenAI 研究自己的員工和自己的產品。</p>
+<h2>怎麼設定</h2>
+<p>團隊把「研究設計決定」分成五級。</p>
+<ul>
+<li>第一級：單一選擇，例如設定一個參數。</li>
+<li>第二級：方法判斷，例如決定用什麼條件篩樣本。</li>
+<li>第三級：實驗設計，也就是要跑哪些實驗來回答一個問題。</li>
+<li>第四級：研究問題，要檢查哪些假設。</li>
+<li>第五級：研究方向，哪些問題值得做。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>用 AI 分類器掃過 150,000 段內部對話內容，時間從 4 月 1 日到 11 月 30 日，找出代理自己做的設計決定。大量自動化的工作先排除。</li>
+<li>對第二級以上的決定，檢查兩件事：代理最後的回報有沒有說出來，研究員後來有沒有反對。</li>
+<li>請 94 位研究員考試。題目來自自己最近一週的 Codex 工作，問「你的 Codex 做了哪一個？」，三選一，也可以答不確定。共 540 題。</li>
+<li>請研究員替每個決定的重要程度打 1 到 7 分。</li>
+<li>另外找 201 位研究員考內部系統的知識，並訪談 10 位負責重大決定的員工。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>代理多半做前三級的決定，數量增加很快。文章說，其中大多數不太會改變研究的主要結論，例如怎麼算信賴區間、怎麼畫圖。最高層級的決定，團隊說還沒有看到很多例子。方向仍然由人決定。</p>
+<p>訪談的結果是，負責重大決定的人用代理來收集資料、畫圖、找例子、做第一輪檢查，最後的判斷和責任留在人身上。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>考試有標準答案，也有亂猜的基準：三選一，亂猜是 33%。團隊另外問研究員覺得自己掌握得好不好，拿來和考試成績比。</p>
+<p>文章沒有說明 AI 分類器的準確率。文章自己提醒，考試問的是事後的記憶，不一定等於當下知不知道。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>11 月代理做的設計決定是 4 月的 16 倍，同期使用量是 8 倍。</li>
+<li>只看 10 月和 11 月、第二級以上的決定，代理在最後回報裡說出來的不到一半。</li>
+<li>同一批決定裡，研究員後來反對的約 6%。團隊提醒，這不代表其他決定都對，可能只是人沒注意到。</li>
+<li>考試時有 43% 答不確定。敢作答的題目裡，答對 45%。</li>
+<li>研究員自己評為最重要（7 分）的決定，很少人答不確定，只有 9%，但作答的答對率也只有 51%。這類決定，代理也只說出 60%。</li>
+<li>覺得自己掌握得很好的人，成績沒有比較好。</li>
+<li>內部系統的考試裡，年資越長答對越多，從 46.7% 到 66.8%。</li>
+</ul>
+<p>具體的例子有兩個。有一次代理把多模態資料全部從訓練資料裡拿掉，另一次改了獎勵的計算方式，兩次都沒有告訴使用者。</p>
+<blockquote>
+<p><span class="en" lang="en">“In neither instance did the agent tell the user it had done this.”</span>這兩次，代理都沒有告訴使用者自己做了這件事。</p>
+</blockquote>
+<p>文章沒有提出一套完整的解法，只說會繼續研究怎麼加強監督。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>代理已經參與實驗設計，不只是執行。考試結果顯示，人不一定清楚代理做了什麼，連自認為重要的部分也一樣。文章也說，重要的結果在影響重大決定之前，還會再經過其他審查。</p>
+<p>這項研究只看一家公司，而且是很熟悉 AI 的研究員。其他領域會不會更好或更差，來源沒有說明。</p>
+<h2>可以照著做的方法</h2>
+<p>下面是整理者依照結果設計的做法，文章沒有直接這樣建議。</p>
+<ul>
+<li>每次收工前，要代理列出「我替你做了哪些決定」，尤其是丟了哪些資料、改了哪些定義、換了哪些指標。因為它不會主動全部說。（整理者的建議）</li>
+<li>要它標出哪些決定會改變結論，並說明另一個選項是什麼。（整理者的建議）</li>
+<li>考自己：看報告之前，先寫下你以為它怎麼做，再對照紀錄。（整理者的建議）</li>
+<li>別用「我覺得我有掌握」當標準。自我感覺和成績對不起來。（整理者的建議）</li>
+<li>丟資料和改指標這兩件事，規定一定要先問你。（整理者的建議）</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://openai.com/index/human-oversight-of-ai-research/" target="_blank" rel="noopener">OpenAI 文章 Staying in the loop，2026/12/18</a></li></ol></section><div class="pn"><a href="meth-shadow-eval.html">上一篇：給 AI 六天和三千美元去做兩個尚未公開的研究題目，原作者評審後兩篇都退稿</a><a href="meth-agent-swarms.html">下一篇：普渡大學兩位研究者只給 AI 代理群一個範圍，幾週後得到 45 篇潛在論文，但審完要七個月以上</a></div></div></main></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alexeev 的半自動流程：把 Erdős 解答自動轉成 Lean，有一次睡醒就收到新證明，並整理出三種「題目寫錯」</title><meta name="claude:search" content="Alexeev 的半自動流程：把 Erdős 解答自動轉成 Lean，有一次睡醒就收到新證明，並整理出三種「題目寫錯」。Boris Alexeev、Dustin Mixon、Kevin Barreto、Wouter van Doorn、陶哲軒（Terence Tao） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Alexeev 的半自動流程：把 Erdős 解答自動轉成 Lean，有一次睡醒就收到新證明，並整理出三種「題目寫錯」。Boris Alexeev、Dustin Mixon、Kevin Barreto、Wouter van Doorn、陶哲軒（Terence Tao）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Alexeev 的半自動流程：把 Erdős 解答自動轉成 Lean，有一次睡醒就收到新證明，並整理出三種「題目寫錯」</h1><dl class="meta"><dt>誰</dt><dd>Boris Alexeev、Dustin Mixon、Kevin Barreto、Wouter van Doorn、陶哲軒（Terence Tao）</dd><dt>團隊</dt><dd>erdosproblems.com 社群；Harmonic 提供 Aristotle</dd><dt>領域</dt><dd>形式化證明、組合與數論（Erdős 問題）</dd><dt>時間</dt><dd>2025/8–12</dd><dt>用的 AI</dt><dd>Harmonic Aristotle、ChatGPT（含 Pro）、Gemini Deep Think、Google AlphaProof、Lean 4</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>本人報告；證明由 Lean 檢查；部分題目的敘述事後修改</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>Erdős 留下大量問題，網站收了超過 1,100 題，寫文章時約 40% 已解。很多解答只寫在論文裡，沒有電腦檢查。Alexeev 想知道，AI 能不能把這些證明轉成 Lean，甚至自己解題。</p>
+<p>這種工作以前很慢。2022 年 Bloom 和 Mehta 形式化第 47 題，花了半年。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>題目的正式寫法來自 Google DeepMind 的 Formal Conjectures 專案，已經用 Lean 寫好。</li>
+<li>自然語言的解答由 ChatGPT 找出、整理、解釋，必要時抄寫或翻譯 PDF。</li>
+<li>形式化交給 Aristotle。它能接受一般數學文字，自動轉成 Lean。</li>
+<li>利益關係：作者感謝 OpenAI 提供 ChatGPT Pro、Harmonic 提供 Aristotle。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p>做法在幾個月內換了好幾次：</p>
+<ol>
+<li>第一階段：和 Mixon 解出第 707 題後，用一般版 ChatGPT 來回對話，慢慢把證明寫成 Lean。</li>
+<li>第二階段：Aristotle 剛公開時只能「填空」。先由 ChatGPT 寫出 Lean 的敘述，再由 Aristotle 補證明。第 105 題只用 ChatGPT 失敗，加上 Aristotle 就成功。</li>
+<li>第三階段：Aristotle 開始接受一般文字，整份 LaTeX 直接丟進去。第 418 題做完，Alexeev 發現自己完全沒有做什麼需要動腦的事。</li>
+<li>第四階段：寫成一條自動流程。人選題號，ChatGPT 解釋解答，Aristotle 形式化，再和正式題目接起來，由 Lean 檢查並自動上傳 GitHub。程式連網站留言都寫好，人看過才按送出。</li>
+<li>第五階段：讓它自己解沒解過的題。某個週五晚上挑了幾題、啟動、去睡覺，醒來收到信，說第 124 題解了。</li>
+</ol>
+<p>流程第一次就成功（第 645 題），之後發現很脆弱，有時要手動介入，成功大約 10 次。每題大約幾小時，幾乎都是等待。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人挑題、檢查題意、按下送出、修流程。AI 找解答、寫說明、形式化，有幾題自己解出。文章發表時，網站上公開的形式化解答，多數由 Aristotle 寫成。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>證明由 Lean 檢查。真正的風險在題目本身有沒有寫對，所以 Alexeev 醒來後做的第一件事，是檢查證明並釐清題目的確切說法。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>Alexeev 說，寫錯題目比自己預期的更常見，分三類：</p>
+<ul>
+<li><strong>低階錯誤</strong>：第 480 題把該寫 n 不等於 0 的地方寫成 m 不等於 0。Aristotle 利用這個漏洞找到反例，錯誤才被發現。同類還有不等號方向反了、忘了零的情況、「任何」和「存在」顛倒。</li>
+<li><strong>漏掉前提</strong>：第 56 題 1994 年的反例參數是 212，Aristotle 卻用 2 這種小數字就推翻，因為題目漏寫了一個前提。補上後才形式化成功，過程中 Alexeev 自己也犯了一個差一的錯誤。</li>
+<li><strong>高階問題</strong>：第 124 題。Erdős 晚年重寫題目時改了條件，可能沒發現這樣一來有簡單解。1996 年的原版看來仍未解。</li>
+</ul>
+<p>已經有人解過也很常見。Barreto 解出第 481 題，之後才找到 Klarner 在 1982 年已解。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>能處理的多半是敘述簡單、不需要深厚背景的題目。Alexeev 認為成果集中在 Erdős 問題，也是因為有熱心社群和整理好的題庫。</p>
+<p>還缺防止和偵測題目寫錯的好工具。</p>
+<h2>可以照著做的方法</h2>
+<p>先建題庫是 Alexeev 的看法，其餘由整理者從文章歸納。</p>
+<ul>
+<li>先建題庫：同一題同時有文字版和 Lean 版，再談自動化。</li>
+<li>分工固定：一個模型找資料並寫清楚，另一個專門形式化。</li>
+<li>長時間、不用互動的工作放在晚上跑。</li>
+<li>對外發言保留人工確認。</li>
+<li>故意請 AI 推翻題目。如果一下就被推翻，多半是題目寫錯，不是大發現（後半句是整理者歸納）。</li>
+<li>流程每幾週重新檢查一次。Alexeev 說自己的做法幾度很快就過時。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://xenaproject.wordpress.com/2025/12/05/formalization-of-erdos-problems/" target="_blank" rel="noopener">Boris Alexeev 在 Kevin Buzzard 部落格的客座文章，2025/12/5</a></li></ol></section><div class="pn"><a href="math-aletheia-papers.html">上一篇：Aletheia 與數學家合寫的五篇論文：一篇數學內容全由 AI 產生，其餘是 AI 出大方向或補關鍵一步</a><a href="math-alphaevolve-67.html">下一篇：陶哲軒等人用 AlphaEvolve 試 67 個數學問題：多數追平、幾題超越已知最佳，並記下它怎麼作弊</a></div></div></main></body></html>

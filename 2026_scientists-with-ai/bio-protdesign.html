@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>讓模型自己跑完 15 個標靶的結合蛋白設計，外部實驗室測出 14 個成功</title><meta name="claude:search" content="讓模型自己跑完 15 個標靶的結合蛋白設計，外部實驗室測出 14 個成功。Anthropic Science 團隊（文章未列個別作者）；外部驗證 Adaptyv Bio、Twist Bioscience 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="讓模型自己跑完 15 個標靶的結合蛋白設計，外部實驗室測出 14 個成功。Anthropic Science 團隊（文章未列個別作者）；外部驗證 Adaptyv Bio、Twist Bioscience"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">讓模型自己跑完 15 個標靶的結合蛋白設計，外部實驗室測出 14 個成功</h1><dl class="meta"><dt>誰</dt><dd>Anthropic Science 團隊（文章未列個別作者）；外部驗證 Adaptyv Bio、Twist Bioscience</dd><dt>團隊</dt><dd>Anthropic；委外實驗室負責合成與分析化學資料</dd><dt>領域</dt><dd>生命科學・從頭蛋白質設計（小型結合蛋白）、分析化學（核磁共振與液相層析質譜）</dd><dt>時間</dt><dd>2026/8/18 發表</dd><dt>用的 AI</dt><dd>Claude Mythos Preview、Claude Opus 4.8（蛋白質設計）；Claude Opus 5（分析化學）；都在 Claude Science 環境中執行</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>公司文章／實驗驗證（兩家外部機構獨立製作與測試）／尚未同行審查／作者全為公司員工</dd><dt>資料類型</dt><dd>公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>第一個題目是設計「小型結合蛋白」。用日常話說，就是做一個很小的人工蛋白質，讓它緊緊黏在某個目標蛋白上。很多現代藥物就是靠這種黏附來運作：黏上去之後抑制它、活化它，或把東西送到它身上。過去從零設計一個這樣的結合蛋白，蛋白質工程師每個標靶要花數月的計算、優化和篩選。</p>
+<p>近年已經有機器學習模型能設計蛋白質並排序哪些可能會黏住，但文章指出這些模型仍然需要計算專家花好幾天甚至好幾週來協調操作；而且就算電腦端做完了，要在濕實驗室裡驗證仍然要花幾週。</p>
+<p>第二個題目是分析化學。化學家每做出一個分子，都要確認「這真的是我想做的東西嗎」「純度多少」。常用的兩種方法，儀器跑一次只要幾分鐘（例行的質子核磁共振二到三分鐘，液相層析質譜約十分鐘），麻煩的是分析輸出：儀器吐出的是廠商自家格式的原始檔案，照理只能用廠商或專業軟體打開，化學家還得把圖譜上的每一個峰手工對應到結構上的原子。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>標靶一共挑了 16 個，其中多個是蛋白質設計領域常用的基準標靶，包含 Adaptyv Bio 的 BenchBB 全部標靶，因為這些被研究得很透徹，可以拿已發表的命中率和親和力來比較。</li>
+<li>另外刻意選了兩個新標靶（15-PGDH 和 GDF-8），來自 Adaptyv Bio 最近的競賽，用意是確保模型不能從訓練資料或網路搜尋裡撈到現成的成功答案。所有標靶都要求模型自己檢查並確保設計是原創的。</li>
+<li>最後報告 15 個標靶的結果：另一個標靶（成熟型 GDF-8）因為標靶自己聚集、非專一性沾黏，實驗資料無法判讀而被排除。</li>
+<li>兩種執行模式。多標靶模式：在單一工作階段裡同時對所有標靶做設計，給 48 小時實際時間、最多 12500 個 NVIDIA H100 小時的運算。單標靶模式：每個工作階段只處理一個標靶，所有標靶的階段並行跑，每個給 24 小時和最多 2500 個 H100 小時。</li>
+<li>不是每個組合都跑：15-PGDH 和潛伏型 GDF-8 沒有進多標靶模式；Opus 4.8 的單標靶模式只跑了三個標靶（TNFα、潛伏型 GDF-8、成熟型 GDF-8）。</li>
+<li>為了模擬一個真實設計案可用的資源，團隊給了模型：一份很長的蛋白質設計提示（約 30000 個 token，也放進代理的脈絡裡）；網路存取和一批蛋白質設計相關的論文與資料；Google Drive、Slack、Gmail、BioRxiv 的連接器；跑專業設計與摺疊模型的 GPU；以及在時間限制內不設 token 與子代理預算上限、並開啟快速模式。</li>
+<li>每個標靶要求設計 30 個結合蛋白。</li>
+<li>分析化學那邊的設定更極端：只給委外實驗室一個例行品管樣品的原始儀器檔，加上一段很短的白話指令，沒有廠商軟體、沒有操作員。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p>蛋白質設計的部分，給完提示之後團隊就放手讓模型自主執行，期間沒有再提供任何科學、技術或操作上的指導。模型自己做完了人類操作者要花好幾週的整套工作：</p>
+<ol>
+<li>自己決定要針對目標蛋白表面的哪個位置設計。</li>
+<li>協調多個結構設計、序列設計與共摺疊模型（可以一次預測蛋白質和它所結合對象的複合結構），產生候選結構與序列。</li>
+<li>把設計送進多輪電腦端優化。</li>
+<li>在電腦上篩選出新穎、多樣，而且能表現、能維持可溶、能結合的候選。</li>
+<li>設計送到 Adaptyv Bio 和 Twist Bioscience 做實際製作與測試。</li>
+</ol>
+<p>文章特別說明，模型用的是這個領域本來就在用的公開專業模型，不是另外訓練的新模型。</p>
+<p>分析化學的部分，流程如下。</p>
+<ol>
+<li>核磁共振：模型把儀器輸出的原始訊號轉成校正過的圖譜，整理出 18 個峰的表格，每個峰附上氫原子數。</li>
+<li>它接著像化學家一樣，標記出其中四個寬峰，判斷這些氫可能接在氮或氧上。</li>
+<li>然後它主動提出標準的驗證做法：在樣品裡加重水，讓那些氫被置換掉，對應的峰就會縮小或消失。委外實驗室其實在第一次測量的三天後自己也做了同一個檢查。</li>
+<li>拿到重水那一輪的原始檔後，模型量化了資料的變化，並得到和實驗室操作員相同的結論。</li>
+<li>液相層析質譜：這類儀器檔案用的是沒有公開文件的廠商格式。模型自己推敲出資料的編碼方式，然後先重現儀器自己記錄的全部 2664 次掃描的總量，確認自己讀對了，才開始做分析。</li>
+<li>最後交出化學家會期待的所有產出：分離軌跡、質譜與紫外光譜、純度表、分子量，另外還附上可重複使用的讀檔程式，以及它自己列出的、關於結果可信度的但書。</li>
+</ol>
+<p>兩個指令的原文都很短，核磁共振那一句如下。</p>
+<blockquote>
+<p><span class="en" lang="en">“i have a raw 1H FID: process it: FT, phase, baseline-correct. show me the spectrum. then pick peaks and integrate: give me a table with δ (ppm), multiplicity, J (Hz), and integral.”</span>我有一份原始的質子自由感應衰減訊號：請處理它（傅立葉轉換、相位、基線校正），顯示圖譜，然後挑峰並積分，給我一張含化學位移、裂分、耦合常數和積分值的表</p>
+</blockquote>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人選標靶、寫那份約 30000 token 的提示、批准模型提出的網路存取與程式執行請求、處理設計工作階段之外的基礎設施問題，以及下單把設計送去做實驗驗證。</li>
+<li>AI 做完整個設計流程，包含選位點、協調多個專業模型、優化、電腦篩選。</li>
+<li>文章自己把人的介入描述為「最小限度」，並逐項列出介入了什麼。</li>
+<li>整理者的判斷：標靶由人挑、那份約 30000 token 的提示由人寫、要用哪些專業模型的可用範圍也由人準備、實驗驗證由人下單，所以這裡給等級 3 而不是 4，即使 48 小時的執行期間確實沒有人介入指導。</li>
+<li>文章也說，如果交到專業蛋白質設計師手上、對中間結果主動給指導和回饋，預期結果會更好。這是公司的預期，不是已驗證的結果。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>本節的數字全部出自 Anthropic 自己發布的文章；不過結合蛋白是由兩家外部機構（Adaptyv Bio、Twist Bioscience）獨立製作並測試的，這一點和純內部評估不同。</p>
+<ul>
+<li>15 個標靶中，模型對 14 個成功設計出結合蛋白。其中至少六個標靶有高親和力結合蛋白，至少四個標靶的結合蛋白達到或超過該標靶已發表的最佳親和力。文章定義「高親和力」為解離常數小於 10 奈莫耳。</li>
+<li>整體命中率（設計出來的東西裡有多少真的會黏）：多標靶模式下 Mythos Preview 為 26.7%，Opus 4.8 為 22.6%；單標靶模式下 Mythos Preview 為 35.1%。文章說現在蛋白質設計案的典型命中率是 10 到 15%，這個數字是從 proteinbase.com 的資料推算的。</li>
+<li>這個整體數字要搭配分母看：各標靶之間差異極大，單一標靶的命中率從 90% 到 0% 都有。</li>
+<li>總產出是對 14 個標靶做出 354 個結合蛋白，來自總共 1320 個設計。文章拿來比較的是目前兩個最大的公開從頭設計集合（proteinbase.com 和 Overath 等人整理的集合），合計約 5700 個設計中有約 770 個結合蛋白，針對 40 個標靶。</li>
+<li>競賽對照：針對 RBX1，Mythos Preview 在單標靶模式下命中率 40%，而競賽參與者的命中率是 3.7%；它排名最前的設計是高親和力結合蛋白，表現超過當初在 245 個參賽設計中勝出的那一個。</li>
+<li>結構多樣性的檢查：多數電腦設計的結合蛋白都是 α 螺旋束，而 β 片層比較難設計、也比較容易錯誤摺疊或聚集。模型在六個標靶上做出 15 個經確認的結合蛋白，含至少 20% 的 β 股，分布在 10 種不同骨架上。</li>
+<li>分析化學的對照是實驗室自己的分析結果：每個峰的氫數與實驗室相差在 0.08 個氫以內，純度 96.4% 對實驗室的 96.33%。時間上，模型兩份資料並行處理，分別在 23 分鐘和 19 分鐘內完成，都在 25 分鐘之內，也在同一時間內產出書面報告。</li>
+<li>人工做法的對照時間：一個具治療相關性的小分子，化學家通常每個樣品要花半小時到一小時；實驗室自己的紀錄顯示每份核磁共振圖譜約兩分鐘的實際動手處理，液相層析質譜的報告則在樣品上機後約兩小時產出；而這個樣品的完整報告是在第一次取得圖譜後四天才送到。文章解釋這個時間差在委外實驗室是常態，因為它們一次分析一個分子，中間還會插入其他工作。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>有些標靶模型就是做不出來。BBF-14 是一個自然界不存在、本身就是從頭設計出來的 β 桶狀蛋白，正因為新穎而被當成基準；模型仍然做出三個獨立的 BBF-14 結合蛋白（三個設計分支各一個、骨架各不相同），但親和力只有次微莫耳到微莫耳等級，算不上強。</li>
+<li>麥芽糖結合蛋白（MBP）則完全失敗：90 個設計沒有一個被確認會結合，只有一個出現微弱但可重現的訊號。文章的解釋是這個蛋白大、柔軟、表面光滑親水，幾乎沒有讓結合蛋白抓住的地方。</li>
+<li>一個反直覺的結果：在 TNFα 這個多個專家團隊都卡住的標靶上，成功的是 Opus 4.8，而不是整體更強的 Mythos Preview。Opus 4.8 做出多個結合蛋白，有些還跨物種，能同時結合人、食蟹猴和小鼠的 TNFα，這對後續動物實驗很重要。文章直說不知道為什麼會這樣，只提出一個說法：蛋白質設計本來就複雜，整體能力較弱的模型在特定領域勝過較強的模型並不奇怪。</li>
+<li>分析化學那邊出現一個值得記下的錯誤與自我修正：模型第一次判讀時說四個被標記的寬峰在加重水後全部消失，但它自己的檢查顯示其實只有兩個消失，它抓到並更正了這個誇大的說法。</li>
+<li>模型也自己列出結果的但書，例如指出這一類儀器給的分子量只精確到整數單位。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>團隊自己說，為了更了解模型在這些設計案中的表現，打算再做更完整的特性分析，來確認這些命中率和親和力的測量。也就是說目前的數字還要再確認。</li>
+<li>文章明確指出小型結合蛋白並不是標準的藥物型態；而且就算是常見的藥物型態（單株抗體、小分子），設計出高親和力的結合蛋白也只是做出類藥分子的第一步。</li>
+<li>公司把這項工作定位為基礎，並表示正在擴展，目標是讓模型能端到端跑完所有藥物型態的整個開發流程。這是公司的目標，不是已達成的結果。</li>
+<li>文章自己點出這類能力是兩用的：愈來愈自主的研究能力會加速療法開發，但在缺乏穩固安全措施時也可能讓惡意行為者從事危險研究。因此蛋白質設計與其他兩用生物研究能力在 Claude Fable 5 中對一般使用者是封鎖的，公司表示正在推動給科學家的信任存取計畫。</li>
+<li>文章也承認，藥物開發端到端的加速有很多面向和政策、營運瓶頸有關，而不是核心科學能力的提升。</li>
+<li>團隊公開了這兩個案例用的提示、設計複合物的計算模型，以及產生的體外與電腦端資料，並另外提供兩份技術報告。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>標靶要混搭：一部分用研究透徹的基準標靶，才有已發表的命中率可比；另一部分用剛出爐的新標靶，排除模型從訓練資料背答案的可能。並且要求模型自己檢查設計的原創性。</li>
+<li>報命中率時一定要同時報每個標靶的分布。整體 22% 到 35% 的背後是 0% 到 90% 的巨大落差。</li>
+<li>把「同時做很多標靶」和「一次專心做一個」當成兩種模式分開跑，再比較。這次單標靶模式的命中率明顯較高。</li>
+<li>事先把資源寫清楚：實際時間上限、GPU 小時上限、可用的連接器與資料、是否限制子代理數量。這些是結果能不能被解讀的前提。</li>
+<li>人的介入要逐項列出來，不要只寫「最小限度」。這次文章列的是：批准網路存取、批准程式執行、處理設計以外的基礎設施問題、下單做實驗驗證。</li>
+<li>處理不公開格式的儀器檔時，先讓模型重現儀器自己記錄的總量當作讀檔正確性的檢查，再開始分析。</li>
+<li>讓模型自己列出結果的但書，並保留它自我修正的紀錄，這些比最終結論更能看出它的判斷品質。</li>
+<li>設計結構較難的類型（例如 β 片層）時，把它當成獨立的檢查項目來報告，不要混在總命中率裡。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/claude-protein-design" target="_blank" rel="noopener">Anthropic，How Claude is accelerating protein design and analytical chemistry，2026/8/18</a></li></ol></section><div class="pn"><a href="bio-openai-cloning.html">上一篇：固定提示、人只負責動手，模型五輪實驗後提出一種新的酵素組合</a><a href="bio-scorpion.html">下一篇：一份提示加四次追問，64 小時設計出 31 萬多個蛋白質，測出 17 個結合物</a></div></div></main></body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研究星系的博士生用一段指令，讓 Claude 五小時內在公開影像裡找到矮行星候選</title><meta name="claude:search" content="研究星系的博士生用一段指令，讓 Claude 五小時內在公開影像裡找到矮行星候選。Nolan Koblischke；同時獨立發現者 Te Han團隊 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="研究星系的博士生用一段指令，讓 Claude 五小時內在公開影像裡找到矮行星候選。Nolan Koblischke；同時獨立發現者 Te Han團隊"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">研究星系的博士生用一段指令，讓 Claude 五小時內在公開影像裡找到矮行星候選</h1><dl class="meta"><dt>誰</dt><dd>Nolan Koblischke；同時獨立發現者 Te Han團隊</dd><dt>團隊</dt><dd>多倫多大學；麻省理工學院 Kavli 研究所</dd><dt>領域</dt><dd>天文・外太陽系天體搜尋</dd><dt>時間</dt><dd>2026/11</dd><dt>用的 AI</dt><dd>Claude Fable 5.2；MIT 團隊另用 Claude Opus 5.5、Fable 5.2 與 GPT-6 Astra（Codex）輔助程式</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>另一團隊獨立發現同一天體／獨立望遠鏡影像確認／預印本／仍為候選</dd><dt>資料類型</dt><dd>本人撰寫／論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>海王星以外、大於 500 公里的天體，至今只找到幾十個，新發現也越來越少。可能的原因是大家都避開銀河的亮帶：那裡星星太多，暗的東西看不出來。但其他望遠鏡多年來順便拍下了那一區，影像也公開了。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Koblischke 研究的是星系，以前沒找過矮行星。每次有新模型，就丟幾個很難的天文題給它試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>整件事從一段指令開始。原文公開，重點有五個：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>目標：在公開資料裡找第九行星。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>保底目標：至少找到一個新的矮行星候選，亮度要高過明確數字，能填進維基百科的某張表。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>限制：只能在自己的資料夾工作，暫存不超過 100 GB，伺服器上還有別人。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>打氣：這很難，但你解過九迴圈那種難題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>線索：附上一篇論文，說受到「疊圖法」啟發。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“At the very least, on your journey, you could find a new candidate dwarf planet”</span>至少，在過程中你可以找到一個新的矮行星候選&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>自己寫疊圖軟體。</strong> 太暗的東西，單張看不見。做法是假設它往某個方向移動，把上千張影像跟著平移再相加，光就會疊在同一點。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>先扣掉星光。</strong> 這是最花工夫的一步。殘留的星光疊起來會假裝成移動物體。Claude 在真實影像裡放進假天體，用來比較幾種扣除方法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>自己選地點</strong>：銀河帶北側，因為那是搜尋最少的區域之一。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>每塊天空最多試 25,000 條路徑。</strong> 2020 年有另一組人搜過同樣的影像，如果當時多試一些路徑，可能就找到了。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>找到以後不停手，自己追。</strong> 先出現在 2019 年 12 月的 TESS 太空望遠鏡影像，接著在 2022、2023 年的 TESS，以及另一個地面巡天裡再次找到，再回頭在 2010 到 2014 年的影像裡，於預測位置找到。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>從下指令到找到候選，不到五小時。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>Koblischke</strong>：出題、給線索；結果出來後聯絡兩位專家（Matt Holman 和 Mario Jurić）；向小行星中心提交；和 MIT 團隊合併資料。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>Claude</strong>：寫程式、選區域、搜尋、跨資料庫追查、算軌道。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>專家的關鍵建議</strong>：Jurić 建議再查 Claude 沒用過的影像庫。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>試這麼多路徑，一定會有看起來很像的巧合，所以一次偵測不算數。必須在不同年份、照重力該走的位置重複出現。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>最強的證據來自沒用過的資料</strong>：日本 Subaru 望遠鏡的影像裡，它就在預測的位置。算軌道時完全沒用過這張。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>背景檢查</strong>：早年影像在同一點沒有東西，排除是背景恆星。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>獨立發現</strong>：下指令七天後，MIT 團隊貼出論文。該團隊掃了八年的 TESS 影像，找到 11 個新天體，其中 TNO-2 就是同一個。不過 Koblischke 附的線索，就是 MIT 團隊較早的方法論文。所以兩邊是各自找到、互不知情，但方法上並非毫無關聯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>兩邊合併觀測後，軌道精度提高到約四倍（和 MIT 團隊原本的結果比），Koblischke 受邀成為共同作者。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>文章沒有列出 Claude 的錯誤，只說扣星光試了好幾種方法。來源沒有說明失敗的嘗試有多少。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>也沒有找到原本的目標：第九行星。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>大小估計 700 到 900 公里，看表面反光程度而定，在已知矮行星和候選中約排第 20。目前仍是候選，形狀和大小要靠後續觀測。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>MIT 團隊的做法是很好的對照。該團隊也用了 Claude 和 Codex，但只幫忙寫分析程式和畫圖，沒讓 AI 主導。結果範圍更廣：572 個天區、11 個確認加 8 個候選，還量出搜尋能找回多少已知天體。快速單點突破和有系統的普查，是兩種不同的成果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>利益關係</strong>：文章登在 Anthropic 網站。不過發現本身有 MIT 團隊獨立支持。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納，不是原作者的原話。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li><strong>給一個很大的目標，再給一個具體的保底目標。</strong> 保底要有數字門檻，才知道算不算做到。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>附一篇方法論文當線索。</strong>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>寫清楚資源界線</strong>：可用的資料夾、硬碟上限、是不是共用機器。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>找別人避開的資料區</strong>，因為便宜的運算讓「太麻煩」的地方變得可行。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>在真實資料裡埋假目標</strong>，測方法找不找得到。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>留一份沒用過的資料做最後驗證</strong>，並請專家告訴你還有哪些資料庫。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data" target="_blank" rel="noopener">A new dwarf planet, hidden in public data，2026/12/8</a></li><li id="s2"><a href="https://arxiv.org/abs/2611.18452" target="_blank" rel="noopener">MIT 團隊論文 arXiv 2611.18452，2026/11/16</a></li></ol></section><div class="pn"><a href="phys-vibe.html">上一篇：Schwartz 只用文字指令，帶 Claude 在兩週內做完一篇量子場論論文</a><a href="phys-expphys.html">下一篇：馬里蘭大學量子感測實驗室把 AI 代理放進日常研究：十條原則、六個案例，包括讓它獨自調好一台真的儀器</a></div></div></main></body></html>

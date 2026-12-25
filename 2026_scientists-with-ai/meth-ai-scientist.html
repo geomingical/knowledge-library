@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sakana 的 The AI Scientist 寫出一篇通過研討會盲審的論文並登上 Nature，獨立測試則發現早期版本有近半實驗跑不起來</title><meta name="claude:search" content="Sakana 的 The AI Scientist 寫出一篇通過研討會盲審的論文並登上 Nature，獨立測試則發現早期版本有近半實驗跑不起來。Chris Lu、Cong Lu、Robert Tjarko Lange、Yutaro Yamada、Jeff Clune、David Ha 等；獨立評估：Joeran Beel、Min-Yen Kan、Moritz Baumgart 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Sakana 的 The AI Scientist 寫出一篇通過研討會盲審的論文並登上 Nature，獨立測試則發現早期版本有近半實驗跑不起來。Chris Lu、Cong Lu、Robert Tjarko Lange、Yutaro Yamada、Jeff Clune、David Ha 等；獨立評估：Joeran Beel、Min-Yen Kan、Moritz Baumgart"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">Sakana 的 The AI Scientist 寫出一篇通過研討會盲審的論文並登上 Nature，獨立測試則發現早期版本有近半實驗跑不起來</h1><dl class="meta"><dt>誰</dt><dd>Chris Lu、Cong Lu、Robert Tjarko Lange、Yutaro Yamada、Jeff Clune、David Ha 等；獨立評估：Joeran Beel、Min-Yen Kan、Moritz Baumgart</dd><dt>團隊</dt><dd>Sakana AI、牛津大學、英屬哥倫比亞大學、Vector Institute；獨立評估為德國錫根大學、新加坡國立大學</dd><dt>領域</dt><dd>全自動 AI 科學家系統・機器學習</dd><dt>時間</dt><dd>2024/8 首版，2025/4 v2，2026/3 登上 Nature</dd><dt>用的 AI</dt><dd>The AI Scientist v1（需範本，搭配 Aider）與 v2（免範本，樹搜尋）；多種模型，論文測到 Claude Sonnet 4、Gemini 2.5、o3；獨立評估用 gpt-4o-2024-05-13</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>已經同行審查／有爭議／獨立測試結果較差</dd><dt>資料類型</dt><dd>論文／公司文章／獨立評估</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>這個團隊想知道，能不能把一整個機器學習研究從頭到尾自動化：想題目、寫程式、做實驗、畫圖、寫論文、審稿，中間都不用人改。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係要先說：系統是 Sakana AI 這家公司和大學合作做的，Nature 論文和官方文章都是自己寫的。本案例另外放一份德國與新加坡學者對早期版本的獨立測試。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼設定</h2>
+<p>系統有兩種版本。第一種要人先給一個「範本」，也就是一份能重現常見訓練的起始程式，AI 再照順序做實驗。第二種不需要範本，AI 自己寫起始程式，再用樹搜尋（同時試很多分支，保留好的繼續長）找出能用的做法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>自動審稿員照 NeurIPS 的評審規則打分。它先產生五份獨立審查，再由一個扮演領域主席的模型綜合決定。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>想題目。</strong> 給一個子領域，系統慢慢累積一個點子庫。每個點子要有標題、為什麼有趣、實驗計畫。接著查 Semantic Scholar（學術搜尋引擎）和網路，刪掉和舊文獻太像的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>做實驗。</strong> 免範本版分四個階段：先做出能跑的雛形、調參數、執行研究計畫、做消融實驗（一次拿掉一個零件，看它有沒有用）。每個階段選最好的那個分支進入下一階段。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>寫筆記。</strong> 每次實驗後，系統都要用實驗日誌的格式寫下結果，供後面規畫和寫作用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>寫論文。</strong> 照會議的 LaTeX 範本一節一節填。引用文獻要跑 20 輪查詢，每一篇引用都要寫理由。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>自動審稿。</strong> 由自動審稿員評分。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>2025 年的投稿測試是這樣做的：先取得倫理審查和大會主辦單位同意，把研討會主題給系統，由系統產生許多點子、實驗和論文。每個階段由人挑出最有希望的，最後選三篇投稿，內容完全沒有人改過。審稿人知道裡面混有 AI 寫的，但不知道是哪幾篇。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人做的是定主題、每一階段篩選、檢查程式是否真的做了點子說的事、檢查格式。論文說，沒有人篩選也會產生同樣的稿子，只是夾在更多稿子裡，總成本更高。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>點子、程式、實驗、圖表、文字都由系統做。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>三篇裡有一篇拿到 6、7、6 分，平均 6.33，超過那個研討會的接受門檻。照事先約定，不管結果如何都撤稿，所以這篇沒有真的發表。另外兩篇沒過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>通過的那篇報告的是負面結果，而那個研討會的主題剛好就是「有趣的負面結果」。研討會的接受率是 70%，主會議是 32%。團隊自己審完也認為，三篇都達不到主會議水準。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>自動審稿員和人類決定的平衡準確率，在模型沒看過的 2025 年論文上是 66%，和過去測到的人類評審之間一致程度相當。論文也說兩邊用的不是同一批論文，這個比較並不精確。但它的誤收率是 0.52，比人類的 0.17 高很多。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>論文自己列出的常見問題有：點子太天真或沒發展完、主要點子實作錯誤、方法不夠嚴謹、實驗寫錯、正文和附錄放了重複的圖、捏造引用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Beel 團隊在 2025 年初測試的是需要範本的早期版本。實際操作的是一位大學三年級學生。測試主題是讓推薦系統更省電，只用了一份資料集和一個範本，這是團隊自己列的限制。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<ul>
+<li>12 個點子裡有 5 個因為程式錯誤跑不起來，常常在同一段錯誤程式裡打轉。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>有一次打算比較四種設定，實際上程式把數值固定在同一個，結果無效；而且沒有重跑對照組，讓新方法看起來比較好。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>它把所有點子都判定為新穎，包括早就很普遍的「小批次訓練」。原因可能是它只比對關鍵字。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>七篇稿子裡有四篇出現錯誤或捏造的數字，還有稿子留著「結論寫在這裡」的占位文字。引用的中位數只有五篇，多半過時。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>它的審稿功能把自己的七篇全部退稿，但沒有指出最嚴重的錯。給它十篇人寫的論文，它退了九篇，唯一接受的那篇在現實中是被退的。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<p>Beel 團隊的形容很貼切：像一個趕作業的學生，格式完整，內容草率。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>費用倒是真的很低。整個主要實驗的模型費用共 42 美元，交出七篇稿子，平均每篇 6 美元。但人力不是零：安裝約 5 小時，寫範本約 15 小時，想點子和檢查約 10 小時，平均每篇約 3.5 小時。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Nature 論文的結論很節制：系統還達不到頂尖會議水準，連研討會也不能穩定達到。它只能做電腦實驗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>兩份來源測的版本不同。Beel 團隊測的是 2024 年的模型和早期版本，不能直接拿來否定 2025 年之後的系統，但它指出的實作錯誤和捏造引用，在 Nature 論文的限制段落裡也找得到類似的描述。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>團隊另外報告兩個趨勢：底層模型越新、每篇給的運算越多，自動審稿分數越高。但這個分數是自己的審稿員打的，不是人打的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>把研究切成「雛形、調整、正式實驗、消融」四階段，每階段只讓一個最好的版本往下走。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>規定 AI 每跑完一次就寫實驗日誌，寫論文時只能引用日誌裡有的東西。前半是系統做法，後半「只能引用日誌」是整理者的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>對照組一定要在同一套程式裡重跑，並檢查程式裡的參數真的有改變。Beel 團隊抓到的無效結果就是這兩點沒做。（整理者的建議）&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>不要把「AI 說這是新的」當成文獻回顧。自己用領域裡的不同說法再查一次。（整理者的建議）&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>如果想拿 AI 寫的稿子測試審查制度，先取得主辦單位同意、告知評審，並事先決定會撤稿。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://ora.ox.ac.uk/objects/uuid:92d16200-fbe1-4564-b4d4-694e96223b39/files/rsb397b75p" target="_blank" rel="noopener">Lu 等，Towards end-to-end automation of AI research，Nature 651，2026/3/25</a></li><li id="s2"><a href="https://sakana.ai/ai-scientist-nature/" target="_blank" rel="noopener">Sakana AI 官方文章，2026/3/26</a></li><li id="s3"><a href="https://arxiv.org/pdf/2502.14297" target="_blank" rel="noopener">Beel、Kan 等，Evaluating Sakana&#x27;s AI Scientist，arXiv 2502.14297，2025/2</a></li></ol></section><div class="pn"><a href="meth-agents4science.html">上一篇：史丹佛辦了一場「AI 當第一作者、AI 當審查」的研討會：253 篇投稿裡，超過一半有查不到的參考文獻</a><a href="meth-anth-accel.html">下一篇：三個生醫實驗室怎麼把專家的做事方法教給 AI：Biomni、MozzareLLM 和一場還沒比完的人機對決</a></div></div></main></body></html>

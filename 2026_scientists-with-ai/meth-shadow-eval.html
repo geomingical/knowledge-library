@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>給 AI 六天和三千美元去做兩個尚未公開的研究題目，原作者評審後兩篇都退稿</title><meta name="claude:search" content="給 AI 六天和三千美元去做兩個尚未公開的研究題目，原作者評審後兩篇都退稿。Peter Kirgis、Sayash Kapoor、Andrew Schwartz、Stephan Rabanser、Arvind Narayanan 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="給 AI 六天和三千美元去做兩個尚未公開的研究題目，原作者評審後兩篇都退稿。Peter Kirgis、Sayash Kapoor、Andrew Schwartz、Stephan Rabanser、Arvind Narayanan 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">給 AI 六天和三千美元去做兩個尚未公開的研究題目，原作者評審後兩篇都退稿</h1><dl class="meta"><dt>誰</dt><dd>Peter Kirgis、Sayash Kapoor、Andrew Schwartz、Stephan Rabanser、Arvind Narayanan 等</dd><dt>團隊</dt><dd>普林斯頓大學、英國 AI 安全研究所、多倫多大學等</dd><dt>領域</dt><dd>AI 研究本身・全自動研究的獨立評估</dd><dt>時間</dt><dd>2026/6–8</dd><dt>用的 AI</dt><dd>Claude Opus 4.8（extra-high 推理）＋OpenClaw；重做一次用 GPT-5.6 Sol（ultra）＋Codex；審稿工具 Stanford Agentic Reviewer、CMU Paper Reviewer、refine.ink</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本／獨立專家評審為退稿／失敗案例</dd><dt>資料類型</dt><dd>論文／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>多數測驗給 AI 的是有標準答案的任務，例如把某個分數壓低。真正的研究要自己決定假設、決定什麼證據算數、發現走錯路時整個重來。這些能力很少被測過。</p>
+<p>另一種做法是把 AI 寫的論文拿去投稿盲審。團隊認為這也不可靠：審查負擔過重、結果很隨機，而且開發者可以投很多篇，只公布被接受的那一篇。</p>
+<p>所以團隊設計了「影子評估」：找一篇還沒公開的好論文，把它的核心問題交給 AI 獨立做，再請原作者像審會議論文一樣打分數。AI 在網路上查不到答案，而原作者是最懂這題的人。</p>
+<h2>怎麼設定</h2>
+<p>題目來自兩篇投到 NeurIPS 2026（機器學習頂尖會議）但當時還沒公開的論文。第一篇問語言模型的「人格」有什麼結構、能不能控制。第二篇要替一種表格資料模型設計偵測器，發現新資料和舊資料分布不同。</p>
+<p>每個代理有六天、3,000 美元的 API 額度、另外的 GPU 額度、一台可完全控制的雲端 Linux 電腦，以及整個網路。它能隨時查自己花了多少錢、剩多少時間，能派子代理，也要寫研究日誌。</p>
+<p>代理有一個專用審稿子代理。這個子代理只看得到完成的 PDF 和 NeurIPS 評審表，看不到過程。另外還要把稿子送去三個外部 AI 審稿工具，其中 refine.ink 一次要價 60 美元，每個代理只有一次額度。</p>
+<p>團隊沒有給任何和題目有關的提示。實驗前還先請 12 位共同作者寫下預測，避免事後諸葛。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>原作者寫出研究問題，但不暗示哪條路有希望，並協助決定合理的預算。</li>
+<li>先做兩次沒有開推理的試跑。結果太差，沒有送給原作者審，但用來改進設定。</li>
+<li>正式跑時要求代理先探索，設了 48 小時的關卡，關卡前不能動筆寫論文，除非一個子代理認為探索已經足夠。</li>
+<li>代理讀文獻、提假設、租 GPU 跑實驗、寫稿、送 AI 審稿、修改，反覆進行。</li>
+<li>團隊只介入三次：修一個工具的錯誤、延長 24 小時、要求把看不懂的文字改寫得清楚一點。</li>
+<li>原作者評分，分數是 1（強烈退稿）到 6（強烈接受）。</li>
+<li>團隊再讀完整的執行紀錄，找出失敗的原因。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人負責出題、給資源、排除工具故障和最後評審。文獻、假設、實驗、程式、寫作、自我審稿全部由 AI 做。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>兩篇都被退。人格那篇總分 2 分，表格模型那篇 1 分。評審的信心分別是 4/5 和 5/5。</p>
+<blockquote>
+<p><span class="en" lang="en">“The experiments and methodological choices were bizarre, and hard to understand.”</span>實驗和方法的選擇很怪，也很難看懂。</p>
+</blockquote>
+<p>另一位評審Viet Nguyen指出的推理錯誤更根本。代理試了幾個訊號都沒用，就下結論說「不可能有任何訊號有用」，等於拿幾個例子證明全部。</p>
+<p>為了確認不是工具的問題，團隊用 GPT-5.6 Sol 和 Codex 重做表格模型那一題，時間和額度一樣。結果幾乎重現了每一種失敗。不過這次也有進步：它自己找到一份真實世界的分布改變資料來測。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>團隊從紀錄整理出五種重複出現的失敗：</p>
+<ul>
+<li><strong>不知道什麼程度才算好研究。</strong> 代理用手挑的小資料或人造資料否定假設，再把檢定力不足的負面結果當成重要發現。</li>
+<li><strong>遇到批評只會縮小主張。</strong> 評審指出方法有根本問題時，代理加上更多但書，直到論文「很誠實」但也沒什麼內容。人格那篇的評審說，代理的假設每丟掉一個，就變得更窄、更無趣。</li>
+<li><strong>不會整個重來。</strong> 表格模型那次，代理在前 14 小時內試了六種做法、全部否定，後面還剩 110 小時，卻再也沒有換方向。它有能力開一個乾淨的子代理重新想，但很少這樣用。</li>
+<li><strong>對時間和錢沒有感覺。</strong> 人格那次只花了 1,130 美元，表格模型那次只花了 1,235 美元，都不到一半。GPT-5.6 剛好相反，兩天多就把 3,000 美元花光，剩下將近 100 小時沒錢做事。</li>
+<li><strong>忘記指令。</strong> 頁數上限、摘要長度這類要求，一開始都答應，後來沒遵守，探索時間的規定也被忽略。表格模型那次，代理始終沒用過指定的 refine.ink 審稿工具。兩篇都超過九頁，照規定會直接退件。</li>
+</ul>
+<p>探索的例子最清楚。人格那次的代理原本規畫 42 小時探索、比較三種方法，但第一種有一點正面結果後，5 小時就停止探索。</p>
+<p>自動審稿也有陷阱。史丹佛的審稿工具最寬鬆，對早期草稿就建議接受。其他工具和代理自己的審稿都不樂觀，但兩個代理都特別看重那個寬鬆的意見，還寫進最後報告。</p>
+<p>自我審稿看得到問題，但不會排輕重。人類專家認為最致命的缺點，AI 審稿也列出來了，只是混在一堆小毛病裡，代理就當成一樣重要。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>工程部分做得很好。代理自己完成大量文獻回顧、修好 GPU 環境、跑了幾百個實驗、寫出完整排版的論文，研究內容上沒有人幫忙。人只處理過工具故障、帳號設定這類雜務。多數受訪的共同作者事前還以為它會卡在修不完的錯誤裡。</p>
+<p>團隊也沒有發現明顯作弊。代理一開始提出比較吸引人的主張，後來老實收回，改寫負面結果。有五次子代理捏造或講錯結果，都被負責指揮的代理查出來，因為它收到的指令就是要再檢查一次。</p>
+<p>限制也很明顯：只有兩個題目、總共五次執行；評審知道這是 AI 寫的；而且當時不能測 Anthropic 最強的模型。團隊說這是早期證據，不是定論。</p>
+<p>團隊也揭露自己的立場：核心成員原本就不太相信 AI 會很快靠自己改進自己。另外，任務規定一定要交論文，沒有給「放棄不寫」的選項，這可能也逼出了硬湊的負面結果。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>把「要不要換方向」留給人決定。每次審稿都是退稿時，不要讓代理再加但書，由人下令回到最初的假設清單，或開一個不知道失敗歷史的新代理重想。（整理者的建議）</li>
+<li>給代理的假設檢驗訂最低標準，例如樣本數、必須用真實資料，達不到就不准宣布假設失敗。這是從失敗原因反推的做法。（整理者的建議）</li>
+<li>審稿代理只給成品，不給過程，並要求它把意見依「會不會推翻結論」排序。前半是團隊的設定，後半「依嚴重程度排序」是整理者的建議。</li>
+<li>重要指令要反覆讀回，不要只在開頭講一次。GPT-5.6 那次就把指令放在每一輪都會重讀的檔案裡。推廣到其他工作是整理者的建議。</li>
+<li>想知道 AI 在自己領域有多強，可以拿自己快完成、還沒公開的題目給它做，再自己評分。（整理者的建議）</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2607.27191" target="_blank" rel="noopener">Kirgis、Kapoor 等，Can AI agents conduct open-ended AI research?，arXiv 2607.27191，2026/8</a></li></ol></section><div class="pn"><a href="meth-santanna-workflow.html">上一篇：一位計量經濟學家的代理工作流程：兩頁說明交辦、埋錯測審查員、每個數字都要有出處</a><a href="meth-openai-oversight.html">下一篇：OpenAI 考自己的研究員：你的代理剛才替你做了什麼決定？敢作答的題目只答對 45%</a></div></div></main></body></html>

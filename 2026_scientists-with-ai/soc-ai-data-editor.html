@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 資料編輯：重跑 4,452 篇經濟學論文的資料包，3,460 篇至少有一處數字或資料對不上</title><meta name="claude:search" content="AI 資料編輯：重跑 4,452 篇經濟學論文的資料包，3,460 篇至少有一處數字或資料對不上。Matthew D. Schwartz、Isaiah Andrews、Jesse M. Shapiro 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="AI 資料編輯：重跑 4,452 篇經濟學論文的資料包，3,460 篇至少有一處數字或資料對不上。Matthew D. Schwartz、Isaiah Andrews、Jesse M. Shapiro"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">AI 資料編輯：重跑 4,452 篇經濟學論文的資料包，3,460 篇至少有一處數字或資料對不上</h1><dl class="meta"><dt>誰</dt><dd>Matthew D. Schwartz、Isaiah Andrews、Jesse M. Shapiro</dd><dt>團隊</dt><dd>哈佛大學、MIT、美國國家經濟研究局（NBER）</dd><dt>領域</dt><dd>經濟學・計算重現與方法改進</dd><dt>時間</dt><dd>2026/夏–9（9/23 版）</dd><dt>用的 AI</dt><dd>Claude（評分實驗寫明用 Opus 5 與 Fable 5.1）；多代理工作流程；BootLoops 工具組的衍生專案</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>NBER 工作論文，作者說仍在進行中；未經同行審查</dd><dt>資料類型</dt><dd>論文／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>經濟學期刊要求作者交「重現資料包」（replication package，也就是論文用的資料和程式）。照理說，別人重跑一次就能得到同樣的數字。但檢查很花人工：要裝對軟體、買授權、一支一支跑，再逐格對照表格。過去的大型人工檢查，最多幾百篇。這個團隊想知道，AI 能不能把五大期刊全部跑一遍。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>先講清楚範圍：這裡查的是「同樣的資料和程式，能不能算出同樣的數字」，不是「結論對不對」。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>利益關係：Schwartz 在這個計畫是 Anthropic 的約聘人員。論文寫明，結果和觀點不代表 Anthropic。論文的分析和寫作也用了大型語言模型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>資料：從期刊網站和官方資料庫下載所有找得到的資料包，涵蓋 Econometrica、QJE、AER、JPE、REStud 五本期刊，2000 年以後出版。每一篇連同正文和線上附錄一起看。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>先蓋共用工具：第一步不是檢查論文，而是用多個代理建立一套開源程式庫，讓這批論文常見的計算都能用開源程式重做。好處是每一步都看得見，AI 才看得懂、改得動。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>根據 Schwartz 的部落格，這代表把 MATLAB、Stata 等商用工具寫的程式移植成大約 30,000 個開源小程式（routine）。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>部落格也寫到整個 BootLoops 計畫的運作方式：每個專案一個 Claude Code 工作階段，另外有一個總控階段分配運算、驗證結果；子代理在背景計算，把中間結果寫進資料夾裡的 Markdown 檔。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p><strong>第一條線：重現</strong></p>
+<ol>
+<li>先讀說明文件，看作者有沒有聲明某些計算因資料保密而無法重做。如果全部都不能重做，就只比對程式、紀錄檔和正文，把疑點記下來，並註明無法證實。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>其他的，每一個沒有被聲明為保密的計算都要重做。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>兩種情況算「不一致」：資料缺了卻沒有事先說明；算得出來但和論文數字不同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每個不一致要過兩關。第一關，派一個立場相反的 AI 代理，任務就是推翻這個指控，替原論文辯護。第二關，只要拿得到授權，就用作者原本的軟體再跑一次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>通過兩關的，寫下論文文字要怎麼改才會和重算的值相符。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>敏感度：找出影響最大的 5 個觀察單位，一次拿掉一個，重新計算。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p><strong>第二條線：改進計算</strong></p>
+<ol>
+<li>找出用到數值最佳化、積分、模擬的計算。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>「重寫」：演算法不變，只讓程式更快。輸出必須和原本一樣，誤差只能是電腦捨入的等級。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>「換演算法」：找更好的數學做法，例如直接用公式解。用高精度計算或縮小版問題來驗證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>算得快之後，再把精度提高至少 10 倍，或換 10 個起始點重跑，看原本的數字穩不穩。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p><strong>第三條線：延伸</strong></p>
+<ol>
+<li>對每個量化結論問：在不增加任何新假設的情況下，還能多說什麼？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>兩個反方代理把關。一個專找偷偷加進來的假設，另一個論證「這個延伸對讀者沒有用」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>AI 做移植、重跑、比對、挑錯、加速、提延伸。人定義什麼叫不一致、設計兩道關卡、選期刊和指標，並且根據個案持續改進流程，再把改進套回全部論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Schwartz 是理論物理學家。Schwartz 在部落格說，離開自己的專長後，看到 AI 說結果很棒，自己就容易跟著同意，所以一定要找該領域的專家一起做。這個計畫找了兩位經濟學者。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>主要數字如下：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>87.6% 的資料包可以嘗試重現。其中 87.3% 至少有一處不一致。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>以全部 4,452 篇計，只有 11.2% 完全重現，76.4% 沒有完全重現，另外 12.4% 因資料保密沒有嘗試。標題的 3,460 篇，還包含這 12.4% 裡程式或紀錄檔和正文看起來不合的 1.3%，那部分無法證實。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不一致不等於大錯。在 3,166 篇以數字不符為最早問題的論文裡，35.6% 只差在最後一位，像是四捨五入；24.9% 錯在第一位有效數字。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>最早的不一致出現在摘要的占 3.1%，前言 12.9%，正文 54.0%，附錄 6.4%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>在 1,908 篇裡，有 963 篇只要拿掉一個觀察單位，就有某個估計值變動超過 100%，也就是至少加倍，或正負號翻轉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>496 篇的計算可以加速 10 倍以上。一個例子快了約 440 倍，結果完全相同；另一個例子改用公式解，快了約 24,000 倍，每一位數字都符合。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>923 篇有可用的延伸，例如替一個原本沒有誤差範圍的 18.69 美元估計值補上 95% 信賴區間。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>團隊另外測試「AI 當裁判穩不穩」。抽 100 篇，讓 Opus 5 和 Fable 5.1 各開 10 個全新的代理，在三種資料條件下評分。拿到重現結果之後，兩個模型都更常判定論文正確，對結論的評分也更一致；但對「方法有沒有做對」的評分沒有變一致。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>這個流程天生會抓到很多小事。作者的處理方式是按「錯在第幾位數」分級，而不是只報一個總數。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>附錄的計算還沒全部完成，作者說數字會再更新。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>論文沒有報告誤判率，也沒有逐篇請原作者確認。沒有授權的軟體，就沒有第二道關卡。這是整理者讀論文時看到的限制，不是作者的結論。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>有沒有用的延伸，最後由流程做主觀判斷。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Schwartz 在部落格提醒一般性的毛病：AI 很愛宣布完成，自動檢查也不能全信，要自己看圖。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>AI 已經能把「逐篇重跑」從幾百篇擴大到幾千篇。但它不評斷研究好壞，也不替論文定罪。</p>
+<blockquote>
+<p><span class="en" lang="en">“Our workflow does not aim to evaluate research.”</span>我們的流程並不打算評價研究&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>另外，作者希望這種工具在文獻中找出人類想不到的改進，因為很少有人同時精通軟體工程、數學和經濟學。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>投稿前，用一個全新的代理重跑自己的資料包，逐格對照論文裡的每個數字。這是整理者把論文的流程縮小到一篇。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每個指控都派一個反方代理去推翻。推不翻的才算數。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把錯誤按嚴重程度分級：捨入、後面幾位數、第一位數。「有沒有改變結論」這一級是整理者加的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>重要估計值都做一次「拿掉影響最大的一筆」測試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>要加速時分兩種驗收：只改寫程式的，輸出必須完全相同；換方法的，要另外用高精度結果驗證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://economics.mit.edu/sites/default/files/2026-09/metascience.pdf" target="_blank" rel="noopener">NBER 工作論文 35782 的作者版，2026/9/23</a></li><li id="s2"><a href="https://bootloops.ai/summaries/metaeconomics.html" target="_blank" rel="noopener">BootLoops 專案摘要頁，2026</a></li><li id="s3"><a href="https://www.anthropic.com/research/claude-shaped-science" target="_blank" rel="noopener">Anthropic 科學部落格，Schwartz 撰文，2026</a></li></ol></section><div class="pn"><a href="soc-anthropic-rct.html">上一篇：隨機實驗：送 400 位社會科學研究者 Claude Code，新開的研究多了 14%，但論文沒有變多，品質也沒有變好</a><a href="soc-breen-shakespeare.html">下一篇：歷史學者用 AI 在英國法庭檔案裡找到一筆莎士比亞 1593 年的新紀錄</a></div></div></main></body></html>

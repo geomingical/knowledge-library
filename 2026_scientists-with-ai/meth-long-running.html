@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>非本行的研究員讓 Claude 連跑幾天，寫出可微分的宇宙學計算程式，和標準程式相差不到百分之一</title><meta name="claude:search" content="非本行的研究員讓 Claude 連跑幾天，寫出可微分的宇宙學計算程式，和標準程式相差不到百分之一。Siddharth Mishra-Sharma 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="非本行的研究員讓 Claude 連跑幾天，寫出可微分的宇宙學計算程式，和標準程式相差不到百分之一。Siddharth Mishra-Sharma"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">非本行的研究員讓 Claude 連跑幾天，寫出可微分的宇宙學計算程式，和標準程式相差不到百分之一</h1><dl class="meta"><dt>誰</dt><dd>Siddharth Mishra-Sharma</dd><dt>團隊</dt><dd>Anthropic Discovery 團隊</dd><dt>領域</dt><dd>跨領域方法・長時間自主運算（宇宙學科學軟體）</dd><dt>時間</dt><dd>2026/3</dd><dt>用的 AI</dt><dd>Claude Opus 4.6、Claude Code</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>本人報告／程式公開</dd><dt>資料類型</dt><dd>公司文章／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>多數科學家用 AI 代理的方式是一問一答，每一步都自己盯。作者想示範另一種方式：把目標寫清楚，讓代理自己連續工作好幾天，人偶爾看一下。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>文章說，適合這樣做的工作有三個特徵：範圍清楚、成功的標準清楚、人不必一直在場。例子有重寫數值求解程式、把舊的 Fortran 程式改成現代語言、拿一份標準程式對照除錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>示範題目是「波茲曼求解器」。這種程式從大霹靂後的早期宇宙開始，計算光子、一般物質、微中子和暗物質怎麼互相影響，最後預測宇宙微波背景（大霹靂的餘暉）的統計性質。現有的標準程式叫 CLASS 和 CAMB。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>目標是用 JAX（一種能自動算微分、能用顯示卡加速的程式工具）重寫一份「可微分」的版本。可微分的意思是能算出「參數動一點，結果會變多少」，這樣估計宇宙參數會快很多。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者說明這不是自己的專長，只有大概的認識，自己做不可能在合理時間內完成。有專長的團隊做過功能較少的版本，通常要花幾個月到幾年。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係：作者是 Anthropic 員工，文章登在公司網站，示範的是自家產品。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>整套設定有四個檔案或規則：計畫檔、進度檔、標準答案、版本紀錄。文章說換到別的運算環境也一樣適用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>計畫檔 CLAUDE.md 放在專案最上層。內容是要交出什麼、背景、設計決定。Claude 每次都會讀，也可以在工作中自己更新它。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>進度檔 CHANGELOG.md 當作長期記憶，像實驗室筆記。記目前狀態、做完的事、失敗的做法和原因、各階段的準確度表、已知限制。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>標準答案是 CLASS 的原始程式。Claude 要自己寫測試並一直跑，拿結果和 CLASS 比。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每做完一個有意義的單位就存進 Git（保存檔案每個版本的工具）並推到網路上。存之前先跑測試，不准存會弄壞舊測試的程式。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>準確度目標定在 0.1%。這個數字有根據：CLASS 和 CAMB 這兩套標準程式彼此的差距通常就是這麼大。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>運算環境是學校常見的高速運算叢集，用排程系統申請一張 H100 顯示卡、48 小時。Claude Code 開在 tmux 裡（一種關掉連線後程式仍繼續跑的工具）。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>先在自己電腦上和 Claude 一起反覆修改計畫。文章建議把大部分時間花在這一步。作者先講大目標，也就是功能和 CLASS 一樣完整、全部可微分、主要結果差距在 0.1% 內，再改到滿意為止。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>先試寫一次，把從中學到的設計決定寫回計畫檔。文章連結的 CLAUDE.md 就是第一次嘗試之後的版本。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>到叢集上開工，給一句簡單的指示，例如「讀 CHANGELOG.md，接著做下一項」，確認方向對了就離開。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每次開新的工作階段，代理先讀進度檔、跑快速測試看目前狀態，再挑下一個沒通過的測試或沒打勾的項目。做完一個單位就更新進度檔。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>寫新模組之前先寫測試，寫明 CLASS 會算出什麼，再讓程式通過。發現錯誤時，先加一個能重現錯誤的測試，再修。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>和標準答案不一樣時，沿著計算流程往上游找，找到第一個開始不同的模組，在那裡修。下游會跟著變好。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>人用手機看 GitHub 的更新來追進度，例如排隊買咖啡的時候。要改方向時再連進去下新指示。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>文章另外介紹一招，用來對付代理太早說做完，叫「Ralph 迴圈」：每次它宣布完成，就把它叫回來問是不是真的做完。文章的範例最多重複 20 次，條件是整個參數範圍都達到 0.1%。文章沒有說這個專案實際用了幾次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>這個題目沒有用很多代理平行做。整條計算環環相扣，早期一點小誤差會影響後面全部，所以文章認為可能比較適合一個代理照順序做，需要時再派小幫手。先前的 C 編譯器專案（約 2,000 個工作階段）則適合平行。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>計畫檔還有幾條給代理的「習慣」很實用，原因是代理的記憶空間有限，也不會感覺時間過了多久。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>測試通過時最多印 5 到 10 行，失敗時約 20 行。詳細資料寫進檔案，不要印在畫面上。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>比較兩組數字時，只印最大誤差、發生在哪裡、整體通過率，不要印整串數字。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每個測試都有快速模式，只跑約 10% 的固定樣本。平常用快速模式，存檔前才跑完整的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>失敗的做法一定要寫下來，免得下一次又試同一條死路。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“Tried using Tsit5 for the perturbation ODE, system is too stiff. Switched to Kvaerno5.”</span>試過用 Tsit5 解擾動方程式，系統太「硬」了，改用 Kvaerno5。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>上面這句是文章舉的紀錄範例。重點不在術語，而在格式：試了什麼、為什麼不行、改用什麼。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人做的：選題目、定準確度目標、和 Claude 一起改計畫、準備運算資源、偶爾看進度和改方向。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>AI 做的：從零開始寫程式、寫測試、和 CLASS 比對、找錯、記進度，連準確度隨時間變化的圖也是請 Claude 從紀錄重建的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者說有一個意外收穫：看著 Git 紀錄、查不懂的詞，學到了不少波茲曼求解器的物理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>主要靠和 CLASS 對照。文章說做了幾天之後，各種輸出和 CLASS 的差距都在百分之一以內。原本的目標是千分之一，兩者不要混為一談。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>專案之後還在繼續。2026 年 12 月的進度檔仍在記錄和 CLASS 的比較，例如某個設定在部分高解析度區段的差距是 0.64% 和 0.84%，另一些區段則是 0.03%。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>這篇文章沒有提到外部團隊的獨立驗證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>測試涵蓋不夠：有一段時間只在一組參數上測試，很多錯誤因此抓不到。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>犯基本錯誤：被「規範」慣例（同一個物理量的不同寫法）絆倒，或花好幾個小時追一個宇宙學家一眼就能看出來的錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>提早收工：文章稱為「代理的懶惰」，說這是現在的模型可能有的毛病，建議用 Ralph 迴圈處理。文章沒有說這個專案發生過幾次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>後來的進度檔顯示，題目越做越深，錯誤也越細。例如 2026 年 10 月記錄了一個錯誤：微中子的一個近似處理讓結果偏離 CLASS，最多 1.2%，找到原因後才修好。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>這是一次很成功的「照標準答案重做」，不是新的科學發現。作者自己說，成品還不到可以正式使用的程度，因為不是在每種情況下都和 CLASS 夠接近。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“it demonstrates that agent-driven development can compress months or even years of researcher work into days”</span>這顯示由代理推動的開發，能把研究者幾個月甚至幾年的工作壓縮到幾天。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>這句是作者的看法，不是量出來的結果。文章沒有做對照實驗，也沒有列出費用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者也說，開放式的科學發現還在未來。現在的長時間自主工作，非常依賴代理有辦法知道自己有沒有進步。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>先找標準答案，再開工。可以是一份現成程式、一個可以計算的目標，或一組現成測試。文章說這對長時間工作很關鍵。「沒有就不要放著讓它跑」是整理者的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把目標寫成一個數字，而且數字要有道理，例如「兩套公認工具之間的差距」。（整理者的建議）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>準備兩個檔案：計畫檔寫要做什麼，進度檔寫做到哪裡、哪些路走不通。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>測試一開始就要涵蓋多組參數，不要只測預設值。這正是這次漏掉的地方。（整理者的建議）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>讓它把每一小步都存成版本。出事可以退回，運算時間用完也不會白做，人也看得懂發生什麼事。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>先判斷題目能不能拆開。很多獨立小題就平行做；環環相扣就讓一個代理照順序做。（整理者的建議）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/long-running-Claude" target="_blank" rel="noopener">Anthropic，Long-running Claude for scientific computing，2026/3/23</a></li><li id="s2"><a href="https://github.com/smsharma/clax/blob/6a6b2330cf25edded1bb31ec57a0091aa794a5d3/CLAUDE.md" target="_blank" rel="noopener">clax 專案早期的 CLAUDE.md（文章連結的版本）</a></li><li id="s3"><a href="https://github.com/smsharma/clax/blob/main/CHANGELOG.md" target="_blank" rel="noopener">clax 專案的 CHANGELOG.md（2026/12 讀取）</a></li></ol></section><div class="pn"><a href="soc-xu-replication.html">上一篇：一套 AI 流程自動重做 384 篇政治學論文，拿得到資料的有 92.1% 可完全或大致重現</a><a href="meth-santanna-workflow.html">下一篇：一位計量經濟學家的代理工作流程：兩頁說明交辦、埋錯測審查員、每個數字都要有出處</a></div></div></main></body></html>

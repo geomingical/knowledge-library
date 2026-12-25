@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GISclaw：AI 做多步驟地圖分析，先看資料欄位再動手，單一代理勝過兩個代理</title><meta name="claude:search" content="GISclaw：AI 做多步驟地圖分析，先看資料欄位再動手，單一代理勝過兩個代理。Jinzhen Han、Jisung Kim、Jae-Joon Lee 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="GISclaw：AI 做多步驟地圖分析，先看資料欄位再動手，單一代理勝過兩個代理。Jinzhen Han、Jisung Kim、Jae-Joon Lee 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-earth">← 所有案例</a></p><p class="kick">地球科學、氣候、地理</p><h1 style="font-size:clamp(28px,4vw,42px)">GISclaw：AI 做多步驟地圖分析，先看資料欄位再動手，單一代理勝過兩個代理</h1><dl class="meta"><dt>誰</dt><dd>Jinzhen Han、Jisung Kim、Jae-Joon Lee 等</dd><dt>團隊</dt><dd>韓國成均館大學、全州大學；英國里茲大學等</dd><dt>領域</dt><dd>地理資訊</dd><dt>時間</dt><dd>2026/03 初版，2026/05 更新</dd><dt>用的 AI</dt><dd>GPT-5.4、GPT-4.1、Gemini 3 Flash、DeepSeek-V3.2、Llama-3.3-70B、Qwen2.5-Coder-14B</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本；系統、提示與標準答案公開</dd><dt>資料類型</dt><dd>預印本</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>地圖分析常要串好幾個步驟：讀不同格式的檔案、對齊座標、內插、疊圖、輸出地圖。懂問題的人不一定會寫程式。過去的 AI 助手多半只會做一步，而且綁定昂貴的商用軟體。</p>
+<p>作者想知道：只用免費的 Python 工具，AI 能不能做完整套？要用一個代理還是兩個？</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>給代理一個會記住狀態的 Python 環境。它可以跑一小段、看結果，再決定下一步，像人用筆記本寫程式。每一輪新增了哪些變數，也會告訴代理。</li>
+<li>輸出太長時，一般結果保留最後面，因為最新的結果最有用；錯誤訊息則保留最根本的那一段。</li>
+<li>雲端和本機的模型都能接。這次測了四個雲端模型，Llama 放在多張顯示卡的伺服器，Qwen 只用一張消費級的 RTX 3090。</li>
+<li>系統設計上每個任務最多 10 分鐘；正式評測寫的是最多 20 分鐘、50 輪。兩處數字不同，論文沒有解釋。後一句是整理者的提醒。</li>
+<li>三條提示規則是這篇最實用的部分。後面這個評價是整理者的看法。</li>
+</ul>
+<ol>
+<li>先看資料。第一個動作一定要印出欄位名稱、資料型態、座標系統和幾筆樣本。因為欄位名稱常像密碼，例如 ACSHHBPOV 是貧窮率，模型猜不到。</li>
+<li>限定工具。明列可用的套件，也列出不准用的和替代品。否則模型常寫出需要付費授權的程式。例如寫明 pykrige 不能用，改用 <code>scipy.interpolate</code>。</li>
+<li>可以附上專家提示。例如某個參數該用多少、哪一步要先做。沒有也行。</li>
+</ol>
+<p>論文公開了簡化版的系統提示，開頭五條是：先列出檔案；寫分析程式前先載入資料，印出欄位、座標系統、形狀和前幾筆；不確定某個函式怎麼用，就查說明文件；結束前把成果存進指定資料夾；畫圖只存檔，不跳視窗。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>使用者用白話描述任務，附上資料。</li>
+<li>代理列出檔案、檢查欄位。</li>
+<li>分段寫程式並執行。</li>
+<li>出錯時，「錯誤記憶」模組把這次的錯誤模式記下來，之後每一輪都看得到，避免重複同一個失敗做法。</li>
+<li>存成地圖或資料檔。做完後，把每一輪的程式整併成一支完整的程式。</li>
+</ol>
+<p>作者另外測了「兩個代理」的版本，流程是這樣：</p>
+<ol>
+<li>規劃者拿到任務說明、專家提示和資料欄位，拆成 3 到 7 個有順序的步驟。</li>
+<li>執行者在同一個 Python 環境裡一步一步做，每一步最多自己修正 10 輪。</li>
+<li>某一步做不出來，就把失敗經過交回規劃者，請它改出一個較簡單、避開失敗做法的計畫。最多重新規劃兩次。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人出題、提供資料，預設還會附上簡短的步驟大綱，但不含程式、參數或座標。AI 把大綱變成程式並執行。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>用 50 題專家設計的任務，平均每題 5.8 個步驟，都有標準答案。原本的標準答案用商用軟體寫成，團隊用免費工具把 50 份全部重寫。</li>
+<li>六種模型、兩種架構、各跑三次，共 1,800 次。</li>
+<li>第一層看程式：和標準程式像不像，用到的地圖操作對不對。作者發現逐字比對不可靠，因為同一個分析有好幾種正確寫法，改看「用了哪些操作」比較準。</li>
+<li>第二層看過程：把執行紀錄和標準答案做語意比對，另外請 DeepSeek-V3.2 依五個面向打分。後者只供參考，不計入總分。</li>
+<li>第三層看成果：地圖圖片交給會看圖的模型評分；影像檔用程式比座標、大小和每一格的數值；表格比欄位、筆數和相關程度；向量圖層比圖形數量、座標和欄位。</li>
+<li>總分的比重是：完成率四成、成果三成、操作和過程各一成五。作者換了 66 種比重重算，主要結論都不變。</li>
+<li>GPT-5.4 用單一代理，三輪平均 100% 完成。另外三個雲端模型在 96.7% 到 97.3% 之間。</li>
+<li>完成率高，不代表成果品質高。GPT-5.4 成果本身的分數只有 0.562，滿分是 1。單一代理畫出的地圖，有 33% 在「完成任務」這項只拿到 2 分以下，滿分 5 分，常見原因是缺圖例、配色不對或範圍沒涵蓋。</li>
+<li>專家大綱有沒有用？只用 DeepSeek 測過。有大綱完成 47 題，沒有大綱完成 48 題，幾乎沒差。但總分有差：有大綱是 0.733，沒有是 0.619。</li>
+<li>費用：把 50 題跑一遍，單一代理用 GPT-5.4 約 8.5 美元，DeepSeek 約 0.5 美元。兩個代理分別要 12.3 和 0.8 美元。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>一次就寫完整支程式的做法不行。前期測試中，程式跑得動，但座標轉換錯了，或影像波段順序相反，自己不會發現。所以才改成邊跑邊看。</li>
+<li>缺專業常識，每個模型都栽。有一題要算地層下陷後的淹水範圍，標準答案的門檻是負 200 公分，六個模型全都直接用「低於 0」，淹水範圍看起來合理，其實大幅高估。</li>
+<li>消防站涵蓋範圍那題也一樣。標準是 2,500 公尺，模型自己選 500 到 1,000 公尺，算出來的「沒涵蓋區」大了 3 到 5 倍。作者說查說明文件救不了這種錯，要由人提供數值。</li>
+<li>工具本身的錯會害到 AI。有個讀影像的工具傳回的資料少了一個維度，GPT-5.4 花了 35 輪還找不到原因。工具修好後，同一個模型 3 輪就完成。</li>
+<li>光用文字禁止不夠。小模型失敗多次後，會忘記規定，在第 17 輪又用了禁用的套件。改由執行環境直接擋下，才完全沒有違規。</li>
+<li>看到問題，卻沒改到。有一題程式已經印出正確的寫法是 <code>RURAL</code>，下一次送出的程式仍寫 <code>Rural</code>。</li>
+<li>兩個代理沒有比較好。四個雲端模型和 Llama 都是單一代理勝過雙代理，完成率差距最多 10 個百分點。只有本機的 140 億參數小模型受益，平均完成率從 52% 升到 79%。</li>
+<li>小模型多半敗在最後一步。分析都對了，卻畫不出圖或存不了檔。</li>
+<li>同一題重跑，結果會變。有一題礦床預測，DeepSeek 三次的分數是 1、3、5，滿分 5；GPT-5.4 三次都是 5。另外還有 9 題也有程度較小的不穩定。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>「完成任務」主要表示有產出可用的結果，不等於分析適合你的研究問題。這是整理者的提醒。</li>
+<li>沒測超大影像、即時資料，也沒測很專門的領域。</li>
+<li>題目偏都市、環境災害和資源規劃。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>請 AI 分析任何資料檔時，第一句就要求：「先印出欄位、型態、座標系統和前幾筆，不要開始分析。」</li>
+<li>列出可用和不可用的工具。</li>
+<li>先用一個代理。模型較弱時再考慮加一個規劃者。</li>
+<li>門檻值、緩衝距離這類專業數字，要自己寫進提示，不要讓 AI 猜。</li>
+<li>絕對不能做的事，用環境設定擋掉，不要只寫在提示裡。</li>
+<li>特別檢查座標系統和波段順序，這兩種錯不會跳出錯誤訊息。後半是整理者的歸納。</li>
+<li>重要分析跑三次，比較差異。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2603.26845" target="_blank" rel="noopener">arXiv 2603.26845 第二版，2026/05/03</a></li></ol></section><div class="pn"><a href="earth-digital-archivist.html">上一篇：高中生讓 Gemini 當「數位檔案員」，半小時整理出兩千多筆 1957 年地震的民眾回報</a><a href="earth-goe-model.html">下一篇：地球的氧氣怎麼來的：把散在各領域的公式和岩石紀錄湊成一個模型，並列出它哪裡對不上</a></div></div></main></body></html>

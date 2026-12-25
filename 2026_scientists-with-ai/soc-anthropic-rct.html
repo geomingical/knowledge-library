@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>隨機實驗：送 400 位社會科學研究者 Claude Code，新開的研究多了 14%，但論文沒有變多，品質也沒有變好</title><meta name="claude:search" content="隨機實驗：送 400 位社會科學研究者 Claude Code，新開的研究多了 14%，但論文沒有變多，品質也沒有變好。Thomas Lyttelton、Maxim Massenkoff、Nathan Wilmers 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="隨機實驗：送 400 位社會科學研究者 Claude Code，新開的研究多了 14%，但論文沒有變多，品質也沒有變好。Thomas Lyttelton、Maxim Massenkoff、Nathan Wilmers"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">隨機實驗：送 400 位社會科學研究者 Claude Code，新開的研究多了 14%，但論文沒有變多，品質也沒有變好</h1><dl class="meta"><dt>誰</dt><dd>Thomas Lyttelton、Maxim Massenkoff、Nathan Wilmers</dd><dt>團隊</dt><dd>MIT 與 Anthropic</dd><dt>領域</dt><dd>社會科學・研究方法與生產力</dd><dt>時間</dt><dd>2026/3–12</dd><dt>用的 AI</dt><dd>Claude Code（Claude Max 帳號兩個月）；Claude Opus 5.5 當評分員</dd><dt>AI 做到哪</dt><dd>第 1 級：助手（查文獻、改寫、寫程式）</dd><dt>結果狀態</dt><dd>公司發布的研究報告，事先登記過分析計畫；未說明是否經同行審查</dd><dt>資料類型</dt><dd>公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>很多人說 AI 讓研究變快。但會主動用 AI 的人，可能本來就比較會做研究。要知道 AI 有沒有真的造成差別，就要隨機決定誰拿得到。這個研究就是這樣做的。作者說，就目前所知，這是第一個用隨機方式評估「長期使用 AI 工具」對研究工作影響的實驗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係要先說清楚：Anthropic 就是 Claude Code 的公司，提供了帳號和使用額度，其中一位作者 Massenkoff 屬於 Anthropic 這邊。研究最初是 Wilmers 和 Lyttelton 在 MIT 的計畫。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>用電子郵件招募美國和加拿大正在做研究的量化社會科學家，1,208 人符合資格。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>其中 248 人已經在用代理工具，叫做「早期採用者」，不參加抽籤，只做追蹤。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>剩下 960 人隨機分組：400 人拿到兩個月的 Claude Max，560 人是對照組。每人的成本大約 200 美元。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>結果指標和統計模型都事先登記，避免事後挑好看的數字。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>2 月底到 3 月做第一次調查。1,260 人填答，81% 用過 AI 聊天工具做研究，但只有 20% 每週固定使用代理工具。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>送出帳號。兩個月內，另外對實驗組做兩次簡短調查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>三個月和六個月各做一次完整調查。六個月的回覆率：實驗組 82%，對照組 79%，早期採用者 70%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每次都請參加者上傳一篇近期草稿，說明每個步驟有沒有用 AI。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用 Claude Opus 5.5 替論文打分數。品質看六項：貢獻重要性、理論基礎、研究設計、資料、分析執行與穩健程度、結論和證據是否相符。另外估計一個有經驗的團隊用 2023 年以前的工具，要花多少力氣才能寫出這篇。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>這個實驗本身由人設計和分析，AI 只當論文評分員。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>參加者怎麼用 AI，差別如下：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>資料清理：實驗組 34%，對照組 25%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>分析：42% 對 35%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>穩健性檢查（換個做法看結論會不會變）：39% 對 28%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>從想題目到收集資料的前段工作，兩組沒有差別。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>隨機分組，並且控制每個人實驗前的產量。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>AI 評分員先用公開論文測試過：分數能預測期刊等級、系所地位和職涯階段。論文去掉了作者和期刊名稱，模型認得的論文和不認得的，分數也差不多。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者承認，這種方法抓不到品質的某些面向。用自家模型當評分員，也是讀者需要自己衡量的地方。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p><strong>沒有變好的部分</strong>，是這份報告最值得看的地方：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>新開的實證研究多了 14%，但是投稿和公開的論文沒有顯著變多。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>論文品質和投入程度的分數，和對照組差不多。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用法沒有變得像早期採用者，反而更接近對照組。作者猜測，命令列介面可能讓人只想到拿它來寫程式。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>免費期間使用率升到 80%，到 10 月掉回 46%。不過這仍然接近對照組的兩倍，而且實驗組有 31% 後來自己付費，對照組是 14%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>使用落差沒有因為免費而消失。前 25 名大學的實驗組，六個月後有 66% 在用；其他學校是 41%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>對 AI 未來能力的看法，幾乎沒有改變。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>作者提出兩個可能原因。第一，六個月可能太短，論文還沒寫完。第二，寫程式本來就不是最大的瓶頸。沒有用代理的研究者最常說的困難，是找到並取得合適的資料，以及把論文寫出來。實驗組在這兩件事上並沒有多用 AI。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>六個月內，光是發工具會讓人多開題目，沒有多出論文。早期採用者的論文確實比較多，分數也比較高，扣掉實驗前的產量後仍是如此，但這些人不是抽籤抽出來的，不能當成因果證據。5 月那份調查也只看到早期採用者多發工作論文、多寫計畫書，沒有看到投稿期刊變多。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“realizing the full potential of these tools likely requires substantial changes in scientific workflow, rather than automating individual coding tasks”</span>要發揮這些工具的潛力，很可能得大改研究流程，而不是把單一的寫程式工作自動化&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>大環境方面，沒有拿到免費帳號的人，固定使用率也從 3 月的 20% 升到 10 月的 40%；經濟學者從 39% 升到 72%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>先問自己：研究卡在哪裡？如果卡在資料和寫作，只拿 AI 寫程式，可能不會讓論文變多。後半是整理者根據作者的解釋推論的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>學早期採用者的廣度：作者舉的例子，是用代理替大量文字資料分類，或把零散的公開資料整理成新的資料集。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>要評估 AI 有沒有幫助，請算「完成」的東西，不要只算「開始」的東西。這是整理者從實驗結果得到的提醒。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/social-science-rct" target="_blank" rel="noopener">Anthropic，2026/12/7</a></li><li id="s2"><a href="https://www.anthropic.com/research/coding-agents-social-sciences" target="_blank" rel="noopener">Anthropic，2026/5/27</a></li></ol></section><div class="pn"><a href="earth-trace.html">上一篇：讓多個代理從地震波形走到物理解釋：重現已知案例，再提出一個待驗證的新解釋</a><a href="soc-ai-data-editor.html">下一篇：AI 資料編輯：重跑 4,452 篇經濟學論文的資料包，3,460 篇至少有一處數字或資料對不上</a></div></div></main></body></html>

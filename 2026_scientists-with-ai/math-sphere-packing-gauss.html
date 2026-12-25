@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gauss 用五天補完 8 維球體堆積的 Lean 證明，兩週做完 24 維；但有專家說程式碼太難清，最後丟掉重寫</title><meta name="claude:search" content="Gauss 用五天補完 8 維球體堆積的 Lean 證明，兩週做完 24 維；但有專家說程式碼太難清，最後丟掉重寫。Sidharth Hariharan、Maryna Viazovska、Chris Birkbeck、Seewoo Lee、Gareth Ma、Bhavik Mehta；Auguste Poiroux、Jesse Han（Math, Inc.） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Gauss 用五天補完 8 維球體堆積的 Lean 證明，兩週做完 24 維；但有專家說程式碼太難清，最後丟掉重寫。Sidharth Hariharan、Maryna Viazovska、Chris Birkbeck、Seewoo Lee、Gareth Ma、Bhavik Mehta；Auguste Poiroux、Jesse Han（Math, Inc.）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Gauss 用五天補完 8 維球體堆積的 Lean 證明，兩週做完 24 維；但有專家說程式碼太難清，最後丟掉重寫</h1><dl class="meta"><dt>誰</dt><dd>Sidharth Hariharan、Maryna Viazovska、Chris Birkbeck、Seewoo Lee、Gareth Ma、Bhavik Mehta；Auguste Poiroux、Jesse Han（Math, Inc.）</dd><dt>團隊</dt><dd>卡內基美隆大學、洛桑聯邦理工學院（EPFL）、東英吉利大學、柏克萊等；Math, Inc.</dd><dt>領域</dt><dd>離散幾何、數論、形式化證明</dd><dt>時間</dt><dd>2024/2 起；AI 完成於 2026/1–2</dd><dt>用的 AI</dt><dd>Gauss（Math, Inc.）；Aristotle（Harmonic）；Claude Code 加 Lean 技能包、Opus 4.5、Gemini、GPT 5.2</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>Lean 檢查通過；原團隊複查；程式碼的長期價值有爭議</dd><dt>資料類型</dt><dd>論文／本人撰寫／公司文章／報導</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>同樣大小的球怎麼擺最密？Viazovska 在 2016 年解出 8 維，之後和合作者解出 24 維，並在 2022 年得到費爾茲獎。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>這裡做的不是新定理，而是把已知的證明翻成 Lean，讓電腦逐步檢查。這種翻譯叫形式化，常要好幾個月到好幾年。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>沒有人懷疑原證明是錯的。原團隊想要的是藉這件事重新理解證明，並建好以後能用的工具庫。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>2023 年 11 月，還是大學生的 Hariharan 在演講場合認識 Viazovska。兩人 2024 年 2 月開始合作，先寫「藍圖」，也就是把證明拆成許多小步驟的詳細說明。第一版由 Viazovska 親自寫。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>Birkbeck、Lee、Ma、Mehta 陸續加入。Lee 有一個比較代數的證法，比原證明更好形式化，團隊就改用它。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>2025 年 6 月公開專案，讓外人認領小任務。10 月起每週開線上合作時段。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>2025 年 10 月底起，Harmonic 的 Aristotle 和 Math, Inc. 的 Gauss 都開始幫忙。Gauss 一開始就補了 30 個空缺，其中一個積分是團隊卡了好幾個月的。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<p>利益關係：Math, Inc. 是賣這項技術的新創，公告用詞偏宣傳。Gauss 的開發有美國國防高等研究計劃署（DARPA）資助。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>人先寫好定義、主定理、藍圖和大約 2 萬行 Lean。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Gauss 讀現有的藍圖和程式碼，用五天補完 8 維剩下的全部證明，程式碼增加到約 8 萬行。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>再花一輪壓縮和整理，減到約 6 萬行。作者說，整理比生出證明還難。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>24 維只給 Gauss 原始論文，沒有藍圖。它需要時自己找文獻，兩週完成。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup>&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li>Math, Inc. 說程式碼最多時到 50 萬行，再用 Gauss 自動整理成約 20 萬行公開。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ol>
+<p>原團隊估計，光是 8 維，用當時的工具還要六個月。這個估計由 Math, Inc. 轉述。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<p>同一段時間，團隊成員也自己試 AI。Birkbeck 用 Claude Code 加上 Cameron Freer 寫的 Lean 技能包，證出一個留數定理的版本。Hariharan 用 Opus 4.5、Gemini 和 GPT 5.2 證出一個關於週期堆積常數的等式。Freer 幾週內送出 36 份修改，當時已合併 16 份。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li><strong>人</strong>：決定定義怎麼寫、主定理怎麼陳述、證明走哪條路，也寫了藍圖和基礎程式碼。論文強調 Gauss 直接用了這些成果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>AI</strong>：補完 8 維剩下的證明，並自動完成 24 維。它也順手做了藍圖有提到、但主定理不一定需要的一般結果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>Math, Inc. 在 1 月底告知原團隊後，原團隊在私人版本庫裡逐項檢查：&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<ul>
+<li>所有定義都沒有被改過。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>只用 Lean 的標準公理。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>沒有用程式技巧騙過檢查器。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>David Renshaw 另外做了人工檢查，並用 lean4checker 重新核對。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<p>確認後，兩邊才一起宣布。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p><strong>溝通出問題</strong>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>Math, Inc. 早期送過一些結果，後來就沒消息。原團隊以為對方沒興趣了。兩個多月後，執行長 Jesse Han 約喝咖啡，才說 8 維已經做完。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>Hariharan 說，團隊本來打算把其中一部分留給一位大學生當畢業論文。Poiroux 承認當時沒想清楚後果，以後會更小心。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p><strong>程式碼不好用</strong>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>有很多只用一次的小定義，沒有配套說明。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>同樣的片段重複寫，不會抽成共用的引理。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>有的證明長達幾百行，有的卻在證 4 = 2 + 2 這種小事，或重證數學庫裡已有的結果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>程式碼太多，論文寫作時還在查它走的路是不是跟原本設計的證明一樣。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<p><strong>後來的評價更嚴厲</strong>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>到了 10 月，Avigad、Buzzard 等七位形式化專家寫道，原團隊繼續做 8 維，不久發現清理 AI 程式碼花的力氣不值得，丟掉重寫比較好，重寫時仍大量用 AI。七人也批評 Math, Inc. 是想搶走別人的專案，除了展示技術，對數學沒有貢獻。這是批評方的說法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這和 3 月的自述、4 月的論文不同。當時原團隊還說會繼續整理 Gauss 的程式碼，並稱結果是獨特的成就。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p><strong>評測辦不起來</strong>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>原團隊設計了公開挑戰：拿三個任務，讓各家 AI 在同樣條件下跑，並要求直接取得模型使用權。只有一家公司願意，活動因此延後。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>有好藍圖時，AI 已經能把大型形式化的後半段做完。24 維更進一步，只靠論文就做完。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<p>但目標不只是「通過檢查」。原團隊要的是別人能讀、能改、能重複使用的程式碼。照原團隊的論文和七位專家的說法，AI 一次產出的大量程式碼還沒做到這一點。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Poiroux 也說，很多數學領域在 Lean 裡還缺基礎，目前沒辦法這樣做。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從各方說法歸納。查核清單是原團隊實際做過的檢查，重視品質是七位專家的主張。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>先由懂的人把定義、主定理和步驟寫好，再交給 AI 補。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>收到 AI 證明，照這份清單查：定義有沒有被改、用了哪些公理、有沒有旁門左道、用另一個檢查器再跑一次。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>一開始就要求程式碼品質，不要指望事後再清。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>選一個比較好形式化的證法，不必死守原論文。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>用到別人的開放專案，要持續告知進度，尤其是裡面有學生題目的時候。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://xenaproject.wordpress.com/2026/10/16/how-to-formalize-all-of-mathematics/" target="_blank" rel="noopener">Avigad、Buzzard 等七人，How to Formalize All of Mathematics，2026/10/16</a></li><li id="s2"><a href="https://arxiv.org/pdf/2604.23468" target="_blank" rel="noopener">Hariharan 等，球體堆積形式化論文，arXiv 2604.23468</a></li><li id="s3"><a href="https://leanprover-community.github.io/blog/posts/SpherePacking-1" target="_blank" rel="noopener">專案維護者自述，Lean 社群部落格，2026/3/2</a></li><li id="s4"><a href="https://gwern.net/doc/math/2026-03-mathinc-completingtheformalproofofhigherdimensionalspherepacking.html" target="_blank" rel="noopener">Math, Inc. 公告（存檔）</a></li><li id="s5"><a href="https://www.scientificamerican.com/article/what-happens-when-ai-starts-checking-mathematicians-work" target="_blank" rel="noopener">科學人（Scientific American），2026/3/26</a></li></ol></section><div class="pn"><a href="math-osverify.html">上一篇：OSVerify：一個 AI 專門懷疑、另一個專門判定，在 12 輪 AI 檢查都說沒問題的證明裡找出錯誤</a><a href="math-yang-mills.html">下一篇：兩組 AI 各自構造出楊–米爾斯場的一部分；千禧年問題沒有全解，數學家正分組用 AI 讀懂上千頁的 AI 證明</a></div></div></main></body></html>

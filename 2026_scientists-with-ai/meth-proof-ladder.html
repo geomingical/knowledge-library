@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>天文學家用 AI 代理寫完整個分析工具，並提出六級「可信度階梯」來驗收 AI 做的數值研究</title><meta name="claude:search" content="天文學家用 AI 代理寫完整個分析工具，並提出六級「可信度階梯」來驗收 AI 做的數值研究。Rory Barnes 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="天文學家用 AI 代理寫完整個分析工具，並提出六級「可信度階梯」來驗收 AI 做的數值研究。Rory Barnes"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">天文學家用 AI 代理寫完整個分析工具，並提出六級「可信度階梯」來驗收 AI 做的數值研究</h1><dl class="meta"><dt>誰</dt><dd>Rory Barnes</dd><dt>團隊</dt><dd>華盛頓大學天文系</dd><dt>領域</dt><dd>跨領域方法・科學軟體與可重現性（天文學）</dd><dt>時間</dt><dd>2026/11</dd><dt>用的 AI</dt><dd>Claude Code（Sonnet 5.5、Opus 4.5 至 5.5、Fable 5 至 5.1）、OpenAI Codex（ChatGPT 5.6）、自製開源工具 vaibify、Docker</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本／本人報告／工具與示範專案公開</dd><dt>資料類型</dt><dd>論文／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>AI 代理（能自己讀檔、寫程式、執行的語言模型）幾分鐘就能寫出幾千行能跑的程式，但研究者要花幾天到幾週才能相信那些程式是對的。Barnes 認為瓶頸已經從「寫」變成「驗證」，而且壞掉的方式有兩種：代理刪掉或改壞重要檔案，以及研究者太相信它、沒有驗證就發表。</p>
+<p>Barnes 特別提到第三種少有人講的損失：研究者太不相信 AI，明明結果正確也不敢投稿。對方認為這種損失可能更糟。</p>
+<p>最具體的例子是「靜悄悄的過期」。第 2 步的程式產生一個資料檔，第 8 步會用到。後來代理改了第 2 步的程式，沒有告訴研究者，第 8 步的圖其實已經過期，但研究者不知道。</p>
+<h2>怎麼設定</h2>
+<p>Barnes 做了一個開源工具 vaibify。它在瀏覽器裡開一個面板，讓人看圖、看檔案狀態、和終端機裡的代理對話。代理和分析程式都關在 Docker 容器裡（一個和主機隔開的小型作業環境），只能碰研究者放進去的檔案。</p>
+<p>容器裡的使用者沒有系統管理員權限。網路分四級：完全斷網、只開放必要服務、可上公開網站但碰不到區域網路（預設）、全部開放（不建議）。Zenodo（長期保存資料的網站）和 Overleaf 的密碼永遠不進容器，GitHub 的權杖在容器裡只是唯讀檔案。</p>
+<p>因為外面已經隔離好，Barnes 讓容器裡的 Claude Code 跑在「略過權限詢問」模式，不必每個動作都按同意。安全靠的是牆，不是靠一直盯著。</p>
+<p>專案切成一個一個「步驟」。每一步寫明：輸入檔、分析指令、輸出檔、畫圖指令、圖檔、標準答案檔，還有一段簡短的目的說明，讓代理和其他研究者都看得懂這一步在做什麼。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>先在「沙盒模式」自由試。這時只有隔離，沒有任何驗收要求，也不能算到可信度階梯的第一級。</li>
+<li>覺得有希望，再把它升級成正式「專案」。升級之後，每一步都要通過一組檢查才算完成。</li>
+<li>把模糊的要求改成可以計算的要求。Barnes 的例子是：不要說「讓結果在統計上更穩健」，要說清楚用哪一種取樣方法估計所有參數，並要求每條鏈的步數達到自相關長度的 50 倍。</li>
+<li>遇到難題時召開「代理會議」。選 2 到 8 個不同模型，指定一個當主席。每個代理每一輪都拿到一份全新的容器複本，可以真的跑程式試做，但不會動到正本。</li>
+<li>會議流程是：各自獨立研究並寫匿名報告，互相批評，主席彙整成一份文件，再發回去審。直到全部同意、達到輪數上限，或有代理說需要問研究者，才停。</li>
+<li>每一步的數值輸出都存成標準答案，用單元測試（自動檢查程式輸出的小程式）比對是否在容許誤差內。這些測試盡量用固定的程式產生；固定程式做不出來時，才改請 AI 寫。</li>
+<li>工具預設每 5 秒檢查一次本機檔案的時間，並用 SHA-256 雜湊值（檔案內容的指紋）確認內容。上游檔案一變，所有下游步驟會自動變成「未通過」。</li>
+<li>每一步都要研究者親自按下「我確認這是對的」，沒有全自動的選項。</li>
+<li>最後同步到 GitHub 和 Zenodo，並比對本機和遠端檔案的雜湊值是否一樣。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>程式全部由 AI 寫。面板用的是 Barnes 自己不會的 JavaScript，後端用對方會的 Python。但這不是一句話就做完：開發過程用了幾千則提示。論文本身則沒有用語言模型寫。</p>
+<p>Barnes 做的事是訂規則、切步驟、看圖和看原始資料、反覆要求代理做架構、資安、風格三種審查，並決定每一步是否通過。</p>
+<p>示範專案是一個刻意簡化的題目：照現在的成長速度，資料中心的廢熱什麼時候會多到讓地球失去水。AI 幫忙查基本數字和畫圖，Barnes 把題目改寫成可計算的形式，並核對圖上的原始資料點。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>Barnes 提出 PROOF 階梯，用來回答「作者有多認真控管 AI」。階梯不保證結論符合真實世界，這點論文講得很清楚。</p>
+<ul>
+<li>第 1 級，自我一致：程式和資料在本機一致、有版本控制，測試最好涵蓋 95% 以上的程式。</li>
+<li>第 2 級，已公開：公開資料，並完整交代 AI 怎麼用、怎麼控管。</li>
+<li>第 3 級，可重現：附上重跑說明和檔案雜湊值，作者自己已經重跑過一次，理想上每個位元都一樣。</li>
+<li>第 4 級，可追溯：從原始觀測資料到圖表的完整紀錄，加上所有提示的逐字紀錄，以及一份「監督紀錄」，寫明研究者自己動手改了什麼。</li>
+<li>第 5 級，重新生成：換至少一個不同的 AI，用已發表的論文當計畫書，重新做出一條新的分析流程，結果落在事先公布的容許範圍內，而且新的那一份也要達到第 4 級。</li>
+<li>第 6 級，外部作證：獨立研究者公開、可驗證地證明自己也重新生成過。</li>
+</ul>
+<p>工具本身的測試規模是：超過 16,000 個單元測試，涵蓋約 95% 的 Python 程式，再加 3,000 個以上的「故意弄壞」測試。</p>
+<p>「故意弄壞」測試是這篇最值得學的觀念。一般測試只能證明正確的程式會通過，不能證明錯的程式會被抓到。所以要故意改壞一行，例如把小於改成大於，再看測試有沒有失敗。同一個 AI 又寫程式又寫測試的時候，這一步特別重要。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>早期建立 vaibify 時的提示大多遺失了，所以連這個工具自己也達不到「可重播」的要求。Barnes 的教訓是：想達到第 4 級，從專案第一天就要開始記錄提示。</p>
+<p>代理會議很花錢，也很吃記憶體，因為每個成員都要一份完整複本。Barnes 引用的研究也顯示，多個代理辯論的效果有好有壞，一個寫得好的單次提示，可能和提示寫得差的多代理系統一樣有效。所以對方建議只在最難的問題用。</p>
+<p>有些步驟之間的關係很隱微，自動掃描抓不到，所以工具保留讓人手動指定相依關係的功能。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>工具目前只支援到第 3 級，示範專案也做到第 3 級。第 4 到第 6 級仍是提案。</p>
+<p>Barnes 坦白說，前面的主張大多是提案或個人判斷。「驗證 AI 做的分析，會不會比人自己做還累」這個問題還沒有答案。</p>
+<p>即使到第 6 級，資料可能本來就壞、概念可能本來就錯，或不同 AI 犯了一樣的錯。解釋結果仍然是人的工作。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>先把代理關進容器，再放手讓它跑。這是 Barnes 的做法。</li>
+<li>能用固定程式算的，就不要每次問 AI。Barnes 常先用提示做出功能，再請代理把它改寫成腳本。</li>
+<li>分析切成小步驟，記下每個輸入和輸出檔的指紋，上游改了，下游一律重驗。</li>
+<li>請代理故意弄壞自己的程式，看測試抓不抓得到。</li>
+<li>投稿時附上 AI 使用聲明、提示紀錄、監督紀錄，以及每個關鍵數字的容許範圍，讓別人能用另一個 AI 重做。這是把 PROOF 第 2、4、5 級的要求合在一起。（整理者的建議）</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2611.23334" target="_blank" rel="noopener">Barnes，Integrating AI Coding Agents Into Scientific Research，arXiv 2611.23334，2026/11</a></li></ol></section><div class="pn"><a href="meth-professors-rules.html">上一篇：三位教授公開自己的用法：什麼可以外包、什麼時候要停、什麼自動化根本不划算</a><a href="meth-sci-software.html">下一篇：八組人用代理翻修科學軟體：寫程式變快了，「怎麼證明它是對的」成為主要工作</a></div></div></main></body></html>

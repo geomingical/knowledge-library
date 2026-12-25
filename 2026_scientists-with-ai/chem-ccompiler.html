@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>16 個 Claude 用兩週寫出 10 萬行的 C 編譯器，能編譯 Linux，但部分步驟仍靠 GCC</title><meta name="claude:search" content="16 個 Claude 用兩週寫出 10 萬行的 C 編譯器，能編譯 Linux，但部分步驟仍靠 GCC。Nicholas Carlini 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="16 個 Claude 用兩週寫出 10 萬行的 C 編譯器，能編譯 Linux，但部分步驟仍靠 GCC。Nicholas Carlini"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">16 個 Claude 用兩週寫出 10 萬行的 C 編譯器，能編譯 Linux，但部分步驟仍靠 GCC</h1><dl class="meta"><dt>誰</dt><dd>Nicholas Carlini</dd><dt>團隊</dt><dd>Anthropic</dd><dt>領域</dt><dd>電腦系統・編譯器與多個 AI 分工</dd><dt>時間</dt><dd>2026/2</dd><dt>用的 AI</dt><dd>Claude Opus 4.6（16 個同時工作，近 2,000 個工作階段）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>本人報告（作者是 Anthropic 員工，測試自家模型）；「從零寫成」的說法有爭議</dd><dt>資料類型</dt><dd>本人撰寫／報導</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>C 編譯器會把 C 程式碼轉成電腦能執行的指令。Carlini 想測試：多個 AI 能不能在很少人看管的情況下，合作寫出一個大型程式&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>作者在 Anthropic 工作，測的也是 Anthropic 的模型&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>怎麼設定</h2>
+<p>16 個代理各在自己的容器裡工作，不能上網。它們共用一個 git 程式庫&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>每個代理完成一段工作後，就在新的環境重新開始。它要靠說明檔和進度檔了解前面做了什麼&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>沒有一個 AI 負責指揮。代理自己挑下一項工作&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>整個計畫約兩週，讀入 20 億個 token，輸出 1.4 億個 token，成本略低於 20,000 美元&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>程式用 Rust 寫成，只用 Rust 的標準程式庫&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>一步一步怎麼做</h2>
+<ul>
+<li>代理先在 <code>current_tasks/</code> 建立一個文字檔，表示自己正在做這件事，避免重複&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>做完後把修改合併回共用程式庫，再移除文字檔。常會遇到檔案衝突，代理大多能自己處理&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>測試只印出必要文字。錯誤寫成一行，前面標 <code>ERROR</code>，方便搜尋&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li><code>--fast</code> 只跑 1% 或 10% 的測試。每個代理的抽樣固定，不同代理抽到的不同，所以合起來仍可涵蓋較多檔案&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>編譯 Linux 時，所有代理會卡在同一個錯誤。作者改用 GCC 當對照：大部分檔案隨機交給 GCC，剩下的交給 Claude 的編譯器&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>如果這樣失敗，就能縮小有問題的檔案範圍，讓代理同時修不同錯誤&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>後來也找出單獨可行、放在一起才失敗的檔案組合&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>Carlini 設計執行環境、測試、分工方式，也給了一些架構方向&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>人也指定部分代理的角色：清理重複程式、提高編譯速度、改善輸出程式、批評 Rust 寫法、更新文件&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>AI 寫程式、挑工作、跑測試、合併修改&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>編譯器在大多數編譯器測試集上通過 99%，包括 GCC 的一套困難測試&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>它能在 x86、ARM、RISC-V 三種處理器架構上建出可開機的 Linux 6.9。它也能編譯 QEMU、SQLite、Redis 等程式，還能執行 Doom&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>這些是作者的測試結果。來源沒有提供獨立單位的正式驗證&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>後期每加一個功能，就常弄壞舊功能。作者因此加入自動測試，讓新修改不能破壞已通過的部分&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>一個代理執行 <code>pkill -9 bash</code>，連自己的工作程式也關掉了&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>The Register 報導，GitHub 上有人質疑模型的訓練資料可能早已包含許多編譯器。這是留言者的意見。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>x86 開機的 16 位元階段仍要呼叫 GCC。Claude 編出的檔案超過 60KB，但 Linux 上限是 32KB&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>自己的組譯器和連結器還不穩定。示範時用的是 GCC 的工具&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>還不能直接取代一般編譯器&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>就算打開所有加速選項，編出的程式仍比關掉所有加速選項的 GCC 慢&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>Rust 程式品質還可以，但比不上專家&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul>
+<p>作者說結果令人興奮，也令人不安。擔心的是，人可能會使用自己沒有檢查過的 AI 程式&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>作者的做法：測試要夠可靠，因為代理會努力通過測試，就算測試本身有錯&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>作者的做法：用簡單的檔案標記誰在做什麼，再用 git 合併&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>作者的做法：把錯誤訊息縮短，並準備快速測試&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>作者的做法：遇到太大的問題時，用可靠的舊工具做大部分，只測一小部分新程式&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>作者的做法：替不同代理安排清理、加速、文件等工作&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>整理者的建議：功能一開始穩定，就加入自動測試，不要等舊功能常被改壞才加&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/engineering/building-c-compiler" target="_blank" rel="noopener">Nicholas Carlini, Anthropic Engineering, Building a C compiler with a team of parallel Claudes, 2026/2/5</a></li><li id="s2"><a href="https://www.theregister.com/2026/02/09/claude_opus_46_compiler/" target="_blank" rel="noopener">Joe Fay, The Register, Anthropic&#x27;s Claude Opus 4.6 spends $20K trying to write a C compiler, 2026/2/9</a></li></ol></section><div class="pn"><a href="chem-amber-leap.html">上一篇：用 Claude 改 1990 年代的分子模擬程式：一個 540 萬原子系統的準備時間從約一天變成不到 3 分鐘</a><a href="chem-cfd-scientist.html">下一篇：AI 自動做流體模擬並看圖檢查：16 個故意放進去的錯抓到 14 個，但 4 個正常案例也全被誤標</a></div></div></main></body></html>

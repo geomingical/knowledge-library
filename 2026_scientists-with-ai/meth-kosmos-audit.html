@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kosmos 一次跑 12 小時做跨領域資料分析，公司報告約八成敘述正確；獨立審查三個假設，一個成立、一個不成立、一個存疑</title><meta name="claude:search" content="Kosmos 一次跑 12 小時做跨領域資料分析，公司報告約八成敘述正確；獨立審查三個假設，一個成立、一個不成立、一個存疑。Ludovico Mitchener、Samuel G. Rodriques、Andrew D. White 等；獨立評估：Humza Nusrat、Omar Nusrat 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Kosmos 一次跑 12 小時做跨領域資料分析，公司報告約八成敘述正確；獨立審查三個假設，一個成立、一個不成立、一個存疑。Ludovico Mitchener、Samuel G. Rodriques、Andrew D. White 等；獨立評估：Humza Nusrat、Omar Nusrat"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">Kosmos 一次跑 12 小時做跨領域資料分析，公司報告約八成敘述正確；獨立審查三個假設，一個成立、一個不成立、一個存疑</h1><dl class="meta"><dt>誰</dt><dd>Ludovico Mitchener、Samuel G. Rodriques、Andrew D. White 等；獨立評估：Humza Nusrat、Omar Nusrat</dd><dt>團隊</dt><dd>Edison Scientific、FutureHouse 與合作大學；獨立評估為 Henry Ford Health、密西根州立大學、多倫多都會大學</dd><dt>領域</dt><dd>全自動 AI 科學家系統・跨領域資料分析（代謝、材料、神經、遺傳）</dd><dt>時間</dt><dd>2025/11</dd><dt>用的 AI</dt><dd>Kosmos（Edison Scientific 專用系統，內含資料分析代理與文獻代理）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本／部分與未公開結果相符／獨立評估結果混合</dd><dt>資料類型</dt><dd>論文／公司文章／獨立評估</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>一般的 AI 代理做久了會忘記前面做過什麼，所以研究的深度有限。Kosmos 想解決這個問題：給一份資料和一個開放的目標，讓它連續研究最多 12 小時，讀文獻、分析資料、提新假設，一輪接一輪。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Kosmos 是 Edison Scientific 的產品，主要論文由公司人員和合作學者撰寫。獨立評估來自沒有參與開發的兩位研究者。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<p>關鍵設計叫「世界模型」，可以想成一本有固定格式的共用研究筆記。每個代理做完，把摘要寫進去；下一輪要做什麼，由系統查這本筆記決定。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>每一輪最多同時派十個任務，有的做資料分析，有的查文獻。一次完整執行平均用到約 200 次代理執行，寫 42,000 行程式，讀 1,500 篇論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>輸入由人準備：一份清楚標示、整理好、正規化過的資料，加上一段目標。資料上限約 5GB，也不擅長處理影像或原始定序檔。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>科學家給資料和目標。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>系統平行派出分析和文獻任務，做完更新世界模型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>系統根據世界模型提出下一輪任務，重複進行，測試中最多 20 輪。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>系統認為完成後，把重點寫成三到四份報告。每一句話都要連到一份分析筆記本或一篇論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>科學家評估哪些值得繼續做，並自己驗證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>第一個示範很適合說明流程。合作團隊有一批老鼠腦部低溫保護的代謝資料，當時結果還沒公開。Kosmos 先檢查各組是否平衡、決定要做對數轉換，再做差異分析和路徑分析，發現核苷酸代謝變化最大。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>接著它看到一個規律：前驅物減少、產物增加，於是提出「回收路徑變活躍」的假設。它再拿另一條合成路徑的原料做相關分析，想排除別的解釋。前 15 個代謝物的變化幅度，和人類原本的分析幾乎一樣（R² = 0.998）。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>但作者也指出這一步推論過頭：資料只有某一瞬間的量，沒有隨時間的流動資料，所以不能真的排除另一條路徑。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人收集和整理資料、寫目標、最後判斷結果重不重要，並重做分析來驗證。執行途中人不能插手，這是目前版本的限制。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>分析、查文獻、提假設、寫報告都由系統做。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>公司的做法：從三份報告抽出 102 句話，請專家判斷「支持」或「推翻」，而且不讓專家看到系統原本的程式和引用。整體正確率 79.4%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>分開看更有用。資料分析類是 85.5%，文獻類是 82.1%，但「綜合解釋」類只有 57.9%。也就是算的部分可信，說「這代表什麼」的部分要特別小心。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>論文列出七個發現：三個重現了系統執行時沒看過的既有成果，四個宣稱是新的貢獻。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>獨立評估的做法不同。兩位研究者拿 Kosmos 對三份放射生物學資料提出的假設，和「隨機亂選」比較：如果隨便抓幾個基因也能得到一樣好的結果，那就不算發現。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>假設一：修復 DNA 的基礎能力可以預測 p53 反應。資料只有四種細胞株，相關是 −0.40，而隨機基因組有 75.6% 能做到一樣強。判定不成立。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>假設二：兩個基因能預測放射反應強度。OGT 不成立；CDO1 的相關達 0.70，10,000 個隨機基因裡只有 0.39% 比得上。判定 CDO1 成立。這是 16 種細胞株裡的相關，不是因果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>假設三：12 個基因的組合能預測攝護腺癌復發。預測能力（0.613）勝過大多數隨機組合，但風險差距並不特別。判定存疑。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>公司論文承認，獨立評估者覺得 Kosmos 常把話說得太強，有時會走到奇怪的方向。它也容易把「統計上顯著」當成「科學上重要」，還會自己發明少見、難懂的指標。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>同一份資料重跑，不一定得到同樣的發現；目標的寫法稍微不同，方向也會變；資料前處理不同，重點也不同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>獨立評估指出流暢文字的危險：假設一在報告裡看起來很合理，還有完整的生物學故事，但只靠四個資料點，和雜訊沒有差別。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>合作團隊估計，20 輪的結果相當於自己約 6.14 個月的工作。這是七組人的主觀估計，不是實際計時。論文另一種算法得到約 4.1 個月，假設讀一篇論文 15 分鐘、做一份分析 2 小時。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>找出有價值的發現還是很花人力。一份報告有三到四個故事，每個故事約 25 個主張，目前沒有自動方法判斷哪些又對、又新、又重要。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>獨立評估也有限制：只看三個假設，而且用的是和 Kosmos 一樣的舊資料，沒有做新實驗。隨機對照也假設每個基因可以互換，作者自己列為限制。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>讓 AI 維持一本格式固定的共用筆記，每個主張都連到分析檔或論文。沒有連結的句子就刪掉，這半句是整理者的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>看 AI 報告時，把句子分成「算出來的」「文獻說的」「解釋」三類，優先檢查解釋。（整理者的建議）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>請 AI 做「隨機對照」：把它選的基因、變數或特徵換成亂選的，重複幾千次，看原本的結果有多特別。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>獨立評估建議的四步檢查表：把主張寫成可以推翻的形式；選對應的檢定；建立「純屬巧合」時的分布；事先定門檻，再分成成立、不成立、無法判斷。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>同一題至少跑兩次、換兩種目標寫法，只相信重複出現的發現。這是針對論文承認的不穩定性提出的（整理者的建議）。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2511.02824" target="_blank" rel="noopener">Mitchener 等，Kosmos: An AI Scientist for Autonomous Discovery，arXiv 2511.02824，2025/11</a></li><li id="s2"><a href="https://arxiv.org/pdf/2511.13825" target="_blank" rel="noopener">Nusrat、Nusrat，When AI Does Science，arXiv 2511.13825，2025/11</a></li></ol></section><div class="pn"><a href="meth-era.html">上一篇：Google 的 ERA：只要成果能打分數，AI 就能自己改幾百版程式，在單細胞資料和疫情預測上贏過公開排行榜</a><a href="meth-model-building.html">下一篇：圖賓根團隊主張讓 AI 交出「一整群可能的模型」，不要只交最合的那一個</a></div></div></main></body></html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把儀器原始檔交給 Claude，約 20 分鐘就整理出光譜、峰表和純度</title><meta name="claude:search" content="把儀器原始檔交給 Claude，約 20 分鐘就整理出光譜、峰表和純度。David Kamber 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="把儀器原始檔交給 Claude，約 20 分鐘就整理出光譜、峰表和純度。David Kamber"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">把儀器原始檔交給 Claude，約 20 分鐘就整理出光譜、峰表和純度</h1><dl class="meta"><dt>誰</dt><dd>David Kamber</dd><dt>團隊</dt><dd>Anthropic；樣品和對照數據來自一家委外實驗室</dd><dt>領域</dt><dd>分析化學・NMR 與 LC-MS 原始資料處理</dd><dt>時間</dt><dd>2026/7–8（量測從 7/31 開始，文章 8/18 發布）</dd><dt>用的 AI</dt><dd>Claude Opus 5（在 Claude Science 裡使用）</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>本人報告（一個樣品，和委外實驗室的處理結果比對；Anthropic 測自家產品）</dd><dt>資料類型</dt><dd>公司文章／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>化學家做出分子後，要回答兩個問題：這是我要的東西嗎？純不純？常用的儀器是 NMR 和 LC-MS。NMR 看分子裡的氫和碳。LC-MS 先把混合物分開，再量每一份的吸光量和質量&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>儀器跑一次只要幾分鐘。麻煩的是後面：原始檔是廠商自己的格式，要用專門軟體一筆一筆手動處理&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。這份報告用一個例行品管樣品，看 Claude 能不能從原始檔做到結果&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>作者是 Anthropic 的人，測的是自家產品，而且樣品只有一個&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<h2>怎麼設定</h2>
+<p>Claude Science 拿到委外實驗室的原始檔，加上一到三句短提示。NMR 和 LC-MS 分成兩個獨立的對話，同時進行&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>對照是同一筆量測由委外實驗室處理的結果，從軟體的操作紀錄和分析報告裡取得&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>文中附的 NMR 提示是&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>：</p>
+<blockquote>
+<p><span class="en" lang="en">“i have a raw 1H FID: process it: FT, phase, baseline-correct. show me the spectrum. then pick peaks and integrate: give me a table with δ (ppm), multiplicity, J (Hz), and integral.”</span>「我有一個原始的 ¹H FID，請處理：傅立葉轉換、調相位、修基線。給我看光譜。然後挑峰、積分，給我一張表，列出位置、分裂形狀、J 值和積分。」&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>LC-MS 的提示是&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>：</p>
+<blockquote>
+<p><span class="en" lang="en">“Process the raw LCMS file: extract chromatograms and mass spectra, and summarize with figures.”</span>「處理這個原始 LCMS 檔：抽出層析圖和質譜，並用圖做總結。」&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<h2>一步一步怎麼做</h2>
+<p>NMR 這邊&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>：</p>
+<ul>
+<li>Claude 讀檔頭，做轉換、調相位、修基線。它檢查 14 段沒有訊號的區域，確認基線是平的，再把峰的位置校準到溶劑的峰&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>挑峰之後，只有當推算的分裂圖樣能重現每一條實測線時，才寫出 J 值&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>23 分鐘、91 次工具呼叫後，它交出一張有 18 個訊號的表，合計 19.8 個氫&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>它指出四個寬峰（8.36、7.76、6.34、3.52 ppm）可能是接在氮或氧上的氫，建議加重水確認。委外實驗室其實在第一張光譜三天後就做過這個實驗&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>人把重水那份原始檔交給它，並說明樣品加了 D₂O 和 d-TFA。它比較前後兩張光譜，算出哪些峰變小&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+</ul>
+<p>LC-MS 這邊&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>：</p>
+<ul>
+<li>它在自己的技能清單和 PyPI（公開的 Python 套件庫）都找不到能讀這種檔的工具，只好自己解格式&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>它從 281 個資料流裡找到質譜和吸光資料，推出排列方式&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>三項檢查都過，才接受解碼結果：2,664 次掃描的離子總量，和廠商存在檔案裡的數字完全相同；3,751 個吸光區塊的位元組全部用完、沒有剩；波長軸和質量軸，和檔案別處存的數字一致&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>19 分鐘、60 次工具呼叫後，它交出層析圖、質譜、吸光光譜、純度表，以及一個可以重複使用的讀檔程式&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+</ul>
+<p>還有一個小示範：在圖上放一個標記，寫「explain this for me」。29 秒、1 次工具呼叫後就有回答，而且它回頭讀了原始資料，不是只看圖片&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人做了量測、提供檔案、寫短提示，並在 Claude 建議重水實驗後，把已經做好的那份資料交給它。人也負責和委外實驗室的結果比對&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>AI 做了資料處理、解格式、挑峰、算純度、畫圖和建議下一個實驗。它沒有操作儀器&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>NMR：能對得上的峰，和操作員的積分差在 0.08 個氫以內。操作員有四個很弱的區域（0.1 到 0.2 個氫），Claude 的表裡沒有&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>重水實驗：Claude 的說法和操作員的積分一致。例如 8.4 ppm 附近，操作員的數字從 1.82 降到 0.18 個氫&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>LC-MS：報告裡也有的滯留時間和離子質量，全部相符。主成分在 4.34 分鐘出來，質量 504&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>純度：Claude 是 96.4%，委外實驗室是 96.33%。這兩個數字看起來很像，但算法不同，不能當成互相證明。Claude 只抓到三個峰，還包含最前面的空白峰；實驗室算了七個峰。改用實驗室的算法，Claude 的數字是 98.8%&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>重水實驗的第一版答案，圖的標題寫「四個可交換的訊號都消失」。Claude Science 內建的檢查員發現，標題和 Claude 自己的比較表矛盾，而表又用了過期的資料。Claude 重算後改成「兩區清空，不是四區」&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>另外兩個峰，一個還留著 0.63 個氫，一個因為和水的峰重疊而無法比較&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>實驗室找到的五個小雜質（合計 2.1%），在 Claude 重算的層析圖上幾乎看不到。這就是純度算法差異的來源&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>Claude 自己寫了三個限制：這種儀器只能給整數質量；吸光強度的刻度是推算的，沒有文件；廠商的一條資料流（Max Plot）解不開，所以那張圖是用別的資料重算的&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>它把一個例行樣品從原始檔處理到可以討論的結果。作者認為同樣流程「應該」可以同時處理很多筆資料，但這份報告沒有示範&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>關於省多少時間，文章給了幾個數字。化學家處理一個藥物類小分子，通常要半小時到一小時。委外實驗室的紀錄顯示，每張 NMR 真正動手處理約兩分鐘。完整報告在第一張光譜後四天才送到，文章說這是正常的等待，因為分子要排隊處理&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。所以 23 分鐘不能直接和四天比&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>作者的做法：提示裡直接列出要做的步驟和表格欄位&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>Claude 在這次的做法：讀沒有說明文件的格式時，找檔案裡原本就存著的數字來對，全部吻合才往下做&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>Claude Science 的做法：另有一個檢查員，拿標題和結論去對自己產出的表格。這次真的抓到錯&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>作者的做法：拿同一筆量測的人工處理結果當對照&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>整理者的建議：比較純度時，先問「算了哪幾個峰」。這個例子裡，數字接近不代表看到的東西一樣&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>整理者的建議：微量雜質很重要時，不要只靠這個流程，還是要看廠商軟體的峰表&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/Claude-accelerates-protein-design" target="_blank" rel="noopener">Anthropic, How Claude is accelerating protein design and analytical chemistry, 2026/8/18</a></li><li id="s2"><a href="https://assets.claude.com/9f08da5189ac269b3242ca760de9823805c3f5f6.pdf" target="_blank" rel="noopener">David Kamber, Automated processing of raw NMR and LC-MS data with Claude Opus 5 on Claude Science, 2026/8/18</a></li></ol></section><div class="pn"><a href="chem-periodic-neon.html">上一篇：Periodic Labs 訓練 AI 看 X 光圖譜，自家難題測驗答對率 55.3%</a><a href="chem-runcie-agentic.html">下一篇：牛津博士生改用三個 AI 視窗做研究的兩週記錄</a></div></div></main></body></html>

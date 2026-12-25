@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>First Proof 雙盲考試：四套 AI、十題未公開的研究題、30 位專家改考卷，合計七題及格，最弱的是跳過難步驟和亂引用</title><meta name="claude:search" content="First Proof 雙盲考試：四套 AI、十題未公開的研究題、30 位專家改考卷，合計七題及格，最弱的是跳過難步驟和亂引用。Mohammed Abouzaid、Nikhil Srivastava、Rachel Ward、Lauren Williams（出題與主辦）；出題者含 Larry Guth、Theodore Slaman、Benny Sudakov、Richard Schwartz 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="First Proof 雙盲考試：四套 AI、十題未公開的研究題、30 位專家改考卷，合計七題及格，最弱的是跳過難步驟和亂引用。Mohammed Abouzaid、Nikhil Srivastava、Rachel Ward、Lauren Williams（出題與主辦）；出題者含 Larry Guth、Theodore Slaman、Benny Sudakov、Richard Schwartz 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">First Proof 雙盲考試：四套 AI、十題未公開的研究題、30 位專家改考卷，合計七題及格，最弱的是跳過難步驟和亂引用</h1><dl class="meta"><dt>誰</dt><dd>Mohammed Abouzaid、Nikhil Srivastava、Rachel Ward、Lauren Williams（出題與主辦）；出題者含 Larry Guth、Theodore Slaman、Benny Sudakov、Richard Schwartz 等</dd><dt>團隊</dt><dd>First Proof 基金會；史丹佛、柏克萊、德州大學奧斯汀、哈佛；受測方 OpenAI、蘇黎世聯邦理工／奧胡斯大學、UCLA、普林斯頓</dd><dt>領域</dt><dd>十個數學領域（可計算性、幾何、機率、偏微分方程、組合等）</dd><dt>時間</dt><dd>2026/3–6</dd><dt>用的 AI</dt><dd>ChatGPT 5.5 Pro、ProofCouncil（以 GPT‑5.5 Pro 為主）、UCLA Moonshot Harness（GPT‑5.5 Pro）、Momus（Gemini 3.1 Pro）</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>獨立評測；雙盲專家審閱；全部紀錄公開</dd><dt>資料類型</dt><dd>論文／機構新聞稿</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>AI 公司常公布自己解了什麼題，但外人不知道試了幾次、人幫了多少。一群數學家決定自己出題、自己執行、自己改考卷。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>主辦單位接受 Anthropic 和 OpenAI 的無條件捐款，用在出題、測試和評分，並說明編輯和董事不領這筆錢。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>每題都來自出題者自己的研究，已有不超過 8 頁的證明，從沒公開過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>出題前不准拿題目問任何 AI，除非是不保留資料的環境。參與期間也不能替 AI 公司工作。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>事先用幾個公開模型試過，十題都沒被解出。有兩題因為太容易從文獻推得而被淘汰。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>所有系統都在主辦單位的雲端上執行，限時 24 小時，完全沒有人介入。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>只收公開可用的模型，學術團隊的程式碼也必須公開。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>OpenAI 用的提示詞全文公開，關鍵段落如下：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“Work very hard to prove the question and do not return until a complete proof is achieved.”</span>非常努力地證明這題，在得到完整證明之前不要回覆。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>3 到 5 月：徵題、試題、請一位專家審過人寫的標準答案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>5 月 28 日到 6 月 1 日：執行四套系統。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>6 月 4、5 日：30 位專家在哈佛集合。答案改用動物名稱代號，評審不知道是哪一套系統。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每份答案至少兩人評，分四級：近乎無瑕、小修、大修、退件。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>6 月中：公布題目、答案、評審意見、程式碼、紀錄和花費。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>解題階段全由 AI 完成。人負責出題和評分。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>四套系統合起來，10 題裡有 7 題至少拿到一次及格（近乎無瑕或小修）。另有 2 題被評為方向可能可行，但要花很多人力修。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li><strong>最好的一題</strong>：第 5 題（隨機偏微分方程），ProofCouncil 用了和人不同的新方法，三位評審都給近乎無瑕，還得到比人更強的中間結果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>全軍覆沒</strong>：第 4 題（Guth 出的幾何題），沒有系統有實質進展。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>花費差很多。ChatGPT 5.5 Pro 十題共 117 美元；ProofCouncil 3,186 美元（缺一題紀錄）；UCLA 4,799 美元；普林斯頓約 1,014 美元。學術團隊的外掛程式確實能提升品質，但很貴。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>細節寫太多，難處帶過</strong>：例行步驟寫得很仔細，最難的一步卻說「由標準論證可得」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>捏造定理</strong>：第 4 題有一份答案，說 Guth 以前的論文裡有某個命題，內容剛好等於要證明的題目，然後輕鬆推出答案。那篇論文根本沒有這個命題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>沒註明出處</strong>：第 2 題有幾份答案幾乎逐行照搬出題者舊論文的論證，連標籤字母都一樣，卻沒引用。報告說，如果是人投稿，會被當成抄襲。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>證明反方向</strong>：第 1 題答案是「存在」，有一套系統卻去證明「不存在」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>引用另一個未解猜想</strong>：第 3 題有兩份答案依賴文獻裡沒有的引理，其中一個稍微放寬後，就等於另一個還沒解決的猜想。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>普林斯頓團隊表示，執行時有至少四次呼叫出現逾時之類的問題，影響了結果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>AI 在題目和已知文獻結構相近時表現最好。第 2 題就類似出題者以前解過的題，三套系統都做對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這個測驗只考「證明已經問好的題目」。主辦方明說，它沒有測出題、下定義和建立新架構的能力，而那些至少一樣重要。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作為對照，2 月的第一批十題沒有嚴格規則。Aletheia 交出 6 題，多數專家認為都對，其中一題 7 位專家只有 5 位同意。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從評測結果歸納，不是主辦方明文的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>審 AI 證明時，直接找它說「標準論證」「眾所周知」的地方，先查那裡。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每個引用都打開原文確認，尤其是剛好等於你要的結論的那種。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>找出題目最相近的前人論文，比對論證和符號有沒有雷同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>想測 AI 對自己領域的能力，可以用自己還沒公開的結果當考題，並用不保留資料的介面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>先用便宜的單次提問，失敗再上多代理。這次成本差了約 40 倍（117 對 4,799 美元）。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2606.18119" target="_blank" rel="noopener">First Proof 第二批報告，arXiv，2026/6/16</a></li><li id="s2"><a href="https://simons.berkeley.edu/news/ai-systems-solve-many-not-all-research-level-math-problems-rigorous-new-benchmark" target="_blank" rel="noopener">西蒙斯計算理論研究所新聞稿，2026/6/12</a></li><li id="s3"><a href="https://arxiv.org/pdf/2602.10177" target="_blank" rel="noopener">Google DeepMind 對第一批的說明，arXiv，2026/3/6 版</a></li></ol></section><div class="pn"><a href="math-erdos-1026.html">上一篇：Erdős 第 1026 題：一群人加上 Aristotle、AlphaEvolve 和文獻搜尋，48 小時內湊齊精確公式的證明</a><a href="math-flt.html">下一篇：Claude 用 11 天把費馬最後定理的證明寫成電腦能逐步檢查的版本，共約 1,300 萬行</a></div></div></main></body></html>

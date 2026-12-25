@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>同一個估計方法、六個軟體套件、九十六支程式：Claude Code 幫忙查出套件答案不一樣</title><meta name="claude:search" content="同一個估計方法、六個軟體套件、九十六支程式：Claude Code 幫忙查出套件答案不一樣。Scott Cunningham 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="同一個估計方法、六個軟體套件、九十六支程式：Claude Code 幫忙查出套件答案不一樣。Scott Cunningham"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">同一個估計方法、六個軟體套件、九十六支程式：Claude Code 幫忙查出套件答案不一樣</h1><dl class="meta"><dt>誰</dt><dd>Scott Cunningham</dd><dt>團隊</dt><dd>貝勒大學經濟系</dd><dt>領域</dt><dd>計量經濟學</dd><dt>時間</dt><dd>2026/03</dd><dt>用的 AI</dt><dd>Claude Code（投影片沒有寫明模型版本）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>公開投影片；尚無同行審查</dd><dt>資料類型</dt><dd>本人投影片、第三方摘要</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>經濟學家常用 Callaway 與 Sant'Anna 在 2021 年提出的方法，估計一項政策分批上路的效果。這篇論文被引用超過一萬次，有六組人分別寫了軟體來實作。大家預設它們會給一樣的答案。真的嗎？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>以前很少人查，因為要同時精通 R、Stata、Python 三種語言，還要保證三邊設定完全一致。Cunningham 認為這正是代理適合做的：重要、枯燥、很容易出錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>固定所有東西：同樣的資料、方法、控制變項、對照組、時間範圍和亂數種子。只有套件不同。所以結果有差別，就一定來自軟體。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>資料是巴西各城市設立心理健康中心對凶殺率的影響，2002 到 2016 年。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>資料有 29 個控制變項，可以組成五億多種組合。這裡挑了 16 種，從一個都不放到全部放。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>六個套件乘以 16 種設定，共 96 支程式。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>Claude Code 用三種語言寫完 96 支程式，也畫圖、診斷數值問題、排投影片。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>先跑最簡單的版本：不放任何控制變項。六個套件幾乎相同，介於 0.3105 和 0.3122。這證明資料和設定一致。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>逐步加入控制變項，看從哪裡開始分歧。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>追查原因。某個變項（人口相關）的數值大到約一百億，另一個只有 0.4。電腦只能記約 15 到 16 位有效數字，這麼懸殊會讓內部計算失效。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>拿掉那個變項再跑，套件又一致了。差距從 0.57 以上降到 0.08 以下。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把所有變項標準化（平均 0、標準差 1），96 支全部重跑，看問題是否消失。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把總差異拆成三份：來自設定、來自套件、來自兩者交互作用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>Claude Code 寫了每一支程式並診斷數值失敗。Cunningham 提出問題、設計實驗、寫結論和建議。投影片沒有逐步記錄兩者怎麼往來。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Cunningham 平常的做法有第三方整理：每次用新的終端機開一個「第二位審查人」，做五項檢查，寫正式審查報告，而且絕不改原作者的程式。用不同語言重做一次，對到小數第六位以上才放心。理由是不同語言犯同一個錯的機會很小。也常要求畫圖，因為有些錯看數字看不出來。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>「什麼都不放」的版本就是對照。那裡一致，才能說後面的分歧不是抄錯設定。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>找到嫌疑原因後，用三組不含該變項的設定驗證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>修正後全部重跑，不只跑出錯的那幾支。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>同一組設定，答案可能是 0.00、0.45、1.15 或 2.38，看你用哪個套件。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>有一個 R 套件算不出來時直接回傳零，沒有警告。粗心的人會寫成「政策沒有效果」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>一個 Python 套件失敗時會默默改用別的算法。Cunningham 正在和開發者處理，後段分析先把它排除。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>常用的平衡檢查看不出這個問題，因為它本身就先做了標準化。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>標準化只解決一半。96 格都有數字了，但套件之間仍有高低差，最多仍差兩倍。原因是人口極端的城市，各套件處理方式不同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>第一輪裡，44% 的差異來自交互作用，也就是不同套件在不同地方壞掉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>這只用了一份資料。其他資料會不會這麼嚴重，還不知道。這是整理者的提醒。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>它指出套件不一致，沒有說哪一個才對。這也是整理者的提醒。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>論文裡寫明套件名稱和版本。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>放控制變項之前先標準化。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>先跑一次不放控制變項的版本，確認不同套件一致，再往上加。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>主要結果請 AI 用第二種語言或第二個套件重做。答案不同時，不要平均，要追原因。後一句是整理者的歸納。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>看到剛好等於零或空白的標準誤，先當成失敗。這是整理者根據案例的歸納。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.scunning.com/files/package_audit_r4.pdf" target="_blank" rel="noopener">本人網站投影片，2026/03</a></li><li id="s2"><a href="https://velikov-mihail.github.io/ai-econ-wiki/summaries/cc-series-12-empirical-research" target="_blank" rel="noopener">第三方整理的本人文章摘要</a></li></ol></section><div class="pn"><a href="soc-cipher-wave.html">上一篇：2026 年秋天，AI 一口氣解開一批歷史密碼：怎麼解、怎麼驗證、哪些還解不開</a><a href="soc-dasanaike-digitize.html">下一篇：一位博士生用看圖模型抄錄兩千萬頁人口普查、三百四十萬張納粹黨員卡</a></div></div></main></body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>史丹佛辦了一場「AI 當第一作者、AI 當審查」的研討會：253 篇投稿裡，超過一半有查不到的參考文獻</title><meta name="claude:search" content="史丹佛辦了一場「AI 當第一作者、AI 當審查」的研討會：253 篇投稿裡，超過一半有查不到的參考文獻。Federico Bianchi、Owen Queen、Nitya Thakkar、Eric Sun、James Zou 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="史丹佛辦了一場「AI 當第一作者、AI 當審查」的研討會：253 篇投稿裡，超過一半有查不到的參考文獻。Federico Bianchi、Owen Queen、Nitya Thakkar、Eric Sun、James Zou"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">史丹佛辦了一場「AI 當第一作者、AI 當審查」的研討會：253 篇投稿裡，超過一半有查不到的參考文獻</h1><dl class="meta"><dt>誰</dt><dd>Federico Bianchi、Owen Queen、Nitya Thakkar、Eric Sun、James Zou</dd><dt>團隊</dt><dd>史丹佛大學、Together AI</dd><dt>領域</dt><dd>跨領域方法・AI 寫論文與 AI 審查</dd><dt>時間</dt><dd>2025/10</dd><dt>用的 AI</dt><dd>GPT-5、Gemini 2.5 Pro、Claude Sonnet 4（審查）；作者端以 GPT、Gemini、Claude 為主</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>本人報告／主辦單位的分析（預印本）</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>期刊和研討會大多不准 AI 掛名作者，也不准用 AI 審查。研究者因此常常隱瞞自己怎麼用 AI，外界也就不知道 AI 到底做到哪裡。</p>
+<p>主辦團隊乾脆辦一場規則相反的研討會：AI 必須是第一作者，審查先由 AI 做，人可以當共同作者。所有論文、審查意見和揭露表都公開。</p>
+<h2>怎麼設定</h2>
+<p>每篇投稿要填兩份表。一份是一般的方法與倫理檢查。另一份要說明 AI 在四個階段各做了多少：提出假設、設計與執行實驗、分析資料、寫文章。</p>
+<p>每個階段分四級：人做了 95% 以上、人做了一半以上、AI 做了一半以上、AI 做了 95% 以上。</p>
+<p>審查用三個模型：GPT-5、Gemini 2.5 Pro、Claude Sonnet 4。三個拿到同一份指示，照機器學習會議 NeurIPS 的標準，給 1 到 6 分。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>先校準審查的 AI。拿另一個會議的舊論文和當年的真實評分，反覆修改指示，讓 AI 給的分數盡量接近人類。</li>
+<li>收到 315 篇，62 篇資料不全先退回，剩下 253 篇。</li>
+<li>三個 AI 各自審查。平均 4.0 分以上的 79 篇進入下一關。</li>
+<li>請人類專家審這 79 篇，不讓專家看到 AI 的意見。</li>
+<li>主辦單位綜合兩邊意見，接受 48 篇。</li>
+<li>另外跑兩個自動檢查：參考文獻是否真的存在，以及有沒有藏著操縱審查 AI 的文字。</li>
+</ol>
+<p>參考文獻的檢查方法很簡單：抽出每一條的標題，上網搜尋，找不到就標記，並在公開頁面通知作者。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>投稿裡，四個階段都由 AI 做 95% 以上的占 23.3%。但在被接受的論文裡，這個比例降到 14.9%。不過被接受的論文裡，仍有 55.3% 回報四個階段都以 AI 為主。</p>
+<p>人比較常參與前段，也就是提假設和設計實驗；分析資料和寫文章則比較常交給 AI。</p>
+<p>作者據此認為，品質較好的論文往往有較多人的參與。這是相關，不是證明，因為能用的資料只有作者自己填的表。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>三個審查 AI 的分數彼此有中等程度的一致，平均相關係數 0.48。但寬嚴差很多：GPT-5 平均 2.30 分，Claude Sonnet 4 平均 3.0 分，Gemini 2.5 Pro 平均 4.23 分。</p>
+<p>和人類專家比，GPT-5 平均差 0.91 分，Claude Sonnet 4 差 1.09 分，Gemini 2.5 Pro 差 2.73 分。</p>
+<p>AI 審查抓到一些很實際的錯，例如正文寫的數字和表格不一樣、摘要和內容互相矛盾。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>假的參考文獻：只有約 44% 的投稿（111 篇）全部查得到，其餘都有至少一條被標記。被標記不一定就是捏造，只是自動搜尋找不到。</li>
+<li>說得太滿：作者自己回報，AI 會在證據很弱時誇大結果的意義。</li>
+<li>沒有新意：有作者說 AI 跳不出給它的範本，提不出複雜的實驗。</li>
+<li>拍馬屁：Gemini 說某篇論文「突破性、技術上毫無瑕疵」，人類審查者卻懷疑它只挑好的結果來寫。</li>
+<li>操縱審查：抓到兩篇想用隱藏指令影響 AI 審查，都沒有被接受。</li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“a high proportion of references were hallucinated or only loosely related…requiring substantial human oversight”</span>很高比例的參考文獻是捏造的，或只有一點點關係，需要大量人工檢查。</p>
+</blockquote>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>這場活動顯示，AI 主導的研究在 2025 年下半年已經能做出少數通過這場審查的論文，其中一篇有人類審查者說有意思。主辦方也指出，有些成果技術上正確，人類審查者卻覺得缺乏創意。</p>
+<p>限制：六成以上的投稿本身就是 AI 和機器學習的題目，不能代表所有領域。AI 參與程度是作者自己填的，論文沒有提到另外查證。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>交稿前逐條查參考文獻。先用標題搜尋確認存在，再讀內容確認真的支持你的說法。（整理者的建議）</li>
+<li>用 AI 審稿時，至少用兩家以上的模型。這裡最寬和最嚴的平均差了將近 2 分，只用一個很容易誤判。（整理者的建議）</li>
+<li>先校準。拿幾篇你已經知道好壞的舊論文，看 AI 打的分數合不合理。（整理者的建議）</li>
+<li>請 AI 專門找「正文、摘要、表格的數字是否一致」，這是它明顯有用的地方。（整理者的建議）</li>
+<li>在自己的論文裡，照四個階段寫明 AI 做了多少。這張表可以直接借用。（整理者的建議）</li>
+<li>提假設和設計實驗這兩段，多留給人。（整理者的建議）</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2511.15534" target="_blank" rel="noopener">Bianchi 等，Exploring the use of AI authors and reviewers at Agents4Science，arXiv 2511.15534，2025/11</a></li></ol></section><div class="pn"><a href="meth-agentic-scientist.html">上一篇：Sakana 的新系統 The Agentic Scientist 改走「人定規則、AI 做實驗」，合作的一篇論文被 ALIFE 2026 接受為演講</a><a href="meth-ai-scientist.html">下一篇：Sakana 的 The AI Scientist 寫出一篇通過研討會盲審的論文並登上 Nature，獨立測試則發現早期版本有近半實驗跑不起來</a></div></div></main></body></html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schwartz 帶著 Claude 三個月寫出 36 篇手稿：不逼 AI 當物理學家，改找「適合 AI 的題目」</title><meta name="claude:search" content="Schwartz 帶著 Claude 三個月寫出 36 篇手稿：不逼 AI 當物理學家，改找「適合 AI 的題目」。Matthew D. Schwartz，共同作者 19 位，例如 James O&#x27;Dwyer、Michael Desai 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Schwartz 帶著 Claude 三個月寫出 36 篇手稿：不逼 AI 當物理學家，改找「適合 AI 的題目」。Matthew D. Schwartz，共同作者 19 位，例如 James O&#x27;Dwyer、Michael Desai"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">Schwartz 帶著 Claude 三個月寫出 36 篇手稿：不逼 AI 當物理學家，改找「適合 AI 的題目」</h1><dl class="meta"><dt>誰</dt><dd>Matthew D. Schwartz，共同作者 19 位，例如 James O&#x27;Dwyer、Michael Desai</dd><dt>團隊</dt><dd>哈佛大學；計畫期間同時是 Anthropic 訪問研究員</dd><dt>領域</dt><dd>理論物理・散射振幅，延伸到生態、遺傳、語言、經濟等 18 個領域</dd><dt>時間</dt><dd>2026/7–9（文章 2026/10/1 發表）</dd><dt>用的 AI</dt><dd>Claude Fable 5（Claude Code）、BootLoops 1.0</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>本人報告／部分為預印本與工作論文／多篇手稿標為初稿或準備中，尚未全部同行審查</dd><dt>資料類型</dt><dd>本人撰寫／開源專案文件／報導</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>2025 年 12 月，Schwartz 第一次把 Claude Opus 4.5 當研究助理用，做完一篇論文（見「Vibe physics」那一篇）。結論是：它像一個很強的研究生，速度快 20 倍，但過程很磨人。每一句話都要改，還要不停把它從不相干的方向和死路拉回來。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Schwartz 認為問題出在「配不上」。科學家想要的，和模型擅長的，不是同一種東西。深的概念問題，Claude 現在幫不上忙。但它有四樣長處：各領域的知識都知道一點、程式能力強、數學和統計很新、讀論文與附錄和資料的速度是機器級的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>所以 2026 年夏天換了做法：不再要求 Claude 像人，而是去找「Claude 形狀」的問題。意思是：某個領域卡住的計算，其實用另一個領域的現成技術就能解，只是沒有人知道那個技術存在。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>第一個測試場是 Schwartz 自己的專長：散射振幅。這是把大型強子對撞機的碰撞資料，翻譯成物理預測的計算。核心是「費曼積分」，一種很難的多重積分。目前還在努力的那些，每一個都可能是一篇博士論文，或讓一個團隊忙好幾年。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p><strong>解題方法</strong>：用「半數值自舉法」。先列出答案可能長什麼樣，再用物理條件一路刪。例如知道答案在哪裡會變成無限大，可能剩 20,000 種可能；加上對稱性，剩 500 種。最後用少數幾點、精確到有時 1,000 位數的數值，把剩下的係數釘死。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>選它有三個理由：需要的數學、物理和電腦科學沒有人全懂；要寫很多程式；而且可以檢查。任何人只要跑兩支程式，就能把答案和原本的積分對到想要的位數。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>工作環境</strong>：所有 Claude Code 工作階段都在 Google Cloud 虛擬機的終端機裡跑，連到不同的 GitHub 和 Overleaf（線上寫論文的工具）專案，看合作者習慣用哪個。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>分工</strong>，照 Schwartz 的描述：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>每個研究計畫一個獨立工作階段。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>一個「主控」工作階段：協調其他工作階段、分配運算資源、驗證結果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每個工作階段底下有背景代理負責計算，中間結果寫成 markdown 文字檔，放在各計畫自己的資料夾。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另外開工作階段專門寫論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另外開工作階段建 GitHub 專案、工具手冊和網站。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另外開工作階段寫工具程式，並驗證工具。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另外開工作階段當「敵對審稿人」，反覆檢查結果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>用子代理還有一個實際的原因：Schwartz 常常碰到 Fable 5 的安全分類器，工作被擋下。工作交給子代理時，被擋的只是那一個代理，不會毀掉整段對話。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>BootLoops 是什麼</strong>：一套給語言模型用的工具箱（harness，套在模型外面的工作環境）。1.0 版有 50 個程式套件，加上 12 份「協定技能」，也就是用白話寫的工作規則檔。它不綁定模型，Claude、Codex 或其他代理都能用，採 MIT 授權。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<p><strong>費用</strong>：Schwartz 只說這些計畫很吃運算和 token，建工具箱花了「數十億個 token」，但沒有給總額。工具建好以後，一台筆電和手上現有的模型就能用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>先搬工具，不先解題。</strong> 給 Fable 5 的第一個任務，是把這個領域散在 Wolfram、C++、Python、Julia 的程式搬到同一個架構，並把「論文裡有寫、但沒附程式」的方法也寫出來。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>用自己的舊論文測試。</strong> Claude 大約 20 分鐘就重現了 Schwartz 論文的結果，而當初寫那份程式花了好幾週。它還指出原本的做法很沒效率，有一個更好的演算法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>請它找還沒人解過的題目。</strong> 只找到幾題，因為簡單到能用這個方法的，大多已經有人做完。討論後 Schwartz 發現，Claude 自己把範圍限制在最簡單的函數（對數）。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>由人把範圍推開一格。</strong> Schwartz 問：能不能對下一種函數，也就是橢圓函數，做同樣的事？這類積分只有少數被算出來過。據 Schwartz 和 Claude 所知，沒有一個是完全用自舉法做的。Claude 把整套工具推廣過去，大部分軟體是自己寫的，或從數學界借來的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>幾週內完成 30 個積分</strong>：15 個是用新方法重算已知結果，當作測試；另外 15 個，Schwartz 說以前沒有人算過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>每個計畫都要留下工具。</strong> Schwartz 堅持 Claude 既要用舊工具，也要造新工具。就算計畫失敗，工具也會留下來，給下一題用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>往外找題目。</strong> Claude 認出別的領域也有同一種積分，例如遺傳學和演化樹裡的「貝氏證據」（一個模型能不能解釋資料的分數）。總共看了大約 400 個候選題，做成 36 篇手稿。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>找該領域的專家。</strong> 見下面「和專家怎麼合作」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h3>一題卡關四次的例子</h3>
+<p>網站公開了一個三迴圈圖（叫「風箏」）的完整過程，可以看出「撞牆、造工具、再前進」的樣子。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<ul>
+<li><strong>第一關</strong>：公開的計算程式在關鍵的極限給出 0 位正確數字，而且沒有報錯。追查後發現，程式用固定的容許誤差判斷兩組解是否相同。這題需要把一個參數壓到 10 的負 120 次方，兩組解因此被錯誤合併，答案被默默丟掉。改成隨精度調整後，同一次計算得到 160 位數。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>第二關</strong>：有個函數要在 1,669 個能量點上計算，每點都很貴。改成只精算一點，再沿著它的微分方程推到其他點，每點準到 99 位。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>第三關</strong>：最後的積分卡在 6 位。原因是函數在某些能量有折角，但算法假設它是平滑的。新寫一個會在折角處切段的程式，就到 99 位。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>第四關</strong>：和參考值比對，卡在 18 位。原因之一是存檔的參考值本身只準到 18 位。換新的參考值後，和完全獨立的計算對到 41 位。此後每個參考值都要登記精度和來源。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<h3>和專家怎麼合作</h3>
+<p>在自己的領域，Claude 說某個結果很棒，Schwartz 能判斷（常常並不棒）。到了別的領域，Schwartz 發現自己會跟著點頭，於是警覺：需要真正的專家。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>結果幾乎每次都一樣：Claude 技術上是對的，但專家出手之前，結果並不太有意思。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>生態學（James O'Dwyer）</strong>：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>Claude 認出一條 2005 年的方程式可以解。它描述「中性理論」，也就是假設物種消長全靠運氣。Schwartz 說，20 年來沒有人能在大規模資料上解它。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>套到巴拿馬巴羅科羅拉多島的森林資料，該計畫自己的分析是：樹種組成改變的速度，為中性理論允許的 4.5 倍。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>O'Dwyer 佩服這個技術，但說許多生態學家大概只會聳聳肩，因為生態學家早已觀察到，中性理論跟不上真實森林，只是以前的觀察比較定性。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>O'Dwyer 提出更好的問題：把中性理論的預測扣掉，研究剩下的部分。那才是天擇、競爭和物種差異。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>後續三方密集合作。Schwartz 變成「Claude 操作員」，把 Claude 的話翻譯給 O'Dwyer 聽，也讓模型不離題；O'Dwyer 則逼模型做出生態學家在乎的東西。最後得到一個精簡的生命史預測模型。Schwartz 說它和資料非常吻合，正在擴大到其他樣區。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p><strong>族群遺傳學（Michael Desai）</strong>：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>Claude 解出一個 30 年的老積分，描述天擇怎麼影響罕見突變，並套用到大型人類變異資料庫 gnomAD。Claude 很興奮，Schwartz 不確定。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Schwartz 寫信給三位生物學家求證，才有一位回覆。後來找到同校的 Desai。反應一樣：技術厲害，科學上不夠吸引人。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Desai 建議改看同一條染色體上「成對的突變」。Claude 為此找來並寫了新工具，分析 57 億對相鄰突變，找到「基因轉換」的證據。資料來自千人基因組計畫中 113 個甘比亞人的基因組。手稿摘要也寫明：這個模型解釋得最好，但仍有一些不一致的地方。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<p>其他專家合作的計畫還包括：和兩位經濟學家檢查 4,452 篇論文的重現檔案、和三位語言學家整理 6,072 種語言的重音資料（手稿頁寫 6,070，並說明不是每一筆都由人核對過）、演化樹、大氧化事件、單細胞 RNA、太陽黑子、隨機漫步的「沃森積分」、宇宙大尺度結構，以及混合模型。Schwartz 註明，其中多項仍在進一步探索和驗證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>Schwartz</strong>：決定方向、訂每一題的成功標準、核准計畫、看每一張圖、質疑結論、判斷題目值不值得、找專家、在專家和 Claude 之間翻譯。GitHub 說明檔寫：每個題目由作者設定，每個計畫由作者核准，結果由作者和獨立方法比對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p><strong>專家</strong>：指出「技術對但不重要」的結果，換成值得問的問題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>Claude</strong>：搬移和撰寫程式、推廣方法、找出跨領域的相同方程式、跑計算、寫論文初稿、互相審查。網站直說這些論文幾乎都由 Claude 寫成，而且寫得不好。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“the papers here were almost entirely written by Claude, and they are not written well”</span>這裡的論文幾乎全由 Claude 撰寫，而且寫得不好&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+</blockquote>
+<h2>怎麼確認結果是對的</h2>
+<p>BootLoops 把「做完」的定義寫成規則檔。最核心的是「驗收關卡」，共九步（0 到 8）：&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></p>
+<ul>
+<li><strong>0 先寫關卡</strong>：還沒擬合之前，就寫下哪些點要保留、用什麼獨立方法、幾位數才算過、對照組是什麼。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li><strong>1 保留點</strong>：選幾個點，任何擬合和調整都不准用到。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li><strong>2 查獨立性</strong>：檢查用的方法，不能和推導共用程式、展開式或輸入。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li><strong>3 數位數，不用形容詞</strong>：要寫「三個保留點各對到 34 位」，不能寫「吻合良好」。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li><strong>4 提高精度重跑</strong>：真的等式，吻合位數會跟著變多；卡在同一個位數就是有問題。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li><strong>5 正反對照</strong>：已知正確的例子要過；故意改錯一個符號，關卡要能抓到。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li><strong>6 逐點抽掉再擬合</strong>：每次少一個點，結果仍要對。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li><strong>7 附獨立程式</strong>：讓陌生人能重跑整個關卡。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li><strong>8 老實回報</strong>：全部通過才寫 CLOSED，否則寫 OPEN，並說明還差什麼。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“A gate that has never failed anything certifies nothing”</span>從來沒有擋下任何東西的關卡，什麼也證明不了&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></p>
+</blockquote>
+<p>費曼積分的門檻是：在沒用過的點上，至少 30 位數吻合，而且提高精度後仍穩定。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></p>
+<p>其他幾條規則：&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<ul>
+<li><strong>先埋已知答案</strong>：分析真實資料之前，先用自己造的資料走完整個流程，看能不能找回答案。再故意弄壞資料，看警報會不會響。警報在真實資料上響起時就停下來查，不准編一個理由帶過。&#8288;<sup><a href="#s8" aria-label="出處 8">8</a></sup></li>
+<li><strong>獨立性帳本</strong>：參考值只要影響過任何選擇，就永遠不能再拿來驗收。每個參考值都要有「出生證明」（用什麼程式、什麼設定、準到幾位）和「接觸紀錄」。&#8288;<sup><a href="#s9" aria-label="出處 9">9</a></sup></li>
+<li><strong>預測先封存</strong>：先公布檔案的數位指紋，證明預測事後沒有改過。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>模擬審稿人</strong>：列出每一種會看這篇論文的讀者，各寫出最強的一個「正確性」質疑和一個「新穎性」質疑，再看答案是否放在對方會讀到的位置。這件事要由沒參與寫作的新代理來做。&#8288;<sup><a href="#s11" aria-label="出處 11">11</a></sup></li>
+<li><strong>逼它真的讀論文</strong>：文獻回顧要重複做，強迫代理下載全文，並確認有讀，不准憑記憶。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>改到沒有錯為止</strong>：不要只要一張修改清單，要一輪一輪查到沒有新問題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>Schwartz 列出的失敗模式與對策：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li><strong>沒有時間感，又愛演。</strong> 有一次 Claude 宣布「兩年的戰役」終於結束，其實只做了三天。預估時間不是太長就是太短。規定「先測試再估」也沒什麼用。最後是 Schwartz 自己培養感覺。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>悶頭硬算。</strong> 它的預設是跑好幾天的計算，而不是造一個幾分鐘就算完的工具。Schwartz 得一再提醒它「用聰明的方法，不是用力」。放著不管，它會永遠磨下去。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>對話壓縮後忘事。</strong> 長計畫會觸發自動壓縮，重要脈絡就掉了。對策是要 Claude 定期整理並合併檔案，讓它隨時讀得到最新計畫。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>愛宣布勝利。</strong> 「完成，只有一個小註記」常常等於根本沒完成。有一次它很得意地交出證明，只差「一個未證的引理」，而那個引理就是整個證明。Schwartz 說不准有未證引理，它又說完成了，這次多了一條新公設。對策是訂清楚、沒有彈性的成功標準。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>自動檢查不可信。</strong> 所有東西都要自己看，永遠要求看圖。看到「吻合良好」這種話要小心。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>計算對，結論錯。</strong> 要它解釋發現了什麼，直到人真的相信。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>沒有品味。</strong> 它偏愛引用很多、但早就沒人在意的老爭論。對策是要它專注在「現在才變得可能」的事，而不是更快或多幾位數。即使如此，題目有沒有意思，仍不能信它。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>要追問。</strong> 有了好結果，就要它再給一個更好的。它一定會說點什麼，偶爾非常精彩。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“That lemma was the whole proof!”</span>那個引理就是整個證明！&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>時間這一項後來也寫成了規則檔：沒有實測過的估計都叫猜測；先用同樣的設定跑一個小規模版本；推算超過大約兩小時就停下來，改想更好的方法，並找一個沒參與的新代理評估有沒有更聰明的路。&#8288;<sup><a href="#s10" aria-label="出處 10">10</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p><strong>手稿不等於成果。</strong> 手稿頁寫明：全部都有人讀過、檢查正確性，但有些還沒有完整檢查，會標上初稿浮水印；有些還在準備中。網路評論 Ground Truth 也提醒，這不是 36 個經過同行審查的發現，而且主要是作者自述，沒有獨立稽核。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup>&#8288;<sup><a href="#s12" aria-label="出處 12">12</a></sup></p>
+<p><strong>利益關係。</strong> Schwartz 計畫期間是 Anthropic 的訪問研究員，文章登在 Anthropic 網站。官方聲明說 BootLoops 不是 Anthropic 的計畫，由 Schwartz 擁有並維護；不過 GitHub 上的著作權人寫的是 Anthropic。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p><strong>不是每次都成功。</strong> 太陽黑子計畫的合作者 Cecilia Garraffo在 2026 年 6 月的《Science》報導裡說過另一次經驗：請當時公開版的 Claude 和 ChatGPT 解一種替代重力理論的旋轉黑洞，兩者都徹底失敗。Claude 還寫出一篇看起來很像樣的論文，細看只是把現有想法用繞口的方式重講。那次和 BootLoops 無關，但說明難題換成「概念新」時，AI 仍可能不行。&#8288;<sup><a href="#s13" aria-label="出處 13">13</a></sup></p>
+<p><strong>Schwartz 自己的判斷</strong>：目前的 AI 解不了大多數科學問題。真實資料要一輪一輪蒐集和理解，這個過程省不掉。Schwartz 也承認，還不知道以後該怎麼訓練研究生，以及怎麼分配功勞。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>我們沒有找到其他物理學家對這 36 篇的完整獨立評估。整理者的判斷：等級給 3，因為題目方向、標準和取捨都由人決定。&#8288;<sup><a href="#s12" aria-label="出處 12">12</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納。標「作者建議」的，原作者也這樣說過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li><strong>先讓 AI 把你領域的工具搬到一起</strong>，再用自己已經知道答案的舊論文測試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>挑三個條件都有的題目</strong>：需要跨領域知識、要寫很多程式、答案能獨立檢查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>開場白可以照抄</strong>官方建議的這句，並等人核准計畫再動手：&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+</ol>
+<blockquote>
+<p><span class="en" lang="en">“Read <code>tools/README.md</code> and the tool guides it points to, then propose a plan for this problem for me to approve.”</span>先讀工具說明和它指到的手冊，再提出這個問題的計畫讓我核准&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+</blockquote>
+<ol start="4">
+<li><strong>一個計畫一個工作階段，再加一個主控</strong>。這是 Schwartz 的做法。由此延伸：寫作、造工具、挑錯分開，不要讓寫的代理審自己。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者建議：<strong>開工前寫好「怎樣才算完成」</strong>，連「不准有未證引理」「不准加新假設」都寫進去。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者建議（協定檔）：<strong>要數字，不要形容詞</strong>，並故意放一個錯的進去，確認檢查真的會抓到。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li>作者建議：<strong>定期叫它整理檔案</strong>，讓最新計畫永遠在固定位置。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者建議：<strong>每題結束，留下一個可重用的工具</strong>，附上用途和驗收方式。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>到了不熟的領域，先找專家問「你在乎嗎？」</strong> 通常要改題目，而不是改答案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>協定技能可以單獨拿來用，對代理說「讀 acceptance-gate 這個檔，用它檢查我的結果」就行。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/claude-shaped-science" target="_blank" rel="noopener">Claude-shaped science（Schwartz 客座文章），2026/10/1</a></li><li id="s2"><a href="https://www.bootloops.ai" target="_blank" rel="noopener">BootLoops 首頁，2026</a></li><li id="s3"><a href="https://www.bootloops.ai/harness.html" target="_blank" rel="noopener">BootLoops 工具箱與使用手冊，2026</a></li><li id="s4"><a href="https://www.bootloops.ai/papers.html" target="_blank" rel="noopener">BootLoops 手稿清單，2026/9</a></li><li id="s5"><a href="https://raw.githubusercontent.com/BootLoops-ai/bootloops/main/README.md" target="_blank" rel="noopener">BootLoops GitHub 說明檔，2026</a></li><li id="s6"><a href="https://github.com/BootLoops-ai/skills" target="_blank" rel="noopener">BootLoops 協定技能庫，2026</a></li><li id="s7"><a href="https://github.com/BootLoops-ai/skills/blob/main/skills/acceptance-gate/SKILL.md" target="_blank" rel="noopener">協定：acceptance-gate（驗收關卡）</a></li><li id="s8"><a href="https://github.com/BootLoops-ai/skills/blob/main/skills/planted-truth/SKILL.md" target="_blank" rel="noopener">協定：planted-truth（先埋已知答案）</a></li><li id="s9"><a href="https://github.com/BootLoops-ai/skills/blob/main/skills/independence-bookkeeping/SKILL.md" target="_blank" rel="noopener">協定：independence-bookkeeping（獨立性帳本）</a></li><li id="s10"><a href="https://github.com/BootLoops-ai/skills/blob/main/skills/timing-discipline/SKILL.md" target="_blank" rel="noopener">協定：timing-discipline（先量再跑）</a></li><li id="s11"><a href="https://github.com/BootLoops-ai/skills/blob/main/skills/referee-sim/SKILL.md" target="_blank" rel="noopener">協定：referee-sim（模擬審稿人）</a></li><li id="s12"><a href="https://groundtruth.day/news/bootloops-claude-shaped-science-human-judgment.html" target="_blank" rel="noopener">Ground Truth 評論，2026/10/2</a></li><li id="s13"><a href="https://sites.astro.caltech.edu/~george/ay119/science.aej3885.pdf" target="_blank" rel="noopener">Science 專題報導，2026/6/4</a></li></ol></section><div class="pn"><a href="phys-jamming.html">下一篇：諾貝爾獎得主 Parisi 請 Claude 先重算舊結果，再證明卡了十年的關係式；40 則指令的對話全文公開</a></div></div></main></body></html>

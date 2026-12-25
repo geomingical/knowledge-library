@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>東大讓 AI 故意測試自己認為會失敗的條件，18 次實驗找出較好的薄膜溫度</title><meta name="claude:search" content="東大讓 AI 故意測試自己認為會失敗的條件，18 次實驗找出較好的薄膜溫度。Izumi Takahara、Kazunori Nishio、Akira Aiba、Shigeru Kobayashi、Takao Nakajima、Taro Hitosugi、Teruyasu Mizoguchi 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="東大讓 AI 故意測試自己認為會失敗的條件，18 次實驗找出較好的薄膜溫度。Izumi Takahara、Kazunori Nishio、Akira Aiba、Shigeru Kobayashi、Takao Nakajima、Taro Hitosugi、Teruyasu Mizoguchi"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">東大讓 AI 故意測試自己認為會失敗的條件，18 次實驗找出較好的薄膜溫度</h1><dl class="meta"><dt>誰</dt><dd>Izumi Takahara、Kazunori Nishio、Akira Aiba、Shigeru Kobayashi、Takao Nakajima、Taro Hitosugi、Teruyasu Mizoguchi</dd><dt>團隊</dt><dd>東京大學、Rigaku、Mitsui Knowledge Industry</dd><dt>領域</dt><dd>材料製作・自動實驗室</dd><dt>時間</dt><dd>2026/9</dd><dt>用的 AI</dt><dd>GPT-5.5</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本／實驗驗證（同一種材料、只調溫度，每個溫度只做一次）</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>自動實驗室通常找分數最高的條件，但不一定說得清楚為什麼。</p>
+<p>作者想讓 AI 在找條件時，也寫出一份人看得懂、還能繼續檢查的解釋。這套系統叫 SynAgent。</p>
+<p>測試材料是 LiCoO2 薄膜，常見於電池研究。溫度如何影響它，原本就有研究。作者選它，是為了檢查 AI 能不能自己找出這個關係。</p>
+<h2>怎麼設定</h2>
+<p>AI 控制的條件只有基板溫度，可選範圍是 200 到 750 ℃，每次間隔 10 ℃。其他製作條件固定。</p>
+<p>AI 的目標是提高兩個 X 光訊號的比例。這個比例越高，在這項測試中代表晶體排列越整齊。</p>
+<p>作者先告訴 AI 目標、可選溫度和衡量方法。這些都寫在一份設定檔裡，包括實驗概述、目標、可調條件和固定條件。實驗次數也事先定為 18 次。</p>
+<p>系統由幾個 AI 組成，都用 GPT-5.5，以 OpenAI Agents SDK 製作：</p>
+<ul>
+<li>主代理：選條件、判斷結果、更新解釋。</li>
+<li>分派步驟：新數據進來時，看現有分析工具能不能用。</li>
+<li>寫工具的子代理：沒有合適工具時，實際打開測量檔和圖片，邊寫邊跑分析程式。工具呼叫次數有上限。</li>
+</ul>
+<p>主代理的「解釋」是一份獨立文件，寫的是溫度如何影響結果。每輪都會重寫。</p>
+<p>整場實驗共用一段存在硬碟上的對話。最近三輪的顯微鏡圖片會重新給 AI 看，更早的圖片改用當時寫下的文字描述。每次提示、回答、預測、測量值和判斷都會存檔。</p>
+<h2>一步一步怎麼做</h2>
+<ul>
+<li>AI 根據目前的解釋選一個溫度，先寫下預測結果。這份提案要有四項：要測的假說、選的溫度、一個明確的預測數值，以及理由。</li>
+<li>設備自動製作薄膜，再用 X 光與電子顯微鏡測量。</li>
+<li>AI 寫分析程式，看數據和圖片。</li>
+<li>AI 判斷預測是否成立。如果不成立，要指出哪個說法有問題，並提出最合理的另一種解釋。</li>
+<li>AI 另外用一次回答，重寫整份解釋文件。</li>
+<li>下一次輪流選「預測會成功」與「預測會失敗」的條件。</li>
+</ul>
+<p>一開始，系統沒有現成的分析程式。AI 在第一輪寫了兩個工具，之後 17 輪都重複使用，沒有修改：</p>
+<ul>
+<li>X 光工具：找出兩個訊號，計算強度比例。這是目標數字，所以工具寫好後就固定，不能中途換算法。</li>
+<li>顯微鏡工具：AI 在圖片上看到亮點，才要求製作。它計算亮點面積、數量、大小和背景紋理。</li>
+</ul>
+<p>每個工具有一份說明檔 SKILL.md 和一個程式檔 analyze.py。工具要先在當次數據上跑過，才能登記。失敗時，錯誤訊息會交回重寫，最多試三次。每輪最多新增一個工具，提示也要求優先用舊工具。</p>
+<p>18 次實驗的走向如下。數字是兩個訊號的比例，越高越好：</p>
+<ul>
+<li>第 1 次：預測 600 ℃ 會成功，比例約 8.0。實測 0.001。</li>
+<li>第 2 次：預測 700 ℃ 會失敗，實測 35.6。</li>
+<li>之後，預測成功的實驗從 700 ℃ 往上測到 740 ℃；預測失敗的實驗測 250 到 500 ℃，確認低溫不行。</li>
+<li>第 10 次：預測 650 ℃ 會失敗，比例約 0.2。實測 54.9，是當時最好的結果。</li>
+<li>接著測 660 ℃ 得到 60.2；第 13 次測 670 ℃ 得到 61.6；680 和 690 ℃ 分別是 55.0 和 58.2。</li>
+<li>最後補測邊界：620 和 630 ℃ 都失敗，750 ℃ 是 40.9。因此轉變點落在 630 到 650 ℃ 之間。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人建立設備、選材料、限定可調條件、指定衡量方式，也決定要成功與失敗預測輪流做。</p>
+<p>AI 選溫度、寫預測、寫分析程式、看圖片，並更新解釋。</p>
+<p>作者說，18 次製作與測量都沒有人介入。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>判斷規則是看「類別」，不是看數字差多少。預測成功而且實測也成功，或預測失敗而且實測也失敗，就算成立。系統沒有規定預測值和實測值最多能差多少，由 AI 自己判斷。</p>
+<p>18 次預測中，AI 判斷 15 次成立、3 次不成立。</p>
+<p>不成立的三次分別測了 600、700 和 650 ℃。後兩次原本預期會失敗，結果卻很好，也讓 AI 改變下一步搜尋方向。</p>
+<p>最後得到的觀察是：</p>
+<ul>
+<li>250 到 630 ℃ 幾乎沒有整齊排列。</li>
+<li>650 到 690 ℃ 結果較好。</li>
+<li>670 ℃ 的比例最高，為 61.6。</li>
+<li>700 到 750 ℃ 仍有整齊排列，但比例較低，約 32 到 41。</li>
+</ul>
+<p>顯微鏡補上 X 光看不到的差別。低於 650 ℃ 的樣品，X 光比例都很低。但 250 到 320 ℃ 的表面幾乎沒有亮點，面積約 0.1%；400 到 630 ℃ 的亮點占 4% 到 6%。AI 因此猜測兩種失敗的原因不同。</p>
+<p>作者把 AI 的圖片分析結果和人工分析比較，兩者相符。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>第一次預測 600 ℃ 會很好，但實驗失敗。</li>
+<li>AI 接著以為較低溫會比較好。700 ℃ 的成功結果推翻了這個想法。</li>
+<li>AI 又以為 650 ℃ 會失敗，實際卻很好。這讓它找到較佳範圍。</li>
+<li>顯微鏡能看見表面的亮點，但不能確定亮點是什麼物質。AI 也保留了這個不確定。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>AI 找到較好的溫度範圍，也留下每個判斷的實驗依據。</p>
+<p>同一個實驗室先前用貝氏最佳化，也找到相同的最佳條件。貝氏最佳化是一種常見的自動選實驗方法。這篇沒有在相同次數下重新比較，所以不能說語言模型比較快。</p>
+<p>每個溫度只做一次。650 到 690 ℃ 之間的小差異，可能只是每次實驗本來就會有的變動。</p>
+<p>成立或不成立，也由 AI 自己判斷。作者建議未來加入人或另一個 AI 來檢查。</p>
+<p>這次只有一種材料、一個可調條件。還不能推到更複雜的材料。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>作者的做法：每次實驗前，先寫下具體預測。</li>
+<li>作者的做法：刻意安排預測會失敗的測試，避免只找支持自己想法的結果。</li>
+<li>作者的做法：把每個結論連回支持或反對它的實驗。</li>
+<li>作者的做法：分析工具先在當次數據上測過，才留下來重複使用。</li>
+<li>作者的建議：讓人或另一個 AI 檢查分析工具與判斷。</li>
+<li>整理者的建議：對最好的幾個條件重做幾次，再決定哪個真的最好。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2609.18598" target="_blank" rel="noopener">Takahara et al., Hypothesis-Driven Autonomous Materials Synthesis with Multimodal LLM Agents, arXiv 2609.18598, 2026/9/16</a></li></ol></section><div class="pn"><a href="chem-runcie-agentic.html">上一篇：牛津博士生改用三個 AI 視窗做研究的兩週記錄</a><a href="chem-toner-rodgers.html">下一篇：「AI 讓新材料增加 44%」的論文不能再引用：MIT 對資料與研究都沒有信心</a></div></div></main></body></html>

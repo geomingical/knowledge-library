@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Periodic Labs 訓練 AI 看 X 光圖譜，自家難題測驗答對率 55.3%</title><meta name="claude:search" content="Periodic Labs 訓練 AI 看 X 光圖譜，自家難題測驗答對率 55.3%。Liam Fedus、Ekin Dogus Cubuk 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Periodic Labs 訓練 AI 看 X 光圖譜，自家難題測驗答對率 55.3%。Liam Fedus、Ekin Dogus Cubuk"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">Periodic Labs 訓練 AI 看 X 光圖譜，自家難題測驗答對率 55.3%</h1><dl class="meta"><dt>誰</dt><dd>Liam Fedus、Ekin Dogus Cubuk</dd><dt>團隊</dt><dd>Periodic Labs</dd><dt>領域</dt><dd>材料科學・辨認實驗樣品的成分</dd><dt>時間</dt><dd>2026/9</dd><dt>用的 AI</dt><dd>Periodic Neon（約 1 兆個參數）；比較對象包括 GPT-6 Astra、Claude Fable 5.1</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>本人報告（公司自己出題與評分；本篇依媒體轉述，沒有讀到公司技術文章）</dd><dt>資料類型</dt><dd>報導／公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>材料做出來後，還要確認裡面有什麼。常用方法是用 X 光照射樣品，再看繞射圖譜。圖譜像指紋，但多種物質混在一起時就很難辨認&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>Periodic Labs 訓練 Neon 看這些圖譜&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>本篇的數字主要來自中文科技媒體的英文轉載。評測題目、工具和評分方式都由公司設計&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>怎麼設定</h2>
+<p>公司有自己的材料實驗室，持續製作與測量樣品。報導說，實驗室每天 24 小時運作&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>報導照片中，機械手臂把樣品送進 X 光儀器。測到的圖譜再轉成 Neon 處理的資料。第一批想研究的題目是超導體、磁性材料和半導體&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>Neon 用論文、程式碼和實驗資料訓練，再用解題結果改進。報導說，這批訓練資料的規模每個月加倍。團隊也發現，先把科學知識放進模型，再做解題訓練，效果比較好&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>最後訓練時，最多同時使用 1,300 張 H200 晶片&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>測驗分兩組&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>：</p>
+<ul>
+<li>134 題較難的圖譜，叫 FrontierXRD&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>198 題的化學成分刻意不放進訓練資料，用來檢查模型是不是只背答案。公司承認這組比較簡單&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p>公司把材料研究分成三步：決定做什麼、決定怎麼做、確認做出了什麼。得到結果後修改假說，再開始下一輪。Neon 目前展示的是第三步&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>為什麼不讓 AI 直接用「實驗成功或失敗」來學？Fedus 在訪談中說，一次實驗要等好幾天，結果又有雜訊，太慢了。所以團隊改用已經測到的資料出題。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>以 X 光題目為例，AI 要從原始數據找出樣品裡真正有的物質。找對就加分；多報不存在、或化學上不合理的物質，就扣分。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>訪談也說明團隊怎麼累積和判讀資料：&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<ul>
+<li>同一張圖譜可能符合兩種物質，所以要用製作條件和化學知識排除不合理的答案。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>除了 X 光，也測電性、磁性，並用電子顯微鏡看外形，再一起比較。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>同樣的實驗會重複做，也會做預期不會成功的對照實驗。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>失敗的結果也留下。一連串失敗後如何成功，也當成訓練資料。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>團隊把對話、想法、實際操作、計算和程式碼連在一起保存，讓模型學研究過程，不只學最後答案。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<p>評分方法如下&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>：</p>
+<ul>
+<li>請材料專家標記數千張圖譜，判斷答案是否合理&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>用這些標記調整一組 AI 評審。評審由 Opus 5 和 GPT-5.6 Sol 組成&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>請 AI 評審判斷 Neon 的答案，作為訓練與測驗分數&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul>
+<p>Neon 解題時會使用公司做的一套科學工具，叫 Periodic Harness。報導說，比較各模型時，所有模型都用這套工具&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人建立實驗室、標記圖譜，也決定要做哪些材料&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>Neon 分析圖譜，協助團隊判斷樣品。Fedus 說，模型目前是幫助團隊做決定，不是取代科學家做最後判斷&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>實驗室由人和自動設備一起工作。Fedus 說，團隊先找出最花時間的步驟，再逐一改成自動。需要靈巧雙手、又很難自動化的工作，先留給人。全自動不是目標，取得大量又好的資料才是。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>報導說，Neon 在 134 題中成功率 55.3%。標題寫從 2.7% 提高到 55.3%，但沒有清楚說明 2.7% 是哪個起始模型，也沒有說明完整條件&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>不同專家之間的意見一致率是 77.2%。AI 評審與單一專家一致的比例是 74.6%，與專家共識一致的比例是 84%&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>這表示 AI 評審不是絕對標準。連專家也常有不同判斷&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>報導列出每題成本：Neon 約 4 美元多，GPT-6 Astra 約 7 美元多。Claude Fable 5.1 的成功率約 40%&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>另一項比較說，在相近成本下，公司工具的成功率是「Claude Code 加標準工具」的 3.8 倍。這比較的是整套工具，不只是模型能力&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>目前沒有看到外部團隊用同一套題目重做測試&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>早期訓練時，模型寫的程式要求 80GB 記憶體，讓整個工作停止。團隊後來自己做了一個隔離環境，叫 pbox。它用同一批機器上閒著的 CPU 執行科學工具，資料不離開公司的叢集。報導說，和先前試過的外部服務相比，傳輸快 4.5 倍，處理量是 3.3 倍&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>模型解一題可能超過一小時，更新模型只要幾分鐘。團隊把兩項工作分到不同的晶片，避免互相等待。閒置的運算資源拿去做物理模擬。報導說，整體使用率維持在 95% 以上&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>實驗結果常不清楚。Fedus 在訪談中舉例，儀器差異與溫度誤差都可能影響資料。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>Cubuk 補充，加熱爐越用越差，因為蒸發的材料會蓋住加熱元件。爐內溫度也不完全平均，樣品放的位置會影響結果。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>有一次，一台機器的樣品放錯順序。AI 比較長期資料，發現結果和實驗內容對不上，而且把順序循環調回去就全部吻合。團隊再回到設備檢查，確認是裝錯。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>報導說，Neon 已在公司實驗室分析真實樣品。報導沒有列出它幫忙找到的新材料，也沒有提供實際省下多少時間&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>決定做什麼材料，以及自動規劃怎麼製作，仍在開發&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>公司網站說，長期目標是用 AI 和自動實驗室找新材料，例如能在較高溫度工作的超導體。這是目標，還不是已完成的成果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>「1,300 張晶片對 10 萬張晶片」不能直接當成效率比較。報導也說，兩者訓練的模型和用途不同&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>團隊的做法：沒有標準答案時，請多位專家標記，再比較 AI 評審與專家的意見&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>團隊的做法：同時公布專家之間的意見差異，不只公布 AI 分數&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>團隊的做法：另外準備訓練時沒看過的化學成分，檢查是否只是背答案&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>團隊的做法：同時報告成功率和每題成本&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>整理者的建議：請外部團隊用公開題目重測，再相信模型之間的排名&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://eu.36kr.com/en/p/3987162640038914" target="_blank" rel="noopener">36Kr 轉載新智元, 1,300 cards challenge 100,000 cards, the former OpenAI vice president takes action, 2026/9/17</a></li><li id="s2"><a href="https://periodic.com/" target="_blank" rel="noopener">Periodic Labs 公司網站, 2026 年版</a></li><li id="s3"><a href="https://latent.space/p/periodic" target="_blank" rel="noopener">Latent Space 訪談 Liam Fedus 與 Ekin Dogus Cubuk, 2026</a></li></ol></section><div class="pn"><a href="chem-ornl-cvd.html">上一篇：橡樹嶺國家實驗室讓人和 AI 共用一套控制介面，AI 寫程式量出材料長多快</a><a href="chem-rawdata-claudescience.html">下一篇：把儀器原始檔交給 Claude，約 20 分鐘就整理出光譜、峰表和純度</a></div></div></main></body></html>

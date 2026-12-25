@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用「虛擬實驗室」開會式的代理分工設計 92 個奈米抗體，實驗驗證出兩個對新變異株有結合力</title><meta name="claude:search" content="用「虛擬實驗室」開會式的代理分工設計 92 個奈米抗體，實驗驗證出兩個對新變異株有結合力。Kyle Swanson、Wesley Wu、Nash L. Bulaong、John E. Pak、James Zou 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="用「虛擬實驗室」開會式的代理分工設計 92 個奈米抗體，實驗驗證出兩個對新變異株有結合力。Kyle Swanson、Wesley Wu、Nash L. Bulaong、John E. Pak、James Zou"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">用「虛擬實驗室」開會式的代理分工設計 92 個奈米抗體，實驗驗證出兩個對新變異株有結合力</h1><dl class="meta"><dt>誰</dt><dd>Kyle Swanson、Wesley Wu、Nash L. Bulaong、John E. Pak、James Zou</dd><dt>團隊</dt><dd>史丹佛大學；陳與祖克柏生物中心（實驗驗證）</dd><dt>領域</dt><dd>生命科學・奈米抗體設計、多代理科學研究流程</dd><dt>時間</dt><dd>2024 年底提出，預印本（本整理讀的是 bioRxiv 版）</dd><dt>用的 AI</dt><dd>GPT-4o 驅動所有代理；流程中呼叫 ESM、AlphaFold-Multimer、Rosetta</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本（本整理未取得期刊版本）／實驗驗證（表現、溶解度、ELISA 結合）／尚無獨立重現</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>跨領域研究需要一組不同背景的專家，但多數科學家身邊沒有這樣的團隊。作者的構想是用語言模型代理組成一個虛擬的研究團隊來補這個缺口。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>拿來實測的題目是真實而且開放式的：設計能結合新冠病毒最新變異株棘蛋白的奈米抗體（一種體積很小的單域抗體）。這題難在病毒演化很快，既有抗體療法會失效，而且設計方法有非常多種可能，系統必須橫跨生物學和電腦科學做出一連串彼此相關的決定。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>架構是一個「主持人代理」帶領一組有不同科學背景的代理（例如化學家代理、電腦科學家代理），另外有一個「科學批評者」代理，人類研究者只提供高層次回饋。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每個代理用提示定義四件事：頭銜、專長、在這個專案裡的最終目標、具體角色。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>研究透過兩種會議進行。團隊會議是所有代理一起討論一個大的研究問題；個別會議是單一代理（可以選擇加上批評者代理）去完成比較具體的任務，例如寫程式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>兩種會議都由人類研究者先寫一份議程，指定討論主題，必要時加上議程問題和議程規則。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>討論輪數由人設定，論文中通常是三輪。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>一個重要技巧是平行會議：同一個會議跑五次，溫度設在較有創意的 0.8，最後再跑一次合併會議，溫度設在較一致的 0.2，由代理把各次會議的摘要融合成一個答案。作者說這類似多次查詢後做多數決，但合併方式更複雜也更有彈性。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>人類只需要讀主持人代理在會議最後的那一份總結，不必讀完代理之間冗長的討論。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p>整個計算設計流程由系統自己分成五個階段。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ol>
+<li>團隊組建：和主持人代理開個別會議（跑五次平行加一次合併），由它定義這個專案需要哪些科學家代理。議程裡附了關於抗體與奈米抗體設計的背景提示。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>專案規格：開團隊會議，決定方向上的關鍵高層決定。其中一個決定是要改造既有奈米抗體還是從零設計，系統選了前者，並挑出四個起始奈米抗體（Ty1、H11-D4、Nb21、VHH-72），理由寫在討論紀錄裡，包括文獻顯示它們能結合保守的抗原決定位、在各種條件下維持穩定。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>工具選擇：開團隊會議，腦力激盪要用哪些機器學習或計算工具。最後選了 ESM、AlphaFold-Multimer、Rosetta 三個。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>工具實作：一系列個別會議來寫程式。這些會議的議程規則明確規定程式要怎麼寫，例如要有良好註解、不能留下未定義的函式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>設計與篩選：用這三個工具跑迭代突變。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>迭代突變的流程細節如下。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ol>
+<li>先對野生型序列算出三個分數：ESM 的對數似然比、AlphaFold-Multimer 的介面信心分數、Rosetta 放鬆結構後算出的結合能量。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第一輪用 ESM 算出所有可能單點突變的分數，保留前 20 個序列，再對這 20 個跑 AlphaFold-Multimer 和 Rosetta。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>把三個分數合成一個加權分數，用它挑出前五名進入下一輪。加權公式由主持人代理設計，而且它正確地對 Rosetta 那一項用了負權重，因為結合能量愈負愈好。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>一共跑四輪。每一輪從五個序列各自展開，每輪產生 100 個序列，再選出前五個。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>最後要跨四輪挑出要做實驗的序列，這裡用了加權分數的一個變體：每一輪原本的 ESM 分數是相對於「上一輪輸入序列」算的，跨輪比較時改成一律相對於野生型序列重算，再用這個版本的分數排序。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每個起始奈米抗體各取前 23 個突變序列，加上野生型當參考，四個起始序列合計 92 個突變體。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>實驗驗證：表現奈米抗體、表現棘蛋白受體結合區蛋白、列印抗原陣列、做多工 ELISA。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>人寫的議程裡還包含現實的運算限制，例如 ESM 五分鐘可以評估一個奈米抗體的所有可能突變、AlphaFold-Multimer 每個突變要 30 分鐘、Rosetta 每個突變五分鐘，而且 Rosetta 必須在 AlphaFold-Multimer 之後跑；整個迭代流程不得超過幾天。議程也告訴代理三個分數的典型範圍。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人定題目、寫每一場會議的議程與規則、設定討論輪數、提供運算限制與分數範圍、執行全部濕式實驗。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>AI 組團隊、決定設計策略、選工具、寫出所有 Python 程式、設計加權公式、跑完四輪優化、挑出要驗證的序列。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>分工的量化很具體：整個流程中人類研究者總共只寫了 1596 個詞（含從 Rosetta 分數檔複製貼上的文字），佔全部文字的 1.3%；代理寫了 122462 個詞，佔 98.7%，包含所有的 Python 程式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>在同時有科學家代理和批評者代理的個別會議裡，科學家代理約佔 66% 的文字、批評者約 33%、人類約 1%。作者推測批評者在團隊會議裡寫得比科學家代理多，是因為它必須回應每一個代理的回答，而每個科學家代理只需要講自己的意見。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>計算端的檢查：92 個突變體全部的 ESM 分數為正，代表模型偏好突變版勝過野生型；78 個（85%）的 AlphaFold 介面信心分數高於各自的野生型，32 個（35%）達到 80 以上，這個水準和過去高準確度的抗體抗原預測相當；60 個（65%）的 Rosetta 結合能量優於各自的野生型，23 個（25%）達到 −50 以下，與過去強結合案例的數值相當。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>實驗端：92 個突變體加上四個野生型共 96 個，先用間接 ELISA 在單一稀釋度下測對整組抗原的結合。抗原陣列包含目標變異株 KP.3 的受體結合區、它的親代 JN.1、近緣變異株 KP.2.3、早期 Omicron 的 BA.2，以及原始的武漢株，四個野生型奈米抗體對這些都有專一性。另外用牛血清白蛋白當非專一性結合的對照。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>超過 90% 的奈米抗體能表現且可溶。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>在 H11-D4 和 Nb21 這兩個系列裡，96% 的突變體（46 個中的 44 個）保留了對武漢株的結合。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>兩個最有意思的結果：Nb21 的四點突變體（I77V、L59E、Q87A、R37Q）對 JN.1 受體結合區產生了可測得的結合，稀釋到 10 的負 6 次方仍有訊號，而野生型 Nb21 對 JN.1 的結合極弱。不過作者自己說明這個新結合只能算中等：它對 JN.1 的最大結合低於對武漢株，半效濃度也較弱（約 10 的負 5 次方對 10 的負 6 次方）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Ty1 的突變體（V32S、G59D、N54S）不只改善了對武漢株的結合，也獲得對 JN.1 的中等結合，而未突變的 Ty1 連低程度的 JN.1 結合跡象都沒有。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>作者提出的機制解釋是靜電：JN.1 和 KP.3 的受體結合區相對於武漢株帶入了正電荷，而奈米抗體上的 L59E 與 R37Q 引入負電荷、減少正電荷，可能形成有利的靜電作用。Ty1 的 G59D 同樣引入負電荷。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>一個對照性的觀察：帶有同樣三點突變但第四個突變不同的三個奈米抗體（I99R、Q87A 或 R43L），都不結合 JN.1 或 KP.3。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>H11-D4 系列有三個突變體對牛血清白蛋白和所有受體結合區都呈現高度非專一性結合。作者認為原因可能是系統不經意引入了一個 R27C 突變，造成雙硫鍵交聯。這是系統自己造成的設計瑕疵，由實驗才揭露出來。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Ty1 系列整體表現不好：23 個突變體中只有 10 個仍能結合武漢株。問題出在系統在第一輪選的 V32 位置突變。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>同一個位置還出現前後矛盾：系統第一輪引入 V32F，第四輪又加上 F32S，兩者合起來等於 V32S。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>作者列出的語言模型固有限制有三項。第一，訓練資料有時間截點，所以代理不知道最新的文獻和程式；在這個案子裡，代理沒有建議當時最新的工具（例如建議了 AlphaFold-Multimer 而不是 AlphaFold 3）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第二，需要提示工程才能得到有用的答案，沒有適當引導時代理會給模糊的回答。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第三，代理傾向不做困難的決定，除非被逼著做。具體例子是：當被要求決定要改造既有奈米抗體還是從零設計時，代理一再回答「兩個都做」，直到被追問才給出單一選擇。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>兩個新奈米抗體對新變異株的結合只有中等程度，作者的定位是「值得進一步研究的候選」，不是可用的療法。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>實驗驗證停在表現、溶解度和 ELISA 結合，沒有中和病毒的測試，也沒有動物實驗。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>這是單一個計畫的示範，沒有和人類團隊做對照比較。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>這套系統的程式有公開在 GitHub 上。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>用「會議」當成代理協作的基本單位，並區分團隊會議（討論大方向）和個別會議（完成具體任務），人只寫議程和規則。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每個代理用四個欄位定義：頭銜、專長、目標、角色。讓角色的邊界明確。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>固定放一個批評者代理進去，它的工作就是對其他代理的每一個回答挑問題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>想要又有創意又穩定，可以把同一個會議用較高溫度跑五次，再用較低溫度跑一次合併會議。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>寫議程時要把現實限制講清楚：每個工具跑一次要多久、誰必須在誰之後跑、整體期限、各項分數的合理範圍。這些資訊直接決定代理設計出什麼流程。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>寫程式的會議要附議程規則（要有註解、不准留未定義的函式），而且要預期第一版會有小錯，事先安排一次修正會議。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>多階段篩選時注意分數的參照基準：逐輪比較用「相對上一輪」，跨輪比較要改成「相對原始序列」重算，否則排序會失真。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>實驗驗證要放非專一性結合的對照（例如牛血清白蛋白），這次就是靠它才抓到系統引入的瑕疵突變。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>代理若回答「兩個都做」，那通常代表它在迴避決定，要再逼它選一個。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://github.com/zou-group/virtual-lab" target="_blank" rel="noopener">Virtual Lab 程式庫，GitHub（zou-group/virtual-lab）</a></li><li id="s2"><a href="https://www.biorxiv.org/content/10.1101/2024.11.11.623004v1.full" target="_blank" rel="noopener">Swanson 等，The Virtual Lab: AI Agents Design New SARS-CoV-2 Nanobodies with Experimental Validation，bioRxiv</a></li></ol></section><div class="pn"><a href="bio-virtualbiotech.html">上一篇：把數萬個 AI 代理組成虛擬藥廠，不到一週分析完五萬多個臨床試驗</a><a href="chem-alab-gpss.html">下一篇：自動實驗室讓 GPT-5 決定下一個實驗，53 天做了 352 個電池材料樣品</a></div></div></main></body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAI 的通用推理模型推翻 Erdős 近 80 年的「單位距離」猜想，九位數學家驗證並重寫證明</title><meta name="claude:search" content="OpenAI 的通用推理模型推翻 Erdős 近 80 年的「單位距離」猜想，九位數學家驗證並重寫證明。OpenAI 模型；驗證者 Noga Alon、Thomas Bloom、Tim Gowers、Daniel Litt、Will Sawin、Arul Shankar、Jacob Tsimerman、Victor Wang、Melanie Matchett Wood；事後消化 Terence Tao（陶哲軒） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="OpenAI 的通用推理模型推翻 Erdős 近 80 年的「單位距離」猜想，九位數學家驗證並重寫證明。OpenAI 模型；驗證者 Noga Alon、Thomas Bloom、Tim Gowers、Daniel Litt、Will Sawin、Arul Shankar、Jacob Tsimerman、Victor Wang、Melanie Matchett Wood；事後消化 Terence Tao（陶哲軒）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">OpenAI 的通用推理模型推翻 Erdős 近 80 年的「單位距離」猜想，九位數學家驗證並重寫證明</h1><dl class="meta"><dt>誰</dt><dd>OpenAI 模型；驗證者 Noga Alon、Thomas Bloom、Tim Gowers、Daniel Litt、Will Sawin、Arul Shankar、Jacob Tsimerman、Victor Wang、Melanie Matchett Wood；事後消化 Terence Tao（陶哲軒）</dd><dt>團隊</dt><dd>OpenAI；普林斯頓、曼徹斯特、劍橋、多倫多、中研院、哈佛等大學與機構</dd><dt>領域</dt><dd>離散幾何、代數數論</dd><dt>時間</dt><dd>2026/5/20 公布</dd><dt>用的 AI</dt><dd>OpenAI 內部通用推理模型（未命名）、Codex（整理文字）</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>九位外部數學家逐步確認並給出簡化證明；預印本</dd><dt>資料類型</dt><dd>公司文章／論文／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>在平面上放 n 個點，最多能有幾對點的距離剛好是 1？Erdős 在 1946 年提出這個問題。用方格排列可以得到比 n 稍微多一點點的對數。Erdős 猜，本質上不可能再好多少。大家也普遍相信如此。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>模型找到反例：有一族點的排法，單位距離的對數是 n 的 1+δ 次方，δ 是固定的正數。Sawin 後來算出 δ 可以取 0.014。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係：公告由 OpenAI 發布，模型是自家的。九位數學家是由 OpenAI 通知並提供證明的，文章也放在 OpenAI 網站上，但內容包含批評。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>模型是通用的推理模型，不是專門訓練來做數學，也不是專門為這題設計。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>OpenAI 把一批 Erdős 問題丟給它，測試它能不能對前沿研究有貢獻。這題是其中一題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>沒有搭配搜尋證明策略的外部流程。提示詞沒有公開。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>模型一次產生完整的證明。之後人類和 Codex 來回，把文字寫得更清楚。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>公開的思考過程是改寫過的摘要，不是原始紀錄。開頭先衡量現有方法能走多遠，逐一排除「調整常數」這類小把戲。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>Shankar 讀過後說，模型大部分時間都在找反例，而不是證明猜想成立。它快速換過很多想法，碰到關鍵想法後才有條理地往下做。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>關鍵想法：原本的方格可以看成一種特別的整數系統。以前的人固定這個系統，只讓點的範圍變大。模型反過來，讓系統越來越複雜，用到的質數卻固定。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>這需要一串無限延伸、又不會失控的數系。這種東西數論學家早就會造，過去也用在編碼和球堆積。用數系找反例的想法也不是全新，新的是讓系統的次數一直變大。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>OpenAI 的 Sellke 和 Sawhney 請 Litt 檢查，因為 Litt 熟悉這套工具。Litt 很快就相信它是對的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>九位數學家合寫一份更短、更一般的版本。例如原證明需要多個特定質數，人類版本只要一個。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>找反例、選工具、寫出證明，都是模型做的。OpenAI 稱為自主完成，Gowers 也寫說給題目之後沒有人介入。人類負責挑題、確認正確、簡化、補上前人的相關研究，還有解釋為什麼以前沒人想到。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Bloom 認為，以前沒人發現，是因為要同時滿足四個條件。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>有好的數學家真的花很多時間想這題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>認真嘗試推翻它，儘管 Erdős 一直說它是對的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>相信把原來的構造推廣到其他數系會有收穫，願意花時間試。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>夠熟悉相關的數論，認得出已有的理論能解決最後那一步。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<p>Tsimerman 自己試過找反例沒成功。Tsimerman 指出 AI 的一個優勢：能在很容易迷路的地方玩得更久，而不會被壓垮。Tsimerman 補了一句：這還不是穩定成立的事，只可能是預兆。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Wood 有不同角度的看法：如果一個月前就找來同樣一群專家，花同樣多時間找反例，人也找得到。只是沒有 AI 先宣稱有證明，不會有人去召集這群人。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>由人讀懂並重寫一份完整證明。Wang 說，最後的論證只有幾頁，才讓檢查相對順利。如果再長一點，大家可能就不願意花時間。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>這些來源沒有提到這個結果做過 Lean 驗證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>漏引前人研究。Wood 指出，文獻中早有很接近的想法，但模型寫的論文沒有適當引用。人寫的版本才補上。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>只看得到成功案例。Wood 提醒，這個結果沒有告訴我們，AI 有多少次宣稱有證明卻是錯的：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“it will be easier for AI to convince humans it has a proof than to come up with a correct mathematical argument”</span>對 AI 來說，讓人相信它有證明，會比想出正確的論證更容易。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<ul>
+<li>OpenAI 事後測過同一題在不同計算量下的成功率，但文章只給圖，文字沒有寫出數字。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Gowers 說，如果這篇是人寫的、投到頂尖期刊，自己會毫不猶豫建議接受。但 Gowers 也說，知道它是「推翻」而不是「證明」時鬆了一口氣，因為找反例比較可能靠大量嘗試，而不一定要全新的大想法。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Bloom 的看法是，它讓我們知道數論在這類問題裡比想像中更有用，但沒有帶來新的幾何工具。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Litt 觀察到，目前最有成果的 AI 數學，是把整張問題清單掃過一遍，解掉其中一部分；這和人選幾個問題深入理解很不同。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>後續：另一個模型 Mythos 找到一個較弱但比較初等的版本。陶哲軒花時間把三種構造放在同一個架構下解釋，並說明自己用 AI 做初步摘要和補基礎知識。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從這個案例歸納。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>請 AI 認真試「相反的答案」。大家都相信的猜想，反例方向可能沒什麼人試過。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>從已知最好的做法出發，問：哪個東西一直被當成固定的？能不能讓它變，換另一個固定？&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>找剛好懂那套工具的專家來查，不一定要找題目本身的專家。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>查完還要做三件事：簡化、補引用、說明以前為什麼沒人想到。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>讀懂 AI 的證明時，試著把舊方法、新方法和中間版本排成一條線，看只差在哪個參數。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/" target="_blank" rel="noopener">OpenAI 公告，2026/5/20</a></li><li id="s2"><a href="https://cdn.openai.com/pdf/74c24085-19b0-4534-9c90-465b8e29ad73/unit-distance-remarks.pdf" target="_blank" rel="noopener">九位數學家〈Remarks on the disproof of the unit distance conjecture〉，2026/5</a></li><li id="s3"><a href="https://terrytao.wordpress.com/2026/07/03/a-digestion-of-unit-distance-constructions/" target="_blank" rel="noopener">陶哲軒部落格，2026/7/3</a></li><li id="s4"><a href="https://cdn.openai.com/pdf/1625eff6-5ac1-40d8-b1db-5d5cf925de8b/unit-distance-cot.pdf" target="_blank" rel="noopener">OpenAI 改寫版思考過程，2026/5</a></li></ol></section><div class="pn"><a href="math-ryu-nesterov.html">上一篇：Ernest Ryu 用 GPT‑5 Pro 三天約 12 小時，證出 Nesterov 加速法會收斂到一點；八成的 AI 論證是錯的</a><a href="math-tao-digestion.html">下一篇：陶哲軒怎麼「消化」AI 給的證明：把 Jacobian 反例和不變子空間反例改寫成人能懂的故事</a></div></div></main></body></html>

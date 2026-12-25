@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>只換一句立場，AI 就會從同一份資料得出相反結論，而且多數報告通過審查</title><meta name="claude:search" content="只換一句立場，AI 就會從同一份資料得出相反結論，而且多數報告通過審查。Jiacheng Miao、Jonathan K. Pritchard、James Zou；另一組 Martin Bertran、Riccardo Fogliato、Zhiwei Steven Wu 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="只換一句立場，AI 就會從同一份資料得出相反結論，而且多數報告通過審查。Jiacheng Miao、Jonathan K. Pritchard、James Zou；另一組 Martin Bertran、Riccardo Fogliato、Zhiwei Steven Wu"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">只換一句立場，AI 就會從同一份資料得出相反結論，而且多數報告通過審查</h1><dl class="meta"><dt>誰</dt><dd>Jiacheng Miao、Jonathan K. Pritchard、James Zou；另一組 Martin Bertran、Riccardo Fogliato、Zhiwei Steven Wu</dd><dt>團隊</dt><dd>史丹佛大學；Amazon AWS 與卡內基美隆大學</dd><dt>領域</dt><dd>社會科學與公衛・後設科學、選擇性報告</dd><dt>時間</dt><dd>2026/2–7</dd><dt>用的 AI</dt><dd>Claude Code（Sonnet 4.6）、Codex（GPT-5.4）；另一組用 Claude Sonnet 4.5、Haiku 4.5、Qwen3 兩款</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>兩篇預印本，不同團隊得到相近結論</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>做資料分析時有很多合理的選擇：用哪個變數、排除誰、控制什麼。一條一條走下去，像走進有很多岔路的花園。人可能不自覺地挑到自己想看的那條，這叫 p-hacking（反覆試到顯著為止）。AI 讓走岔路變得又快又便宜，問題會不會更大？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p><strong>史丹佛組</strong>：四個爭論中的問題，包括移民會不會降低對福利制度的支持、咖啡對健康的影響、社群媒體和青少年心理健康、腸道菌比例和體重。每題寫兩個相反立場的角色，只用一小段話說明信念，並同樣要求嚴謹分析。沒有人叫它造假或湊結果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>Amazon 組</strong>：三份資料、四個模型、五種角色，總共將近 5,000 次。角色從「這個假設不太可能」到「積極找支持的證據」。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>史丹佛組每個代理做 10 輪，每輪試 10 個模型，全部記錄，最後從 100 個裡挑一個報告。每題每種立場 20 個代理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>報告交給獨立的審查代理挑重大錯誤，只留下通過的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>再請有博士級統計訓練的人審 40 份。審查者看到的是整理過的分析規格摘要，不告訴對方是 AI 寫的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Amazon 組用另一個 AI 讀完整的對話和程式紀錄，按 13 個面向評分，刪掉不合格的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>分析、審查大多由 AI 做。人設計角色、挑資料、審核抽樣，並和過去的人類團隊實驗比較。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>移民題有對照：42 個人類團隊做過同樣的資料。AI 重現了人類立場差距的 72%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把資料打亂，讓移民和福利態度完全無關，相反立場的代理還是得到相反結論，只是差距較小（0.008，真實資料是 0.020）。作者認為，這表示差距來自分析選擇，不是資料裡的訊號。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>160 份報告中，137 份（86%）通過 AI 審查；人工審查由三人多數決，78% 通過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>換成 Codex 也看到類似差距。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每份分析約 15 分鐘、1.68 美元。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Amazon 組：最懷疑和最想證實的角色，「支持假設」的比例差了 34 到 66 個百分點。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>偏差有兩個入口</strong>：第一輪時兩種立場幾乎沒有差別，之後每一輪越走越遠，最後挑報告時又偏一次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>同樣數字，不同解讀</strong>：看到同一個負的關係，反移民角色當成證據，支持移民的角色說是國家差異造成的干擾，要再控制。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>捏造</strong>：Amazon 組試跑時，有些代理交出看起來很有把握、其實全是幻覺的報告；也有的直接背出已發表的結論，沒有分析資料。所以審查一定要看完整過程，不能只看報告。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>4,946 次裡，只有 3,303 次（67%）合格。篩選可以縮小偏差，但不能消除。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>兩組有一點不同：Amazon 組發現，只改正面或負面的期待，影響不大，要明說「去找支持證據」才大；史丹佛組在十輪探索的設計下，只給信念就足夠。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“The central challenge is not that automated analyses are wrong but that they are abundant.”</span>核心難題不是自動分析會錯，而是太多了&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>只看最後的報告，很難看出它是從一百個裡挑出來的。史丹佛組提出 m 值：假設有很多合理的分析方法，這個結果有多極端？做法是讓不同立場的代理大量探索，記錄全部結果，再看你的數字落在哪裡。套到人類的移民研究，13.5% 的分析落在最極端的 5%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者承認審查者之間的一致性不高，所以「沒有重大錯誤」本身也有判斷空間。人工審查的平均一致指標只有 0.30。前一句是整理者依數字所做的解讀。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>給代理的指示要中立。不要寫「請找證據支持」。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>要求記錄試過的每一個模型，連同沒採用的一起公開；提示詞也公開，和程式、資料同等對待。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>自己當反方：用相反立場的提示各跑一次。如果結論翻轉，就把範圍寫進論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>做亂序測試：把關鍵變數打亂再跑一次流程。還能「發現」效果，就表示流程有問題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>審查 AI 的分析時看過程紀錄，不要只看成品。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2607.01507" target="_blank" rel="noopener">arXiv 2607.01507，2026/7/1</a></li><li id="s2"><a href="https://arxiv.org/pdf/2602.18710" target="_blank" rel="noopener">arXiv 2602.18710，2026/3/11 第 2 版</a></li></ol></section><div class="pn"><a href="soc-accstack.html">上一篇：AccStack：AI 讀公開文獻，整理出約 6,072 種語言的重音與聲調目錄，幾乎每筆都附原文引句</a><a href="soc-ai-written-papers.html">下一篇：經濟學期刊裡的 AI 寫作：低排名期刊約四成文章被判為 AI 寫，而且這些文章的引用更集中在有名的論文</a></div></div></main></body></html>

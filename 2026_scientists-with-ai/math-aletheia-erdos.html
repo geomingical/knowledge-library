@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google DeepMind 用 Aletheia 掃 700 題 Erdős 問題：能評分的 200 份解答裡，有意義的正解只有 13 份（6.5%），最難的是查有沒有人做過</title><meta name="claude:search" content="Google DeepMind 用 Aletheia 掃 700 題 Erdős 問題：能評分的 200 份解答裡，有意義的正解只有 13 份（6.5%），最難的是查有沒有人做過。Tony Feng、Trieu Trinh、Thang Luong、Quoc V. Le、Kevin Barreto、Carl Schildkraut、Shengtong Zhang 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Google DeepMind 用 Aletheia 掃 700 題 Erdős 問題：能評分的 200 份解答裡，有意義的正解只有 13 份（6.5%），最難的是查有沒有人做過。Tony Feng、Trieu Trinh、Thang Luong、Quoc V. Le、Kevin Barreto、Carl Schildkraut、Shengtong Zhang 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Google DeepMind 用 Aletheia 掃 700 題 Erdős 問題：能評分的 200 份解答裡，有意義的正解只有 13 份（6.5%），最難的是查有沒有人做過</h1><dl class="meta"><dt>誰</dt><dd>Tony Feng、Trieu Trinh、Thang Luong、Quoc V. Le、Kevin Barreto、Carl Schildkraut、Shengtong Zhang 等</dd><dt>團隊</dt><dd>Google DeepMind；加州大學柏克萊、首爾大學、史丹佛、劍橋、中央研究院、台灣大學等</dd><dt>領域</dt><dd>數論、組合、圖論（Erdős 問題）</dd><dt>時間</dt><dd>2025/12/2–9 執行，2026/2 發表</dd><dt>用的 AI</dt><dd>Aletheia（以 Gemini Deep Think 為底的數學研究代理）、Gemini 3.0（排版）</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>預印本；專家逐題核對；作者主動下修成果</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>AI 很會產生「看起來像答案」的東西，但能判斷對錯的專家很少。這個團隊想知道：把整個題庫丟給 AI，最後真的有用的有多少？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>題庫是 Thomas Bloom 整理的 Erdős 問題網站，當時有 700 題標示「未解」。團隊提醒，「未解」只表示至少有一位數學家上網找不到答案，不代表真的沒人解過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係：這是 Google DeepMind 測自己的系統。但論文刻意公開失敗比例。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>Aletheia 有三個角色：產生解答、檢查解答、修改解答。三者反覆循環，直到檢查者通過，或次數用完。全程用一般文字，不用 Lean。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>團隊選擇不用形式驗證，理由有兩個：能用 Lean 表達的數學文獻還很少，會限制模型的工具；而且題目常有歧義，就算 Lean 通過，還是要專家看它回答的是不是原本想問的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>2025 年 12 月 2 到 9 日，把 700 題全部丟進去。內建的檢查者留下 212 題「可能正確」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>一組數學家快速初篩。多數人不是該題領域的專家，所以先求快、容許判斷有雜訊，縮到 27 題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>領域專家細看這 27 題。確定正確但不確定是不是新結果時，再問外部專家。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>查文獻、查題意。團隊說，這一步最久也最辛苦。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>由人重寫解答，保留核心數學邏輯，並附註原始輸出的錯誤。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>結果如下：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>能明確判斷對錯的有 200 題，另有 12 題太模糊無法判斷。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>137 題（68.5%）根本錯誤。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>63 題（31.5%）技術上正確。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>其中 50 題雖然正確，但解讀題目的方式不是 Erdős 的本意，常常變得太簡單，沒有意義。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>只有 13 題（6.5%）是有意義的正解。這些比例的分母都是能評分的 200 題，不是最初的 700 題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>這 13 題又分四類：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>自己解出且看來是新的：第 652、1051 題。其中第 652 題也有別人在這篇論文發表前獨立解出。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>解出多小題中的一部分：第 654、1040 題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>自己解出，但後來發現早有人做過：第 397、659、935、1089 題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>直接找到文獻裡已有的答案：第 333、591、705、992、1105 題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>AI 出解答並先自我篩選。人做篩選、判斷題意、查文獻、改寫。作者主張論文應該由人署名，因為只有人能負責，包括引用是否正確。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>靠人工審閱，而且會有分歧。第 1051 題的初版有 5 位數學家看，4 位認為正確，1 位認為有一步說得不夠嚴謹，內部討論後仍沒有共識。團隊改用另一次執行的輸出，並把兩份都公開。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>後來團隊拿另一個單純的 Gemini Deep Think 做對照，用約兩倍的計算量，只解出這 13 題中的 8 題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>「新成果」一直縮水</strong>：新穎解答一度算到 9 題，最後剩 4 題。減少的原因全是文獻問題，不是數學錯誤。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>「潛意識抄襲」</strong>：模型可能把訓練時看過的東西當成自己想的。團隊查過推理紀錄，確認沒有直接照抄，但不能排除間接來源。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>其實是考古題</strong>：第 397 題後來發現和 2012 年中國奧林匹亞選拔考的一題幾乎相同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>順口一句就解了</strong>：第 1089 題在 1981 年的論文裡有一句附帶說明就回答了，原作者似乎不知道自己解了 Erdős 的問題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>題目本身寫錯</strong>：第 75 題，模型給了正確且不簡單的解答，但專家指出，Erdős 自己論文裡的寫法就有問題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>團隊強調，形式驗證對以上這些困難都幫不上忙。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>作者提醒，「看來是新的」只是新穎程度的上限，之後仍可能找到更早的文獻。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者認為，四個新解答沒有一個達到研究論文的程度，有些只像學生習題。第 1051 題稍有意思，後來由人和 AI 一起推廣，寫成另一篇論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者的結論是，這些題目沒解開，多半是因為沒人注意，不是因為太難。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者也批評常見的「AI 加速科學」說法只報成功案例，沒算進檢查錯誤、抓隱藏錯誤和查抄襲的時間。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從這次流程和作者的檢討歸納，不是論文列出的建議清單。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>大量題目先讓 AI 檢查者淘汰，再快速人工初篩，最後才請專家。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把「正確」「有意義」「是新的」當成三個分開的問題，分別檢查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>事先把網站或領域的定義慣例寫進提示。這次許多誤解都來自沒告訴模型定義。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>答案太簡單時，先懷疑題目寫錯或解讀錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>宣布前先私下給外部專家看。這一步讓數字又下修了一次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>報告時寫出總題數和失敗比例。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2601.22401" target="_blank" rel="noopener">Feng 等，arXiv，2026/2/5 版</a></li><li id="s2"><a href="https://arxiv.org/pdf/2602.10177" target="_blank" rel="noopener">Feng 等〈Towards Autonomous Mathematics Research〉，arXiv，2026/3/6 版</a></li></ol></section><div class="pn"><a href="math-riemann-hypothesis.html">上一篇：Alpöge 和 Claude 交出黎曼猜想的 Lean 證明，1,737 萬行通過多套檢查程式，但還沒有人真正讀懂</a><a href="math-aletheia-papers.html">下一篇：Aletheia 與數學家合寫的五篇論文：一篇數學內容全由 AI 產生，其餘是 AI 出大方向或補關鍵一步</a></div></div></main></body></html>

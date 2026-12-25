@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AccStack：AI 讀公開文獻，整理出約 6,072 種語言的重音與聲調目錄，幾乎每筆都附原文引句</title><meta name="claude:search" content="AccStack：AI 讀公開文獻，整理出約 6,072 種語言的重音與聲調目錄，幾乎每筆都附原文引句。Matthew D. Schwartz、Kevin M. Ryan、Matthew K. Gordon、Joe Pater、Larry M. Hyman 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="AccStack：AI 讀公開文獻，整理出約 6,072 種語言的重音與聲調目錄，幾乎每筆都附原文引句。Matthew D. Schwartz、Kevin M. Ryan、Matthew K. Gordon、Joe Pater、Larry M. Hyman"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">AccStack：AI 讀公開文獻，整理出約 6,072 種語言的重音與聲調目錄，幾乎每筆都附原文引句</h1><dl class="meta"><dt>誰</dt><dd>Matthew D. Schwartz、Kevin M. Ryan、Matthew K. Gordon、Joe Pater、Larry M. Hyman</dd><dt>團隊</dt><dd>哈佛大學、加州大學聖塔芭芭拉分校、麻州大學安默斯特分校、加州大學柏克萊分校</dd><dt>領域</dt><dd>語言學・詞重音與聲調的跨語言比較</dd><dt>時間</dt><dd>2026/8–10</dd><dt>用的 AI</dt><dd>Anthropic 的 Claude 系列（代理模式；論文沒有列出版本）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>初稿（作者標明 preliminary）；網站為測試版；作者說沒有逐筆人工檢查</dd><dt>資料類型</dt><dd>論文／網站</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>每種語言都有自己的重音規則：芬蘭語重音在第一音節，波蘭語在倒數第二音節；華語則用音高區分詞義，也就是聲調。這些規則散落在幾百年來的文法書裡，通常只有一兩句話。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>過去靠人工整理，最大的資料庫 StressTyp2 大約收 699 種語言，不到世界語言的十分之一。Glottolog（語言清單資料庫）卻列了約 7,800 種口語。要全部讀完，不是一個人或一個小團隊做得到的。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>語言清單：用 Glottolog 5.2，去掉手語、洋涇浜、人造語言等，剩 7,803 種，當作計算涵蓋率的分母。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>文獻清單：Glottolog 書目裡所有文法書、簡要文法和音韻研究，加上標題提到聲調、重音等詞的作品，共 54,586 筆，涉及 5,468 種語言。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>編碼規則、分類清單、信心等級的定義、意見不同時怎麼裁決，都由作者寫好。模型只能從固定清單裡選。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>無法自動下載的書，由作者用圖書館帳號人工取得。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>第一次閱讀</strong>：模型找到拿得到的來源，用該書所用的語言搜尋「重音」「聲調」等詞，把關鍵句原文抄下，寫上頁碼，再選一個分類。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>指令裡有一條硬性規定：不准捏造引文或頁碼；打不開的書，就說打不開，引文留空。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<blockquote>
+<p><span class="en" lang="en">“Never invent a quotation or a page: every quote comes from text you opened”</span>絕對不要編造引文或頁碼，每一句都必須來自你實際打開的文字&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<ol start="3">
+<li><strong>第二次閱讀</strong>：把第一份報告交給模型，指令是「反駁它」。模型要重新翻到那一頁，確認引句一字不差，讀前後文，還要確認這本書講的真的是這種語言，而不是鄰近或同名的語言。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>第三次閱讀</strong>：前兩次不一致時，再讀一次，逐欄裁決並寫理由。前兩份都保留。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>有了條目後，再讀這種語言的其他公開文獻，每一本標成：證實、補充、矛盾、沒提到、不是這種語言、打不開。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>信心分五級，其中三級照規則算。最高級要有至少兩份獨立的第一手文獻說同一件事；同一作者的多本書只算一份。遇到矛盾時，改由模型讀完來源後判斷，再由第二次獨立判斷複查；兩次不一致，就取比較保守的那個。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>文獻意見不同時，不取折衷，把反對的來源、頁碼和原句一起列出。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>一個實例：巴布亞紐幾內亞的 Seimat 語，來源是 2005 年一本文法書第 7 頁，寫著重音通常在倒數第二音節，只有一小群重複詞例外。條目的信心是第二級，因為只有一份第一手描述。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>AI 做了全部的閱讀、覆核和信心判斷。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者寫規則，決定每一次分類更動和每一次發布，並抽查自己熟悉的語言。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者直接寫明：沒有檢查每一筆，也不能保證每一筆都對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>第二次閱讀大約改掉三分之一的條目，但改的不一定是重音類型。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>目錄累積到 1,883 種語言時，全部條目重新對照來源：1,754 種引句確認無誤，171 種建議改分類，12 種似乎根本沒有談重音的文獻。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>聲調欄位查了兩輪。第一輪 2,862 筆裡有 184 筆錯；改完之後第二輪，2,853 筆裡還有 163 筆錯，多半集中在三個較細的欄位。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>那些語言還沒查閱過的公開文獻 7,462 本，也全部補讀，其中 386 本和既有條目矛盾。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>和舊資料庫不同時，條目會寫出來，讓使用者自己衡量。論文列出的例子裡，有些舊資料庫引用的那一頁，其實沒有寫固定的重音規則。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>幾乎每一筆都附原句和頁碼，讀者可以自己判斷。整理者認為這是整個設計最重要的一點。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>上面的數字說明：改正一輪之後仍有錯，所以要一輪一輪查。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>約 300 筆只看到搜尋引擎的片段，沒有打開原書；149 筆是從別的資料庫或二手文獻轉引。這些都明白標示。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>用關鍵字找段落，會漏掉寫在別的標題下的內容。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>需要登入、付費或連結失效的電子書，只登錄，沒有讀；其中一部分改由作者用圖書館權限取得。未讀但可能有重音或聲調資料的文獻，還有約 3.5 萬筆。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>有 595 筆標為「不確定」，應該當成暫定。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li>更正走 GitHub，一種語言一張單，必須附出版品、頁碼和原句。母語者的直覺和田野筆記不收，因為讀者無法查證。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>數字會隨版本改變，引用時要寫發布日期：論文初稿寫 6,070 種，10 月 1 日的 1.0 版是 6,072 種，網站後來寫 6,080 種。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>書目部分約有 16 萬筆，涵蓋約 8,600 種語言。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>目錄能回答「哪種系統有多少語言」，例如固定重音裡，倒數第二音節有 571 種，最後音節 418 種，第一音節 354 種。至於為什麼如此、怎麼演變，仍是待研究的問題。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>論文首頁寫著，部分內容仍是 AI 產生、還在驗證。經費來自 Anthropic，但網站說明這不是 Anthropic 的專案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>用 AI 整理文獻時，每一筆都強制附「原句加頁碼」，並且規定打不開就留空。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第二位讀者的任務要寫成「反駁第一份」，不是「檢查一下」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用固定選項，不要自由描述；信心等級盡量用規則算，不要讓模型憑感覺給。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>記錄證據是怎麼看到的：書頁影像、出版社文字、開放文本、搜尋片段、轉引。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>公布錯誤率和沒做的事，並留更正管道。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://accstack.org/paper/accstack.pdf" target="_blank" rel="noopener">AccStack 論文初稿，2026/10/1</a></li><li id="s2"><a href="https://accstack.org/about/" target="_blank" rel="noopener">AccStack 網站說明頁，2026</a></li><li id="s3"><a href="https://accstack.org" target="_blank" rel="noopener">AccStack 首頁，2026/12 擷取</a></li><li id="s4"><a href="https://accstack.org/contributing/" target="_blank" rel="noopener">AccStack 更正說明頁，2026</a></li><li id="s5"><a href="https://bootloops.ai/summaries/linguistics.html" target="_blank" rel="noopener">BootLoops 專案摘要頁，2026</a></li></ol></section><div class="pn"><a href="soc-goldsmith-pinkham.html">上一篇：經濟學家的 Claude Code 工作法：讓產出容易檢查，而不只是產出得快</a><a href="soc-ai-phacking.html">下一篇：只換一句立場，AI 就會從同一份資料得出相反結論，而且多數報告通過審查</a></div></div></main></body></html>

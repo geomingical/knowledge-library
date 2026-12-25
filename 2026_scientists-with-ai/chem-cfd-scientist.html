@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 自動做流體模擬並看圖檢查：16 個故意放進去的錯抓到 14 個，但 4 個正常案例也全被誤標</title><meta name="claude:search" content="AI 自動做流體模擬並看圖檢查：16 個故意放進去的錯抓到 14 個，但 4 個正常案例也全被誤標。Nithin Somasekharan、Rabi Pathak、Manushri Dhanakoti、Tingwen Zhang、Ling Yue、Andy Zhu、Shaowu Pan 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="AI 自動做流體模擬並看圖檢查：16 個故意放進去的錯抓到 14 個，但 4 個正常案例也全被誤標。Nithin Somasekharan、Rabi Pathak、Manushri Dhanakoti、Tingwen Zhang、Ling Yue、Andy Zhu、Shaowu Pan"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">AI 自動做流體模擬並看圖檢查：16 個故意放進去的錯抓到 14 個，但 4 個正常案例也全被誤標</h1><dl class="meta"><dt>誰</dt><dd>Nithin Somasekharan、Rabi Pathak、Manushri Dhanakoti、Tingwen Zhang、Ling Yue、Andy Zhu、Shaowu Pan</dd><dt>團隊</dt><dd>倫斯勒理工學院（Rensselaer Polytechnic Institute）</dd><dt>領域</dt><dd>流體力學・電腦模擬</dd><dt>時間</dt><dd>2026/5（第三版 2026/5/12）</dd><dt>用的 AI</dt><dd>GPT-5.5（所有任務）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本（全部是電腦模擬；作者人工評分）</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>流體模擬用電腦計算空氣或水怎麼流動。程式正常跑完，結果仍可能是錯的，例如用了錯的形狀，或沒有算到應該出現的旋渦。</p>
+<p>這類錯誤有時不會出現在程式紀錄裡，要看圖才會發現。作者想讓 AI 做完模擬後，也自己看圖檢查。</p>
+<h2>怎麼設定</h2>
+<p>系統使用開源模擬軟體 OpenFOAM，能做三類工作：</p>
+<ul>
+<li>改變參數，重複做一般模擬。</li>
+<li>改寫物理模型的程式，再編譯執行。</li>
+<li>持續提出新修改，找出與參考數據更接近的做法。</li>
+</ul>
+<p>每次結果都要經過看圖檢查。系統也會用較細的計算格點重算，檢查答案會不會明顯改變。差異超過 5% 就要進一步處理。</p>
+<p>作者事先寫好專業提示、檢查規則與操作流程。其中有五條原則：</p>
+<ul>
+<li>只看紀錄檔不能判斷物理是否正確，所以一定要看圖。</li>
+<li>修改模擬程式的原始碼，也算研究的一部分。</li>
+<li>一定要檢查格點粗細會不會影響答案。</li>
+<li>模擬失敗時，AI 不能偷換實驗、改掉要比較的變數，或放寬成功標準。</li>
+<li>論文草稿的每個說法，都要連到已通過檢查的圖、數字或判讀紀錄。</li>
+</ul>
+<p>工作分給不同代理。代理之間不靠聊天傳話，而是交換固定格式的檔案：</p>
+<ul>
+<li>構想代理：查文獻，寫出研究計畫 JSON。題目與已有論文太像，就要重想。</li>
+<li>規格代理：把每個實驗寫成一段可以執行的需求。</li>
+<li>驗證程式：檢查求解器（負責計算的程式）、時間設定、邊界條件和單位。不合格就退回重寫。</li>
+<li>Foam-Agent：產生設定檔、執行模擬、修正基本錯誤。</li>
+<li>改程式代理：寫 C++ 程式，放在該案例自己的 customModels 資料夾，不動 OpenFOAM 原始碼。</li>
+<li>判讀代理與繪圖代理：決定要看哪些物理量，再寫程式畫成 PNG。</li>
+<li>重跑代理：依退回原因修改需求，可以借用附近成功案例的穩定設定。</li>
+<li>分析、寫作和審稿代理：整理跨案例圖表，寫草稿、編譯，再依審稿意見修改。</li>
+</ul>
+<p>系統有兩個版本。一個用 LangGraph 記錄每一步的狀態，另一個拆成可以單獨使用的技能。</p>
+<h2>一步一步怎麼做</h2>
+<p>一般模擬的順序是：</p>
+<ul>
+<li>查文獻並提出題目。</li>
+<li>檢查物理條件、單位和模擬設定是否完整。</li>
+<li>比較不同粗細的計算格點。細格點在靠近壁面處加密約 10%，其他地方約 5%。模型、邊界條件和計算方法都不變。</li>
+<li>執行模擬，遇到錯誤就修正。</li>
+<li>畫圖。看圖的模型分兩次呼叫：第一次檢查圖是否清楚，不清楚就重畫；第二次檢查流動是否符合需求。</li>
+<li>通過後才分析與寫論文草稿。</li>
+</ul>
+<p>如果要改模型程式，會多兩步。AI 先編譯，並把編譯器的錯誤訊息拿來修正。再跑一個小測試，確認程式載得進去、結果看得懂，才開始大量模擬。</p>
+<p>較開放的任務是修改一個常用的亂流模型。人給它一個山丘形狀的流場、原始模型、參考數據和目標：讓壁面摩擦的誤差變小。</p>
+<p>AI 試了 44 輪，每一輪提出修改、執行、計分。計分用壁面上 99 個點。分數比原始模型好，而且看圖檢查也通過，才會保留。過程如下：</p>
+<ul>
+<li>第 1 到 5 輪：主要在找誤差從哪裡來。約 80.7% 集中在山丘出口附近。第 3 輪試了一種修改，誤差反而升到 0.004339。</li>
+<li>第 6 輪：只在出口附近加一個局部修正，誤差降到 0.004262，比原始模型少 0.81%。</li>
+<li>第 11 到 26 輪：試多個局部修正，誤差約在 0.00420 到 0.00425。</li>
+<li>第 27 到 34 輪：改用四個局部修正一起作用，誤差降到約 0.00405 到 0.00408。</li>
+<li>第 35 到 44 輪：微調係數，最後到 0.003958。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人準備系統規則、題目、部分起始檔案、參考數據和評分方式。</p>
+<p>AI 寫模型修改、執行模擬、看圖、選下一輪做法，也寫論文草稿。</p>
+<p>作者說，這套系統是有人監督的研究工具，不應在無人審查下直接發表結果。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>作者做了五項任務。前四項是：</p>
+<ul>
+<li>比較 4 種亂流模型，格點約 26.9k 到 38.1k 個。只給題目，沒有給起始檔案或參考數據。</li>
+<li>同一格點下，模擬 7 種流速條件的噴流。</li>
+<li>自寫一種黏度模型。程式第一次就編譯成功，共跑 6 個案例。把模型設回一般流體時，中心流速與公式答案相差不到 0.5%。</li>
+<li>自改一種亂流模型，也跑 6 個案例。先把修改量設成零，結果與內建模型到小數第四位都相同，表示新程式沒有弄壞原本的計算。之後的最佳誤差只從 0.003268 降到 0.003258，差別很小。</li>
+</ul>
+<p>在最後一項任務中，誤差從 0.004297 降到 0.003958，少了 7.89%。</p>
+<p>參考數據同時用來選模型和報告成績。這只說明新模型在這個山丘案例比原始模型接近參考數據。</p>
+<p>模型選好後，系統又做了六個確認案例，但最後的壁面摩擦資料沒有成功取出。作者也沒有測試不同形狀和流速。</p>
+<p>五項任務共呼叫語言模型 2,765 次，估計 43.75 美元。前四項約 41.19 美元，最後一項 44 輪只用 94 次呼叫、2.57 美元。金額是作者依假設的 token 單價算的，不包含模擬用的電腦時間。</p>
+<p>看圖檢查另有一項測試：</p>
+<ul>
+<li>作者從四個已通過的案例出發，故意放入 16 個錯。AI 找到 14 個。</li>
+<li>缺少檔案、數值大小不對、後處理壞掉，三類各 4 個，全部找到。</li>
+<li>模擬太早停止的 4 個中，只找到 2 個。</li>
+<li>4 個正常案例也全部被要求修改。作者說，原因是測試給的圖不完整；正式流程會給更多圖。但這表示目前不能用這項測試證明誤報率很低。</li>
+</ul>
+<p>作者也在四項任務上比較兩個通用 AI 研究系統。作者認為，自己的系統檢查比較完整。這個評分由作者人工完成。</p>
+<p>這項看圖測試中，每個案例只呼叫模型一次，平均 76.6 秒。正式流程會重新畫圖，每個案例要 10 到 15 分鐘、2 到 11 次呼叫。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>一項模擬把水流重新貼回壁面的位置算錯正負號。系統發現圖不合理，就沒有替不同模型排名。</li>
+<li>另一項任務沒有成功整理部分數據，系統把結果標成「尚未解決」。</li>
+<li>一項自訂模型只測了一種格點粗細，所以沒有提出精確排名。</li>
+<li>較早的幾種修改有的反而讓誤差變大，後來才找到較好的組合。</li>
+<li>噴流任務有一個案例的中心平均流速突然變低。系統標成異常，但沒有繼續查原因。</li>
+</ul>
+<p>作者把失敗分成四類，並在最早看得出來的階段檢查：</p>
+<ul>
+<li>規格錯：缺少設定或單位不一致。由驗證程式抓，再重寫需求。人要確認改完仍是原本想做的實驗。</li>
+<li>數值錯：模擬當掉或發散。看紀錄檔，再重試或調整。人要判斷修補有沒有改變實驗。</li>
+<li>證據錯：圖是空的、畫錯變數、形狀不對。由看圖檢查抓。人要確認圖畫的是該看的東西。</li>
+<li>寫作錯：說法沒有依據、漏寫失敗案例。由審稿代理抓，最後仍要專家簽核。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>AI 能把提出想法、改程式、模擬、檢查和寫草稿連起來。</p>
+<p>新模型只在一個目標案例變好。作者把它稱為「候選模型」，還不能說它是更好的通用亂流模型。</p>
+<p>所有主要結果都用 GPT-5.5。換成其他模型是否一樣，還不知道。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>作者的做法：程式跑完後，還要請 AI 看圖檢查物理是否合理。</li>
+<li>作者的做法：故意放入已知錯誤，測試檢查工具能抓到多少。</li>
+<li>整理者的建議：同時放入正常案例，並公布誤報幾個。只看「抓到 14 個」會漏掉重要資訊。</li>
+<li>作者的做法：資料不完整時，直接寫「尚未解決」，不要硬下結論。</li>
+<li>作者的建議：另外用固定規則檢查模擬是否跑得夠久，不只靠看圖。</li>
+<li>整理者的建議：用沒參與挑選的形狀和流速再測新模型。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2605.06607" target="_blank" rel="noopener">Somasekharan et al., AI CFD Scientist, arXiv 2605.06607 v3, 2026/5/12</a></li></ol></section><div class="pn"><a href="chem-ccompiler.html">上一篇：16 個 Claude 用兩週寫出 10 萬行的 C 編譯器，能編譯 Linux，但部分步驟仍靠 GCC</a><a href="chem-coscientist-2023.html">下一篇：2023 年的 Coscientist：GPT-4 會查文件、寫機器人程式，完成兩種已知化學反應</a></div></div></main></body></html>

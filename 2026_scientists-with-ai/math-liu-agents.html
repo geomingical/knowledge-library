@@ -1,0 +1,129 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rethlas、Danus、Pharos：一個開源團隊把 AI 組成「作者與審稿人」，再擴成一整個研究小組</title><meta name="claude:search" content="Rethlas、Danus、Pharos：一個開源團隊把 AI 組成「作者與審稿人」，再擴成一整個研究小組。Shurui Liu、Haocheng Ju、Bin Dong、Guoxiong Gao、Ronnie Cheng、Henry Bosch、Alec Shelley 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Rethlas、Danus、Pharos：一個開源團隊把 AI 組成「作者與審稿人」，再擴成一整個研究小組。Shurui Liu、Haocheng Ju、Bin Dong、Guoxiong Gao、Ronnie Cheng、Henry Bosch、Alec Shelley 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Rethlas、Danus、Pharos：一個開源團隊把 AI 組成「作者與審稿人」，再擴成一整個研究小組</h1><dl class="meta"><dt>誰</dt><dd>Shurui Liu、Haocheng Ju、Bin Dong、Guoxiong Gao、Ronnie Cheng、Henry Bosch、Alec Shelley 等</dd><dt>團隊</dt><dd>frenzymath 開源團隊；史丹佛大學數學系（Liu）</dd><dt>領域</dt><dd>代數群、組合、代數幾何、幾何分析；AI 代理設計</dd><dt>時間</dt><dd>2026/5–11</dd><dt>用的 AI</dt><dd>Codex（GPT‑5.5、GPT‑5.6 Sol、GPT‑6 Astra）、Claude Code（Opus 4.8）、GPT‑5.5 Pro、Claude Fable 5.1</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>預印本；程式碼開源；部分結果由數學家改寫後發表</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>同一個模型，直接問答和放進設計好的流程裡，結果可能差很多。Liu 整理團隊自己做的三套系統，說明怎麼設計、差在哪裡、人要做什麼。</p>
+<p>Liu 指出研究和競賽有五個不同：不保證有解；以前的技巧未必能用；要花幾天到幾年；很難知道部分進展有沒有意義；文獻有錯，而且只寫成功，不寫失敗的嘗試。</p>
+<p>Liu 也聲明，這份筆記代表個人觀點，有偏見，不代表整個數學界。</p>
+<h2>怎麼設定</h2>
+<p>三個設計原則：</p>
+<ol>
+<li>只給模型需要的資訊，不多也不少。</li>
+<li>模仿專家怎麼解題。習慣變成技能說明，外部資源變成工具，筆記本變成記憶。</li>
+<li>把計算量花在有意義的地方。</li>
+</ol>
+<p><strong>Rethlas：一個作者加一個審稿人</strong></p>
+<ul>
+<li>作者寫一份像論文的草稿，裡面是一條條引理。</li>
+<li>審稿人每次都是全新的對話，只看草稿和文獻，看不到作者怎麼想的。要零嚴重錯誤、零缺口才通過。</li>
+<li>作者的對話是連續的，保留直覺和走不通的路。</li>
+<li>奇數回合不准搜尋，偶數回合才開放，平衡「自己想」和「查文獻」。</li>
+<li>失敗的路線寫進固定格式的紀錄，避免重複。</li>
+</ul>
+<p><strong>Danus：一個研究小組</strong></p>
+<ul>
+<li>組長（Claude Code）只規劃和分派，不做數學。</li>
+<li>3 到 9 個工人，每人一次證一個小命題。</li>
+<li>一位資深顧問（GPT‑5.5 Pro），最多約一小時問一次。</li>
+<li>只有審稿人能決定真假。這是用工具權限強制的：組長根本沒有「提交事實」的按鈕。</li>
+<li>成果是一張「事實圖」：每個點是通過審查的命題，連線是誰依賴誰。撤銷一個，依賴它的全部跟著撤銷。</li>
+</ul>
+<p><strong>Pharos：給更強模型的版本</strong></p>
+<ul>
+<li>拿掉顧問，工人每個命題從約十分鐘拉長到一到兩小時。</li>
+<li>新增「路線板」：先列出所有已知方法並試過，再發明新路線；隨時記錄每條路線的狀態和障礙。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p><strong>例一：代數群問題</strong></p>
+<p>Brian Conrad 提出的題目。GPT‑5.5 Pro 網頁版給了錯的證明。Rethlas 用較弱的 GPT‑5.5，44 分鐘證出來。</p>
+<p><strong>例二：擬陣的切類</strong></p>
+<ol>
+<li>選題是巧合。2026 年 5 月吃午餐時，Ronnie Cheng 說剛寫完一篇論文，GPT‑5.5 Pro 證不出主要結果。Cheng 同意讓團隊測試，並延後公開論文。</li>
+<li>GPT‑5.5 Pro 沒有進展，Rethlas 跑三次都沒過審。</li>
+<li>Danus 用 7 個工人跑約 5 天（約 50 小時實際工作），問了顧問 13 次，獨立重新證出結果。</li>
+<li>事實圖有 3,157 個命題，最後只用到 499 個。</li>
+</ol>
+<p><strong>例三：Hartshorne 猜想的代數新證明</strong></p>
+<ol>
+<li>三位數學家先用 GPT‑6 Astra Pro 網頁版，經過多輪引導仍沒解出。</li>
+<li>Pharos 用同系列模型，19 小時 57 分完成，沒有人介入。</li>
+<li>共 7 條路線、30 條子路線，273 個命題，最後證明只用 4 個，由兩條路線合併而成。</li>
+<li>如果一開始給專家提示，11 小時 38 分就找到同一個證明。</li>
+</ol>
+<p><strong>例四：把兩個問題放進同一個框架</strong></p>
+<ol>
+<li>Shelley 手上有兩個相關問題的下界，請 Pharos 改進，第一次沒成功。</li>
+<li>給它 Bosch 的論文後，約一小時就把 Bosch 的界線從超指數改進到指數。</li>
+<li>Bosch 猜兩個問題有共同框架，這成為下一個提示。不到一小時，它寫出統一的定義。</li>
+<li>兩人再花幾天，用 Claude Fable 簡化證明才公開。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人選題、給文獻、設計流程、提出「這兩件事可能相關」、為新概念命名、簡化證明。AI 做證明和找反例。</p>
+<p>有個例子說明差別。Rethlas 花 4 小時 59 分找到反例，推翻一個關於多項式的猜想。但它只做到題目要求為止。是人把它的構造變成通用方法、給出幾何解釋，並發現同一招還能推翻另一個相關猜想。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>利益關係：Liu 是開發團隊的一員，這些和其他工具的比較都由自己人報告。</p>
+<p>每個命題都由全新的審稿人檢查。跑出來的論文再由數學家看過、改寫。筆記沒有提到這些結果做了 Lean 驗證。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>引用轉彎出錯</strong>：某次證明需要一本有版權的書裡的定理。系統規定引用要抄完整敘述，它就不引那本書，改引網路上一篇介紹文，但介紹文的版本缺了證明需要的那一段。</li>
+<li><strong>混淆相近概念</strong>：Rethlas 會把整數版和有理數版的東西搞混。Danus 用更多時間和更細的命題克服。</li>
+<li><strong>審稿人偶爾放行錯誤</strong>：規模一大，錯的引理會堆積，毀掉整個流程，所以團隊另外做了更嚴的檢查工具。</li>
+<li><strong>成品難讀</strong>：步驟太濃縮，符號不照慣例。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>目前的系統多半在「已知技巧的範圍內」運作，怎麼讓它們更有創意、能建立新理論，還沒有答案。</p>
+<p>Liu 對功勞的看法是：做工具的人遠小於用工具解題的人，而真正看懂並教會別人的人貢獻最大。</p>
+<h2>可以照著做的方法</h2>
+<p>題目寫精確、附文獻、挑對工具和守則是 Liu 筆記裡的建議。其餘由整理者從系統設計歸納。</p>
+<ul>
+<li>選工具看題目大小：討論和查文獻用聊天；估計解得出來的用 Codex 或 Claude Code，約 30 分鐘到 3 小時；邏輯單純的用 Rethlas，1 到 5 小時；需要很多引理的才用 Danus 或 Pharos。</li>
+<li>題目要寫精確。敘述可能是錯的，就寫「證明或推翻」。</li>
+<li>文獻給 LaTeX 或 Markdown 檔，不要給 PDF。有版權的書自己準備。</li>
+<li>審稿的對話不要看到解題過程。</li>
+<li>留一份「走不通的路」清單，每輪都讓模型先看。</li>
+<li>有想法就先給提示。上例的時間從 19 小時 57 分降到 11 小時 38 分，但這只是一題各跑一次的比較。</li>
+<li>不要搶別人已經在研討會公布的題目，也不要在自己不懂的領域大量產出。Liu 把這兩點列為守則。</li>
+<li>模型變強後，重新檢查流程。用來補模型弱點的部分通常可以拿掉，用來分工和管理資訊的部分通常要留。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2611.29811" target="_blank" rel="noopener">Shurui Liu〈Notes on Generative AI for Mathematical Research〉，arXiv，2026/11/29 版</a></li></ol></section><div class="pn"><a href="math-litt.html">上一篇：Daniel Litt 的冷靜看法（2026 年 1 月）：每次想未解題都先問 AI 點子，幾乎全是胡說；真正省下的是「試一下」的成本</a><a href="math-navier-stokes-buckmaster.html">下一篇：Buckmaster 與 Alpöge 用多家 AI 做出 Euler 方程式爆掉的證明，又宣稱「無外力」Navier–Stokes 也會爆；後者關鍵數值資料尚未公開，未獲確認</a></div></div></main></body></html>

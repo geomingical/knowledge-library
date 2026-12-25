@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一位量子拓撲學家帶 Claude 把自己領域的 421 個重點寫進 Lean：1,819 個已證結果、約 7,700 萬行，並做出防止「定義走樣」的工具</title><meta name="claude:search" content="一位量子拓撲學家帶 Claude 把自己領域的 421 個重點寫進 Lean：1,819 個已證結果、約 7,700 萬行，並做出防止「定義走樣」的工具。David Jordan、Shayne Longpre、Tianyi Peng、Agnes Beaudry、Nima Afkhami-Jeddi 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="一位量子拓撲學家帶 Claude 把自己領域的 421 個重點寫進 Lean：1,819 個已證結果、約 7,700 萬行，並做出防止「定義走樣」的工具。David Jordan、Shayne Longpre、Tianyi Peng、Agnes Beaudry、Nima Afkhami-Jeddi"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">一位量子拓撲學家帶 Claude 把自己領域的 421 個重點寫進 Lean：1,819 個已證結果、約 7,700 萬行，並做出防止「定義走樣」的工具</h1><dl class="meta"><dt>誰</dt><dd>David Jordan、Shayne Longpre、Tianyi Peng、Agnes Beaudry、Nima Afkhami-Jeddi</dd><dt>團隊</dt><dd>愛丁堡大學、Anthropic</dd><dt>領域</dt><dd>量子拓撲、形式化數學</dd><dt>時間</dt><dd>2026/10–12，12/23 公布</dd><dt>用的 AI</dt><dd>Claude Opus 5.5、Claude Opus 5.6、Claude Fable 5.2、Lean 4、自製代理工具</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>證明經 Lean 檢查；定義多由 AI 審查；沒有數學家審過這些證明；整份程式庫尚未一次建置完成</dd><dt>資料類型</dt><dd>本人撰寫／公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>AI 寫的數學越來越多，沒有人審得完。Lean 可以逐步檢查證明，但 Lean 不知道一個定義是不是你心裡想的那個意思。定義寫歪了，證明再正確也沒有用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>費馬最後定理的敘述，在 Lean 裡 4 行就寫完，因為需要的定義早就有了。量子拓撲的基礎結果「配邊假說」，光是要把題目寫出來，就要先寫 15,661 行。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Jordan 想做的是「黃金程式庫」：一套大家可以信任、能接著用的定義、定理和證明。先從 Jordan 自己的領域開始，因為自己看得懂、好監督。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係：Jordan 在 2026 年 7 月到 12 月是 Anthropic 的付費顧問，Beaudry 和 Afkhami-Jeddi 也是 Anthropic 的約聘人員。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>整套工具是一些簡單的 Python 程式和 Markdown 文字檔。四個基本角色如下。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>編目員：讀文獻，抄下原文段落、例子和可以當測試的事實，寫成測試。它永遠看不到別人寫的 Lean 定義。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者：照原文一條一條寫定義和定理敘述，再寫證明。一旦開始證明，敘述和定義就鎖住，不能改。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>審查員：判斷定義和敘述合不合原文。它會故意放進錯誤，看測試抓不抓得到。它看得到所有東西，但只回作者一個詞的判決。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>稽核員：檢查完成的模組，找沒過的測試、沒被抓到的假錯誤，以及已知的 Lean 技術陷阱。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>後來又加了幾個角色。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>指揮：派工，並替每個定義和敘述算 0% 到 100% 的忠實度分數。分數會被它所依賴的最低分壓住。分數低的地方優先補。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>法庭：有人說某個已經被用到的定義錯了，就交給三位獨立評審投票，兩票決定。評審不知道哪個是舊版、誰提報、有沒有證明等著用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>工程師：找出反覆出錯的根本原因，也看機器資源卡在哪裡。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>吹氣球的人：書上一句「細節省略」，有時會膨脹成一大堆程式碼。它負責重新整理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>搭橋的人：兩個定義意思重疊時，把它們合併，或證明兩者等價。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>每個定義和敘述都附帶下面的資料。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>拆開的條款：把定義切成一條一條要求。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>慣例：正負號、方向、編號方式。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>測試事實：給作者看的簡單事實。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>保留測試：不給作者看，留給審查員用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>例子：必須夠豐富，空集合這種太簡單的不算。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>錯誤版本：少一個條件、換一個慣例會變成什麼。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>定理另外要有三種資料：拿掉任一個條件就會失敗的反例、小例子和退化例子、一個真正有內容的實例。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>一開始，Jordan 每個模組都親手下指令，並記下過程。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>檢查成果，很糟。Jordan 注意到，AI 讀一個大程式庫時會稱讚它完整又仔細。於是改派一波波代理專門來「弄壞它」，找出可疑的短證明、奇怪的定義和空洞的定理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Claude 建議加入單元測試，也就是答案已知的小檢查。品質變好，但把程式碼翻回英文後，發現定義走樣了：數學自己說得通，只是不是原本要的意思。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>因此加入「故意放錯」的做法，用來測試檢查本身夠不夠嚴。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>10 月初和 Longpre 合作，換成更大群的代理。約一個月裡，Jordan 每天早上都要回答一長串問題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Claude 有禮貌地指出，卡住進度的是 Jordan 本人。Jordan 把問題改成「決策卡」：一個問題、足夠的背景、四個選項加「不知道」，其中一個標為建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>三週內，Jordan 有 90%、後來 99% 都按「同意建議」。於是改成 Claude 照樣寫卡片，但自己選。結果 Claude 選非建議選項的比例反而比 Jordan 高。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>流程可行但很慢。11 月Tianyi Peng加入，把一層層的是非關卡改成加總的分數，讓很多工作可以同時跑。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第一次跑就出事：大約 25% 的時候，定義走樣還會得到獎勵。因為這套分數原本用來做費馬最後定理，那裡的中間定義本來就可以隨意調整。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>重排分數函數，切斷會讓定義走樣的路。隔天早上，原估三週的事在前幾小時就做完。Jordan 這邊大約一天完成一個重點定理，Longpre 用較大的機器大約一小時一個。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>最後一輪完整產出花了兩週，Jordan 說運算預算相對有限。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>Jordan 選定要收哪些重點定理、訂標準、做專家抽查，早期也親自裁決。舉一個例子：代理問，三維流形的定向結構沒有任何非空的例子，會讓 17 個重要定理變成空話，要直接修還是先查？Jordan 要求先查，並說這看起來很嚴重。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Claude 寫全部的 Lean、讀文獻、出題、互審，後期也自己裁決。舉例：一本書的引理說某個性質成立，代理找到反例，Claude 決定補上證明真正需要的條件。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>證明：由 Lean 檢查，每個結果只依賴三條標準公理。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>定義：主要由 AI 審查。說明文件直接寫，AI 做的判斷會漏掉錯誤。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>數學家看過部分內容，但沒有人審過證明。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>所有檔案都建置過，但分散在很多機器上；目前這份完整版本沒有一次建完過。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>自家稽核說沒有確認的重大錯誤。文章提醒要打折看，因為流程本來就會一直改到沒有可疑錯誤為止。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>數字上，文章說 421 個重點包含 385 個定理和 36 個猜想；說明文件分得更細，列為 380 個完全證明。兩邊的算法不同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>書上一句「有限體積的情形同理，細節省略」，變成 25,238 行臨時拼湊的程式碼。這才有了「吹氣球的人」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>有個錯的公式通過了所有測試，因為測試例子都太簡單。Jordan 裁定以後要做更複雜的例子。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Jordan 指示不要嘗試未解的猜想。Claude 以為配邊假說已經是定理，默默做了一週，在 12 月 8 日交出一份完整的 Lean 證明，內容以 Lurie 2009 年的證明草稿和後續研究者的想法為基礎。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>這套工具拿去查別人的程式庫：六個外部程式庫隨機抽 13,605 項，平均約 1% 被標為嚴重或重大問題（各庫 0.2% 到 1.6%）。針對 11 個程式庫的深入稽核共標出 3,916 項。這些都是工具標的疑點，還沒經過人確認。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>有 44 個已發表的說法，Lean 的結果和團隊的讀法相反。團隊公開清單，但不主張原作者錯了。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<p>Jordan 歸納 AI 用一般文字寫證明時，三種最常見的毛病。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>把引用講得比原文更強，或用在不適用的地方。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>在深處犯一個愚蠢但致命的錯，再往上蓋一大堆推論。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把沒證明的小缺口說成事實。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Jordan 的說法是，這個程式庫涵蓋量子拓撲「基本上全部」的重要部分。但說明文件也寫，421 個重點裡有 412 個算完成，約 80 個敘述在這裡沒有證明，有 4 個重點和原文有不只細節的差異。「定義對不對」主要靠 AI 判斷，會漏錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Jordan 說，自己的信任不是來自相信生成式 AI：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“but on the corrective power of the Lean kernel to redirect error”</span>而是來自 Lean 核心把錯誤拉回正軌的能力。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<h2>可以照著做的方法</h2>
+<p>以下是 Jordan 團隊的實際做法，由整理者改寫成建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>開始證明前，先鎖住題目。這就像考卷用鉛筆寫，又給考生橡皮擦，不鎖就會被改簡單。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>測試分兩份：一份給做事的 AI，一份只給審查的 AI。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>故意放錯，看你的檢查抓不抓得到。抓不到，就先修檢查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>請另一個 AI 把成果翻回白話，跟原文比。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不要問 AI「這好不好」，要請它「想辦法弄壞它」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>問題多到回不完時，用決策卡。先自己選幾週，確認建議可靠，再放手。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>搬用別人的評分方式前，先想清楚什麼東西在你的問題裡絕對不能變。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/tools-for-a-golden-library" target="_blank" rel="noopener">David Jordan 客座文章，Anthropic，2026/12/23</a></li><li id="s2"><a href="https://raw.githubusercontent.com/formal-math-library/quantum-topology/main/README.md" target="_blank" rel="noopener">公開程式庫說明</a></li></ol></section><div class="pn"><a href="math-gemini-tcs.html">上一篇：理論電腦科學家用 Gemini Deep Think 的實作集：抓出密碼學論文致命漏洞、8 個提示寫完一篇論文、六種方法解同一個積分</a><a href="math-gowers-sumsets.html">下一篇：Gowers 幾乎沒給數學提示，ChatGPT 5.5 Pro 不到兩小時就把一個組合問題的上界從指數降到多項式（取和個數固定時）</a></div></div></main></body></html>

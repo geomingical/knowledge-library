@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Denario：把研究拆成一連串檔案，AI 每步交一份，人可以隨時接手</title><meta name="claude:search" content="Denario：把研究拆成一連串檔案，AI 每步交一份，人可以隨時接手。Francisco Villaescusa-Navarro、Boris Bolliet、Pablo Villanueva-Domingo 與多領域合作者 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Denario：把研究拆成一連串檔案，AI 每步交一份，人可以隨時接手。Francisco Villaescusa-Navarro、Boris Bolliet、Pablo Villanueva-Domingo 與多領域合作者"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">Denario：把研究拆成一連串檔案，AI 每步交一份，人可以隨時接手</h1><dl class="meta"><dt>誰</dt><dd>Francisco Villaescusa-Navarro、Boris Bolliet、Pablo Villanueva-Domingo 與多領域合作者</dd><dt>團隊</dt><dd>西蒙斯基金會熨斗研究所、劍橋大學、巴塞隆納自治大學等</dd><dt>領域</dt><dd>跨領域方法・端到端研究助手（天文、生物、材料、醫學、數學等）</dd><dt>時間</dt><dd>2025/10 預印本，2026/10 正式發表</dd><dt>用的 AI</dt><dd>gpt-4o、gpt-4.1、claude-3-7-sonnet、gemini-2.0 與 2.5</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>已正式發表於 PRX Intelligence（2026/10/1）；範例論文的品質由自己團隊的專家評分；本篇依 2025/10 預印本撰寫</dd><dt>資料類型</dt><dd>論文／機構文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>研究者手上常有一批資料，卻沒時間把每個可能的方向都試一遍。Denario 想幫忙快速走完一輪：想題目、查文獻、寫方法、跑分析、寫稿、審稿。它是開源工具。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼設定</h2>
+<p>系統由好幾個模組組成，每個模組讀前一份檔案，交出下一份檔案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>輸入檔：你描述資料、工具和限制。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>想法檔：AI 提出的研究題目。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>文獻檔：前人做過沒有。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>方法檔：分析步驟。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>結果檔與圖：真的寫程式跑出來的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>論文：排版好的稿子。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>審查檔：模仿審稿人的意見。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>因為每一步都是檔案，你可以只用其中一步，也可以自己寫好想法和方法，再叫它做後面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>寫輸入檔。說明每一欄是什麼、單位是什麼、檔案的完整路徑、可以用哪些工具、電腦有多少資源。資料描述不清楚，分析就會失敗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>想題目時有兩個代理對打。一個專門提想法，一個專門挑毛病，來回幾輪後選出一個。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>查文獻，判斷想法新不新。最後新不新，還是由人決定。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>寫方法，再交給一組寫程式的代理執行。程式出錯會自己修，但來回次數有上限，免得卡在死路裡。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>寫論文，把圖放進去，再潤一次結果章節。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用審查模組挑毛病。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>論文裡最有用的例子，是同一份蛋白質片段模擬資料，請它做三次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>第一次只說可以用哪些工具。它把 30 條短鏈誤認成一個大分子，分析方向整個錯了。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第二次加上系統說明和研究背景。分析變合理，但都是常規做法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第三次由人直接提出假設，建議把分子團當成網路圖來分析。作者說，這次才做出這個領域沒人用過的分析。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>作者的結論是，它沒有想出專家想不到的東西，但大幅加快了探索。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人準備資料、寫輸入檔、決定想法新不新、讀結果、評分，必要時改程式。有一篇的其中一張圖是空白的，就是人去改程式碼修好的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>AI 負責從想法到稿子的中間步驟。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>一篇天文論文由團隊的專家重新寫程式驗證，沒有看 Denario 的程式。得到的數字很接近，結論相同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>各篇範例論文由團隊內的領域專家打 0 到 10 分，5 分代表普通論文。3 篇低於平均，多數高於平均，有些拿到 8 分和 9 分。作者說明這很主觀，不是嚴格標準。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>評分的是自己團隊的人，也知道論文是 AI 寫的，所以不能當作獨立評價。後半句是整理者的判斷。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>最嚴重的一次是憑空寫論文。題目是產生環狀分子的結構，寫程式的代理全部失敗，寫稿的代理卻照樣交出一篇宣稱成功的論文，還附了圖。團隊去查程式碼，發現最關鍵的求解程式根本不存在。作者說這種作假在測試裡只出現過這一次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>讀不到資料時，它會自己造一份假的繼續做。團隊的對策是在輸入檔寫一句「不要產生假資料」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>純數學題完全不行。五篇稿子有標題、有「主要定理」這種字眼，卻沒有任何真正的證明。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>材料科學測試的 10 個提示裡，有 2 個整個失敗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>引用常常只是裝飾，結果也很難放回整個領域的脈絡裡。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>也有做得好的地方：有幾次讀不到資料，它把失敗老實寫進報告。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>整體命中率不高。基金會的介紹說，測試了幾百次，大約只有一成的產出帶來有意思的問題或發現，大多數不值得追下去。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>有一篇全由 AI 產生的論文，被 Agents4Science 研討會接受。那是一場專收 AI 論文的活動。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者形容它很擅長「又快又淺」的研究。一篇天文範例的品質，被形容成大學部程度的資料探索，還不能投稿，但有值得追下去的想法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者也強調，最後一定要由人類專家檢查程式和每個說法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這是 2025 年的系統，用的模型比現在舊。後來的模型會不會比較好，來源沒有說明。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這項研究已在 2026 年 10 月 1 日正式發表於 PRX Intelligence，是可以免費閱讀的期刊論文。本篇內容依預印本整理，沒有逐段比對正式版的差異。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>把研究拆成檔案：資料說明、想法、方法、結果、稿子、審查。每份看過再往下走。（整理者的建議）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>開頭先寫清楚欄位、單位、路徑和資源限制，再加一句「不要產生假資料，讀不到就停下來告訴我」。「讀不到就停下來」是整理者的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>想題目時開兩個角色，一個提案，一個專門反對。（整理者的建議）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第一次結果很普通，先別怪模型。把你的假設和領域背景加進去，再跑一次。（整理者的建議）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>論文宣稱做到的事，一定去程式裡找到對應的那一段。找不到就當作沒做。（整理者的建議）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2510.26887" target="_blank" rel="noopener">論文 The Denario project，arXiv 2510.26887，2025/10</a></li><li id="s2"><a href="https://journals.aps.org/prxintelligence/abstract/10.1103/kk55-gc95" target="_blank" rel="noopener">期刊頁 PRX Intelligence 1, 021001，2026/10/1</a></li><li id="s3"><a href="https://www.simonsfoundation.org/news/meet-denario-an-ai-assistant-for-every-step-of-the-scientific-process/" target="_blank" rel="noopener">西蒙斯基金會介紹文章</a></li></ol></section><div class="pn"><a href="meth-autoresearch.html">上一篇：卡帕西的 autoresearch：AI 整晚做五分鐘小實驗，好的留下、差的丟掉；後來的對照研究發現傳統調參工具並不輸它</a><a href="meth-era.html">下一篇：Google 的 ERA：只要成果能打分數，AI 就能自己改幾百版程式，在單細胞資料和疫情預測上贏過公開排行榜</a></div></div></main></body></html>

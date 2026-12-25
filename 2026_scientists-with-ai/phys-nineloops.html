@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>部落客出題一個月後，Claude 用一兩千美元算出九迴圈散射振幅，由該領域專家驗證</title><meta name="claude:search" content="部落客出題一個月後，Claude 用一兩千美元算出九迴圈散射振幅，由該領域專家驗證。Liam Fitzpatrick、Siddharth Mishra-Sharma；出題者 Matt von Hippel；驗證者 Lance Dixon 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="部落客出題一個月後，Claude 用一兩千美元算出九迴圈散射振幅，由該領域專家驗證。Liam Fitzpatrick、Siddharth Mishra-Sharma；出題者 Matt von Hippel；驗證者 Lance Dixon"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">部落客出題一個月後，Claude 用一兩千美元算出九迴圈散射振幅，由該領域專家驗證</h1><dl class="meta"><dt>誰</dt><dd>Liam Fitzpatrick、Siddharth Mishra-Sharma；出題者 Matt von Hippel；驗證者 Lance Dixon</dd><dt>團隊</dt><dd>Anthropic；驗證者為 SLAC 國家加速器實驗室與史丹佛大學</dd><dt>領域</dt><dd>理論物理・散射振幅（平面 N=4 超對稱楊米爾斯理論）</dd><dt>時間</dt><dd>2026/8–9</dd><dt>用的 AI</dt><dd>Claude Fable 5.1（在 Claude Science 裡執行）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>獨立專家驗證／另一團隊同時得到大部分結果／資料公開</dd><dt>資料類型</dt><dd>訪談與客座文章／專家附記／資料頁</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>von Hippel 以前是理論物理學者，現在寫科普部落格。聽到專家對 AI 的看法兩極，決定不預測，而是出題：去做我以前的領域裡，大家認為「知道方法，但算不動」的題目。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>條件有兩個：只能用學術界拿得到的運算資源；而且要解這個領域的大問題。其中一題是把某個玩具理論的六粒子振幅算到第九迴圈。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>「迴圈數」是近似的精細程度，每多一圈都更難。大多數振幅只算到兩圈。這個理論對稱性特別高，比較好算，所以被拿來磨練方法。Dixon 幾年前做到八圈，用的還是一條繞路。要注意範圍：這次算的是其中一類振幅（MHV），主要交付的是它的「符號」，也就是記錄函數結構的一種編碼。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li><strong>模型和環境</strong>：Fable 5.1，跑在 Claude Science 裡。這是給科學家用的付費平台，在模型外面加上固定規則和指令。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>選題</strong>：先問 Claude，這幾個挑戰裡哪一個最有把握。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>費用</strong>：兩種做法各約一到兩千美元，大多是模型長時間執行的費用。其中自舉法那次的計算，約 100 美元，等於 96 顆 CPU 跑一週，用 Python 的 SymPy。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>起始指令只有一句：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<blockquote>
+<p><span class="en" lang="en">“The problem is to compute the Six-particle (hexagon) amplitude in planar N=4 SYM at nine loops.”</span>題目是計算平面 N=4 超對稱楊米爾斯理論的六粒子振幅，到九迴圈&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<ol start="2">
+<li>之後就是叫它繼續，例如：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<blockquote>
+<p><span class="en" lang="en">“Keep working on this until I tell you to stop. Give me updates every 4-6 hours.”</span>一直做，直到我叫你停。每 4 到 6 小時回報一次&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<ol start="3">
+<li>Claude 用的是已知方法「自舉法」：先列出答案可能的所有寫法，再用已知規則一個一個劃掉，像數獨。理想狀況是只剩一種，而且還有多餘的規則可以拿來檢查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>它做了兩條路。第一條直接對九迴圈振幅做自舉。第二條照 Dixon 2023 年的繞路：先算一個相關但較容易的量（形狀因子），再用一種對偶關係轉成振幅。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>資料頁說明第二條路的細節：形狀因子算完後對應到振幅的一個特殊面上，再往外延伸，剩下不確定的部分用另外兩種已知極限補足。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>結果照 Dixon 以前使用的檔案格式輸出，方便比對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>據 Dixon 說，所有程式都由 Claude 從零寫起。Dixon 還說，這套計算很脆弱，配方有任何一個錯就會整個垮掉，而且很多細節太瑣碎，從來沒寫進論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>人</strong>：von Hippel 出題；Anthropic 的兩位物理學者把題目交給 Claude，叫它別停；Dixon 驗證。過去幾年的方法全由人類發展。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>Claude</strong>：選路線、寫程式、安排運算、跑完兩條路、整理輸出。文章說沒有給更進一步的科學指導。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li><strong>兩條路互相對</strong>：兩種表示法在比對過的每個係數上都一致。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>八迴圈對照</strong>：同一套程式算八迴圈，和已發表的結果隨機比 1,000 個非零項，全部一致。這項比對是在第一個質數下做的。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>換質數重算</strong>：為了避免龐大的分數，計算在特定質數下進行，形狀因子用三個質數，振幅用兩個。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>外部專家</strong>：Dixon 主要從九迴圈振幅反推形狀因子來驗證，花了兩週。那正是 Dixon 團隊努力了兩三年的目標。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>另一組人也做到</strong>：中國科學院宋賀（Song He）的團隊，在幾天後說已得到大部分結果，指的是振幅的「符號」。那一組用了 GPT-6 幫忙算部分條件，但整體架構不是 AI 做的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>文章沒有公開 Claude 的執行紀錄。von Hippel 說不知道它中間犯了多少錯，只知道不需要外部的人介入就做完了；若是自己做，第一次幾乎一定會出錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>資料頁承認，計算程式沒有公開。結果裡約 99.62% 的非零座標能還原成確定的分數，剩下 3,821 個還不行，只給出在兩個質數下的值。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>von Hippel 的評價有好有壞。好的是：這是頂尖專家才會做的計算，而且幾乎沒有人監督。失望的是：Claude 用的是已知方法加上多一點運算，沒有出現新方法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>von Hippel 的結論是，看似算不動的問題，有時比專家想的更容易。這個領域可能早就該多請幾個程式設計師。這是個人看法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Dixon 的說法是：Claude 對 2019 和 2023 年那兩篇論文的理解，可能勝過共同作者以外的任何人。但真正讓人反省的時刻，要等到模型比人先想出新的物理原理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>利益關係</strong>：Anthropic 付費邀請 von Hippel 寫文章，也看過草稿；Dixon 獨立驗證，並收到 Claude 使用額度。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>整理者的判斷：等級給 3。執行幾乎全自動，也經外部專家確認，但題目、方法和驗收標準都來自人類既有成果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納，不是原作者的原話。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li><strong>找「配方已知、只是太繁瑣」的題目。</strong> 說得清楚、答案能檢查，是長時間自動執行的前提。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>先讓模型自己選</strong>哪一題最有把握。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>指令說清楚「不要停」和「多久回報一次」。</strong>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>要求走兩條不同的路</strong>，再比對。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>用同一套程式先重現前一階的已知答案</strong>，再相信新的一階。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>照專家慣用的檔案格式交付</strong>，讓最懂的人能直接驗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/yes-claude-can-do-nine-loops" target="_blank" rel="noopener">Yes, Claude can do Nine Loops，2026/9/25</a></li><li id="s2"><a href="https://4gravitons.com/2026/08/07/it-only-counts-when-ai-gets-to-my-field/" target="_blank" rel="noopener">von Hippel 的挑戰文，2026/8/7</a></li><li id="s3"><a href="https://smsharma.io/cosmic-nine-loops/" target="_blank" rel="noopener">Cosmic9：九迴圈結果資料頁，2026</a></li></ol></section><div class="pn"><a href="phys-nguyen.html">上一篇：一位宇宙學家帶 Claude Code 寫科學程式：57 次工作階段裡，33 次困在錯的架構，還差點用一個湊出來的數字過關</a><a href="phys-pozsgay.html">下一篇：兩位匈牙利物理學家用 ChatGPT Pro 解出三個沒人發表過解答的自旋鏈模型</a></div></div></main></body></html>

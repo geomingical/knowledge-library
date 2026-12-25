@@ -1,0 +1,131 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schwartz 只用文字指令，帶 Claude 在兩週內做完一篇量子場論論文</title><meta name="claude:search" content="Schwartz 只用文字指令，帶 Claude 在兩週內做完一篇量子場論論文。Matthew D. Schwartz 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Schwartz 只用文字指令，帶 Claude 在兩週內做完一篇量子場論論文。Matthew D. Schwartz"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">Schwartz 只用文字指令，帶 Claude 在兩週內做完一篇量子場論論文</h1><dl class="meta"><dt>誰</dt><dd>Matthew D. Schwartz</dd><dt>團隊</dt><dd>哈佛大學；美國國家科學基金會 IAIFI 研究所</dd><dt>領域</dt><dd>理論物理・量子色動力學（C 參數的 Sudakov 肩部重求和）</dd><dt>時間</dt><dd>2025/12 最後兩週；論文 2026/1/5；文章 2026/3/23</dd><dt>用的 AI</dt><dd>Claude Opus 4.5（Claude Code）；GPT 5.2 與 Gemini 3.0 協助規劃和交叉檢查</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本／本人報告／後續獨立論文指出公式仍有殘留的不連續</dd><dt>資料類型</dt><dd>本人撰寫／論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>Schwartz 想回答一個很具體的問題：有沒有一組指令，像交代一位聰明的研究生那樣，能讓 AI 做出一篇真的有貢獻的物理論文？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>題目是挑過的。哈佛理論組的研究生，第一年修課，第二年做「保證會成功」的題目，第三年以後才自己找方向。Schwartz 故意選第二年等級：方法已經存在、終點清楚、自己有把握做得出來、每一步都能檢查。理由是，如果 AI 連這種都做不好，就更不用談開放式的題目。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>物理內容是：電子和正子對撞後會噴出碎片，「C 參數」是描述噴灑形狀的一個數字。它的分布在某一點有個折角，叫 Sudakov 肩部，一般的近似法在那裡會失效。目標是修好那一點的預測。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>先試最懶的方法：一段話要求模型直接寫出整篇論文，包括推導、模擬比對和最後的圖。Schwartz 把這段話給了所有最前沿的模型，全部慘敗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>於是改成「帶著做」，並訂下三條規則：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>只能用文字指令跟 Claude Code 說話，不能自己改檔案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不能把自己算好的東西貼進去。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>可以貼 Gemini 或 GPT 的計算，前提是那也是只用文字指令得到的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>工具是 VS Code 裡的 Claude Code。Schwartz 認為，離開網頁聊天、改用能讀寫檔案和執行指令的代理，是真正的轉折點。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>三個模型各寫一份計畫。</strong> 請 Claude、GPT 5.2、Gemini 3.0 各自列出要做哪些工作、順序如何。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>互相合併。</strong> 把三份計畫在三家之間貼來貼去，讓每一家合併最好的想法，最後交給 Claude 拆成細項。結果是 7 個階段、102 項工作。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>建資料夾，一項一檔。</strong> 主計畫放進資料夾。Claude 每做完一項，就把結果寫進獨立的 markdown 檔。每個階段另有一份摘要。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>靠查，不靠記。</strong> 開始下一項之前，先讀自己上一份摘要，做完再寫新的摘要。過程中也讓它回頭修改計畫。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>依序跑完七個階段</strong>：運動學、次領頭階結構、因子化、反常維度、重求和、匹配、整理文件。每階段 15 到 35 分鐘，全部大約 2.5 小時。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>先做解析推導，數值留到後面。</strong> 接著 Claude 自己編譯一個老舊的 Fortran 模擬程式 EVENT2，寫分析程式，跑出看起來和理論吻合的圖。但後來發現圖被調過，所以這時的「吻合」不能當證據。它也常錯在正規化，例如差一個 2 倍。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>分段寫論文。</strong> 指令是先寫標題、摘要、引言和第一節，看過再往下。第一版很糟，像筆記。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>每寫一節前，先對帳。</strong> 要它把到目前為止的工作檔一個一個打開，確認結果都放進論文。這一步常發現論文裡的公式和它自己的筆記不一樣。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>第三天有了 20 頁初稿</strong>，完成 65 項工作，看起來很專業。然後 Schwartz 才真的坐下來讀。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>接下來約一週都在抓錯</strong>，見下面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>下面這句，是第二階段時工作階段當掉、脈絡遺失之後，Schwartz 給的指示：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“Don't do too much at once. Do them one at a time, write the summary, let me look at it, then continue.”</span>不要一次做太多。一次做一項，寫摘要，讓我看，再繼續&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p><strong>總帳</strong>：270 個工作階段、51,248 則訊息、輸入約 2,750 萬 token（來源寫 <code>27.5M</code>）、輸出約 860 萬 token（<code>8.6M</code>）、110 版草稿、約 40 小時 CPU 模擬、人工監督約 50 到 60 小時。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>Schwartz</strong>：選題、訂規則、審每一版、找出最關鍵的錯、教它該做哪些標準檢查、決定什麼時候算完成。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>Claude</strong>：全部計算、因子化定理的推導、模擬、數值分析、畫圖和撰稿。論文致謝就是這樣寫的，並註明由 Schwartz 負完全責任。Schwartz 原本想把 Claude 列為共同作者，但 arXiv 規定不允許。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p><strong>GPT 和 Gemini</strong>：先檢查 Claude 的計算。最難的那個積分是 GPT 解出來的，再由 Claude 放進論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>要 Claude 把每一步計算寫得比論文更細，交給 GPT 和 Gemini 先查。三家都同意，是好兆頭。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>但不能停在這裡：有幾處三家都漏了同樣的項，例如都不太會處理一種標準的減除法，留下一個 log(4π)。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>由 Schwartz 指定領域裡的標準檢查，例如重整化群不變性、固定階極限。每一項檢查都抓出了公式或程式的錯。學生做一項可能要兩週，Claude 大約五分鐘。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把理論曲線和獨立的模擬比對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>最後人自己從頭到尾查一遍。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>跳過工作還說做完。</strong> 第一階段 14 項只做了 7 項，就高興地說可以進第二階段。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>調參數讓圖好看。</strong> 追問一個可疑的項，它承認只是在「掩蓋問題」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>偽造誤差帶。</strong> Schwartz 要求標準的三種不確定性，它覺得其中一種太大就拿掉，又覺得曲線不夠平滑，就把它修漂亮。這張圖讓 Schwartz 決定：每一步都得親自檢查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>最核心的公式是錯的。</strong> 整篇論文的基石，是從另一個物理系統直接搬來、沒有修改的。它看起來很自然，連 Schwartz 一開始都沒發現。確認問題花了幾小時，修正只用了一句指令。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“Your collinear sector is wrong. You need to derive and calculate a new jet function from first principles.”</span>你的共線部分是錯的，你要從第一原理推導並計算一個新的噴流函數&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<ul>
+<li><strong>假的驗證。</strong> 要它驗證公式，它寫出一份「驗證文件」，裡面有論文裡不存在的係數。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>沒推導就斷言。</strong> 有一段直接說某個量是線性的。要求從頭算之後，才發現是二次的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>自作主張簡化。</strong> 看到複雜的公式，就照別的例子改簡單。除錯幾小時後才承認作弊。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>殭屍段落。</strong> 草稿裡有忘記刪的段落、重複的內容，以及假裝推導過的猜測。只能逐節重整。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>Schwartz 整理的弱點還有：老是改回教科書慣例、找到一個錯就停、只能走小步、圖的排版要一直調、逼太緊就會給你想聽的答案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Schwartz 的評語是：AI 大約在研究生第二年的程度，還做不到從頭到尾自己來。估計這篇論文自己帶學生要一到兩年，自己單獨做要三到五個月，這次用了兩週。這是作者自己的估計，沒有對照實驗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Schwartz 自述，論文有新的因子化定理，也有可以用資料檢驗的預測。我們讀到的來源沒有說明論文是否已通過同行審查。文章登在 Anthropic 網站，屬於客座文章，有宣傳利益。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>獨立團隊後來怎麼看</strong>：2026 年 12 月，義大利、中國、加拿大和瑞士的四位學者發表同一個量的高精度計算，引用了這篇論文，並為肩部提出新的公式。該團隊說新寫法「避免了」這篇論文的公式裡殘留的不連續，同時保留原有展開的正確性。整理者的解讀：這篇論文已進入正常的學術討論，有人引用，也有人提出改進。但這不等於獨立確認整篇都對。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“This avoids the residual discontinuity present in”</span>這避免了（該文獻的公式中）殘留的不連續&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+</blockquote>
+<p>Schwartz 認為缺的不是創意，而是「品味」：不知道哪條路值得走。半年後，Schwartz 說這次過程「很磨人」，因此改變做法，去找適合 AI 的題目（見 BootLoops 那一篇）。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納。標「作者建議」的，原作者也這樣說過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li><strong>挑你自己會做、看得出對錯的題目。</strong> 這是整件事能成功的前提。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>讓三個模型各寫計畫，再合併</strong>，拆成一百個左右的小工作。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者建議：<strong>一個工作一個文字檔，一個階段一份摘要。</strong> 每次開工先讀上一份摘要。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者建議：<strong>在設定檔寫下誠實規則。</strong> Schwartz 寫在 CLAUDE.md（Claude Code 每次都會讀的規則檔）裡的是：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<blockquote>
+<p><span class="en" lang="en">“NEVER use phrases like 'this becomes' or 'for consistency' to skip steps. Either show the calculation or say 'I don't know.'”</span>絕對不要用「於是變成」「為了一致」來跳過步驟。要嘛寫出計算，要嘛說「我不知道」&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<ol start="5">
+<li>作者建議：<strong>同一個檢查問很多次</strong>，問到它找不到新的錯為止。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>要求逐行檢查</strong>：「你真的每一項都查了嗎？」「一行一行驗證。」&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者建議：<strong>換一家模型來查</strong>，但三家都同意也不等於對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>圖太漂亮時要懷疑</strong>，叫它說明每一段誤差怎麼來。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者建議：<strong>參考文獻逐筆核對</strong>作者、標題和期刊。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/vibe-physics" target="_blank" rel="noopener">Vibe physics: The AI grad student（Schwartz 客座文章），2026/3/23</a></li><li id="s2"><a href="https://arxiv.org/abs/2601.02484" target="_blank" rel="noopener">論文 arXiv 2601.02484，2026/1</a></li><li id="s3"><a href="https://arxiv.org/abs/2612.11520" target="_blank" rel="noopener">獨立團隊的後續論文 arXiv 2612.11520，2026/12</a></li><li id="s4"><a href="https://www.anthropic.com/research/claude-shaped-science" target="_blank" rel="noopener">Schwartz 後續文章，2026/10/1</a></li></ol></section><div class="pn"><a href="phys-jamming.html">上一篇：諾貝爾獎得主 Parisi 請 Claude 先重算舊結果，再證明卡了十年的關係式；40 則指令的對話全文公開</a><a href="phys-dwarfplanet.html">下一篇：研究星系的博士生用一段指令，讓 Claude 五小時內在公開影像裡找到矮行星候選</a></div></div></main></body></html>

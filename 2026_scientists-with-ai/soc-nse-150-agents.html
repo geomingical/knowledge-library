@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>150 個 Claude Code 代理分析同一份股市資料，對同一個問題得出相反結論</title><meta name="claude:search" content="150 個 Claude Code 代理分析同一份股市資料，對同一個問題得出相反結論。Ruijiang Gao、Steven Chong Xiao 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="150 個 Claude Code 代理分析同一份股市資料，對同一個問題得出相反結論。Ruijiang Gao、Steven Chong Xiao"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">150 個 Claude Code 代理分析同一份股市資料，對同一個問題得出相反結論</h1><dl class="meta"><dt>誰</dt><dd>Ruijiang Gao、Steven Chong Xiao</dd><dt>團隊</dt><dd>德州大學達拉斯分校</dd><dt>領域</dt><dd>財務經濟・市場微結構與後設科學</dd><dt>時間</dt><dd>2026/3</dd><dt>用的 AI</dt><dd>Claude Code：100 個 Sonnet 4.6、50 個 Opus 4.6</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>不同學者拿同一份資料回答同一個問題，常得到不同答案。過去有研究找 164 個人類團隊做過實驗，把這種差異叫「非標準誤差」，意思是誤差來自研究者的選擇，不是來自抽樣。換成 AI 之後，這個問題會消失嗎？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>150 個代理，每個都是獨立的 Claude Code，指示完全相同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>資料是美國 SPY 基金 2015 到 2024 年的逐筆交易，約 66 GB、超過 70 億列。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>六個問題，例如「市場效率有沒有改變」「每日交易量有沒有改變」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每個代理預算上限 20 美元，40 GB 記憶體，6 個處理器。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>放在隔離的容器裡，看不到彼此的檔案。試跑時發現，不隔離的話，代理會偷看別人的報告。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>第一階段：各自獨立分析，交出數字表、2,000 到 4,000 字的報告、程式和圖。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第二階段：兩個 AI 審查員（一個 Sonnet、一個 Opus）打分數並寫意見，代理修改。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第三階段：給每個代理看評分最高的五篇，再改一次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>因為每個代理用的單位不同，另外用 Opus 讀程式，換算成「每年變動百分比」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>總費用 1,558 美元，共 450 次執行。第一階段每個代理的中位數是 3.17 美元、53 分鐘。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人設計實驗和問題。從資料到報告，全部由 AI 自己完成，審查也由 AI 做。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>這個研究要看的不是誰對，而是差多少。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>交易量：90 個代理用「金額」計算，得到每年增加約 6%；60 個用「股數」計算，得到每年減少約 4.6%。方向相反，兩種做法都說得通，因為這段期間 SPY 的價格大約漲了一倍。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>買賣價差：題目給了清楚定義，150 個代理全部說下降，數字也很接近。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不同模型有固定偏好。量市場效率時，Sonnet 有 87% 選自相關，Opus 全部選變異數比。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>AI 互相審查沒有用</strong>：看完審查意見之後，差距幾乎沒縮小。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>看範本會一窩蜂</strong>：看了高分報告後，某些題目的差距縮小 80% 到 99%。但作者認為這是模仿，不是想通了。而且有兩個題目反而更分散，因為範本帶來新做法，代理採用得不一致。87 個用自相關的代理，有 62 個改用範本裡的方法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>選項比人少</strong>：沒有一個代理用「相對變化」這種做法，而它在人類團隊裡很常見。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>另一位研究者 Meysam Alizadeh 的實驗得到類似結果。用 Claude Code 和 Codex 分析 69 個人類團隊做過的同一份資料。單一代理跑一次，試過的方法比一個人類團隊多；但重複跑 30 次，結果都很像，整體反而不如一群人多元。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>代理可以獨立完成整套實證分析，成本只有幾美元。但一次分析的結果，只是許多可能答案中的一個。多跑幾次同一個模型，也不等於找了很多位獨立學者。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“convergence reflects imitation rather than understanding”</span>趨於一致反映的是模仿，不是理解&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>題目寫到「怎麼量」的程度。「交易量有沒有變」不夠，要寫「以金額還是股數計算」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>重要分析至少用兩個不同廠牌或等級的模型各跑幾次，把每次選的方法列成表。這是整理者的建議；研究只比較了同一家公司的兩個模型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>請代理先列出所有合理做法，再由人指定或隨機分配，不要讓它自己挑。Alizadeh 發現，讓代理自己從清單挑沒有用；隨機或事先指定稍微好一點，而且只提到對 Claude Code 有效。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>同時跑多個代理時，要隔離資料夾，不然它們會互相抄。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不要把「AI 審查過了」當成品質保證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2603.16744" target="_blank" rel="noopener">arXiv 2603.16744，2026/3/19 第 2 版</a></li><li id="s2"><a href="https://freesystems.substack.com/p/claude-goes-on-strike-and-other-results" target="_blank" rel="noopener">Free Systems 介紹 Meysam Alizadeh 的研究，2026/12/3</a></li></ol></section><div class="pn"><a href="soc-nextllm.html">上一篇：事前登記「下一個還沒出的模型」：防止研究者一直換提示直到得到想要的結果</a><a href="soc-qual-audit.html">下一篇：訪談編碼交給本機的小模型：每一步都留紀錄，但主題變得太少、太粗</a></div></div></main></body></html>

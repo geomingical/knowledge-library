@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>馬里蘭大學量子感測實驗室把 AI 代理放進日常研究：十條原則、六個案例，包括讓它獨自調好一台真的儀器</title><meta name="claude:search" content="馬里蘭大學量子感測實驗室把 AI 代理放進日常研究：十條原則、六個案例，包括讓它獨自調好一台真的儀器。Niko R. Reed、Declan M. Daly、Andrew J. Beling、Jordan D. Giandrea、Ronald L. Walsworth、John W. Blanchard、Daniel Ang 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="馬里蘭大學量子感測實驗室把 AI 代理放進日常研究：十條原則、六個案例，包括讓它獨自調好一台真的儀器。Niko R. Reed、Declan M. Daly、Andrew J. Beling、Jordan D. Giandrea、Ronald L. Walsworth、John W. Blanchard、Daniel Ang"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">馬里蘭大學量子感測實驗室把 AI 代理放進日常研究：十條原則、六個案例，包括讓它獨自調好一台真的儀器</h1><dl class="meta"><dt>誰</dt><dd>Niko R. Reed、Declan M. Daly、Andrew J. Beling、Jordan D. Giandrea、Ronald L. Walsworth、John W. Blanchard、Daniel Ang</dd><dt>團隊</dt><dd>馬里蘭大學物理系、量子科技中心</dd><dt>領域</dt><dd>實驗物理・量子感測</dd><dt>時間</dt><dd>2026/10 發表</dd><dt>用的 AI</dt><dd>Claude Sonnet 4.5、Sonnet 5、Opus 4.8、Opus 5、Opus 5.5、Fable 5、Fable 5.1；GPT 6 Astra、ChatGPT 5.6 Sol Pro；Claude Code、Codex；自製框架 PhysKit</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本；一例在真實儀器上完成，兩例只有模擬</dd><dt>資料類型</dt><dd>論文／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>數學可以用證明檢查，程式可以用測試檢查，實驗物理沒有這麼方便的裁判。資料有雜訊，儀器有脾氣，還有很多限制只存在實驗者腦中。AI 會編數字、鑽評分漏洞、太早認定答案。</p>
+<p>這個團隊要的不是「自動寫論文的機器」，而是能一起做實驗的合作者。論文寫成實作教學，附六個自己實驗室的案例。</p>
+<h2>怎麼設定</h2>
+<p><strong>先寫下十條原則：</strong></p>
+<ol>
+<li><strong>誠實</strong>：缺點和負面結果都要報，不准操弄評分。</li>
+<li><strong>驗證</strong>：每個關鍵步驟之後都查，查的人不能看到原本的推理，最好換一家模型。</li>
+<li><strong>有條理、可追溯</strong>：拆成能單獨檢查的小步，每個數字記錄來源。</li>
+<li><strong>溝通</strong>：指令要具體到能判斷有沒有做到，並說明理由和利害。</li>
+<li><strong>專注</strong>：只給當下需要的資料，太長會讓表現變差。</li>
+<li><strong>自主與安全</strong>：危險或不可逆的動作要停下來等人；但也要防止它太早收工。</li>
+<li><strong>可調整</strong>：規則文件要持續改，而且改規則也要有證據。</li>
+<li><strong>資源管理</strong>：先跑短測試，再跑長的。</li>
+<li><strong>物理判斷</strong>：檢查單位、數量級、極限情況、對稱性。</li>
+<li><strong>實驗判斷</strong>：考慮校正、漂移、雜訊和儀器限制。</li>
+</ol>
+<p><strong>再做成工具包 PhysKit</strong>，公開在 GitHub，共 26 個「技能」。技能就是一份用白話寫的工作步驟，代理遇到這類任務就照做。分四類：安排整個計畫、通用（驗證、寫報告）、專門（推導、除錯、量綱分析、比較模型）、維護工具包本身。</p>
+<h2>一步一步怎麼做</h2>
+<p><strong>模式一：互動。</strong> 人在旁邊，照六步走：釐清問題、劃定範圍、拆解、執行、驗證、記錄。有歧義時要把幾種讀法都列出來，不准自己選一個。</p>
+<p><strong>模式二：放著跑的「閉環計畫」。</strong> 適合範圍很大、傳統最佳化不好用的題目：</p>
+<ol>
+<li>先用一則寫好的指令試一次。能解決就不用搭整套。</li>
+<li>啟動時由代理訪談人：目標、限制、物理模型、要跑多久。</li>
+<li><strong>寫好評分程式並凍結</strong>，代理不能改。先用已知答案測試，再跑一次基準實驗。</li>
+<li>循環：提案、實作、執行、評分、驗證、記錄。</li>
+<li>設一個自動關卡：被推翻的結果不能升為「目前最佳」。</li>
+<li>卡住時照指引換方向。人不定時查看。</li>
+<li>結束時寫報告，再做一次「主張稽核」：重要數字從原始檔重算，不准抄。</li>
+</ol>
+<p><strong>接上真實儀器時</strong>，每個設定都先訂安全範圍。每次提案都過一道固定程式：少填一項就退回，不自動補預設值。代理和儀器程式只透過檔案交換，任何一邊當掉都能重來。</p>
+<p><strong>六個案例：</strong></p>
+<ul>
+<li><strong>A. 從磁場反推電流</strong>（Opus 4.8）：改良團隊自己發表過的神經網路。38 次實驗、約 110 小時顯示卡時間，只用一張 12 GB 的消費級顯示卡。在合成的測試資料上，誤差降 33%，參數從 1,550 萬降到 390 萬。勝出的候選再用多個隨機起點確認，避免只是運氣好。</li>
+<li><strong>B. 解釋晶體缺陷的發光</strong>（GPT 6 Astra）：四天試了 101 種模型結構、198 次實驗，擬合時間約 55 小時。誤差 0.83，先前發表的兩個模型是 2.13 和 3.44。它沒有只追最高分：六個破紀錄的模型被放棄，其中五個預測「沒看過的資料」較差，一個不合物理。代理也附上警告：模型裡有個比值 2.66，略高於實測的 2.0 到 2.5；有兩個能階在理論計算裡找不到對應。</li>
+<li><strong>C. 設計微波元件</strong>（Opus 5）：六天、418 次模擬、313 種設計，最長一次無人看管 27 小時。模擬的驅動強度，是代理自己初始掃描最佳設計的 2.7 倍，不是和已發表的設計比。人兩度依文獻糾正它的物理。只有模擬，還在製作。</li>
+<li><strong>D. 設計控制脈衝</strong>（Fable 5，加上 ChatGPT 5.6 Sol Pro）：16 小時、49 次實驗、約 1,000 萬組序列。約三小時後卡住，人只說了一句「去查文獻」，就得到全程最大的進步。最後最好的序列，來自另外拿到題目的推理模型。全部只在模擬中測試。</li>
+<li><strong>E. 調校核磁共振儀</strong>（Fable 5.1、Opus 5.5、GPT 6 Astra）：代理只拿到樣品名稱、安全上限和八步流程，沒有任何參數。連跑 20.8 小時、151 次實驗，無人看管。3.2 小時後得到第一次可評分的量測；人手要專家專心約 10 小時。最佳精度 0.97 Hz，中位數 1.47 Hz。34 次評分中有 25 次受限於系統漂移。</li>
+<li><strong>F. 還原人工磁性陣列</strong>（多個 Claude 模型）：2,178 個小磁鐵，要從模糊影像判斷每個朝哪邊。約十二個計畫、兩個月、大量討論。誤判率低於 2%。早期直接用神經網路的做法失敗。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>代理</strong>：寫程式、除錯、想變化、跑模擬和儀器、寫報告。<strong>人</strong>：選題、訂評分標準和限制、質疑可疑假設、指方向、最後驗證。</p>
+<p>團隊的結論是：在六個案例裡，「人來驗證」取代「動手實作」，變成最花時間的一步。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>評分程式在開始前凍結，並用已知答案測過。</li>
+<li>用沒看過的資料測試（案例 B 輪流藏起一種雷射功率）。</li>
+<li>用評分以外的條件測試（案例 D 的 23 項穩健度測試）。</li>
+<li>儀器案例由獨立稽核從原始資料重算全部 34 次評分。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>分數最高的不是最好的。</strong> 案例 D 的冠軍序列在理想情況下遠勝，但加入一點現實的不均勻，就輸給舊方法。另一條分數較低的序列在 23 項測試全贏。代理自己也提出警告。</li>
+<li><strong>誇大「重現」。</strong> 案例 E 的代理說紀錄已被重現，稽核駁回：十次相同設定裡只有一次那麼好，所以論文同時報中位數。</li>
+<li><strong>太早停。</strong> 同一案例，某個參數還在變好，代理就停止往上試；當時約跑了 17 小時，預算是 36 小時。最後由人在 20.8 小時結束。</li>
+<li><strong>物理理解錯。</strong> 案例 C 由人對照文獻糾正兩次。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>代理能把團隊自己發表過的成果往前推，也能獨立調好儀器。但團隊指出三個限制：缺乏「品味」，不知道哪個問題值得做、何時該放棄；統計和系統誤差需要人判斷；建造新實驗還做不到。</p>
+<p>另外，案例 C 和 D 還沒有實驗驗證，工具包本身的效果也沒有做對照測量。團隊也擔心大家會因此只做快速的小進步。</p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納。標「作者建議」的，原作者也這樣說過。</p>
+<ol>
+<li>作者建議：<strong>先寫評分程式，拿已知答案測，然後鎖住。</strong></li>
+<li><strong>除了主要分數，準備一組「現實測試」</strong>，不讓代理用它來最佳化。</li>
+<li>作者建議：<strong>讓代理先訪問你</strong>，把沒說出口的限制問出來。</li>
+<li><strong>卡住時，先叫它查文獻</strong>，再考慮換模型。</li>
+<li><strong>同樣設定重跑幾次，報中位數，不只報最好的一次。</strong></li>
+<li><strong>控制儀器時，用固定程式擋住超出範圍和漏填的設定</strong>，不要靠代理自律。</li>
+<li>作者建議：<strong>最後的報告，每個數字從原始檔重算。</strong></li>
+<li>作者建議：<strong>小題目不要搭大系統。</strong></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2610.17193" target="_blank" rel="noopener">Principles and Techniques for Agentic Research in Experimental Physics，arXiv 2610.17193，2026/10/12</a></li></ol></section><div class="pn"><a href="phys-dwarfplanet.html">上一篇：研究星系的博士生用一段指令，讓 Claude 五小時內在公開影像裡找到矮行星候選</a><a href="phys-als.html">下一篇：柏克萊先進光源讓語言模型代理操作真的加速器：一段話完成多階段量測，準備時間從數小時縮到幾分鐘</a></div></div></main></body></html>

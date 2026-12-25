@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>地球的氧氣怎麼來的：把散在各領域的公式和岩石紀錄湊成一個模型，並列出它哪裡對不上</title><meta name="claude:search" content="地球的氧氣怎麼來的：把散在各領域的公式和岩石紀錄湊成一個模型，並列出它哪裡對不上。Matthew D. Schwartz、David T. Johnston 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="地球的氧氣怎麼來的：把散在各領域的公式和岩石紀錄湊成一個模型，並列出它哪裡對不上。Matthew D. Schwartz、David T. Johnston"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-earth">← 所有案例</a></p><p class="kick">地球科學、氣候、地理</p><h1 style="font-size:clamp(28px,4vw,42px)">地球的氧氣怎麼來的：把散在各領域的公式和岩石紀錄湊成一個模型，並列出它哪裡對不上</h1><dl class="meta"><dt>誰</dt><dd>Matthew D. Schwartz、David T. Johnston</dd><dt>團隊</dt><dd>哈佛大學；使用 Schwartz 和 Claude 做的 BootLoops 工具包</dd><dt>領域</dt><dd>地球化學・古氣候</dd><dt>時間</dt><dd>2026/10</dd><dt>用的 AI</dt><dd>Claude Fable 5（Schwartz 對整個計畫的說明；這個案例的頁面沒有單獨註明版本）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>初步論文；兩處和定年岩石相符，數處明顯不符，作者全數列出；尚無同行審查</dd><dt>資料類型</dt><dd>作者網站摘要、論文初稿、本人撰寫文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>今天的空氣有五分之一是氧氣，但地球歷史的前半段幾乎沒有。大約 24 億年前氧氣開始上升，叫做「大氧化事件」。教科書畫成一次性的台階。較新的岩石紀錄卻顯示，氧氣可能出現又消失好幾次，而且中間夾著冰河期。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>團隊想知道：只用已發表的化學、氣候和岩石資料，能不能算出這種忽有忽無的上升？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係：說明工作方法的文章刊在 Anthropic 網站，Schwartz 是 Anthropic 的訪問研究員。文中說 BootLoops 不是 Anthropic 的計畫。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>這是 Schwartz 三個月內 36 份手稿中的一個。原則是找「適合 Claude 的問題」：答案能檢查、資料公開、而且需要把幾個領域的方法接起來。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每個計畫一個獨立的 Claude Code 對話，另有一個總對話負責協調、分配運算和驗證。背景代理做計算，中間結果存成文字檔。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>另開一個對話，專門扮演挑剔的審稿人，一再檢查結果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Schwartz 是物理學家，不是地質學家。離開本行時，會找該領域的專家合作。這一篇的共同作者 Johnston，也是 2021 年一篇重要岩石紀錄論文的作者之一。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p>以下是論文的科學步驟。網站沒有逐步記錄哪一步由 AI 做。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li>先問資料本身能說什麼。南非有 1,689 筆已發表的硫同位素測量，能反映當時有沒有氧。因為測量集中在少數幾個年代，單靠數資料翻轉的次數，分不出是一次循環還是六次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>做一個刻意簡單的模型，只追蹤氧氣、甲烷、二氧化碳、海中的磷，以及有沒有結冰。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>所有輸入都標明來歷：已發表的測量或公式、由今日狀態決定的量、有定年的歷史，或寫明的假設。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>只留一個自由參數，也就是早期火山排氣比現在強多少。前人允許它在 0 到 1.46 之間。要求至少四次冰河期、而且 22.2 億年前之後不再結冰，範圍就縮到 0.7075 到 0.7225，在這個範圍裡剛好都是四次。冰下存碳的規則，也有一部分是因為能得到四次才選的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>往前執行。模型的氧氣在 23.5 億年前第一次越過門檻，之後每次冰期歸零、冰退後再上升，22.2 億年前起穩定存在。最後這個日期來自冰河期的校準和冰下的假設，作者說不算預測。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把結果逐一和定年岩石比，相符和不符都寫。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另外把一個 2019 年的著名模型完整解出來，證明在那篇論文的設定下，氧氣只會上升一次，不會回到缺氧。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>Schwartz 描述整個計畫時說，Claude 負責寫程式、讀論文和大量計算。人負責判斷什麼值得做、檢查圖表，以及把結論問到能信服為止。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>這一篇的分工，來源沒有單獨說明。摘要頁的影片把 Claude 和兩位作者並列；論文摘要頁的作者只有兩人。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>作者先說清楚哪些「不能算證據」：冰河期的次數、間隔和最後一次融冰的日期，都是用來校準的，不能拿來證明模型對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>真正能比的有兩處相符：第一次冰期涵蓋南非一層熔岩的年代，不過這次冰期的起點是由輸入決定的；第四次冰期開始的時間，晚於最後冰河沉積下方的火山灰。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>提出能推翻模型的檢驗：把第三次冰期結束的年代，精確定到幾百萬年以內。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>模型對不上的地方，作者逐條公開：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>第三次冰期結束得太晚，大約差 2,000 萬年。加拿大的火山灰顯示冰早就退了。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第一次出現氧氣的時間，比南非岩石允許的晚 1,500 萬年。如果改採另一種假設（硫的訊號還需要甲烷），訊號又會消失得太早。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>沒有重現 22 億年前左右一次很大的碳同位素波動。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>後來的古土壤需要的氧氣，比模型算出來的高 800 倍以上。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>模型假設冰層底下能存住大量碳，融冰時再放出來。作者說，找不到什麼東西真的能做到這件事。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>Schwartz 對整個計畫的提醒也適用：Claude 喜歡宣布勝利，「完成了，只有一個小註記」常常等於沒完成。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>做到的是一個條件式的結論：如果早期火山排氣夠強，而且冰下的氧和甲烷會就地互相消耗，氧氣就會忽有忽無地上升。冰河期本身還要靠另外幾個選擇，例如接近已發表最低值的結冰門檻。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不能回答的是原因。氧氣來源何時超過消耗，是直接從岩石讀進來的輸入，所以模型說不出是來源增加，還是消耗減少。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>文章把這項成果稱為「可預測的定量模型」，並註明還在進一步探討和驗證。論文本身的語氣保守得多。這個對照是整理者看到的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>把輸入分成「測量、公式、假設」三類，每個都寫出處。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>分清楚「用來調模型的資料」和「用來檢驗模型的資料」。前者相符不算成功。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>要求 AI 列出所有不符的地方，和相符的放在一起。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>跨領域時，先找那個領域的人問「這有沒有意思」。Schwartz 的經驗是，AI 的結果多半技術上正確，但要專家調整方向才有價值。第一句是整理者依這個經驗寫的做法。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>結尾寫明什麼證據會推翻自己。以上幾點是整理者從論文寫法歸納的，作者沒有寫成建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://bootloops.ai/summaries/oxygen-steps.html" target="_blank" rel="noopener">BootLoops 網站「The Great Oxidation」，2026</a></li><li id="s2"><a href="https://www.anthropic.com/research/claude-shaped-science" target="_blank" rel="noopener">Anthropic「Claude-shaped science」，2026/10/01</a></li></ol></section><div class="pn"><a href="earth-gisclaw.html">上一篇：GISclaw：AI 做多步驟地圖分析，先看資料欄位再動手，單一代理勝過兩個代理</a><a href="earth-google-gra.html">下一篇：Google 的地理推理代理：有專業工具才做得到，但開放題仍只拿六成分數</a></div></div></main></body></html>

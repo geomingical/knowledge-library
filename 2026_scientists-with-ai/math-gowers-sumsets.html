@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gowers 幾乎沒給數學提示，ChatGPT 5.5 Pro 不到兩小時就把一個組合問題的上界從指數降到多項式（取和個數固定時）</title><meta name="claude:search" content="Gowers 幾乎沒給數學提示，ChatGPT 5.5 Pro 不到兩小時就把一個組合問題的上界從指數降到多項式（取和個數固定時）。Timothy Gowers、Isaac Rajagopal、Mel Nathanson 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Gowers 幾乎沒給數學提示，ChatGPT 5.5 Pro 不到兩小時就把一個組合問題的上界從指數降到多項式（取和個數固定時）。Timothy Gowers、Isaac Rajagopal、Mel Nathanson"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Gowers 幾乎沒給數學提示，ChatGPT 5.5 Pro 不到兩小時就把一個組合問題的上界從指數降到多項式（取和個數固定時）</h1><dl class="meta"><dt>誰</dt><dd>Timothy Gowers、Isaac Rajagopal、Mel Nathanson</dd><dt>團隊</dt><dd>法蘭西公學院、劍橋大學；MIT 學生；紐約市立大學</dd><dt>領域</dt><dd>加法組合數論</dd><dt>時間</dt><dd>2026/5/8 發表</dd><dt>用的 AI</dt><dd>ChatGPT 5.5 Pro</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>本人報告；原方法作者看過，認為幾乎確定正確；未投稿、未形式驗證</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>拿一組整數，把每兩個數相加，得到的新集合叫「和集」。如果規定原集合有幾個數、和集要有幾個數，那麼這些整數至少要散布在多大的範圍？Nathanson 給過一個很大的上界（隨個數指數成長），並問能不能改進。</p>
+<p>更難的版本是每次取 h 個數相加。MIT 學生 Rajagopal 先前做出了指數大小的上界。</p>
+<h2>怎麼設定</h2>
+<p>Gowers 刻意挑題目的來源：一篇新近的論文，提出了一堆問題，作者來不及逐一想。這種題目「正式來說沒解」，但其中可能有不太難的。</p>
+<p>Gowers 強調自己的數學輸入是零，提示詞也沒有任何巧思。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>先問兩個數相加的版本。17 分 5 秒後，模型給出平方大小的構造，這已經不可能再好。</li>
+<li>請它寫成一般論文格式的 LaTeX 檔，花 2 分 23 秒。Gowers 花時間確認論證正確。</li>
+<li>再問一個很相近的變化題，順利解出。請它把兩個結果寫成同一篇。</li>
+<li>改問 h 個數相加。模型不用從頭做，而是看能不能改進 Rajagopal 的論證。16 分 41 秒後，它宣稱改進了上界，但仍是指數型。</li>
+<li>請它寫成稿子，花 47 分 39 秒。Gowers 把稿子寄給 Nathanson，再轉給 Rajagopal，對方認為看起來是對的。</li>
+<li>模型和 Rajagopal 都猜過怎樣可以推到多項式。Gowers 就叫它試。13 分 33 秒後它說樂觀，但有幾個技術敘述要檢查。</li>
+<li>請它檢查，9 分 12 秒後說查完了。再請它寫成稿子，31 分 40 秒完成。</li>
+<li>Rajagopal 看過，認為幾乎確定正確，而且不只是逐行對，整體想法也對。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>Gowers 選題、下一步的方向（要不要再推）、找對的人來看。模型出構造、寫證明、自我檢查、寫稿。</p>
+<p>框架來自 Rajagopal。模型真正的新想法是：把原本成長太快的「等比數列」零件，換成一種元素不大、但加起來行為類似的零件。Rajagopal 說，第一次改進只是照例修改，第二次則是：</p>
+<blockquote>
+<p><span class="en" lang="en">“It is the sort of idea I would be very proud to come up with after a week or two of pondering”</span>這種想法，我想一兩個星期才想到，也會很自豪。</p>
+</blockquote>
+<h2>怎麼確認結果是對的</h2>
+<p>簡單版本由 Gowers 自己確認。困難版本由最懂這套方法的人確認，也就是原論文作者。Rajagopal 還寫了一段說明，解釋新想法為什麼可行，並自己推導出明確的次數。</p>
+<p>文中沒有提到 Lean 驗證。Gowers 認為 AI 結果的存放處，最好要求有人擔保正確，或經過形式化。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>沒有報告模型犯錯。過程中的風險點是第 6 步：模型只說「樂觀」，還有敘述沒查。Gowers 沒有直接收下，而是要求先檢查那些敘述。</p>
+<p>另一個小問題是初稿文字鬆散，Gowers 要求改寫成一般論文的樣子。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Gowers 的評價是，這相當於組合數學博士論文裡合格的一章：不驚人，但不是照抄，需要消化別人的論文並找出可以改進的地方。</p>
+<p>Gowers 也提醒，組合數學常常從問題倒推，適合模型。別的領域更靠「從一堆想法出發，看會走到哪裡」，模型行不行還不清楚。</p>
+<p>對訓練學生的影響最直接。以前可以給新生一個不太難的未解問題，現在模型可能先解掉。</p>
+<p>這種結果放哪裡也沒有答案。期刊似乎沒必要，arXiv 又不收 AI 寫的內容，Gowers 只好先放在自己的部落格。</p>
+<h2>可以照著做的方法</h2>
+<p>最後一點是 Gowers 的看法，其餘由整理者從過程歸納。</p>
+<ul>
+<li>找那種「定義新概念、列一串問題」的近期論文，逐題問模型。</li>
+<li>從最簡單的版本開始，成功後再問相近題，最後問一般情形。</li>
+<li>給模型一篇已有的證明，問：哪裡可以更緊？比要求從頭解題容易。</li>
+<li>模型說「應該可以，但有幾點要查」時，下一個提示就只叫它查那幾點。</li>
+<li>請原方法的作者看。對方最快看出新想法在哪裡。</li>
+<li>仍然要自己練解題。Gowers 認為，解過難題的人比較會用 AI，也比較容易發現答案怪怪的。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://gowers.wordpress.com/2026/05/08/a-recent-experience-with-chatgpt-5-5-pro/" target="_blank" rel="noopener">Gowers 部落格（含 Rajagopal 客座段落），2026/5/8</a></li></ol></section><div class="pn"><a href="math-golden-library.html">上一篇：一位量子拓撲學家帶 Claude 把自己領域的 421 個重點寫進 Lean：1,819 個已證結果、約 7,700 萬行，並做出防止「定義走樣」的工具</a><a href="math-gpt5-erdos.html">下一篇：Sawhney 與 Sellke 用 GPT‑5 查出 10 題「未解」Erdős 問題早有答案，並靠它的一個點子解出第 848 題</a></div></div></main></body></html>

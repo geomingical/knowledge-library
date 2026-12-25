@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>政治學者讓 Claude Code 一小時內重做並延伸自己的論文，再請人從頭手工做一遍來對答案</title><meta name="claude:search" content="政治學者讓 Claude Code 一小時內重做並延伸自己的論文，再請人從頭手工做一遍來對答案。Andy Hall、Graham Straus 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="政治學者讓 Claude Code 一小時內重做並延伸自己的論文，再請人從頭手工做一遍來對答案。Andy Hall、Graham Straus"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">政治學者讓 Claude Code 一小時內重做並延伸自己的論文，再請人從頭手工做一遍來對答案</h1><dl class="meta"><dt>誰</dt><dd>Andy Hall、Graham Straus</dd><dt>團隊</dt><dd>史丹佛大學商學院與胡佛研究所；加州大學洛杉磯分校</dd><dt>領域</dt><dd>政治學・選舉制度（通訊投票）</dd><dt>時間</dt><dd>2026/1</dd><dt>用的 AI</dt><dd>Claude（寫計畫）、Claude Code 搭配 Opus 4.5（執行）、ChatGPT（請教用法）、ChatGPT 5.2 Pro（事實查核）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>由另一位研究者不用 AI 獨立重做並公開比對；非同行審查</dd><dt>資料類型</dt><dd>本人撰寫／訪談</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>Hall 等人在 2020 年發表過一篇論文：全面郵寄選票，會不會讓某一黨占便宜？當時用加州、Utah、華盛頓三州各郡實施時間不同來比較，結論是投票率約增加兩個百分點，對政黨得票幾乎沒有影響。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>這次的問題是：把資料更新到 2024 年，Claude Code 能不能幾乎不用人就完成？以及，做得準不準？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>先用一般的 Claude，給它舊論文 PDF 和存放全部重現資料的 GitHub，請它寫一份給 Claude Code 的執行計畫。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>計畫包括要抓哪些資料、部分網址、做哪些分析、用哪些 Python 套件。Hall 說整份指令檔由 Claude 寫，自己沒花多少時間。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>專案資料夾裡放一個 <code>claude.md</code>（每次開工都會讀的規則檔）。最重要的一條是：寫的每段程式都要自己測過，測過才准回報完成。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>整件事拆成一段一段，每一段做完先測試，再停下來問。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“Never come back to me and tell me you’ve completed something until you have tested it yourself and made sure it works”</span>在你自己測過、確定能用之前，不要回來跟我說做完了&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>下載原始資料，把 Stata 程式對應成 Python。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用原始資料重做舊論文的表 2 和表 3。結果和原論文完全相同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>收集新資料：哪些郡在哪一年開始實施、2020 到 2024 年的選舉結果、可投票人口。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用同樣的模型估計新結果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>做幾個原論文沒有的新分析，並寫成論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>Hall 說，中間幾乎唯一的互動，就是每一段結束時說「好，繼續」。全部不到一小時。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>AI：計畫、程式、收資料、估計、寫稿。Hall：選題、選自己最熟的論文、給舊資料、按繼續。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Straus：不用 AI，照同一份指示自己從頭做一次，建立自己的資料，再逐項比較。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>先說明身分：Straus 獨立於 Hall 做查核，但報告由兩人一起發表，Hall 是原論文作者。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>主要數字（對民主黨得票率的影響）：Claude Code 算出 0.003，人工是 0.004。投票率的一個估計，Claude 是 0.026，人工是 0.023。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>兩邊都有的選舉，政黨得票率和投票率的相關超過 .999。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>30 個加州郡的實施年份，29 個正確。唯一的錯是 Imperial 郡，寫成 2024 年，實際是 2025 年。Straus 自己第一次也標錯，因為官方網站寫得不清楚。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>文獻回顧引用的論文，全部查證存在。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>漏資料</strong>：Utah 和華盛頓州 2020、2024 年的州長、參議員選舉都沒有抓，雖然指示有要求。Claude 有 2,376 筆，人工有 2,609 筆。因為這兩州在這段期間沒有制度變化，影響不大。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>改了定義</strong>：把投票率改成只用總統選舉的票數計算，和原論文不同，也因此少了一些資料。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>沒有提出概念問題</strong>：加州 2020 年後立法讓全州都郵寄選票，原本的「有沒有實施」定義已經變味。Claude 照舊定義做，卻沒有提醒。Hall 說，大多數助理也不會提醒，但最好的助理會。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup> 這不是小事：Straus 改用「全體選民都收到選票」的定義重算，主要數字就從 0.004 變成 0.009。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>漏做指定分析</strong>：指示要求比較 2018 年前後的效果，Claude 完全沒做；穩健性檢查要求排除 2020 年，它排除了 2024 年。穩健性檢查本身算合理，但全塞在一張表裡，沒有說清楚。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>新點子最差</strong>：原論文沒有的那些分析，兩人評為品質不高，還偏離指示。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>沒留好紀錄</strong>：收資料的決定寫得不夠清楚，影響透明度。兩人認為，部分原因是指示沒有要求。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>AI 查不出 AI 的錯</strong>：Hall 請其他 AI 檢查這份成果，沒有一個找到 Straus 發現的錯。Hall 補充，自己還沒有完整測試，給更具體的指示也許找得到。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Hall 自己說，這是最有利的情況：題目窄、方法現成、資料公開又整齊。即使如此，一旦離開原論文的範圍去做新分析，表現就很差。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“It seemed to be worst where it was trying to create new ideas.”</span>它最差的地方，似乎就是試著產生新想法的時候&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>第一次試，選自己寫過、最熟的論文。你一眼就看得出錯。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>先完全重現舊結果，再加新資料。這一步對不上，就不要往下走。後一句是整理者的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用一個 AI 寫計畫，另一個執行。每次抓到錯，就變成 <code>claude.md</code> 裡的一條新規則。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>指示裡直接要求：列出每一筆資料的來源和取捨，列出沒抓到的東西，列出可能過時的定義。這是整理者從這次的錯整理出來的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不要只靠另一個 AI 審查。抽一部分，由人從原始網站重抓一次。這是整理者從 Straus 的做法歸納的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://willimj3.github.io/vaill-coding-agents-workshop/papers/Straus_Hall_Claude_Audit.pdf" target="_blank" rel="noopener">Straus 與 Hall 的稽核報告，2026/1/9</a></li><li id="s2"><a href="https://www.niskanencenter.org/can-ai-vibe-research-replace-social-science/" target="_blank" rel="noopener">Niskanen Center 播客逐字稿，2026/2</a></li></ol></section><div class="pn"><a href="soc-hall-swarm.html">上一篇：一群 AI 共用留言板會集體相信錯的事；讓它們經營廣告公司會互相抄</a><a href="soc-i4r-ai-games.html">下一篇：288 位研究者分組比賽重現論文：有 AI 幫忙沒有更好，讓 AI 主導明顯更差（2024 年的模型）</a></div></div></main></body></html>

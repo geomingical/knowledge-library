@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAI 用大批代理，在啟動 88 小時後做出「有外力」版 Navier–Stokes 會爆掉的證明；Lean 通過，但算不算解決千禧年難題有爭議</title><meta name="claude:search" content="OpenAI 用大批代理，在啟動 88 小時後做出「有外力」版 Navier–Stokes 會爆掉的證明；Lean 通過，但算不算解決千禧年難題有爭議。OpenAI 團隊（文中具名者 Sébastien Bubeck）；批評與核對者 Alexander Bastounis、Fabian Circelli、Anders Hansen、P. K. Newton、J. D. Gibbon、K. R. Sreenivasan 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="OpenAI 用大批代理，在啟動 88 小時後做出「有外力」版 Navier–Stokes 會爆掉的證明；Lean 通過，但算不算解決千禧年難題有爭議。OpenAI 團隊（文中具名者 Sébastien Bubeck）；批評與核對者 Alexander Bastounis、Fabian Circelli、Anders Hansen、P. K. Newton、J. D. Gibbon、K. R. Sreenivasan"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">OpenAI 用大批代理，在啟動 88 小時後做出「有外力」版 Navier–Stokes 會爆掉的證明；Lean 通過，但算不算解決千禧年難題有爭議</h1><dl class="meta"><dt>誰</dt><dd>OpenAI 團隊（文中具名者 Sébastien Bubeck）；批評與核對者 Alexander Bastounis、Fabian Circelli、Anders Hansen、P. K. Newton、J. D. Gibbon、K. R. Sreenivasan</dd><dt>團隊</dt><dd>OpenAI；核對者來自劍橋、南加大、倫敦帝國學院、紐約大學等</dd><dt>領域</dt><dd>偏微分方程、流體力學</dd><dt>時間</dt><dd>2026/9/1–9/6，9/8 公布</dd><dt>用的 AI</dt><dd>OpenAI 內部模型（官方說明顯強過 GPT‑6 Astra）、Codex、GPT‑6 Astra（負責 Lean）</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>形式驗證通過；有爭議（功勞歸屬、文字證明與 Lean 不一致、是否等於千禧年難題）；未經同行審查</dd><dt>資料類型</dt><dd>公司文章／論文／報導／當事人聲明</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>Navier–Stokes 方程式描述水和空氣這類流體怎麼流動。問題是：一開始很平順的流動，會不會在有限時間內讓某一點的速度變成無限大？這叫「爆掉」。它是七個百萬美元千禧年難題之一。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>官方題目有四種寫法。A 和 B 是「永遠不會爆」，C 和 D 是「會爆」，而且 C、D 允許有平滑的外力推動流體。OpenAI 做的是有外力的 C 和 D。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<p>利益關係：過程的說明來自 OpenAI 自己。對手團隊的說法不同，寫在下面。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>9 月 1 日，團隊聽到傳聞，說有兩個千禧年難題被解決。加上新模型能力大增，就決定拿它去試所有還沒解的千禧年難題，外加幾個重要問題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>代理分成大小不同的組，組內可以互相傳訊息。每個代理能讀一份事先存好的網路資料，也能跑程式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>同一題的不同版本交給不同組。有的組負責證明（A、B），有的組負責推翻（C、D）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>同時放一些「比較簡單」的相關題目，例如沒有黏性的 Euler 方程式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>近 100 個代理合作約 50 小時，先解出沒有外力的 Euler 爆掉問題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>看到這個結果，團隊判斷 Navier–Stokes 最有希望，把代理從別的難題調過來，並把 Euler 的解法放進提示。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>中途有更新版的模型可用，就換上去。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>鼓勵各組走不同路線。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>過一段時間後，用 Codex 把每組最有用的見解整理出來，再餵給各組，讓點子互相流通。最後成功的那組就是這樣被引導的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>9 月 5 日，第一批代理啟動後約 88 小時，得到答案。成功的那一組，規模大約是 10,000 個代理同時運作。88 小時是從第一批代理啟動算起，不是一萬個代理都跑了 88 小時。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>用 GPT‑6 Astra 再花 17 小時做 Lean 形式化和驗證。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>全部難題加起來，代理傳了 490 萬則訊息，用掉約 3,000 億個輸出 token。其中 Navier–Stokes 佔 270 萬則、約 1,300 億個 token。Bubeck 估計計算成本是幾百萬美元。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>照 OpenAI 的描述，解的樣子像一個漩渦：一邊往內縮，一邊被拉長，像義大利麵。中心越縮越小、越轉越快，但總能量保持有限。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>三位流體力學學者的解讀是：它其實是反過來做。先設計好會爆掉的流動，再安排剩下的部分剛好變成平滑的外力。流動和外力是一起造出來的。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人決定題目、分組、調派人力、換模型，並決定何時把點子互通。AI 寫出證明和 Lean。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>對「人介入多少」，Buckmaster 的說法不同。Buckmaster 說，自己起初被告知模型只拿到題目，但通話中陸續發現：有整個團隊在做，一開始做的是無外力版本，也先讓模型做較簡單的題目，連給自己看的提示詞都是用 Codex 寫的。這是單方說法。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<p>關於思想來源，Quanta 報導說兩個 AI 團隊都大量依靠 Diego Córdoba 和 Luis Martínez-Zoroa 的研究。OpenAI 的公告沒有提到這兩位。撰寫官方題目的 Charles Fefferman 也說，這個故事的英雄是這兩位。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>敘述和證明做了 Lean 檢查。Buzzard 說程式碼 64 萬行，在自己的筆電上可以編譯，也被多個獨立檢查程式接受。12 月 16 日，Buzzard 又在留言裡說，已經有專家讀懂這份證明，但沒有列名。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li>但 Bastounis 等三人在預印本裡說，Lean 版沒有忠實對應文字版的證明。例如論文說某個估計只需要多四階導數，Lean 版需要五階，所以 Lean 證到的那一步比較弱。三人聲明不判斷文字版對不對，只說 Lean 通過不能替它背書。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li>Buzzard 說，有些專家乾脆用 AI 把 Lean 證明翻回英文來讀，不讀原本的 PDF。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>優先權爭議：Buckmaster 說，通話中雙方最後同意，OpenAI 的第一個提示是在自己團隊的消息傳到 OpenAI 之後才送出，並問過自己在 Codex 裡的草稿有沒有被用來訓練，當時沒得到回答。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>OpenAI 也承認是聽到傳聞才開工，但說沒有看過對方的成果。後來又說，內部調查確認 Buckmaster 前兩個月的 Codex 提示不可能影響系統，包括透過訓練。OpenAI 承認對方在有外力的 Euler 問題上有優先權。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>整理者查到的來源裡，沒有獨立調查可以判斷哪一方對。Buckmaster 也明說，自己不知道資料有沒有被用，沒有指控任何人。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>OpenAI 說這解決了官方題目的 C 和 D，但不打算申請獎金。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>義大利《Il Foglio》報導則說，克雷研究所不認為問題已經解決，理由是千禧年問題要的是沒有外力的情形。這和官方敘述裡 C、D 允許外力的說法對不上，整理者沒有找到克雷研究所的原始聲明。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<p>12 月下旬的一篇流體力學預印本仍寫，有外力和無外力兩個結果都還在等待獨立驗證。三位作者說自己的論文也不是在做驗證。三人還提醒，外力是為了造出爆掉而設計的，不代表自然的力也會產生同樣結果。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<p>「沒有外力」的版本由另一個團隊後來提出，見本站的 Buckmaster 案例。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從 OpenAI 的做法歸納，來源沒有證明哪一步是成功的原因。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>把題目的「證明」和「推翻」兩個方向分給不同組，不要只押一邊。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>先放幾個簡單的相關題。哪一題先有突破，就把資源移過去，並把解法當成下一題的提示。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>各組先各自探索，過一段時間再交換重點。太早交換會讓大家想的都一樣（這句是整理者的推論，來源只說鼓勵多樣，過些時候才互通）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>用 AI 寫 Lean 時，要另外檢查文字版和 Lean 版是不是同一個論證。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.ilfoglio.it/en/science/2026/10/14/news/openai-withdraws-three-demonstrations-after-one-day-and-calls-the-mathematical-pact-into-question--410393" target="_blank" rel="noopener">Il Foglio，2026/10/14</a></li><li id="s2"><a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">OpenAI 公告，2026/9/8（9/10 更新）</a></li><li id="s3"><a href="https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/" target="_blank" rel="noopener">Quanta Magazine，2026/9/8</a></li><li id="s4"><a href="https://cims.nyu.edu/~tristanb/statement.pdf" target="_blank" rel="noopener">Tristan Buckmaster 聲明，2026/9/7</a></li><li id="s5"><a href="https://arxiv.org/pdf/2610.08144" target="_blank" rel="noopener">Bastounis 等〈Navier–Stokes lost in translation〉，arXiv，2026/10/6</a></li><li id="s6"><a href="https://arxiv.org/pdf/2612.09131" target="_blank" rel="noopener">Newton、Gibbon、Sreenivasan，arXiv，2026/12/22 版</a></li><li id="s7"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" target="_blank" rel="noopener">Kevin Buzzard 部落格，2026/11/12</a></li></ol></section><div class="pn"><a href="math-navier-stokes-buckmaster.html">上一篇：Buckmaster 與 Alpöge 用多家 AI 做出 Euler 方程式爆掉的證明，又宣稱「無外力」Navier–Stokes 也會爆；後者關鍵數值資料尚未公開，未獲確認</a><a href="math-openai-722.html">下一篇：OpenAI 一次公開 722 篇 AI 數學稿：約 4,000 題、每個成果平均三小時運算，一天內撤回 3 篇</a></div></div></main></body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>經濟學家的 Claude Code 工作法：讓產出容易檢查，而不只是產出得快</title><meta name="claude:search" content="經濟學家的 Claude Code 工作法：讓產出容易檢查，而不只是產出得快。Paul Goldsmith-Pinkham 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="經濟學家的 Claude Code 工作法：讓產出容易檢查，而不只是產出得快。Paul Goldsmith-Pinkham"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">經濟學家的 Claude Code 工作法：讓產出容易檢查，而不只是產出得快</h1><dl class="meta"><dt>誰</dt><dd>Paul Goldsmith-Pinkham</dd><dt>團隊</dt><dd>耶魯大學管理學院；與 Markus Brunnermeier 的 Markus Academy 合作</dd><dt>領域</dt><dd>經濟學・財務金融</dd><dt>時間</dt><dd>2026/03 至 2026/07</dd><dt>用的 AI</dt><dd>Claude Code 為主；也用 Codex、ChatGPT、Gemini</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>本人示範與教學；複製出文獻已知的現象</dd><dt>資料類型</dt><dd>本人撰寫文章（附影片系列）、第三方摘要</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>AI 讓寫程式和跑分析變得很便宜，但檢查對不對的成本沒有降多少。結果是堆出越來越多沒人核對過的成果，作者稱為「驗證債」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這一系列文章和影片示範，怎麼安排工作環境，讓檢查做得完。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p><strong>權限。</strong> 作者認為，每一步都按同意其實沒有保護作用，因為人很快就不看了。真正有用的是事先限制環境：能看到哪些資料夾、能不能上網、密碼有沒有放在裡面。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“They’ve become friction without protection — a false sense of security.”</span>它們變成了沒有保護作用的阻力，一種假的安全感。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+</blockquote>
+<ul>
+<li>做法是把代理放進「容器」，也就是電腦裡的一台小電腦。只放進這個專案的資料夾，然後才讓它自由行動。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>容器只管它能「做」什麼，不管資料外流。只要模型讀了檔案，內容就離開你的電腦。個資要先清除，真正敏感的資料要用本機模型。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<p><strong>技能檔。</strong> 把反覆做的事寫成一份說明，例如怎麼摘要論文、審稿時看什麼。作者強調，它不會讓模型變強，只是讓每次做法一致。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p><strong>個人研究助理。</strong> 作者有一個常駐代理，住在容器裡，用手機訊息聯絡。主要資料庫只能讀不能改。它不接觸信箱和行事曆。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<p>示範題目：公司股票上市後，長期表現是不是比大盤差？這是文獻已知的現象，適合拿來試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li>交代任務：用一位學者整理的上市名單，加上股價資料庫，估計異常報酬，給一張圖和一張表。方法故意不說清楚，看它怎麼選。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>但「紀錄怎麼留」要說得很細。每到一個段落就存一個版本，並寫明為什麼。<code>DECISIONS.md</code> 記下每個方法選擇、放棄的選項和把握程度。<code>LOG.md</code> 寫成共同作者看得懂的敘述。每一步都印出樣本數、少了誰、為什麼。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>讓它自己跑約 25 分鐘。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>像審稿人一樣，一個版本一個版本看，不要一次面對幾百行程式。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>列出「程式很漂亮但答案仍可能錯」的檢查點：日期是不是用了指定來源、第一天報酬和公布值合不合、下市公司怎麼處理、換一個比較基準結論會不會變。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>發現問題，就在 GitHub 上開一個「議題」，寫清楚要查什麼。再開一個沒有記憶的新對話，請它處理那個議題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>論文裡的數字不手打，由程式產生檔案，論文自動讀入。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>找資料的部分，作者另有示範：從空資料夾開始，請它找美國五十年來各年齡層的住屋自有率。第三方摘要記載，它先在一個資料庫找不到，改到人口普查局，被擋後修正連線方式，約六分鐘整理出兩份表格。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>AI：找資料、寫程式、合併資料、畫圖、寫結果段落、處理議題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>人：定問題、決定紀錄規格、逐版審查、判斷方法是否合適，最後負責。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>也可以請另一家模型來審，能抓到真的問題。但作者認為仍然必須有人簽名負責。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>結果是上市後三年的平均異常報酬為 −19.7%，和文獻的方向一致。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>換一種算法得到 −17.8%，方向不變。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>要求和已公布的第一天報酬核對，結果發現根本做不到，因為 AI 用的是月資料。於是再開一個議題，改用日資料重做，結論得到確認。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>決策紀錄檔寫著已經做了另一種算法當穩健性檢查，其實沒有做，沒有圖也沒有程式。作者說，叫它「仔細一點」有些用，但更可靠的是把任務切小。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>沙盒示範中，代理去抓一位學者的網頁被擋下。作者說在沙盒裡失敗看得見，也傷不到別的東西。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>技能裝太多，會占用模型能讀的空間，也可能在不該用時觸發。別人寫的技能等於別人的指令在你的電腦上執行，安裝前要讀過。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>能在半小時內做出一份看起來完整的實證分析。但示範是已知結論的題目，不是新發現。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>自動化的數字流程只保證論文和程式一致，不保證程式正確。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者不認為研究會因此全自動，品味、判斷和責任仍在人這邊。這是作者的看法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>在開始之前就要求留下紀錄，不要事後才補。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把紀錄當地圖，不當證明。它說做過的，要去找實際的檔案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>意見要具體。不說「好像怪怪的」，要說「為什麼合併時少了四家公司」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>演講後把每個提問各開一個議題，請 AI 先草擬回答，並標出哪些需要新的分析。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>技能檔的說明要寫「什麼時候用」，不要只寫名稱。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>畫圖時指名一位你欣賞的風格，比一項一項指定參數有效。這一點來自第三方摘要。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://paulgp.substack.com/p/integration-and-collaboration-in" target="_blank" rel="noopener">本人 Substack，2026/07/03</a></li><li id="s2"><a href="https://paulgp.substack.com/p/skills-specifying-how-an-agent-should" target="_blank" rel="noopener">本人 Substack，2026/05/24</a></li><li id="s3"><a href="https://paulgp.substack.com/p/permissions-sandboxes-and-autonomous" target="_blank" rel="noopener">本人 Substack，2026/05/24</a></li><li id="s4"><a href="https://velikov-mihail.github.io/ai-econ-wiki/summaries/empty-folder-to-figure" target="_blank" rel="noopener">第三方摘要，原文 2026/03/29</a></li></ol></section><div class="pn"><a href="soc-breen-shakespeare.html">上一篇：歷史學者用 AI 在英國法庭檔案裡找到一筆莎士比亞 1593 年的新紀錄</a><a href="soc-accstack.html">下一篇：AccStack：AI 讀公開文獻，整理出約 6,072 種語言的重音與聲調目錄，幾乎每筆都附原文引句</a></div></div></main></body></html>

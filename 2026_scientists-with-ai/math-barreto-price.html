@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大學生和自學者用公開版 ChatGPT 解 Erdős 問題：先踩兩次「早有人解過」，再靠換新對話互查做出新結果</title><meta name="claude:search" content="大學生和自學者用公開版 ChatGPT 解 Erdős 問題：先踩兩次「早有人解過」，再靠換新對話互查做出新結果。Kevin Barreto、Liam Price、Wouter van Doorn、Thomas Bloom、Nat Sothanaphan 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="大學生和自學者用公開版 ChatGPT 解 Erdős 問題：先踩兩次「早有人解過」，再靠換新對話互查做出新結果。Kevin Barreto、Liam Price、Wouter van Doorn、Thomas Bloom、Nat Sothanaphan"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">大學生和自學者用公開版 ChatGPT 解 Erdős 問題：先踩兩次「早有人解過」，再靠換新對話互查做出新結果</h1><dl class="meta"><dt>誰</dt><dd>Kevin Barreto、Liam Price、Wouter van Doorn、Thomas Bloom、Nat Sothanaphan</dd><dt>團隊</dt><dd>劍橋大學部學生；獨立研究者；erdosproblems.com 社群</dd><dt>領域</dt><dd>數論、組合數學</dd><dt>時間</dt><dd>2025/12–2026/5</dd><dt>用的 AI</dt><dd>GPT‑5.2、GPT‑5.2 Pro、Harmonic Aristotle、ChatGPT</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>第 728 題有形式驗證；第 1196 題與陶哲軒、Lichtman 等合寫論文；第 333 題撤回新穎宣稱</dd><dt>資料類型</dt><dd>報導／論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>Erdős 問題網站原本是數學愛好者交流的地方。Barreto 和 Price 都是二十出頭，2025 年夏天在 Discord 認識。兩人相信最新的模型能解一些未解題，就整批丟題目進去。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這一案的重點是：不在大公司、也不是專業數學家的人，只用公開的模型，能走到哪裡。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>兩人用 GPT‑5.2 系列，並發現一個提示技巧：如果告訴模型「這題還沒人解」，它就做不太動。所以要讓它以為題目比實際簡單。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<p>Price 的流程如下：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li>先請一個聊天視窗解題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>開一個全新的視窗，把解答貼過去，請它檢查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>重複，直到看起來可行。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>再由 Barreto 找懂的數學家來看。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>報導說，這和公司內部自動化的流程原理相同，差別是 Price 手動操作。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>時間線：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>2025 年聖誕節早上，Barreto 宣布解出第 333 題，並說據自己所知，這是 AI 第一次完全自主解出未解的 Erdős 問題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>幾小時後有人指出，Erdős 自己在 1977 年的論文就給了答案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>2026 年 1 月 4 日，用 GPT‑5.2 Pro 解出第 728 題，這次沒人找到更早的證明。再用 Aristotle 做形式驗證，由 Sothanaphan 請 ChatGPT 寫成文章。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>2026 年 5 月，和陶哲軒、Lichtman 等人合寫論文，解決第 1196 題。這是多人合作的成果，不能算成模型單獨解出。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>解答主要來自模型。Price 自己承認，數學程度不足以驗證最後的答案，所以必須找人。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>van Doorn 是另一種用法：看到模型的想法後，先消化、理解、簡化，再推廣。van Doorn 說自己近期許多論文，大部分功勞應歸給 AI，但自己寫的證明比 ChatGPT 的更簡單、更一般、更好讀。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>三道關卡：換新對話互查、Aristotle 形式驗證、懂的數學家審閱。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Google 團隊的論文（Barreto 是共同作者）轉述 Barreto 的說明：第 205、401、728、729 題的論證都緊跟著前人的想法，有些很像 van Doorn 在留言區的推論，有些像 Pomerance 以前的研究。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>第 333 題是典型失敗。Barreto 公開認錯，並請大家更重視文獻搜尋，還說這種事自己已經中招兩次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“it’s quite gut-wrenching”</span>真的很難受。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>後來成功也帶來新問題。Bloom 說，現在常有人貼出 100 到 200 頁的論文，由 AI 證明、AI 檢查、AI 撰寫，沒有人讀過，也不會有人讀。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Bloom 對此感到意外：儘管大公司很關注，2026 年春天以前，多數新結果來自業餘愛好者和大學生，用的是公開模型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>代價是，專業數學家對這些題目失去興趣。解過幾十題的 Noga Alon 說，AI 開始解之後，自己就不再試了。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從報導歸納，不是受訪者明文給的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>解題和檢查用不同的新對話，不要讓同一個對話自己檢查自己。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>提示裡不要強調「這是未解難題」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>宣布前做徹底的文獻搜尋，包括原作者自己後來的論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>自己看不懂的證明，一定要找到願意看的人，並用形式驗證補強。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>拿到 AI 證明後，試著簡化和推廣。這是人目前仍能加值的地方。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.quantamagazine.org/how-ai-tore-through-a-mathematical-community-20260803/" target="_blank" rel="noopener">Quanta Magazine，2026/8/3</a></li><li id="s2"><a href="https://arxiv.org/pdf/2601.22401" target="_blank" rel="noopener">Google DeepMind 團隊（Barreto 為共同作者），arXiv，2026/2/5 版</a></li></ol></section><div class="pn"><a href="math-alphaproof-nexus.html">上一篇：AlphaProof Nexus：讓模型直接寫 Lean 證明，353 題 Erdős 問題解出 9 題，492 個數列猜想證出 44 個</a><a href="math-equational-theories.html">下一篇：陶哲軒發起的 Equational Theories：五十多人加自動證明工具，判定 2200 萬個代數蘊含關係，語言模型只幫上小忙</a></div></div></main></body></html>

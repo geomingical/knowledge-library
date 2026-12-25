@@ -1,0 +1,113 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用 120 道人工核對的查詢測六套 AI 系統，發現抓資料這一步就先錯了</title><meta name="claude:search" content="用 120 道人工核對的查詢測六套 AI 系統，發現抓資料這一步就先錯了。Ferdous Nasri、Mark Gurev、Patrick Varilly、Krithik Ramesh、Nuala A. O&#x27;Leary、Jonah Cool、Bernhard Y. Renard、Pardis C. Sabeti、Laura Luebbert 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="用 120 道人工核對的查詢測六套 AI 系統，發現抓資料這一步就先錯了。Ferdous Nasri、Mark Gurev、Patrick Varilly、Krithik Ramesh、Nuala A. O&#x27;Leary、Jonah Cool、Bernhard Y. Renard、Pardis C. Sabeti、Laura Luebbert 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">用 120 道人工核對的查詢測六套 AI 系統，發現抓資料這一步就先錯了</h1><dl class="meta"><dt>誰</dt><dd>Ferdous Nasri、Mark Gurev、Patrick Varilly、Krithik Ramesh、Nuala A. O&#x27;Leary、Jonah Cool、Bernhard Y. Renard、Pardis C. Sabeti、Laura Luebbert 等</dd><dt>團隊</dt><dd>波茨坦大學哈索普拉特納研究所、博德研究所、麻省理工學院、FutureHouse、Lyra Labs、美國國家生物技術資訊中心、哈佛大學、霍華休斯醫學研究所、Anthropic</dd><dt>領域</dt><dd>生命科學・病毒基因組資料檢索、AI 代理評估</dd><dt>時間</dt><dd>2026 年，預印本 2026/06</dd><dt>用的 AI</dt><dd>Biomni（後端 Claude Sonnet 4）、Edison Analysis、GPT-5.2-pro、GPT-5.5、Claude Sonnet 4、Claude Opus 4.7（後四者都配網路搜尋與程式執行）</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本／基準測試／工具開源</dd><dt>資料類型</dt><dd>論文／公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>疫苗抗原設計、抗體探索、病毒監測，幾乎每一條計算流程的第一步都是去公開資料庫查序列。但這些介面本來是給人在網頁上互動用的，不是給程式用的，查詢不具確定性，也沒有機制可以驗證抓回來的資料是不是真的滿足條件。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>在自動化流程裡，這個問題特別嚴重：抓資料的錯誤很難被發現，也很難更正，會一路傳到下游的資料集和結論。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>作者之一 Laura Luebbert 在隨附的文章裡把這件事比喻成開車穿過汽車發明前就蓋好的老城：基礎建設可能很美、設計也用心，但街道窄、轉彎急，而且路線要靠在地知識，再強的車也沒用。文章指出軟體工程的基礎建設本來就是為「車」（代理）蓋的，有鋪好的路、清楚的車道、版本控制和文件完整的介面，所以寫程式的代理進步得比生物學的代理快得多。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這篇文章的核心主張是：生物學代理的瓶頸不只在推理能力，而在缺少可以確定性執行的查詢層。科學家說得出自己要什麼，代理卻沒有可靠的方法去拿到資料。而在生物學裡，小錯誤的後果可能很嚴重，例如用錯基因組版本的座標、無意間把兩種資料庫的紀錄混在一起、把部分基因組當成完整基因組、搞錯分節病毒的片段名稱，或因為中繼資料欄位不一致而漏掉相關紀錄。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>文章舉的真實例子是 2026 年剛果民主共和國的伊波拉疫情（Bundibugyo 病毒）。2026 年 5 月 14 日當地研究所分析 13 份血液檢體，隔天確認其中 8 份，疫情隨即宣布；到 5 月 29 日世界衛生組織已通報超過 1000 例確診與疑似病例，含超過 200 例死亡。要回答「這株和以前的差多少」、「現有診斷還測得到嗎」、「現有療法還有效嗎」，第一步就是去比對歷史基因組，而這一步卻要人在網頁介面上手動點選、手動重現複雜的篩選條件，然後祈禱結果完整正確。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>作者做了 VirBench，120 道由專家人工整理的查詢。正確答案是人自己在 NCBI Virus 網頁介面上逐題執行後定出來的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>查詢涵蓋 40 種病原體和多個分類層級，從「所有病毒」或整個科，到物種層級，再到單一登錄號查詢。每題指定病原體，再加上最多 16 種篩選條件的組合，包含宿主、地理位置、採樣與釋出日期區間等。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>難度是刻意做成漸進的，從少量篩選條件加常見病原體，到大量條件、罕見病原體，以及預期結果為零的邊界情況。預期序列數從 0 到 3226，中位數 22。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>為了讓答案長期穩定，除了三道以登錄號查詢的題目，所有題目都設了釋出日期上限。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每套系統每題各跑三次。準確率定義是三次中完全命中預期數量的比例；穩定度用重複執行的變異係數換算；誤差大小用對數化的平均絕對誤差。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>先測沒有專用檢索層的情況：六套系統各自用自己的網路搜尋與程式執行能力去回答 120 題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>分析失敗模式，看是少算還是多算，以及隨篩選條件數量如何變化。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>作者寫了一個確定性的工具 gget virus，把原本只隱含在網頁介面裡的篩選邏輯做成結構化介面，並自動處理網址組裝、分頁、登錄號分批、重試和格式解析。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>工具會依查詢挑選處理路徑：先抓輕量的中繼資料並套用所有伺服器端篩選，再在本機篩一次，組出最小的登錄號集合，最後只下載這批對應的完整紀錄。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>再測一次：同樣六套系統，這次指示它們使用 gget virus。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>另外做壓力測試：把 120 道查詢轉成結構化的 JSON，確保三種方法（NCBI Datasets REST API、NCBI Datasets 指令列工具、gget virus）參數完全一致，然後在 24 小時內每小時跑一輪，分別做循序與三題同時的並行測試。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人設計基準、人工建立正確答案、寫檢索工具、分析失敗模式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>被測的 AI 系統只負責回答查詢，等於是受測者而不是研究者。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>正確答案全部由人工在網頁介面上執行後核對，這是整個基準的基礎。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每題重複三次，同時報告準確率、穩定度和誤差大小三個指標，而不是只看平均準確率。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>沒有檢索層時的平均準確率：Claude Sonnet 4 是 16.9%，Biomni 22.5%，Edison Analysis 40.0%，GPT-5.2-pro 67.1%，Claude Opus 4.7 83.2%，GPT-5.5 91.3%。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>指示使用 gget virus 後：Claude Sonnet 4 升到 92.8%，Biomni 90.0%，Edison Analysis 93.1%，GPT-5.2-pro 98.9%，Claude Opus 4.7 98.3%，GPT-5.5 99.7%。穩定度落在 0.92 到 1.00。誤差大小方面，較舊的系統從原本的水準降到對數值 0.18 到 0.23，前沿模型降到 0.01 到 0.03。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>
+<p>同一篇文章還做了一個下游影響的示範。用同一段提示問三次，Sonnet 4 分別抓回 106、15、5 條伊波拉病毒序列，正確答案是 266 條。拿這些序列各自建演化樹後，人工整理的序列集推出的最近共同祖先時間是 2014 年 1 月，和既有文獻一致；代理抓的三組裡有兩組明顯不完整，其中一棵樹把時間推到 1922 年；剩下那一組表面上看起來合理，卻漏掉了幾內亞的序列，把時間移到 2014 年 4 月，直接改變了對疫情起始時間的推論。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</li>
+<li>
+<p>資料量也量了：抓 2025 年釋出、含表面醣蛋白的所有 SARS-CoV-2 序列，傳統「先全下載再篩」要下載 284 GB 並自己寫腳本，用這個工具只需要 3.8 GB，減少 98%。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>沒有檢索層時，代理普遍少算序列，原因符合分頁沒處理完、提早結束檢索，或沒有把多頁結果彙總。有些代理則是多算比少算更常見，代表篩選條件套用方式有系統性問題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>準確率會隨篩選條件數量增加而下降。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>中繼資料本身就不一致。有一題有三筆序列符合所有條件，但地理資訊不在預期的欄位裡：location 欄位是空的，region 欄位寫「Asia」，真正的地理訊號藏在病毒名稱裡。作者的處理方式是讓工具同時搜尋 location、region 和 virusName 多個欄位，模仿網頁介面的行為。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>加了工具之後還是有殘留錯誤，而且原因換了。有些代理乾脆忽略使用該工具的指示，改用別的 API（Claude Sonnet 4 有 2 次，GPT-5.2-pro 有 25 次、分布在 24 道查詢上）；有些則是參數給錯，即使作者一再把說明文件改得更明確、更結構化也一樣。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>作者的結論因此是：剩下的問題不在有沒有確定性介面，而在代理能不能正確呼叫它，以及能不能不要多做無謂的再詮釋。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>原生的 NCBI 方法在壓力測試下成功率會在各輪之間起伏，工具靠內建重試和備援策略維持穩定，代價是並行時的最長執行時間可能變長。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>這篇測的是「抓資料」這一層，不是科學判斷。準確率高不代表下游分析正確。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>基準本身不公開下載，有意避免被拿去記答案，想用的人要寫信向通訊作者申請。這對獨立重現是個限制。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>比較條件並不對等，這點要特別注意。文章的註腳說明，Biomni 測的是開源版（v0.0.8，底層用 Claude Sonnet 4），不代表商業產品的表現；Edison Analysis 因為任務性質會觸發生物安全的存取限制，只好退回使用較舊的模型（例如 Claude Sonnet 4）才能跑完基準，所以它的結果不能直接拿來和別的系統比。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>資助與利益揭露寫在文中：部分經費來自美國國家生物技術資訊中心，作者之一在 Anthropic，研究用到的 GPT 模型部分由 OpenAI 以額度形式資助。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>不要假設代理會把資料抓對。先做一個小規模、人工核對過答案的檢索基準，再決定要不要信任後面的分析。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>同一題重複跑三次，同時看準確率、穩定度和誤差大小。只看一次的結果會嚴重高估。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>把容易錯的操作（分頁、批次、重試、篩選邏輯）寫成確定性的工具層，讓模型呼叫，而不是讓模型自己組網址和翻頁。這一招在這篇讓最差的系統從 16.9% 跳到 92.8%。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>設計查詢時刻意包含「預期結果為零」的題目，這類題目最能暴露系統是不是在亂答。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>公開資料庫的欄位本身可能不一致，工具要跨多個欄位搜尋同一個概念。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>工具要讓人（和代理）看得到「怎麼抓的」，不只是「抓到什麼」，這樣看起來合理的答案才能被檢查和重現。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>就算提供了工具，也要檢查代理有沒有真的用它。忽略指示改用別的 API 是真實發生過的失敗模式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/agents-in-biology" target="_blank" rel="noopener">Laura Luebbert，Paving the way for agents in biology，Anthropic，2026/6/8</a></li><li id="s2"><a href="https://arxiv.org/pdf/2606.06749" target="_blank" rel="noopener">Nasri 等，VirBench 與 gget virus，arXiv 2606.06749，2026/06</a></li></ol></section><div class="pn"><a href="bio-uplift.html">上一篇：兩位沒做過核心最佳化的人監督 AI，四週內加速三十多個生物分子模型，準確度沒有可辨別的下降</a><a href="bio-virtualbiotech.html">下一篇：把數萬個 AI 代理組成虛擬藥廠，不到一週分析完五萬多個臨床試驗</a></div></div></main></body></html>

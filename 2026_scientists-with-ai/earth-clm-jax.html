@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用五階段代理流程翻譯陸面模式：先做標準答案，再讓 AI 反覆翻譯、測試、修理</title><meta name="claude:search" content="用五階段代理流程翻譯陸面模式：先做標準答案，再讓 AI 反覆翻譯、測試、修理。Aya Lahlou、Linnia Hawkins、Pierre Gentine 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="用五階段代理流程翻譯陸面模式：先做標準答案，再讓 AI 反覆翻譯、測試、修理。Aya Lahlou、Linnia Hawkins、Pierre Gentine"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-earth">← 所有案例</a></p><p class="kick">地球科學、氣候、地理</p><h1 style="font-size:clamp(28px,4vw,42px)">用五階段代理流程翻譯陸面模式：先做標準答案，再讓 AI 反覆翻譯、測試、修理</h1><dl class="meta"><dt>誰</dt><dd>Aya Lahlou、Linnia Hawkins、Pierre Gentine</dd><dt>團隊</dt><dd>哥倫比亞大學、LEAP 科學與技術中心</dd><dt>領域</dt><dd>地球科學・陸面與生態模式</dd><dt>時間</dt><dd>2026/06</dd><dt>用的 AI</dt><dd>Claude 命令列代理（正文未寫明版本）</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本；單一測站驗證</dd><dt>資料類型</dt><dd>論文（作者自述流程）、作者簡報</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>陸面模式模擬植物和土壤怎麼和大氣交換水、熱和碳。CLM-ml-v2 是其中一個，把樹冠分成很多層來算，用 Fortran 寫成，約 1.9 萬行、102 個模組。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>舊程式有個限制：它無法直接告訴你「參數改一點，結果會變多少」。調參數時只能反覆試跑，常見方法要跑幾千到十萬次。翻成 JAX（一種 Python 工具）後，電腦能自動算出這個變化率，叫做「可微分」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>建立三份狀態文件，和程式碼放在一起，當作 AI 的外部記憶：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li><code>CLAUDE.md</code>：專案慣例和翻譯對照規則。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><code>plan.md</code>：每個模組、每個階段做完了沒。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><code>CHANGELOG.md</code>：目前狀態，以及失敗過的嘗試。記下失敗很重要，不然下一次對話會走同一條死路。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>先畫依賴關係圖：哪個模組用到哪個模組。然後排順序，被別人用到的先翻。如果順序不對，AI 會自己編造還沒看過的資料型別。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用原版 Fortran 做「標準答案」。把副程式依好不好測分三類：能直接呼叫的、稍微改一下就能測的、完全綁在一起不能單獨測的。這一步做出 26 個測試程式，涵蓋 10 個模組的 32 個副程式。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>一個代理翻譯模組，另一個代理寫測試，把同樣的輸入餵給新程式，和標準答案比。相對誤差要在萬分之一以內。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>沒通過就交給修理代理，讀錯誤訊息、改程式、再測。一直到通過，或在紀錄檔標記請人處理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>以上用「Ralph 迴圈」自動執行：AI 說做完了，程式就把同一份指示再送一次，直到檢查條件真的成立。這是為了對付 AI 太早宣布完成的習慣。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把所有模組組起來，和原版的完整結果比。這時又冒出單獨測試沒抓到的錯，例如模組之間的陣列形狀和編號對不上。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>最後檢查變化率：和「真的把參數改一點點再跑一次」的結果比，誤差要在 1% 以內。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>AI 翻譯、寫測試、修錯。變化率驗證階段記錄到的 48 個錯，有 81.2% 在第一次嘗試就由 AI 自己修好。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>人在 AI 卡住時重新說明問題，主要是需要深入了解 JAX 運作方式的那幾類。這個階段約 46 次代理對話，人的監督時間估計約 10 到 15 小時。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>在加州一處核桃園測站，跑 2007 年 5 月整個月、1,488 個半小時步，新舊版的各項輸出相關係數都是 1.000。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>變化率和獨立算法比，參與計算的參數相對誤差都小於萬分之一。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>速度：同時跑 2,048 組參數，原版依序跑要 553 秒，新版在 GPU 上要 23.4 秒，快 24 倍。但論文同一段又寫，平均每次計算只快 4.7 倍，兩個數字算不攏，論文沒有解釋。後一句是整理者的提醒。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>變化率驗證階段記錄了 48 個錯，分 9 類。最多的一類有 17 個，是程式在「沒走到的那條分支」上除以零，讓變化率變成無效值。修法固定，全部一次修好。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>最難的一類，是對「反覆逼近求解」的程式算變化率，數值會爆炸。這需要人指出該用的數學方法（隱函數定理）。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>自動迴圈會略過所有權限詢問。作者提醒只能在隔離環境使用，並在部署前檢查紀錄檔。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>論文說這證明了一個 1.9 萬行的模式可以不靠人手重寫就翻完，而且數值等價。請連同下一點的驗證範圍一起看；後一句是整理者的提醒。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>驗證只有一個測站、一個月。參數調校只示範了三個參數、一個時間點，而且目標是人造的已知答案，還不是真實觀測。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者下一步想翻更大的 CLM5 和另一套大氣參數化程式，目前還沒做到。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>動手前先做標準答案。輸入和輸出都存檔，之後每次改動都拿來比。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>按依賴順序做。AI 每次都能看到已完成的前置部分，就不必猜。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把失敗的嘗試寫進檔案，讓下一次對話先讀。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>單元都通過，不代表組起來會對。一定要另外做整體測試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>完成與否由測試決定，不由 AI 說了算。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>小組較早的簡報估計，單次翻譯成功率約 45% 到 73%，修兩三輪後可到 80% 到 92%。這些數字引自別的研究，不是這個專案量到的，但說明了修理迴圈的必要。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2606.07681" target="_blank" rel="noopener">arXiv 2606.07681，2026/06/04</a></li><li id="s2"><a href="https://github.com/AyaLahlou/clm-ml-jax" target="_blank" rel="noopener">Lahlou 等人簡報，日期不明</a></li></ol></section><div class="pn"><a href="earth-amoc-assessment.html">上一篇：十三位氣候科學家和 Gemini 一起寫評估報告：46 小時完成，AI 初稿幾乎都留下，但關鍵判斷被人推翻</a><a href="earth-cmip-forge.html">下一篇：CMIP-Forge：讓 AI 自己分析氣候模型，再請兩個 AI 審稿，結果審稿也會把對的改錯</a></div></div></main></body></html>

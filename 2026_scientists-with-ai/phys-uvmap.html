@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ménard 用 Claude Science 補完第一張全天空紫外線地圖</title><meta name="claude:search" content="Ménard 用 Claude Science 補完第一張全天空紫外線地圖。Brice Ménard 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Ménard 用 Claude Science 補完第一張全天空紫外線地圖。Brice Ménard"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">Ménard 用 Claude Science 補完第一張全天空紫外線地圖</h1><dl class="meta"><dt>誰</dt><dd>Brice Ménard</dd><dt>團隊</dt><dd>約翰霍普金斯大學；同時任職 Anthropic</dd><dt>領域</dt><dd>天文・多波段巡天與影像補全</dd><dt>時間</dt><dd>2026 夏–10</dd><dt>用的 AI</dt><dd>Claude Science（來源沒有寫底層模型版本）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>本人報告／地圖公開／約三分之一天空為推估值</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>臭氧層會吸收紫外線，所以只能從太空拍。最大的一批資料來自 NASA 的 GALEX，約 38,000 次觀測，涵蓋三分之二的天空。為了保護儀器，它刻意避開亮星，包括銀河盤面。所以紫外線天空圖一直滿是破洞。</p>
+<p>補洞的統計方法早就有，但要幾週繁瑣的校正。這種「有用但永遠排不上優先」的工作，大家都有一堆。Ménard 上課時每次都得為破洞的圖道歉。</p>
+<h2>怎麼設定</h2>
+<p>任務用一句話就說得完：找齊所有公開的紫外線資料，調到同一個標準，合成一張圖，並補上從沒拍過的地方。由 Claude 指揮一群代理執行。代理數量、token 和費用，來源沒有說明。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>找資料</strong>：代理上網蒐集公開的紫外線巡天。</li>
+<li><strong>每一份先自己對齊</strong>：不同時間拍的影像要能互比，並去掉亮星的光暈。很多代理分區同時處理。</li>
+<li><strong>不同望遠鏡互相校正</strong>，統一解析度和座標。Ménard 給大方向，Claude 分派工作。</li>
+<li><strong>補洞</strong>：用「圖像修補」技術，也就是讓模型學會一塊影像和周圍的關係。另外加入可見光、紅外線和無線電資料，先在有紫外線的三分之二學會關係，再推到沒有的三分之一，並給出信心程度。</li>
+<li><strong>加上星星</strong>：用 Gaia 衛星的可見光資料，估算一億多顆恆星的紫外線亮度，疊上去。</li>
+<li><strong>反覆改版</strong>：好幾天裡做了十幾版。節奏固定：先來回討論下一步，然後 Claude 自己算幾小時，Ménard 去做別的研究。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>Ménard</strong>：定目標、給高層次指示、看圖、指出不對勁的地方。<strong>Claude 和代理</strong>：找資料、校正、訓練補洞模型、計算、修正。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li><strong>遮住已知的再猜</strong>：把有資料的區域故意遮掉一部分，叫模型補，再對照真值。改了幾輪後，誤差約 10%。</li>
+<li><strong>標明真假</strong>：地圖附有圖層，每個像素標示「實測」或「推估」，並給出不確定度。</li>
+<li><strong>代理互審</strong>：做了兩輪，但漏掉一個明顯的問題，見下面。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>有天晚上 Ménard 看圖，發現最暗的一區有淡淡的圓形，一個比一個亮一點或暗一點。那是每次觀測的圓形視野，因為地球大氣的微光沒扣乾淨。</p>
+<p>Claude 在計畫一開始就把這列為已知問題，但地圖還是通過了兩輪代理審查，沒有人（或代理）抓到。</p>
+<blockquote>
+<p><span class="en" lang="en">“I can see discs with the imprint of individual observations; can you correct that?”</span>我看得到一個個圓盤，是單次觀測留下的痕跡，你能修正嗎？</p>
+</blockquote>
+<p>代理追到原因，對全部 38,000 次觀測重新校正，幾小時後圓圈消失。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>來源沒有提到圖是否經過外部專家驗證。這張圖主要是教學和參考用途。三分之一是推估，不能當成觀測。約 10% 的誤差是在「遮住已知區域」時量的；銀河盤面環境不同，真正的誤差是否一樣，文章沒有說明。</p>
+<p><strong>利益關係</strong>：Ménard 同時是 Anthropic 的研究員，使用的是 Anthropic 產品。</p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納，不是原作者的原話。</p>
+<ol>
+<li><strong>拿「有用但一直排不上」的工作來試</strong>，方法已知、只是繁瑣。</li>
+<li><strong>遮住已知答案來量誤差</strong>，任何補資料的工作都適用。</li>
+<li><strong>成品要能分辨哪裡是實測、哪裡是推估。</strong></li>
+<li><strong>自己看圖，尤其是最暗、最邊緣的地方。</strong> 代理審過兩輪也會漏。</li>
+<li><strong>把開工時列的「已知問題」變成最後驗收清單</strong>，逐項打勾。這是從本案的疏漏得到的提醒。</li>
+<li><strong>說你看到什麼，不用先說原因</strong>，讓代理自己追。</li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/the-missing-map-of-the-sky" target="_blank" rel="noopener">The missing map of the sky，2026/10/8</a></li></ol></section><div class="pn"><a href="phys-spears.html">上一篇：核融合學者 Spears 和 GPT-5 花六小時建出燃燒波的簡化模型，並用理論回頭檢查</a><a href="phys-vibecal.html">下一篇：把工程師的手感寫成技能，作者稱語言代理用 4.7 小時調校 112 量子位元晶片，完成 108 個；附錄也露出「全自動」的界線</a></div></div></main></body></html>

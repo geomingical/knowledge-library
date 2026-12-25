@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hsu 用「一個模型提出、一個模型挑錯」完成量子論文，核心想法來自 GPT-5，但隨後被指出測錯了東西</title><meta name="claude:search" content="Hsu 用「一個模型提出、一個模型挑錯」完成量子論文，核心想法來自 GPT-5，但隨後被指出測錯了東西。Steve Hsu（徐道輝）；批評者 Jonathan Oppenheim、Nirmalya Kajuri 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Hsu 用「一個模型提出、一個模型挑錯」完成量子論文，核心想法來自 GPT-5，但隨後被指出測錯了東西。Steve Hsu（徐道輝）；批評者 Jonathan Oppenheim、Nirmalya Kajuri"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">Hsu 用「一個模型提出、一個模型挑錯」完成量子論文，核心想法來自 GPT-5，但隨後被指出測錯了東西</h1><dl class="meta"><dt>誰</dt><dd>Steve Hsu（徐道輝）；批評者 Jonathan Oppenheim、Nirmalya Kajuri</dd><dt>團隊</dt><dd>密西根州立大學；批評者來自倫敦大學學院等</dd><dt>領域</dt><dd>理論物理・量子場論與量子力學基礎</dd><dt>時間</dt><dd>2025/11–12</dd><dt>用的 AI</dt><dd>GPT-5、Gemini 2.5-Pro、Qwen-Max；最後檢查用 DeepSeek V3.1 與 Grok-4</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>已經同行審查（Physics Letters B）／有爭議，另有預印本反駁</dd><dt>資料類型</dt><dd>本人撰寫／論文／反駁論文／專家部落格</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>量子力學有一個基本性質叫「線性」：兩個解相加還是解。有人想修改它，但修改後會不會違反相對論？Hsu 想找一個判斷標準，用來檢查這類修改。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<p>核心方法叫「提出與查核」：一個模型往前推一步，另一個獨立的模型專門找錯。理由是，模型的錯分兩種：一種是簡單的計算錯，另一種是看起來合理的概念跳躍。後者連專家都會被帶偏。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>用了 GPT-5、Gemini 2.5-Pro 和 Qwen-Max，最後再用 DeepSeek V3.1 和 Grok-4 檢查。查核用的指令很短：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“You are a world class theoretical physicist. Check the following for errors. Review each equation and reasoning step. Identify all problems and summarize your findings.”</span>你是世界級的理論物理學家。檢查以下內容的錯誤，逐一檢視每個方程式和推理步驟，找出所有問題並摘要&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<p>Hsu 引用奧林匹亞數學類題目的經驗：這類方法得到正確證明的機率會提高好幾倍，token 用量則可能多十倍。這不是在物理研究上量到的數字。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>先拿自己最熟的論文試模型。</strong> Hsu 用自己 2014 年的論文問幾個模型，看誰真的懂。GPT-5 摘要得很完整，於是往下追問。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>問一個有方向的比較題。</strong> 請它比較一般量子力學的修改，和考慮量子場論後的修改，並提示後者必須牽涉整個波泛函。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>GPT-5 自己提議新方向</strong>：「如果你要，我可以用某個較少人用的形式寫一個草稿。」Hsu 說好。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>它推出一條判斷式。</strong> 這成為論文的核心。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>多輪查核加上自己計算</strong>，確認式子的推導沒錯。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>請模型查文獻</strong>，看有沒有人做過。模型回答找不到先例。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>投稿、審稿人要求加一個模型的分析。</strong> GPT-5 一次算對；其他模型一開始失敗，但當查核者時都收斂到同一個答案。論文被接受。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>GPT-5</strong>：提出用這個形式、推出核心式子、回應審稿意見。<strong>Hsu</strong>：給方向、判斷哪些建議有用、發現一個關鍵性質會被破壞、負責全文。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Kajuri 認為 Hsu 給的提示「很大」：指明要看整個波泛函後，選那個形式並不意外；但以那個條件為起點往下推，確實有巧思。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>Hsu 的經驗：多次查核都同意，是不錯但不完美的訊號；多次查核一直吵不出結論，就表示那一步有問題。把模型當成走廊盡頭的同事，會給意見，但不能全信。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p><strong>過程中的錯</strong>：模型主張可以用另一個分支（公理化場論）的定理來證明。看起來很有道理，但其實不對。那不是 Hsu 的專長，花了很多力氣才確定。這種「把遠方領域的技術搬來」的錯最難抓。線索正是：查核一直無法收斂。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p><strong>發表後的錯</strong>：Oppenheim 指出，這條判斷式測到的是「交互作用是不是局部的」，而不是「量子力學是不是線性」。用它來檢查，局部但非線性的理論會過關，可是那種理論早在 35 年前就證明違反相對論。真正的關鍵是「糾纏」，而整個分析沒有用到。Oppenheim 也註明，Hsu 的論文承認單靠這條判斷式不夠，另外訴諸微觀因果律被破壞；但 Oppenheim 認為這個推論沒有根據。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“all required explicit prompting to recognize the flaw”</span>全部都要明確提示，才認得出這個缺陷&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+</blockquote>
+<p>這句講的是 GPT-5.1、Claude Opus 4.5 和 Gemini 3 Pro：請它們審這篇論文，沒有一個主動發現。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>Kajuri 的看法比較折衷：判斷式仍可能有用，能排除某一類新模型；但它依賴的形式，據 Kajuri 說，1994 年已有論文指出，在超過二維時一般站不住，而模型沒有提到那篇論文。Kajuri 因此說結果可能不成立，但也可能在另一種代數寫法裡保留下來。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>這是很好的雙面教材。正面：模型提出一個據 Hsu 所知沒人走過的方向，也通過審稿。反面：照 Oppenheim 的看法，推導本身沒錯，卻回答了另一個問題，而且多個模型互查、人類專家和審稿人都沒擋下來。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Oppenheim 稱讚 Hsu 公開過程，因為這樣才看得出錯在哪裡。Hsu 自己也警告，非專家用 AI 做前沿研究，很可能產生大量「有細微錯誤」的成果。我們沒有找到 Hsu 對反駁論文的正式回應。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p><strong>利益關係</strong>：OpenAI 主管公開拿這篇當宣傳例子。Oppenheim 的反駁文章，也用了 Claude Opus 4.5 潤稿。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納。標「Hsu 的做法」的，是 Hsu 自己這樣做。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ol>
+<li>Hsu 的做法：<strong>用自己寫過的論文考模型</strong>，再決定用哪一個。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Hsu 的做法：<strong>提出和查核要分開</strong>，查核用新的對話，最好換一家模型。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Hsu 的做法：<strong>查核無法收斂，就停下來自己弄懂</strong>，不要挑喜歡的答案。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>除了「推導對不對」，另外問：「這條式子真的在測我要測的東西嗎？拿一個已知會失敗的例子套進去會怎樣？」</strong> 本案缺的就是這一步，提醒來自反駁論文。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>查文獻時，要它找「誰已經解過這個問題」和「誰批評過這個工具」</strong>，不要只問「有沒有人推過這條式子」。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li><strong>AI 從你不熟的領域搬來定理時，先假設它是錯的。</strong>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2511.15935" target="_blank" rel="noopener">論文 arXiv 2511.15935，2025/11/19</a></li><li id="s2"><a href="https://drive.google.com/file/d/16sxJuwsHoi-fvTFbri9Bu8B9bqA6lr1H/view" target="_blank" rel="noopener">Theoretical Physics with Generative AI（方法說明），2025/12/1</a></li><li id="s3"><a href="https://arxiv.org/abs/2512.07809" target="_blank" rel="noopener">反駁論文 arXiv 2512.07809，2025/12/8</a></li><li id="s4"><a href="https://nirmalyakajuri.substack.com/p/ais-first-physics-paper-slop-or-banger" target="_blank" rel="noopener">AI&#x27;s First Physics Paper: Slop or Banger?，2025/12/8</a></li></ol></section><div class="pn"><a href="phys-gwsurrogate.html">上一篇：GWAgent 讓 Claude 在模擬資料上反覆試錯，做出看得懂的重力波快速公式；後續研究再把專家經驗寫成 112 個技能</a><a href="phys-jfc.html">下一篇：MIT 團隊讓一群 Claude 代理從一行指令做完粒子物理分析，每題約 10 小時，只在「開箱看真實資料」前停下等人</a></div></div></main></body></html>

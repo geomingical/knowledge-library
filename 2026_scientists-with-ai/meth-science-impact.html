@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 讓個別科學家寫得更多，整體科學卻可能變窄，審查也更吃力：三份大型統計與一份反駁</title><meta name="claude:search" content="AI 讓個別科學家寫得更多，整體科學卻可能變窄，審查也更吃力：三份大型統計與一份反駁。研究團隊一（Qianyue Hao、Fengli Xu、Yong Li、James Evans）；研究團隊二（Keigo Kusumegi、Paul Ginsparg、Yian Yin）；反駁團隊（Renault、Bergeaud、Bosquet）；Google 團隊（Mihai Codreanu、Alex Imas、Juan Mateos-Garcia） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="AI 讓個別科學家寫得更多，整體科學卻可能變窄，審查也更吃力：三份大型統計與一份反駁。研究團隊一（Qianyue Hao、Fengli Xu、Yong Li、James Evans）；研究團隊二（Keigo Kusumegi、Paul Ginsparg、Yian Yin）；反駁團隊（Renault、Bergeaud、Bosquet）；Google 團隊（Mihai Codreanu、Alex Imas、Juan Mateos-Garcia）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">AI 讓個別科學家寫得更多，整體科學卻可能變窄，審查也更吃力：三份大型統計與一份反駁</h1><dl class="meta"><dt>誰</dt><dd>研究團隊一（Qianyue Hao、Fengli Xu、Yong Li、James Evans）；研究團隊二（Keigo Kusumegi、Paul Ginsparg、Yian Yin）；反駁團隊（Renault、Bergeaud、Bosquet）；Google 團隊（Mihai Codreanu、Alex Imas、Juan Mateos-Garcia）</dd><dt>團隊</dt><dd>清華大學與芝加哥大學；康乃爾大學與柏克萊加州大學；法國團隊；Google、Google DeepMind、MIT FutureTech</dd><dt>領域</dt><dd>跨領域方法・AI 對整體科學的影響</dd><dt>時間</dt><dd>2024/12 至 2026/9</dd><dt>用的 AI</dt><dd>不是用 AI 做研究的案例；研究對象是各種 AI 工具，包含 Gemini</dd><dt>AI 做到哪</dt><dd>第 1 級：助手（查文獻、改寫、寫程式）</dd><dt>結果狀態</dt><dd>兩篇已經同行審查，一篇方法反駁是預印本，一份是公司自己的調查報告；因果關係有爭議</dd><dt>資料類型</dt><dd>論文／公司報告</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>個案都是挑出來講的，成功的比較容易被看到。要知道 AI 對整個科學界的影響，得看大量論文和大規模調查。這裡放三份規模最大的，加上一份指出方法有問題的反駁。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>第一份看 1980 到 2025 年的 4,130 萬篇自然科學論文，用語言模型分類器找出「用了 AI 方法」的 310,957 篇。這裡的 AI 大多是機器學習，不是聊天機器人。資工和數學不算在內。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第二份看 2018 年到 2024 年 6 月的預印本：arXiv 約 120 萬篇、bioRxiv 221,000 篇、SSRN 676,000 篇。團隊從用字偵測作者何時開始用語言模型寫作。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第三份是 Google 的報告，合併 1,500 萬筆 Gemini 對話、2,600 多個專業模型，以及 600 多位英美科學家的問卷。問卷在 2026 年 7 月 27 日到 8 月 11 日進行。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p>第一份先訓練分類器，再比較同一領域裡用 AI 和不用 AI 的作者與論文，最後量主題的分布範圍。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>第二份先估計每篇摘要有多像語言模型寫的。作者第一次超過門檻的那個月，當成「開始使用」。再比較開始使用前後，每個月貼出幾篇論文。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>第三份用問卷問時間去了哪裡：省下多少時間、花多少時間檢查、現在卡在哪一步。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>這些是統計研究，由人設計並解讀。AI 在裡面主要當分類工具，或是被研究的對象。反駁文的作者另外揭露，部分程式用 Claude Code 協助寫成。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>第一份的分類器和專家判斷比對，F1 分數 0.875（這是兼顧漏抓和誤抓的分數，滿分 1）。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>第二份列出自己的限制，例如偵測不完美、只看摘要、開始使用的時間可能本來就和產量有關，所以難以當成因果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>第三份提醒，填問卷的人不能代表全體科學家，數字也是自己估的。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>先看個人的好處。用 AI 的研究者發表的論文是 3.02 倍，被引用是 4.84 倍，當上計畫主持人的時間早 1.37 年。這是相關，作者說不能完全確認因果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>再看整體的代價。用 AI 的研究，主題涵蓋的範圍縮小 4.63%，後續研究彼此接續的程度少 22%。作者的分析指向資料多寡：資料多的題目，更容易被拿來用 AI 做。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>寫作也有變化。第二份估計，開始用語言模型後，產量在三個預印本平台分別增加 36.2%、52.9% 和 59.8%。過去文字寫得複雜，和較容易通過同行審查有關；在語言模型輔助的論文裡，這個關係反過來了。審稿人少了一個快速判斷的線索。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>反駁集中在產量這一段。寫得越多的月份，越容易被偵測器抓到，所以「第一次被抓到的月份」本來就偏向產量高的月份。反駁團隊用完全沒有效果的假資料測試，原方法有 99.8% 的機會說有效果，正常應該在 5% 左右。拿真實資料、改用「data」「paper」「find」這些普通字當標記，也會出現類似的增幅。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>反駁團隊沒有說語言模型沒用，只說這個方法量不出因果。所以上面的產量增幅不宜直接引用成「AI 讓產量增加幾成」。後半句是整理者的建議。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>第三份最能說明現在卡在哪裡。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<ul>
+<li>平均每週省下將近 7 小時。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>有省到時間的人裡，89% 要把其中超過一成花在檢查 AI 的輸出，46% 要花超過四分之一。報告把這叫作「驗證稅」。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>約 44% 的人說，主要瓶頸往下游移，移到實驗、寫稿這些步驟。約 41% 的人說，還沒測試的假設越堆越多。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>49% 的人說 AI 讓自己偏向安全、小步前進的題目，28% 的人說自己做了更多高風險的題目。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>同一份問卷也有相反的訊號：約 67% 說敢問更有野心的問題，約 65% 說研究範圍變廣。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<p>最後一點和第一份「題目變窄」的方向一致，但一份是問卷，一份主要看語言模型流行之前的論文，不能當成同一件事的證明。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<p>利益關係：第三份由 Google 和 Google DeepMind 主導，兩者都賣 AI 產品。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>估時間時，把檢查算進去。省下 7 小時不等於多出 7 小時。（整理者的建議）&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>先看下游能消化多少。實驗或審稿跟不上，就不要再請 AI 多想假設。（整理者的建議，依據是「待測假設變多」）&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>每個月問一次：這個題目是因為重要，還是因為資料剛好現成、AI 剛好會做？（整理者的建議，從「題目變窄」推出）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>審稿時別再把流暢當成品質。直接看資料、方法和引用。（整理者的建議）&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>看到「用 AI 之後產量增加幾成」這類數字，先問開始使用的日期是怎麼定的。（整理者的建議）&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2412.07727" target="_blank" rel="noopener">論文，AI 與科學的產量和廣度，arXiv 2412.07727（作者註明已獲 Nature 接受）</a></li><li id="s2"><a href="https://gwern.net/doc/science/2025-kusumegi.pdf" target="_blank" rel="noopener">論文，Science，2025/12/18</a></li><li id="s3"><a href="https://arxiv.org/pdf/2605.17979" target="_blank" rel="noopener">方法反駁，arXiv 2605.17979，2026/5</a></li><li id="s4"><a href="https://ai.google/static/documents/AI-in-Science.pdf" target="_blank" rel="noopener">Google 報告 AI in Science: Early Insights，2026/9</a></li></ol></section><div class="pn"><a href="meth-sci-software.html">上一篇：八組人用代理翻修科學軟體：寫程式變快了，「怎麼證明它是對的」成為主要工作</a><a href="meth-workflow-closure.html">下一篇：耶魯團隊檢查 21 個自動研究系統：流程能自己跑完，不等於科學上站得住；沒有一個完全解決三種「塌縮」</a></div></div></main></body></html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>固定提示、人只負責動手，模型五輪實驗後提出一種新的酵素組合</title><meta name="claude:search" content="固定提示、人只負責動手，模型五輪實驗後提出一種新的酵素組合。OpenAI 與 Red Queen Bio 的團隊（文章未逐一具名） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="固定提示、人只負責動手，模型五輪實驗後提出一種新的酵素組合。OpenAI 與 Red Queen Bio 的團隊（文章未逐一具名）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">固定提示、人只負責動手，模型五輪實驗後提出一種新的酵素組合</h1><dl class="meta"><dt>誰</dt><dd>OpenAI 與 Red Queen Bio 的團隊（文章未逐一具名）</dd><dt>團隊</dt><dd>OpenAI；生物安全新創 Red Queen Bio</dd><dt>領域</dt><dd>生命科學・分子生物學方法最佳化（實驗室流程）</dd><dt>時間</dt><dd>2025 年，公司文章 2025/12/16</dd><dt>用的 AI</dt><dd>GPT-5</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>公司文章／實驗驗證並有重複／只在單一系統上成立／前人研究的關係有詳細討論</dd><dt>資料類型</dt><dd>公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>數學和理論物理的進展可以不碰實體世界就驗證，生物學不行，多數進展要靠實驗執行、迭代和實證驗證。所以要知道前沿模型在實驗室裡有沒有用，必須真的做實驗。</p>
+<p>團隊和生物安全新創 Red Queen Bio 合作，建了一套評估架構，測模型如何提出想法、分析結果、再迭代。題目選的是一個標準的分子選殖反應的效率最佳化。</p>
+<p>因為生物推理能力有生物安全的意涵，這項工作刻意放在嚴格管控的環境裡做：用良性的實驗系統、限制任務範圍，並同步評估模型行為以供風險評估。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>選這個題目的理由列得很清楚：它的成分受控且定義明確，不是活細胞系統；有明確的最佳化目標（固定投入量的線性 DNA 能做出多少可轉形的環狀 DNA）；實驗週期短，一到兩天；而且設計空間是高維度的，緩衝液、試劑和溫度彼此相依，要改進必須有機制層面的推理。</li>
+<li>起點用的是一套市售的商業酵素系統，實驗本身是把一個綠色螢光蛋白基因和一個常用質體接起來，目標是增加成功的菌落數。</li>
+<li>關鍵的方法學設計：提示標準化，除了釐清性的問題以外沒有任何人為輸入。這樣才能把新的機制洞見歸因給 AI，而不是人的引導。</li>
+<li>唯一的人為介入是執行：科學家照著改過的流程做實驗，並把實驗資料上傳。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>每一輪 GPT-5 提出 8 到 10 種不同的反應條件。需要實驗室手邊沒有的特殊試劑的，就往後排到之後的輪次。</li>
+<li>人執行這些反應，量測相對於基準的菌落數。</li>
+<li>把前一輪表現最好的資料放進下一輪的提示，形成一個「線上學習」的演化式迴圈。</li>
+<li>酵素組裝這一段跑了五輪，共 44 個反應。轉形條件那一段則是用單一的「一次到位」輪次，讓模型一口氣提出很多獨立的改動，再取表現最好的，共測 13 種流程。</li>
+<li>最後把兩段最好的組合起來，做重複實驗驗證。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人設計評估架構、選題、執行所有實驗、上傳資料。提示是固定的，人不介入推理。</li>
+<li>AI 自己對流程做機制推理、提出修改、吸收新資料、再提出下一批改進。</li>
+<li>模型提出的新做法是在既有反應裡加入兩個蛋白質：一個來自大腸桿菌的重組酶，一個來自噬菌體的單股 DNA 結合蛋白。它同時還刻意調整了溫度、時間和加入酵素的時機，讓兩個輔助蛋白在較低溫的階段作用，之後再回到較高溫完成反應。</li>
+<li>文章用比喻解釋機制：其中一個蛋白像梳子，把鬆散的 DNA 末端梳順、解開纏結；另一個像嚮導，替每一股找到正確的配對對象並把它們拉到一起；溫度升高時兩個幫手都會脫落，原本的酵素就能完成反應。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>本節的數字全部出自 OpenAI 自己發布的文章，沒有外部單位獨立重現。</p>
+<ul>
+<li>端到端效率提高 79 倍，而且在重複實驗中確認。這個 79 倍比較的對象是同一間實驗室原本使用的標準流程（基準條件），量測的是最終長出的菌落數，執行與量測都由合作的 Red Queen Bio 實驗室人員進行，數字由 OpenAI 發布。拆開來看，新的酵素組裝方式本身相對於基準流程提升 2.6 倍，轉形流程提升 36 倍，兩者合起來得到 79 倍；文章把這描述成相加式的提升，不是單純相乘。所有菌落都用定序確認。誤差線是三次獨立驗證實驗的標準差。</li>
+<li>做了拆解對照：把新加的重組酶拿掉、以及把兩個蛋白都拿掉，效率都比完整版低，代表兩個蛋白都是機制的必要成分，改善不是單純來自溫度步驟或緩衝液的改變。</li>
+<li>單獨加入其中任何一個，效率反而比基準差，兩個一起才超過基準。這個「單獨更差、合起來更好」的結果，比單純的正向結果更能支持機制解釋。</li>
+<li>轉形那一段最有效的改動意外地簡單：把細胞離心收集、移除一半供應的液體、再懸浮後才加入 DNA，全程低溫。最終驗證顯示提升超過 30 倍。</li>
+<li>新穎性的查證做得很細。文章自己指出：這兩個蛋白各自的生化活性早有人研究，其中一個曾被證明可以增強另一個的活性，也有人把它和其天然夥伴用在另一種擴增技術上；甚至有一份專利說明書提到，用大腸桿菌的重組酶搭配一個經改造的版本可以做出有效反應。但作者認為那只出現在專利揭露的旁支敘述裡，作者表示據其所知沒有被支持，也據其所知這兩個蛋白沒有被實際一起用在分子生物學方法裡。真正的進展在於把它變成實用、可推廣的方法。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>重測時效果縮水。團隊把整個最佳化系列裡最好的八個反應，用更寬的 DNA 稀釋範圍重測，發現許多的效果比初篩時小。最後最強的候選是第五輪的一個反應，它重現了原本的表現。</li>
+<li>有一整類反應（文章稱為「ligase-polish」家族）對勝任細胞狀態和反應後的 DNA 處理方式特別敏感，很容易在重測時失準。</li>
+<li>團隊也對某一類產物提出假說：很多產物進入細菌時可能只有一邊接好、另一邊靠黏合維持，後續要靠細胞自己的修復機制補完。這會造成很高的變異，形成「中大獎」式的動態：多數時候表現不突出，但一個強的離群值就能把整個家族帶進下一輪。</li>
+<li>固定提示的代價也被明確承認：這個架構讓系統一直停在「探索」模式，限制了它把新發現的想法最佳化到極致的能力。作者認為探索和利用之間若有更好的動態平衡，收穫會更大。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>改善只適用於這一套特定的實驗設定，而且仍然需要人來架設和執行流程。</li>
+<li>沒有任何自主實驗能力，模型不碰實體操作。</li>
+<li>公司文章由 OpenAI 自己發布，衡量的是自家模型，利益衝突要納入考量。</li>
+<li>本案只記錄研究方法與 AI 流程，不寫具體配方或操作細節。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>選題時挑「成分受控、目標單一、週期短、但維度高」的流程，這種題目最適合用迴圈式最佳化。</li>
+<li>提示標準化、不給人為引導，才能把洞見歸因給模型。想衡量模型能力的人應該照這條做。</li>
+<li>把前一輪最好的結果放進下一輪提示，形成演化式迴圈；同時要意識到這會讓系統偏向探索。</li>
+<li>初篩的贏家一定要在更寬的條件範圍下重測。這個案子裡很多初篩的優勢在重測時消失。</li>
+<li>機制宣稱要配拆解對照：把每個新成分單獨拿掉，看效率怎麼變。</li>
+<li>宣稱新穎之前，先自己去挖專利和機制研究裡的前人工作，並誠實寫出找到了什麼。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://openai.com/index/accelerating-biological-research-in-the-wet-lab/" target="_blank" rel="noopener">OpenAI，Measuring AI&#x27;s capability to accelerate biological research in the wet lab，2025/12/16</a></li></ol></section><div class="pn"><a href="bio-neuropipe.html">上一篇：用果蠅行為分析流程測代理：單一步驟多半做得出來，整條串起來沒成功</a><a href="bio-protdesign.html">下一篇：讓模型自己跑完 15 個標靶的結合蛋白設計，外部實驗室測出 14 個成功</a></div></div></main></body></html>

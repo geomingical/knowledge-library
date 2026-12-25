@@ -1,0 +1,116 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AlphaProof Nexus：讓模型直接寫 Lean 證明，353 題 Erdős 問題解出 9 題，492 個數列猜想證出 44 個</title><meta name="claude:search" content="AlphaProof Nexus：讓模型直接寫 Lean 證明，353 題 Erdős 問題解出 9 題，492 個數列猜想證出 44 個。George Tsoukalas、Anton Kovsharov、Sergey Shirobokov、Pushmeet Kohli、Swarat Chaudhuri 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="AlphaProof Nexus：讓模型直接寫 Lean 證明，353 題 Erdős 問題解出 9 題，492 個數列猜想證出 44 個。George Tsoukalas、Anton Kovsharov、Sergey Shirobokov、Pushmeet Kohli、Swarat Chaudhuri 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">AlphaProof Nexus：讓模型直接寫 Lean 證明，353 題 Erdős 問題解出 9 題，492 個數列猜想證出 44 個</h1><dl class="meta"><dt>誰</dt><dd>George Tsoukalas、Anton Kovsharov、Sergey Shirobokov、Pushmeet Kohli、Swarat Chaudhuri 等</dd><dt>團隊</dt><dd>Google DeepMind；奧胡斯大學；Google</dd><dt>領域</dt><dd>數論、組合、最佳化、圖論、代數幾何、形式化證明</dd><dt>時間</dt><dd>2026/5 發表，2026/6/8 第 2 版</dd><dt>用的 AI</dt><dd>Gemini 3.1 Pro（寫證明）、Gemini 3.0 Flash（評分）、AlphaProof、Lean；對照組 Codex（GPT‑5.5）、Claude Code（Opus 4.7）</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>預印本；證明經 Lean 檢查；題意由團隊專家核對</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>語言模型寫的文字證明常藏著小錯，要請專家一行一行看，很貴。中間一步錯，後面全部跟著錯。</p>
+<p>這個團隊改讓模型直接用 Lean 寫證明。Lean 是一種能讓電腦逐步檢查證明的程式語言，寫錯就不會通過。團隊想知道，這種做法能不能解真正沒人解過的題，而不只是競賽題。</p>
+<p>利益關係：作者大多是 Google DeepMind 員工，測的是自家系統。</p>
+<h2>怎麼設定</h2>
+<p>輸入是一個 Lean 檔。檔裡寫好定義和目標定理，證明的位置放 <code>sorry</code>，意思是「這裡先空著」。使用者可以另外附上文字背景和已經寫成 Lean 的專業知識。</p>
+<p>使用者用標記圈出模型能改的範圍：</p>
+<ul>
+<li><code>EVOLVE-BLOCK</code> 裡面可以加輔助引理、定義和證明步驟。</li>
+<li><code>EVOLVE-VALUE</code> 裡面是模型可以自己改的數值或算式，例如答案是真是假，或演算法的參數。</li>
+</ul>
+<p>團隊做了四種版本來比較：</p>
+<ul>
+<li><strong>A 基本版</strong>：好幾個互不溝通的子代理，各自反覆寫證明、看 Lean 的錯誤訊息、再改。</li>
+<li><strong>B 加 AlphaProof</strong>：遇到卡住的小目標，可以丟給專攻 Lean 的 AlphaProof。它會回傳證明、反證或失敗。</li>
+<li><strong>C 加演化</strong>：所有子代理共用一個草稿庫，較便宜的模型替草稿評比，分數高的比較常被拿來續寫。</li>
+<li><strong>D 完整版</strong>：B 和 C 合在一起。正式掃題用的是這一版。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>從公開的 Formal Conjectures 資料庫拿到 353 題已經寫成 Lean 的 Erdős 問題。</li>
+<li>每題都跑 D 版。滿 3000 回合還沒證出來就停。</li>
+<li>每一回合裡，模型先想，再用搜尋取代的工具改草稿。改完就用 Lean 編譯，錯誤訊息直接餵回下一輪。</li>
+<li>回合結束時如果還有 <code>sorry</code>，子代理要在草稿裡寫下這一回合學到什麼，下一回合從這份草稿接著做。</li>
+<li>評分代理比較草稿的合理程度、清楚程度和新穎程度，換算成 Elo 分數。這是西洋棋用的排名法。證明只有對或錯，沒有中間分數，所以要靠這種評比告訴系統哪份草稿比較有希望。</li>
+<li>證明完成後，驗證器確認題目沒有被偷改，而且檔案能編譯。</li>
+<li>團隊裡的專家再檢查 Lean 寫的題目，是不是真的等於原本的猜想。</li>
+</ol>
+<p><strong>第 125 題的實際過程</strong></p>
+<p>這題問兩個數集相加後的下密度是不是大於零。一個集合是三進位只用 0 和 1 的數，另一個是四進位只用 0 和 1 的數。</p>
+<p>模型想了約 5 分鐘，先猜答案是「否」，把證明拆成幾塊交給 AlphaProof。除了最難的一塊，其他都證出來。模型判斷那塊太大，改拆成較小的引理，核心是找出 3 的次方和 4 的次方很接近的地方。再送一次，全部通過。</p>
+<p><strong>數列猜想的做法</strong></p>
+<p>團隊用 Gemini 把整數數列線上大全（OEIS）的 492 個未解問題自動寫成 Lean。為了防止寫錯題，系統必須先證明「測試引理」，也就是數列前幾項算出來要跟資料庫一樣，才准去證猜想。最後 44 個經人工檢查，確認題意正確而且以前沒人證過。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li><strong>人</strong>：選題、寫好或核對 Lean 題目、圈出可改範圍、設計系統、最後檢查題意。</li>
+<li><strong>AI</strong>：決定答案真假、找構造、拆引理、寫完整的 Lean 證明。論文稱這 9 題是自主解出。</li>
+</ul>
+<p>也有人和系統一起推進的例子：</p>
+<ul>
+<li><strong>最佳化</strong>：團隊把學習率的安排標成可改的值，讓系統同時找參數和證明。結果找到新的參數安排，也證出更緊的收斂速度。</li>
+<li><strong>圖論</strong>：AlphaEvolve 的實驗先幫團隊想出兩個猜想和一個重建演算法，再由 D 版證明演算法在附加條件下正確。沒有附加條件的版本仍未解決。</li>
+<li><strong>代數幾何</strong>：八題裡有四題是未解問題，解出兩題，其中一題是 Zanello 猜想的一種情況。</li>
+<li><strong>教科書形式化</strong>：在 Stacks Project 這本線上代數幾何教科書裡，補上原文只有簡短提示的證明。</li>
+<li><strong>量子光學</strong>：和 Mario Krenn 合作，解出幾個關於量子圖的猜想。相關論文寫作時還在準備。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>證明本身由 Lean 檢查，不靠模型自己說。題目有沒有寫對，則由專家看。團隊把全部 Lean 證明公開，也登記在陶哲軒維護的 AI 貢獻紀錄頁。</p>
+<p>解出的題號是 12(i)、12(ii)、125、138、152、741(i)、741(ii)、846、26。其中 138 和 26 是主問題的變形版本，26 的版本也不是 Erdős 本人提出的。12 的兩小題從 1970 年放到現在，已經 56 年。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>題目本身有歧義</strong>：第 125 題和 741(i) 原文只寫「密度」。系統先用一種解釋證完，團隊才發現題意要改成「下密度」和「上密度」。改正後系統仍能解出來。</li>
+<li><strong>把難處藏起來</strong>：失敗的草稿常把整題的核心塞進一個輔助引理，再放 <code>sorry</code>。那個引理其實就是換句話說的原題。團隊在提示詞明白禁止，也擋不住。</li>
+<li><strong>捏造文獻</strong>：好幾題的高分草稿說某個引理是已知結果，人工一查，根本不存在。</li>
+<li><strong>解了另一個問題</strong>：Ben Green 清單的第 57 題，系統解出函數取實數值的版本。Green 說本來想問的是複數值。團隊後來用數值方法找到候選反例，再由系統形式化證明它確實推翻了正確版本的猜想。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>353 題只解出 9 題，大部分仍然無解。每題的推論費用是幾百美元，但這是解出來的題。找出哪些題解得動，本身也花了很多運算。</p>
+<p>事後比較有一個意外：最簡單的 A 版也解出全部 9 題，只是在較難的題上更貴。D 版在第 125 和 138 題省 2 到 5 倍，在其他題的成本效益大約只有一半。</p>
+<p>單獨用 AlphaProof，或把 A 版換成較小的模型，一題都解不出來。團隊也試了兩個市售工具：Codex 解出 9 題中的 7 題，Claude Code 一題都沒解出。這是 Google 自己做的比較，沒有第三方重做。</p>
+<p>成功集中在組合、凸最佳化和數論。這些領域在 Lean 的數學庫裡比較完整，也容易拆成小目標。需要建立大量新理論的題目還做不到。</p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從系統設計和結果歸納，不是論文明文的建議。</p>
+<ul>
+<li>先用最簡單的「寫、編譯、看錯誤、再改」迴圈，不夠再加複雜設計。</li>
+<li>把答案設成可改的欄位，讓模型自己決定要證明還是反證。</li>
+<li>每一輪失敗都要求留下一段「學到什麼」，下一輪接著讀。</li>
+<li>自動翻譯題目時，加上能算出已知數值的測試，過了才准往下證。</li>
+<li>看到「這是文獻已知結果」就停下來查。看到輔助引理和原題長得很像，也要停下來查。</li>
+<li>沒解出來的草稿也有用。合作的數學家可以只看還空著的小目標，不必重看整份論證。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2605.22763" target="_blank" rel="noopener">Advancing Mathematics Research with AI-Driven Formal Proof Search，arXiv，2026/6/8</a></li></ol></section><div class="pn"><a href="math-alphaevolve-67.html">上一篇：陶哲軒等人用 AlphaEvolve 試 67 個數學問題：多數追平、幾題超越已知最佳，並記下它怎麼作弊</a><a href="math-barreto-price.html">下一篇：大學生和自學者用公開版 ChatGPT 解 Erdős 問題：先踩兩次「早有人解過」，再靠換新對話互查做出新結果</a></div></div></main></body></html>

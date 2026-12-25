@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alpöge 和 Claude 交出黎曼猜想的 Lean 證明，1,737 萬行通過多套檢查程式，但還沒有人真正讀懂</title><meta name="claude:search" content="Alpöge 和 Claude 交出黎曼猜想的 Lean 證明，1,737 萬行通過多套檢查程式，但還沒有人真正讀懂。Levent Alpöge；驗證者 Andrew Sutherland、Lean FRO 與 Mathlib Initiative；縮短證明的 Luke Sernau；發起公開協作的 Anurag Sahay、Will Sawin、Lior Silberman 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Alpöge 和 Claude 交出黎曼猜想的 Lean 證明，1,737 萬行通過多套檢查程式，但還沒有人真正讀懂。Levent Alpöge；驗證者 Andrew Sutherland、Lean FRO 與 Mathlib Initiative；縮短證明的 Luke Sernau；發起公開協作的 Anurag Sahay、Will Sawin、Lior Silberman"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Alpöge 和 Claude 交出黎曼猜想的 Lean 證明，1,737 萬行通過多套檢查程式，但還沒有人真正讀懂</h1><dl class="meta"><dt>誰</dt><dd>Levent Alpöge；驗證者 Andrew Sutherland、Lean FRO 與 Mathlib Initiative；縮短證明的 Luke Sernau；發起公開協作的 Anurag Sahay、Will Sawin、Lior Silberman</dd><dt>團隊</dt><dd>Anthropic（Alpöge、Sernau）；驗證方為 MIT、Lean FRO、Mathlib Initiative 與社群</dd><dt>領域</dt><dd>數論、形式化證明</dd><dt>時間</dt><dd>2026/10/6–11/16 找到，11/20 公布</dd><dt>用的 AI</dt><dd>Claude（Tao 稱為內部模型，版本未公開）、Lean 4；驗證者用 Claude Code</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>形式驗證通過，多人各自重新編譯並檢查；沒有給人讀的完整論文，未經同行審查，未符合克雷獎條件</dd><dt>資料類型</dt><dd>本人撰寫／獨立驗證紀錄／報導</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>黎曼猜想說，zeta 函數所有重要的零點都在同一條直線上。它提出於 1859 年，是克雷數學研究所七個百萬美元千禧年難題之一。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>Alpöge 宣稱和 Claude 一起找到證明，而且方法可以延伸到「廣義黎曼猜想」。獨立驗證過的範圍是黎曼猜想，加上所有狄利克雷 L 函數（一大家族的類似函數）。更廣的版本不在檢查範圍內。Alpöge 自己也只說「預期」再花時間可以做到更廣的延伸版。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>利益關係：Alpöge 是 Anthropic 的數學家，Claude 是自家產品。Alpöge 說公布時機很糟，知道外界會有比較犬儒的解讀，但否認那種解讀。主要驗證由公司外的人執行，不過 Sutherland 的檢查是用 Claude Code 跑的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<p>Alpöge 沒有公布提示詞、代理數量或花費。過程方面，這裡找到的第一手資料只有四頁短文，其中的時間線還是 Claude 整理的。Alpöge 自己提醒，AI 專長的部分只是改寫機器摘要，可能說不通。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>起點是一個「玩具版」情境，裡面有兩個很不同的想法。Alpöge 把工作帶到與它類似的真正情境。時間線最早的項目標在 10 月 6 日。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>核心靈感來自 Stepanov 的老方法：做一個在很多點上「重複為零」的函數。困難是整數世界裡沒有現成的「重複」概念。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>10 月間，試各種行列式和週期積分，想把函數體證明裡的正負號技巧搬到整數上。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>11 月 15 日的突破：用一連串「theta 提升」（把一種對稱函數轉成另一種的工具）來模仿重複次數。Claude 建議這條鏈的長度取 √X，Alpöge 說這一句就足以讓同行嚇一跳。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>同一天處理大量技術細節。11 月 16 日列為完成。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Alpöge 決定只公開 Lean。Alpöge 試過請 AI 寫成書，結果超過 25 萬頁，覺得不適合公開。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>Alpöge 的說法是：自己把方向帶到「對的情境」，之後 Claude 遠遠超前。Alpöge 也承認，後段用到的高階自守形式理論不是自己的專長。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“this time Claude far outpaced me near the finish line”</span>這一次，快到終點時 Claude 把我遠遠甩在後面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>這是當事人的描述。因為沒有公布過程紀錄，外人無法核對哪一步是誰想的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>Buzzard 在一週多前寫過，看到「已經用 Lean 檢查過」時要問四個問題。Lean 社群就照這四題檢查。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<ul>
+<li>題目寫對了嗎？用的是 Mathlib 早就有、專家審過的黎曼猜想定義。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>程式能編譯嗎？幾十個人各自編譯成功，匯出的證明檔完全相同。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>證出來的真的是那個題目嗎？用 comparator 和 con-leche 兩套獨立工具比對，結果一致。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>會不會鑽了 Lean 本身的漏洞？用多個不同人、不同程式語言寫的檢查程式重跑。其中兩個本身有「不會接受錯誤證明」的證明。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<p>Sutherland 用 Claude Code 做檢查，並公開每一次執行。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>規模：175,187 個檔案、17,374,215 行。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>五個主要定理只用到三條標準公理。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>在沒有網路、原始碼唯讀的隔離環境重建一次，匯出檔案一個位元都沒差。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>最快的檢查器用 64 個執行緒，3 分 15 秒跑完。Lean 的嚴格核心用單一執行緒，照預設設定跑了 72 小時 20 分。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>又把它接上別人獨立做的「等價條件」程式庫，推出不提零點的不等式。這樣就多了一次不依賴 zeta 函數定義的檢查。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<p>聯合聲明的結論是「完全有信心」，敘述和證明都正確。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>有一個檔案每次編譯的結果可能不同。Sutherland 追到原因是平行處理時搶先命名，不影響證明，並記在公開頁面上。隨 Lean 4.36 附的舊版 con-leche 和 con-ron 也沒有接受，原因是不支援證明裡的一種寫法，不是判定證明錯誤；新版可以通過。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>沒有可讀的說明。Human Mathematics 協會批評，現在沒有任何人能說自己為這份文件負責或理解它。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>幾小時後，一群 Stanford 數學家貼出另一份 940 頁的證明，作者是 Alessandro Masullo，自稱完全沒用 AI。報導說它離完成還很遠，社群很快就指出問題。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>數學家對「算不算證明了」看法不同。Buzzard 說是。Sutherland 說我們知道它是真的，但證明也應該是別的數學家能懂的論證，照這個標準還沒有。Margalit 認為猜想是對的，但還缺人的理解，而理解才是數學的重點。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>克雷研究所要求：在公認期刊發表、發表後滿兩年、數學界普遍接受、內容確實回答問題。IEEE Spectrum 的說法是，目前頂多只能說符合最後一項。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>接下來的工作是「消化」。Sernau 也是 Anthropic 員工，和 Claude 把證明縮到 112,827 行，另做一份 477,124 行、比較好讀的版本，也都由 Sutherland 等人驗證過。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>11 月 24 日，三位數學家在陶哲軒的部落格發起公開協作計畫，目標是整合各地進度、寫出人能懂的證明、整理相關文獻、再看能不能推得更廣。&#8288;<sup><a href="#s8" aria-label="出處 8">8</a></sup></p>
+<p>陶哲軒把同一天公布的三個結果依「消化程度」排序，這一個排在最後，也就是最沒被消化。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></p>
+<p>Buzzard 12 月 16 日在留言裡預期，再一兩個月就會有專家讀懂這份證明。這是預測，不是現況。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下前四點是 Buzzard 的建議，後兩點由整理者從案例歸納。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<ul>
+<li>看到「AI 證明已經過 Lean 檢查」，先問四題：題目對嗎、編譯得過嗎、證的是那個題目嗎、有沒有鑽漏洞。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>把「題目」單獨放一個只引用公共庫的小檔案，再用 <code>lake comparator --paranoid</code> 和巨大的證明檔比對。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>不要直接在自己電腦上編譯陌生的 AI 程式碼。先放進隔離環境。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>Lean 通過，不代表附的 PDF 也對。兩份內容可能不一樣。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>（整理者的建議）找一條不經過原定義的旁路再驗一次，像這裡推出不等式的做法。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>（整理者的建議）先在比較簡單、已知答案的版本裡找到機制，再搬到真正的問題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://alpo.ge/remark.pdf" target="_blank" rel="noopener">Levent Alpöge 四頁〈Remark〉，2026/11/20</a></li><li id="s2"><a href="https://math.mit.edu/~drew/grh/" target="_blank" rel="noopener">Andrew Sutherland 驗證紀錄，2026/11/27 更新</a></li><li id="s3"><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">Lean FRO 與 Mathlib Initiative 聯合聲明，2026/11/21</a></li><li id="s4"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" target="_blank" rel="noopener">Kevin Buzzard〈…and the proof is checked in Lean〉，2026/11/12</a></li><li id="s5"><a href="https://spectrum.ieee.org/riemann-ai-proof" target="_blank" rel="noopener">IEEE Spectrum，2026/12/2</a></li><li id="s6"><a href="https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude" target="_blank" rel="noopener">The Next Web，2026/11/23</a></li><li id="s7"><a href="https://terrytao.wordpress.com/2026/11/20/unforced-euler-singularity-unforced-navier-stokes-singularity-and-the-generalized-riemann-hypothesis/" target="_blank" rel="noopener">陶哲軒部落格，2026/11/20</a></li><li id="s8"><a href="https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/" target="_blank" rel="noopener">陶哲軒部落格客座文，2026/11/24</a></li></ol></section><div class="pn"><a href="math-tao-digestion.html">上一篇：陶哲軒怎麼「消化」AI 給的證明：把 Jacobian 反例和不變子空間反例改寫成人能懂的故事</a><a href="math-aletheia-erdos.html">下一篇：Google DeepMind 用 Aletheia 掃 700 題 Erdős 問題：能評分的 200 份解答裡，有意義的正解只有 13 份（6.5%），最難的是查有沒有人做過</a></div></div></main></body></html>

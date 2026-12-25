@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Anthropic 自己測：Claude 猜 NMR 光譜，準度和化學家常用的兩套軟體相當或更好</title><meta name="claude:search" content="Anthropic 自己測：Claude 猜 NMR 光譜，準度和化學家常用的兩套軟體相當或更好。David Kamber 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Anthropic 自己測：Claude 猜 NMR 光譜，準度和化學家常用的兩套軟體相當或更好。David Kamber"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">Anthropic 自己測：Claude 猜 NMR 光譜，準度和化學家常用的兩套軟體相當或更好</h1><dl class="meta"><dt>誰</dt><dd>David Kamber</dd><dt>團隊</dt><dd>Anthropic</dd><dt>領域</dt><dd>分析化學・核磁共振（NMR）光譜預測與結構推論</dd><dt>時間</dt><dd>2026/6</dd><dt>用的 AI</dt><dd>Claude Opus 4.7、Opus 4.6、Sonnet 4.6；對照 ChemDraw 25.0.2、MestReNova 17.0.0</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>本人報告（公司白皮書，未經同行審查；Anthropic 測自家模型）</dd><dt>資料類型</dt><dd>公司文章／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>化學家做完反應，要確認手上的東西是不是想要的分子。標準做法是看 NMR 光譜。NMR 是一種儀器，會給出一串峰，每個峰對應分子裡一種氫或碳。逐一對峰很花時間&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>工作有兩個方向。「正向」是先畫出結構，預測光譜，再和實測比。「反向」是拿光譜回推結構，比較難。白皮書說，ChemDraw 不能做反向；MestReNova 可以把峰對到已知結構，但不會從峰表提出候選結構&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>作者是 Anthropic 的化學家，測的是自家模型。讀結論時要記得這一點&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>怎麼設定</h2>
+<p>正向題有 20 個化合物，分四類骨架，每類 5 個。反向題有 15 題，另外抽。兩組都來自 ChemRxiv 預印本。文章說這些預印本在模型訓練截止之後才貼出&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>選題由化學家動手做。先讀每篇預印本，只留 NMR 和質譜資料完整、前後一致的化合物，再手抄峰表。每篇取最前面幾個完整鑑定的新化合物，排除旋轉異構體的混合物&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>化合物先選好、鎖定，才開始產生任何預測。這是為了避免挑題&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>模型只拿到兩樣東西：結構的 SMILES（用一行文字寫分子結構的寫法）和溶劑。它要回答氫和碳的峰位置、分裂形狀，以及耦合常數（J，兩個小峰之間的距離，單位 Hz）&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>三個 Claude 模型每題問 3 次。兩套軟體每次答案都一樣，所以只跑 1 次&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<h2>一步一步怎麼做</h2>
+<ul>
+<li>第一步，化學家選題、手抄峰表、鎖定題目&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>第二步，把 SMILES 和溶劑交給三個 Claude 模型和兩套軟體，要它們預測光譜&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>第三步，把預測峰和實測峰一對一配對，配法是讓總差距最小。實測寫成範圍、寬度超過 0.3 ppm 的氫峰，不算位置誤差，但仍算分裂形狀&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>第四步，用固定的分母計分：401 個氫、225 個碳。氫差 ±0.20 ppm 內、碳差 ±1.0 ppm 內，算在容許範圍&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>第五步，反向題只測 Opus 4.7。給它質譜得到的分子式和 1D NMR 資料，每題問 3 次，每次最多提 3 個排好順序的候選結構&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>第六步，反向題分兩種條件。8 題較簡單，只給分子式和光譜。7 題較難，多給起始原料的 SMILES，但不給試劑、條件或反應類型&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人做的是選題、抄資料、訂計分方式、跑對照軟體和分析錯誤。AI 只負責預測光譜或提出結構。這份測試沒有讓 AI 操作儀器，也沒有讓它決定要做什麼實驗&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>氫的位置：Opus 4.7 平均誤差 0.079 ppm，是五個工具裡最低&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>碳的位置：Opus 4.7 是 1.37 ppm，MestReNova 是 1.48 ppm。白皮書說兩者「相當」，不是誰明顯贏&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>耦合常數：三個 Claude 模型有 80 到 84% 落在 0.5 Hz 內，兩套軟體是 26 到 35%。能比的實測配對只有 33 個，樣本不大&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>分裂形狀：Opus 4.7 完全答對的比例最高&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>反向題：8 題簡單的，3 次都對。7 題難的，在多給起始原料的條件下，4 題（Q6、Q8、Q12、Q15）3 次都對，3 題（Q7、Q11、Q13）3 次對 2 次&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+</ul>
+<p>有兩個數字不能直接比。MestReNova 的氫誤差只算了 401 個氫裡的 267 個。ChemDraw 在分裂形狀的「完全答對率」偏低，是計分方式造成的，因為原論文只寫「多重峰」時它仍會給出明確答案&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>ChemDraw 也有強項：它在氫和碳上預測到的峰最完整&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>氯噠嗪類化合物上有一個 NH 氫很難猜。實測在 6.8 到 7.9 ppm。Opus 4.7 略偏低；Opus 4.6 的答案散在好幾 ppm 之間；Sonnet 4.6 猜到 10 到 13 ppm&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>五個工具都把羰基碳（C=O 的碳）猜得略低。作者提醒，拿兩個工具互相核對，抓不到這種大家一起犯的錯&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>同一題重跑，贏家會變。作者說只跑一次會把勝率講錯不少&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>最難的反向題如果不給起始原料，模型可能一直繞圈推理，最後不交答案。這就是那 7 題改給提示的原因&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>作者的結論是：做例行的光譜預測，沒有特別為化學訓練過的 Opus 4.7，平均起來和兩套軟體一樣好或更好&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>作者也列出限制。題目少，四類骨架各只代表一種難題，所以排名只能當參考。沒有測二維 NMR，也沒有測立體結構。溶劑只有 DMSO-d₆、CDCl₃ 和 D₂O 三種&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</p>
+<p>作者認為理想的測試要有幾百個化合物、20 到 30 類骨架、每類至少 15 個&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>作者的做法：先鎖定題目，再產生預測，避免挑題&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>作者的做法：同一題讓模型跑 3 次，報平均和範圍，不拿單次結果比高下&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>作者的做法：分母固定，沒答的也算進去，讓漏答藏不住。這用在分裂形狀的計分&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>作者的做法：難題多給一個化學家手上本來就有的資訊（起始原料），不必給完整反應條件&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>整理者的建議：想測模型懂不懂你的領域，可以仿照這個做法，用很新的論文出題，並把工具沒答的題數一起寫出來&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+<li>整理者的建議：NH 氫和羰基碳是這份測試裡已知的弱點，拿模型的預測對光譜時，這兩處先自己看&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/making-claude-a-chemist" target="_blank" rel="noopener">Anthropic, Making Claude a chemist, 2026/6/5</a></li><li id="s2"><a href="https://assets.claude.com/07441e654ad3dfeb0cd090e9361511562825d012.pdf" target="_blank" rel="noopener">Anthropic 白皮書 How Claude performs on NMR prediction and structure elucidation, 2026/6/5</a></li></ol></section><div class="pn"><a href="chem-matclaw.html">上一篇：AI 自己跑完材料模擬，誤差達標卻模擬太短；人補上論文與限制後才改善</a><a href="chem-openai-astra-hw.html">下一篇：OpenAI 用 Astra 設計一台小裝置並做出少量原型，但量產細節仍要多輪修改</a></div></div></main></body></html>

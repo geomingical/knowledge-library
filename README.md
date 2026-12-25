@@ -6,6 +6,7 @@
 
 | 主題 | 內容 |
 | --- | --- |
+| [頂尖科學家怎麼用 AI 做研究](https://geomingical.github.io/knowledge-library/2026_scientists-with-ai/) | 173 個案例，涵蓋物理、數學、生物、化學、地球科學、社會與人文、研究方法。每個一頁，寫明設定、步驟、分工、檢查與失敗，另有十五個方法。 |
 | [五位世界級人物怎麼看未來](https://geomingical.github.io/knowledge-library/2026_future-thinkers/) | 哈拉瑞、辛頓、哈薩比斯、艾塞默魯、達利歐對未來的預測，依 65 支影片與書籍、論文整理。每人一頁，附過去預測的檢查，另有五人比較與推薦影片。 |
 | [五位高手怎麼用 AI](https://geomingical.github.io/knowledge-library/2026_ai-masters-timeline/) | 陶哲軒、Andrej Karpathy、Simon Willison、Boris Cherny、Peter Steinberger 的 AI 用法時間軸，依 80 支影片、文章與貼文整理。每人一頁，另有五人比較與推薦影片。 |
 | [AI 實戰手冊（11–12 月）](https://geomingical.github.io/knowledge-library/2026_ai-practice-handbook-nov-dec/) | 2026 年 11 月至 12 月 22 日，18 章、166 個技巧，涵蓋研究與資料分析、地理圖資、論文檢查、代理工作流程與入門教學，附原文提示詞與來源。 |

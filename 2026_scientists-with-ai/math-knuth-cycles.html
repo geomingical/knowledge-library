@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Knuth 卡了幾週的圖論問題，Claude Opus 4.6 約一小時找到奇數情形的構造，Knuth 自己補上證明</title><meta name="claude:search" content="Knuth 卡了幾週的圖論問題，Claude Opus 4.6 約一小時找到奇數情形的構造，Knuth 自己補上證明。Donald Knuth（高德納）、Filip Stappers、Ho Boon Suan、Keston Aquino-Michaels、Kim Morrison 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Knuth 卡了幾週的圖論問題，Claude Opus 4.6 約一小時找到奇數情形的構造，Knuth 自己補上證明。Donald Knuth（高德納）、Filip Stappers、Ho Boon Suan、Keston Aquino-Michaels、Kim Morrison"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Knuth 卡了幾週的圖論問題，Claude Opus 4.6 約一小時找到奇數情形的構造，Knuth 自己補上證明</h1><dl class="meta"><dt>誰</dt><dd>Donald Knuth（高德納）、Filip Stappers、Ho Boon Suan、Keston Aquino-Michaels、Kim Morrison</dd><dt>團隊</dt><dd>史丹佛大學；其他人為 Knuth 的友人與社群成員</dd><dt>領域</dt><dd>組合數學、圖論、理論電腦科學</dd><dt>時間</dt><dd>2026/2–4</dd><dt>用的 AI</dt><dd>Claude Opus 4.6、GPT-5.3-Codex、GPT-5.4 Pro、GPT 5.4（Extended Thinking）、Claude 4.6 Sonnet、Lean、OR-Tools CP-SAT</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>奇數情形由 Knuth 證明並有 Lean 驗證；偶數情形有 GPT-5.4 Pro 寫的證明，Knuth 說看來沒有錯</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>想像 m × m × m 個點，每個點用三個數字 ijk 表示。從每個點出發有三條箭頭，分別讓其中一個數字加 1，超過就回到 0。問題是：能不能把所有箭頭剛好分成三條路線，每條路線都走過全部 m³ 個點各一次，再回到起點？要一個對所有 m &gt; 2 都適用的方法。</p>
+<p>這是 Knuth 為《電腦程式設計藝術》未來一冊寫稿時碰到的。Knuth 解出 m = 3，朋友 Stappers 用程式找到 4 到 16 的解，但沒有通用做法。Knuth 已經想了幾週。</p>
+<h2>怎麼設定</h2>
+<p>Stappers 把 Knuth 的原題一字不改交給 Claude Opus 4.6。另外加一條規則：每跑完一個探索程式，要立刻更新 <code>plan.md</code>，沒記錄完不准開始下一個。</p>
+<blockquote>
+<p><span class="en" lang="en">“Do not start the next exploration until the previous one is documented here.”</span>前一次探索還沒寫進這裡，就不要開始下一次。</p>
+</blockquote>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>先改寫問題：每個點指定三個方向的一種排列，每種顏色的路線都要是單一大圈。</li>
+<li>試最簡單的公式，線性和簡單二次式都不行。</li>
+<li>第 2 次探索用暴力搜尋，太慢。</li>
+<li>第 3、4 次先解平面版本，找到「蛇行」路線，再推到立體。拿掉一條蛇行後，剩下的圖太僵硬，很難再分。</li>
+<li>第 15 次換角度：看 i+j+k 除以 m 的餘數 s。所有箭頭都從第 s 層走到第 s+1 層，問題就變成一層一層決定。</li>
+<li>第 18 到 20 次用窮舉和模擬退火（一種隨機搜尋法）找到小尺寸的解。第 25 次的結論是：隨機搜尋找得到解，但給不出通用做法，需要純數學。</li>
+<li>第 27 次差一點成功，只剩少數點有衝突。第 29 次證明這條路整個走不通。</li>
+<li>第 30 次回頭看第 20 次搜尋出的解，發現每一層的選擇只看一個座標。第 31 次就寫成通用的 Python 程式，m = 3、5、7、9、11 都成立。這時離開始約一小時。</li>
+<li>Stappers 把程式測到所有 3 到 101 的奇數，全部正確，然後通知 Knuth。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>Claude 找到構造。Knuth 寫出嚴格證明，並把 Claude 的解放進更大的脈絡：同類型的解剛好有 760 個對所有大於 1 的奇數都成立，Claude 找到的是其中一個。</p>
+<p>後續是一場接力。</p>
+<ul>
+<li>3 月 4 日，Ho 用 GPT-5.3-Codex 做出偶數 m ≥ 8 的程式，測過 8 到 200 的所有偶數。</li>
+<li>有位匿名者在 GPT 5.4 和 Claude 4.6 Sonnet 之間來回貼文字，找到更簡單的奇數做法。</li>
+<li>Ho 再請 GPT-5.4 Pro 證明偶數程式永遠正確，得到一篇 14 頁的論文。Ho 說自己完全沒有修改。</li>
+<li>Aquino-Michaels 讓 GPT 和 Claude 共用資料合作，找到更簡潔的偶數做法，還查到一篇 Knuth 漏掉的相關文獻。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>奇數情形：先由程式測試，再由 Knuth 手寫證明，最後 Kim Morrison 在 Lean 裡把證明形式化，讓電腦檢查過。</p>
+<p>偶數情形：程式大量測試，加上 GPT-5.4 Pro 的證明。Knuth 的用詞是「看來沒有錯」。文中沒有說這份證明做過形式驗證。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>過程不順。Claude 遇到隨機錯誤會停，重開後有些搜尋結果不見了。</li>
+<li>每跑兩三個程式，Stappers 就得再提醒 Claude 要好好記錄。</li>
+<li>解完奇數後改做偶數，Claude 慢慢卡住，最後連程式都寫不好、跑不動，Stappers 就停了。</li>
+<li>後來再花約 4 小時做偶數，Claude 多半在加快搜尋，而不是找構造。Stappers 建議改用 OR-Tools 的 CP-SAT 求解器後，幾秒就能找到解。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>這是一個定義清楚、可以用程式快速測試的問題，很適合 AI 反覆試。Claude 沒有自己提供完整證明，也沒有解出偶數情形。偶數最後是靠別的模型和別人接手。</p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從 Knuth 記下的過程歸納。</p>
+<ul>
+<li>原題照抄給 AI，再加一條硬規則：每次嘗試都寫進同一個紀錄檔。</li>
+<li>不要丟掉隨機搜尋得到的解。回頭問：這個解有什麼規律？這次的突破就是這樣來。</li>
+<li>先測小例子，再測到大範圍，然後才花力氣證明。</li>
+<li>一個模型卡住時，換工具或換模型。不同模型互看對方的結果，這次有幫助。</li>
+<li>拿到一個解後，問「同類的解總共有幾個」，有機會看到更簡單的版本。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://cs.stanford.edu/~knuth/papers/claude-cycles.pdf" target="_blank" rel="noopener">Donald Knuth〈Claude&#x27;s Cycles〉，2026/2/28，4/14 修訂</a></li></ol></section><div class="pn"><a href="math-hadamard-668.html">上一篇：Claude 找出 668 階等十二個 Hadamard 矩陣，2000 階以內的空缺全部補上，但其中一個靠的是極大量計算</a><a href="math-lean-trust.html">下一篇：Lean 說「通過」就能信嗎？2026 年夏天 AI 找出多個 Lean 核心漏洞，數學家整理出一套查核 AI 證明的做法</a></div></div></main></body></html>

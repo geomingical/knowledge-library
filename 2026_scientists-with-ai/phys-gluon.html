@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GPT-5.2 猜出膠子公式、內部模型花 12 小時證明，再由 GPT-5.2 Pro 推到重力子</title><meta name="claude:search" content="GPT-5.2 猜出膠子公式、內部模型花 12 小時證明，再由 GPT-5.2 Pro 推到重力子。Alfredo Guevara、Alex Lupsasca、David Skinner、Andrew Strominger、Kevin Weil（代表 OpenAI） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="GPT-5.2 猜出膠子公式、內部模型花 12 小時證明，再由 GPT-5.2 Pro 推到重力子。Alfredo Guevara、Alex Lupsasca、David Skinner、Andrew Strominger、Kevin Weil（代表 OpenAI）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">GPT-5.2 猜出膠子公式、內部模型花 12 小時證明，再由 GPT-5.2 Pro 推到重力子</h1><dl class="meta"><dt>誰</dt><dd>Alfredo Guevara、Alex Lupsasca、David Skinner、Andrew Strominger、Kevin Weil（代表 OpenAI）</dd><dt>團隊</dt><dd>普林斯頓高等研究院、范德堡大學、劍橋大學、哈佛大學、OpenAI</dd><dt>領域</dt><dd>理論物理・散射振幅（膠子與重力子）</dd><dt>時間</dt><dd>2026/1–3</dd><dt>用的 AI</dt><dd>GPT-5.2 Pro；OpenAI 未公開的內部模型</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本／作者群人工驗證／外部學者對 AI 貢獻程度有保留</dd><dt>資料類型</dt><dd>論文／公司文章／報導／對話紀錄／專家評論</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>膠子是傳遞強作用力的粒子。教科書的論證說，某一類膠子碰撞（一個負、其他全正的自旋方向）在最簡單的近似下機率是零，所以大家都略過。Strominger、Skinner、Guevara 三位物理學者認為，在一種特殊的對齊情況下並不是零。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>Guevara 用手算出最多六個粒子的情形，但式子非常長，而且粒子越多，長度爆炸性成長。需要的是一條適用於任意粒子數的簡單公式。去年春天把它丟給 ChatGPT，沒有成功。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼設定</h2>
+<p>Lupsasca 是 Strominger 以前的學生，2025 年秋天加入 OpenAI，請老師帶一個難題來公司試。Strominger 挑題有兩個標準：大家合力也解不開；但又清楚到可以說給 AI 聽。兩人原本都不期待突破。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>用了兩個模型：一般人可以付費使用的 GPT-5.2 Pro，以及能連續思考約 12 小時的公司內部模型。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<p><strong>第一篇：膠子</strong>：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ol>
+<li><strong>人先算小例子</strong>，得到到六個粒子為止的複雜公式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>GPT-5.2 Pro 化簡</strong>，把它們變成短得多的形式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>看規律、猜通式</strong>：從幾個小例子猜出適用所有粒子數的公式。它只在特殊的對齊條件、再加上一個限定的動量區域裡成立，不是一般情況的膠子碰撞公式。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>內部模型花約 12 小時</strong>，自己得到同一條公式並寫出證明。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>人花一週</strong>拆解、手算檢查並寫成論文。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ol>
+<p><strong>第二篇：重力子。</strong> 這次公開了完整對話，可以看到真正的互動：&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<ol>
+<li>第一則訊息貼上整篇膠子論文的原始檔，要求讀懂，並指出關鍵在哪兩個附錄。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+</ol>
+<blockquote>
+<p><span class="en" lang="en">“The key manipulations occur in Appendices A and B, make sure you understand those to the maximum precision”</span>關鍵操作在附錄 A 和 B，務必以最高精度理解&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+</blockquote>
+<ol start="2">
+<li>第二則訊息列出換成重力時哪些地方要改（例如順序不再重要、交換規則不同），結尾加一句「祝你好運，你是傑出的理論物理學家」。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li>之後多半很短：「go ahead」「請做」「先算那個範圍以外的，這是第一步」「那就做『下一個自然的步驟』」。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li>中間要求它回頭驗證：把某一條公式用明確的計算再推一次。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li><strong>定理是模型先提的，人再追問</strong>：模型在第二次回覆就提到「矩陣樹定理」，當作猜想的方向。後來使用者要求用它化簡，模型說普通版的定理不能直接套用。使用者再問有沒有特殊範圍可以進一步簡化，並強調「精度是關鍵」。模型這才找到一個較小的範圍，用有向版的定理得到乘積公式。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li>最後要求把第一則訊息的整篇論文，改寫成重力子版的新論文，再逐段修結構。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+</ol>
+<blockquote>
+<p><span class="en" lang="en">“We have acquired a vast knowledge. Regenerate the entire paper of the first prompt into a new paper, changing gluon by gravitons.”</span>我們累積了大量知識。把第一則指令的整篇論文重寫成新論文，將膠子換成重力子&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+</blockquote>
+<p>每次回答模型思考約 17 到 36 分鐘。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>人</strong>：發現這個被忽略的情況、算出小例子、挑題、（第二篇）指出規則怎麼改、追問特殊範圍、檢查、定稿。<strong>AI</strong>：化簡、猜通式、證明、提出可用的定理、寫第二篇的初稿。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>讀對話要小心一點：使用者那句「用矩陣樹定理化簡」，看起來像人給的答案。往前翻就會看到，這個定理是模型先提出的。人的貢獻是堅持往這個方向追，並要求找出能簡化的範圍。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup>&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>用一套標準的遞迴關係，手算確認公式成立。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>用「軟定理」檢查：某個粒子能量趨近零時，公式要有正確的行為。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>OpenAI 說，內部模型自己得到和 GPT-5.2 Pro 一樣的公式。von Hippel 推測它拿到的指令可能更具體，所以不能確定兩者完全獨立。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>四位物理學者花一週拆解、手算檢查，並寫成論文。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>OpenAI 說，第二篇的大部分時間花在確認和寫作，而不是產生想法。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>公開資料幾乎沒有寫出錯過程，只說舊模型「笨手笨腳」。第一篇的指令、輸出和重試次數都沒有公開。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p><strong>外部評價。</strong> von Hippel 做過這個領域，評價是：大約等於一位很聰明的學生做幾個月的貢獻，在 12 小時內完成，而且沒有嚴重錯誤。資深研究者可能更快。這些都是在不知道實際指令下的推測。至於從小例子看出通式，其實不難；真正有趣的是證明的開頭，用了作者群平常不用的方法。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<p>von Hippel 也批評透明度：論文只簡單提到 AI，對一個用來展示新技術的成果來說，這樣並不合適。還想問的是：指令是什麼、是不是一次成功、花多少錢、有沒有用。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></p>
+<p><strong>利益關係</strong>：兩位作者任職 OpenAI，Strominger 在致謝中感謝 OpenAI 招待；證明來自外人用不到的模型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>其他學者的正面意見也有，但刊在 OpenAI 自己的文章裡。Nima Arkani-Hamed 說，找出簡單公式這件事一直很磨人，早就覺得可以交給電腦。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納，不是原作者的原話。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ol>
+<li><strong>自己先算出幾個小例子</strong>，再叫 AI 化簡、找規律。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>把猜想和證明分給不同的模型或工作階段</strong>，看會不會得到同一個答案。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li><strong>用「上一篇論文」當範本。</strong> 貼上全文，說明新情況裡哪些規則改變，要它平移過去。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li><strong>指出最重要的段落</strong>，不要只說「讀這篇」。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li><strong>一次一步，中途要求用明確計算重推某一條公式。</strong>&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li><strong>模型提過的工具，記下來再追問</strong>：能不能直接用？不能的話，哪個特殊範圍可以？&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li><strong>公開完整對話</strong>，讓別人能分辨哪些是人的主意。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2602.12176" target="_blank" rel="noopener">膠子論文 arXiv 2602.12176，2026/2</a></li><li id="s2"><a href="https://openai.com/index/new-result-theoretical-physics/" target="_blank" rel="noopener">OpenAI 文章，2026/2/13</a></li><li id="s3"><a href="https://news.harvard.edu/gazette/story/2026/02/can-a-chatbot-be-a-co-author/" target="_blank" rel="noopener">哈佛校刊 Can a chatbot be a co-author?，2026/2/19</a></li><li id="s4"><a href="https://openai.com/index/extending-single-minus-amplitudes-to-gravitons/" target="_blank" rel="noopener">OpenAI 重力子文章，2026/3/4</a></li><li id="s5"><a href="https://cdn.openai.com/pdf/gluon-to-graviton-paper.pdf" target="_blank" rel="noopener">重力子完整對話紀錄（110 頁），2026/2/28 匯出</a></li><li id="s6"><a href="https://4gravitons.com/2026/03/13/about-the-openai-amplitudes-paper-but-not-as-much-as-youd-like/" target="_blank" rel="noopener">von Hippel 評論，2026/3/13</a></li></ol></section><div class="pn"><a href="phys-cosmoagent.html">上一篇：八個模型各提一千個暗能量理論，找到數字稍好的模型，但作者用對照實驗說明這還不是證據</a><a href="phys-gwagents.html">下一篇：同一份規格交給 Claude Code 和 Codex 跑重力波分析：答案幾乎一樣，但一個默默改規格，一個停下來報告</a></div></div></main></body></html>

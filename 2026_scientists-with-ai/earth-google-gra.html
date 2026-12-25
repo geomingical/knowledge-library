@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google 的地理推理代理：有專業工具才做得到，但開放題仍只拿六成分數</title><meta name="claude:search" content="Google 的地理推理代理：有專業工具才做得到，但開放題仍只拿六成分數。Noam Slonim、Aviv Slobodkin、Gil Fidel、Shravya Shetty 等約 30 人 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Google 的地理推理代理：有專業工具才做得到，但開放題仍只拿六成分數。Noam Slonim、Aviv Slobodkin、Gil Fidel、Shravya Shetty 等約 30 人"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-earth">← 所有案例</a></p><p class="kick">地球科學、氣候、地理</p><h1 style="font-size:clamp(28px,4vw,42px)">Google 的地理推理代理：有專業工具才做得到，但開放題仍只拿六成分數</h1><dl class="meta"><dt>誰</dt><dd>Noam Slonim、Aviv Slobodkin、Gil Fidel、Shravya Shetty 等約 30 人</dd><dt>團隊</dt><dd>Google Research、Google Geo、Spatial Bytes</dd><dt>領域</dt><dd>地理資訊・遙測</dd><dt>時間</dt><dd>2026/10</dd><dt>用的 AI</dt><dd>Gemini 3.1 Pro、Gemini 3.8 Flash</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>公司自行評測，預印本；公開部分題目與評分程式</dd><dt>資料類型</dt><dd>公司論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>評估洪水風險、監測森林砍伐、選電廠位置，都要把衛星影像、人口、天氣和地圖資料接在一起。以前需要專業人員動手整合。Google 想讓使用者用一般文字提問，由代理完成分析。</p>
+<p>這篇的重點是評測。系統表現好，到底是模型本來就知道、工具好用，還是規劃做得好？</p>
+<p>利益關係：系統和主要考題都由 Google 團隊製作，評分用的也是 Gemini。</p>
+<h2>怎麼設定</h2>
+<p>同一個模型，做四種版本，每次多加一層：</p>
+<ol>
+<li>只有模型，憑記憶回答。</li>
+<li>加上搜尋、地圖和計算工具。</li>
+<li>加上專業地理工具，包括衛星資料庫、人口統計、天氣和洪水預報。</li>
+<li>再加上「先規劃再動手」和遇到困難時的行為規則。這就是完整系統。</li>
+</ol>
+<p>工具包成「技能」，平常只看得到名稱，需要時才載入。大型圖層留在外面，不塞進對話。這次評測中共用到 23 個技能、62 種工具。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>收集實務問題，草稿由 Gemini 從使用案例的筆記產生，再由有地理專長的成員修改。原有 132 題，剔除明顯無法解的，剩 101 題。其中 25 題用來開發，76 題留作測試。</li>
+<li>每題請三位專家各自寫下理想的分析流程。專家不知道系統有哪些工具。</li>
+<li>把三份合成一份參考流程。有四題專家做法互不相容，就保留多個版本。</li>
+<li>系統每題跑三次。限制 30 分鐘、100 次模型呼叫，超過就算零分。</li>
+<li>另一個模型當評審，看系統實際做了什麼，不只看答案。只說不做不算分；把記憶中的數字寫死進程式也不算分；捏造工具輸出是零分。</li>
+<li>另外做 305 題有唯一答案的組合題，並用兩套外部考題對照。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>AI 找資料、規劃、分析和回答。人寫參考流程、設計規則和驗證評審。使用案例的初稿和三份流程的合併，也用了 AI。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>開放題滿分 100。只有模型得 0 分，加基本工具最多 3.3，加專業工具約 52，完整系統搭配 Flash 最高 62.7，搭配 3.1 Pro 是 47.6。</li>
+<li>有唯一答案的組合題，完整系統得 85.9，沒有任何工具的模型也有 40.5。</li>
+<li>評審可不可靠也有測：三位專家看 69 份紀錄，AI 評審和專家的一致程度，跟專家彼此之間差不多。但專家彼此的一致程度也只有中等，0.56，滿分是 1。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>沒有規劃時，Flash 模型常把專業問題當成查資料。在災害類題目，有三分之一的執行一開始只載入網頁搜尋，之後多半沒有真的做地理分析，平均不到 10 分。先規劃能大幅減少這種情況。</li>
+<li>規劃不是萬靈丹。3.1 Pro 加了規劃後反而少 3.2 分。作者認為可能的原因，是它太照著計畫走，比較少臨時改。選址類題目加了規劃，兩個模型的分數都下降。</li>
+<li>只有基本工具的版本，常寫程式去連不上的網站，一直重試到時間用完。後來加上搜尋次數上限才改善。</li>
+<li>考題會過期。衛星影像重新處理、保護區邊界重畫，使外部考題有四個標準答案已經不對，必須更新。</li>
+<li>有一套外部考題，連沒有工具的模型都能拿 87 分以上。答案來自公開文章，模型早就讀過，已經測不出能力。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>能串起多步驟分析，涵蓋專家流程中不少步驟。作者自己提醒，絕對分數取決於評分方式，更嚴格的評審會給更低的分數。</li>
+<li>組合題是依系統的工具設計的，占優勢是預期中的事。作者也這樣說。</li>
+<li>評測開了「盡力而為」模式，允許用替代資料。平常的預設是缺資料就停下來。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>複雜問題先要 AI 寫計畫：需要哪些資料、有沒有、缺了用什麼代替。</li>
+<li>規定「有專門資料來源時，不准用網頁搜尋代替」。</li>
+<li>規定同一個工具失敗超過三次就換路，並說明用了什麼替代資料。</li>
+<li>看過程，不只看答案。確認數字是查來的，不是背出來的。</li>
+<li>把計畫當路線圖，不當劇本，允許中途修改。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2610.15750" target="_blank" rel="noopener">arXiv 2610.15750，2026/10/11</a></li></ol></section><div class="pn"><a href="earth-goe-model.html">上一篇：地球的氧氣怎麼來的：把散在各領域的公式和岩石紀錄湊成一個模型，並列出它哪裡對不上</a><a href="earth-hydroagent.html">下一篇：讓九個前沿模型校準洪水模式：多數輸給有經驗的水文學者，常見原因是太早收工</a></div></div></main></body></html>

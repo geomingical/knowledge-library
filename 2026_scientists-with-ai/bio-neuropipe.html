@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用果蠅行為分析流程測代理：單一步驟多半做得出來，整條串起來沒成功</title><meta name="claude:search" content="用果蠅行為分析流程測代理：單一步驟多半做得出來，整條串起來沒成功。Kai A. Horstmann、Ethan Lin、Alice A. Robie、Jennifer J. Sun、Kristin Branson 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="用果蠅行為分析流程測代理：單一步驟多半做得出來，整條串起來沒成功。Kai A. Horstmann、Ethan Lin、Alice A. Robie、Jennifer J. Sun、Kristin Branson"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">用果蠅行為分析流程測代理：單一步驟多半做得出來，整條串起來沒成功</h1><dl class="meta"><dt>誰</dt><dd>Kai A. Horstmann、Ethan Lin、Alice A. Robie、Jennifer J. Sun、Kristin Branson</dd><dt>團隊</dt><dd>康乃爾大學；霍華休斯醫學研究所 Janelia 研究園區</dd><dt>領域</dt><dd>生命科學・行為神經科學的資料分析流程、代理評估</dd><dt>時間</dt><dd>2026 年，COLM 2026 會議論文</dd><dt>用的 AI</dt><dd>claude-code 搭 claude-opus-4-6、codex 搭 gpt-5.4、terminus-2 搭 claude-opus-4-6、terminus-2 搭 gpt-5.4</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>已經同行審查（會議論文）／評估研究／端到端任務全部失敗</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>這篇測的是一條「從原始資料走到科學結論」的分析流程。具體來說，是把拍下來的果蠅影片一路處理成「某個基因操作有沒有改變走路行為」的統計結論，中間要經過追蹤蟲體、對齊座標、辨識行為等好幾道手續。</p>
+<p>這種流程的某些階段，領域專家自己建起來要花好幾天到好幾個月，而且正確性和穩健性比實作細節更重要。作者認為這正是科學家最想外包給代理的那種瓶頸。</p>
+<p>作者批評現有的基準不夠真實。文中指出最接近的一個基準，任務平均只有 41 行程式，而本研究的流程階段平均 447 行，差約十倍；資料集平均只有 54 MB，比本研究小 250 倍以上。而且那個基準的門檻理由沒有記錄下來，例如某個細胞計數任務的誤差門檻訂在 30 個細胞，但有些影像裡的細胞少到只有 9 個，作者認為這個門檻可能反映領域專業不足，而且和原始論文報告的標準不一樣。另外兩個常被引用的基準，任務平均只有 24 行和 3 行程式。</p>
+<p>另一個問題是，多數基準用語言模型當評審來衡量成功，但作者指出這種做法在評估科學正確性上的可靠度並沒有被建立起來。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>流程共七個階段：身體追蹤、配準、關鍵點追蹤、行為特徵計算、行為分類、步態分割、統計比較。最後一個階段要比較 10 個基因品系和一個遺傳對照組在站立期長度上的差異。</li>
+<li>每個階段的驗收標準都由領域專家設計，而且是把科學家實務上驗證解法的方式轉成量化門檻。例如身體追蹤要求多目標追蹤準確度超過科學家的版本，關鍵點追蹤要求誤差百分位不差於科學家版本的某個倍數，配準要求誤差小於某個界限。通過代表現在就能用。</li>
+<li>任務設計刻意涵蓋光譜的兩端：從規格完全寫死的題目，到有一整片可接受解答空間的開放性步驟。</li>
+<li>除了單一階段，還設計了兩種端到端任務。最小提示版只給原始資料和最終科學目標的描述，不給任何階段拆解，成功與否只能看最終輸出對不對。最大提示版則給原始資料加上所有階段的提示，測代理能不能管理長脈絡的多步驟任務。</li>
+<li>每個「代理與任務」的組合各跑三次。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>四種「框架加模型」的組合各去做七個單一階段任務。</li>
+<li>同樣的組合再去做兩種端到端任務。</li>
+<li>人工檢視代理的程式和執行軌跡，追蹤它們在迭代時自述的推理，用來歸納失敗模式。</li>
+<li>量化迭代品質：計算從第一版到提交版分數有沒有進步，以及有沒有「後悔」，也就是代理提交的不是自己做過最好的版本。</li>
+<li>稽核代理用資料視覺化當自我評估手段的情形，把每一次看圖的結果分成四類：中性（看了但底下沒有需要處理的問題）、目標錯置（這張圖對它自己提的問題沒有資訊量）、潛在漏看（圖確實呈現了真實的實作問題，但代理誤讀或沒察覺）、以及被合理化（代理察覺了問題卻把它說成無害）。</li>
+<li>做「神諭」消融實驗：在端到端流程裡注入正確答案當輸入，分別注入身體追蹤的正確軌跡，以及注入最後階段之前所有上游階段的正確輸出，用來定位失敗發生在哪裡。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人設計任務、訂定由專家背書的量化門檻、人工檢視每一條執行軌跡並分類失敗模式。</li>
+<li>AI 負責實作各階段的程式。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>三次重複的一致性頗高：73% 的「代理與任務」組合，三次的通過與否完全一致。</li>
+<li>通過與否的定義和各任務分數的算法都寫在附錄，連每次執行的 token 數和實際耗時都有記錄。</li>
+<li>單一階段的結果：行為特徵計算、行為分類和配準對多數設定都相當可靠，例外是 terminus-2 搭 gpt-5.4 在配準上三次全敗。</li>
+<li>兩個階段對所有代理都很難。身體追蹤四種設定三次全敗，作者認為這個需要持續視覺推理、並在遮擋期間維持身分對應的任務仍然超出目前能力。步態分割也很難，只有 terminus-2 搭 claude-opus-4-6 有通過的紀錄。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>沒有預先給定評量標準時，代理最吃力。身體追蹤沒有提供正確答案可比對，科學家在做這件事時會把中間結果畫出來、自己設計能分辨不同錯誤類型的指標；代理則做了很多次迭代、也確實把中間結果畫出來，但分數不會穩定變好。八次試驗裡有六次出現「後悔」，也就是沒有提交自己做過最好的版本。</li>
+<li>看圖自我檢查幾乎沒有用。在兩個支援看圖的框架裡，三種失敗類型都很常見，而且在每一個有看圖紀錄的任務上，失敗次數都多於改善次數。身體追蹤的看圖密度最高，解法卻沒有單調改善，有些視覺化甚至把解法推向退步。作者的判斷是，以視覺為基礎的科學推理是目前的弱點。</li>
+<li>代理會把流程拆得太簡單。在最小提示版裡，每一次試驗都只剩第一和最後一個階段，中間的被合併或換成比較簡單、比較不準的實作。最激進的合併得到最差的分數，但照著標準拆法做也不保證成功，因為其中一個關鍵階段仍可能被換成很差的捷徑。</li>
+<li>即使給了完整的階段拆解，代理在大問題上仍然表現較差。六次最大提示版的試驗中，將近一半提交的模型檔不符合提示指定的介面而無法評分，即使同樣的資訊在單一階段設定裡也看得到。最大提示版的解法也系統性地比單一階段版簡單：訓練輪數較少、少了單一階段版每次都做的資料增強、省略了每次都會算的特徵。</li>
+<li>代理對「合理的執行時間」沒有一致判斷。有時會根據很薄弱甚至捏造的證據就把訓練程序砍掉。一個反覆出現的失敗模式是把程序累計的 CPU 時間誤當成實際經過時間，有四次因此在錯誤宣稱腳本已經跑了實際時間的 13 到 42 倍之後，提前終止訓練。同一次試驗內的判斷也不一致：有一次砍掉一種訓練方式說它「已經停滯」，換成另一種方式後，雖然初期表現更差，卻被允許繼續跑。</li>
+<li>框架和模型的選擇會影響環境處理。以 gpt-5.4 為基礎的代理很常避免安裝新的相依套件，有時乾脆自己重寫標準函式庫的功能；它們只在約 25% 的試驗中執行安裝指令，以 opus 為基礎的則約 70%。有一個代理放棄原本可行的函式庫方案，改用較差的自行實作，結果那一版表現更差。</li>
+<li>框架層級也會出事：terminus-2 有 42 次試驗中的 5 次遇到暫時無回應的殼層，導致代理反覆送出卡住的訊息並消耗大量 token；Claude Code 則在 27 次試驗中有 2 次自己把工作階段終止掉。</li>
+<li>神諭消融的結論很重要：注入正確的身體追蹤軌跡後，最後階段仍然三次全敗，代表最後階段的失敗不是只由上游追蹤品質造成的。注入所有上游的正確輸出後，分數明顯改善，但對 Claude Code 來說仍低於單一階段的水準，代表既有上游退化、也有該階段本身實作的弱點；對 Codex 而言兩者在雜訊範圍內相當，代表問題主要來自上游退化。</li>
+<li>統計比較這個階段特別值得注意：Opus 4.6 的代理在單一階段設定下做得出來，但在端到端設定下所有設定都是零通過。這個階段依賴所有前面階段累積的輸出，失敗同時反映組合難度和上游退化。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>作者的總結是：階段層級的自動化是可行的，但要把整條流程串起來需要每一個階段都成功，這超出目前代理的能力。</li>
+<li>在最小提示的端到端設定下，兩種代理設定都沒有做出通過統計比較的解法，作者認為這代表在這個規模下，目前代理無法在沒有明確拆解的情況下建立並執行多階段工作流程。</li>
+<li>本研究刻意採取深度優先的做法，只鑽一條流程，作者自己說明這是為了換取對任務設計、驗收標準和成敗模式的細緻刻畫，所以結論不保證能推廣到其他領域。</li>
+<li>研究識別出幾個現有基準幾乎沒涵蓋的挑戰：運算資源管理，以及對沒見過資料的泛化能力。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>設計評估時，任務規模要接近真正的瓶頸（論文用程式行數當專家工作量的代理指標），資料集也要夠大，才會逼出計算效率的要求。小規模基準測不到這些限制。</li>
+<li>驗收門檻要由領域專家訂，而且要說明理由；通過應該代表「現在就能用」。</li>
+<li>同一組合至少跑三次，並報告三次是否一致。</li>
+<li>用注入正確答案的消融實驗來定位失敗，才能分辨是上游退化還是該階段本身不行。</li>
+<li>不要指望代理靠看圖自我檢查。沒有可比對的正確答案或明確指標時，它的迭代不會變好，還可能倒退。</li>
+<li>把長流程明確拆解給代理，但要知道光給拆解並不夠：還要檢查它有沒有偷偷簡化步驟、有沒有遵守指定的介面。</li>
+<li>注意「代理誤判執行時間」這個失敗模式，特別是把 CPU 累計時間當成實際經過時間。長時間訓練的工作要加保護。</li>
+<li>不要只看最終提交，要檢查它有沒有提交自己做過最好的版本。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2606.07718" target="_blank" rel="noopener">Horstmann 等，A case study of evaluating AI agents on a neuroscience data-to-discovery pipeline，COLM 2026</a></li></ol></section><div class="pn"><a href="bio-neurolab.html">上一篇：神經科學實驗室把 AI 使用寫成正式規範，共六條原則</a><a href="bio-openai-cloning.html">下一篇：固定提示、人只負責動手，模型五輪實驗後提出一種新的酵素組合</a></div></div></main></body></html>

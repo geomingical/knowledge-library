@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 預測出 220 萬種晶體結構；兩位材料化學家抽查後，質疑多數並不新穎</title><meta name="claude:search" content="AI 預測出 220 萬種晶體結構；兩位材料化學家抽查後，質疑多數並不新穎。質疑者 Anthony K. Cheetham、Ram Seshadri；原論文 Amil Merchant、Ekin Dogus Cubuk 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="AI 預測出 220 萬種晶體結構；兩位材料化學家抽查後，質疑多數並不新穎。質疑者 Anthony K. Cheetham、Ram Seshadri；原論文 Amil Merchant、Ekin Dogus Cubuk 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">AI 預測出 220 萬種晶體結構；兩位材料化學家抽查後，質疑多數並不新穎</h1><dl class="meta"><dt>誰</dt><dd>質疑者 Anthony K. Cheetham、Ram Seshadri；原論文 Amil Merchant、Ekin Dogus Cubuk 等</dd><dt>團隊</dt><dd>加州大學聖塔芭芭拉分校；Google DeepMind</dd><dt>領域</dt><dd>無機材料・AI 預測結果的人工抽查</dd><dt>時間</dt><dd>2023/11–2024/4</dd><dt>用的 AI</dt><dd>GNoME（圖神經網路，加上量子力學近似計算 DFT）</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>有爭議（質疑文章刊登在期刊，Google DeepMind 表示維持原主張）</dd><dt>資料類型</dt><dd>論文／報導</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>2023 年 11 月，Google DeepMind 發表 GNoME。論文說找到 220 萬種計算上比已知結構更穩定的晶體，其中近 40 萬種被列為穩定&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>論文把這說成人類已知穩定材料多了約十倍&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>兩位長期做材料實驗的化學家想知道：這些結果真的新、做得出來、也有用嗎？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>怎麼設定</h2>
+<p>兩位作者看了兩份公開資料&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>：</p>
+<ul>
+<li>GNoME Explorer 有 2,047 筆，作者看前 250 筆&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>Stable Structure 有 384,870 筆，作者隨機抽 10 筆，仔細和已知晶體比對&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul>
+<p>作者也統計了後者全部 384,870 筆的晶體對稱類型&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>比對用的是 ICSD，這是收錄已知無機晶體結構的資料庫&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>作者用三個條件判斷：結構可信、不是已知物質的小改動、並有用途的證據&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>一步一步怎麼做</h2>
+<ul>
+<li>先把化學式改成化學家常用的寫法，看它像哪一類已知物質&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>檢查元素帶電狀態與原子排列是否合理&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>用成分、晶格大小與對稱類型，在 ICSD 找相近結構&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>統計所有條目的對稱類型，再和 ICSD 的分布比較&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>GNoME 提出候選晶體，再用計算估計穩定性&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>這次抽查由兩位化學家完成。文章沒有提到使用語言模型&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>隨機抽出的 10 筆，都能在 ICSD 找到對應結構。只有 1 筆連對稱類型都相同，其他多半是把已知結構中的相似原子排成不同位置&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>整批資料也有不尋常的分布。最常見的四種對稱類型都缺少中心對稱，約佔 34%。在 ICSD 前 24 種常見類型中，只有一種如此，約佔 1%&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>兩位作者的結論是&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>：</p>
+<blockquote>
+<p><span class="en" lang="en">“unfortunately finding scant evidence for compounds that fulfill the trifecta of novelty, credibility, and utility”</span>「很遺憾，幾乎找不到同時新穎、可信又有用的化合物證據。」 [.]&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>作者也說，資料太多，無法全部人工檢查。兩位作者預期清單裡應該仍有一些真正新的化合物&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>許多結果把性質很像的金屬原子分開排好。實際在高溫製作時，原子通常會混在一起。計算在接近絕對零度的條件下進行，沒有算入這種混亂&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>TbSmF30 的帶電狀態不合一般規則，結構裡還有許多氟分子。作者認為它在常壓下很不可能存在&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>有 18,138 筆含鉕、錒或鏷等稀少的放射性元素。作者質疑它們的實用性&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>資料排列和化學式寫法，也讓實驗人員不容易搜尋&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>作者認為，沒有展示用途的東西應先叫「化合物」，不要叫「材料」&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul>
+<p>其他化學家也對媒體提出批評。Robert Palgrave 說，H2O11 這類預測看起來明顯不合理。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>Google DeepMind 回應，維持論文的所有主張。公司說，已有數百種預測材料被外部科學家獨立做出來。這是公司的說法，報導沒有逐一查證。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>報導也說，Google 解釋，用不同元素填入已知結構是有意的設計。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>AI 可以快速產生大量候選化合物。兩位批評者也認為，這種計算方法大致可信，未來值得發展&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>但候選清單不等於已經製造出來的材料，也不等於有用的材料&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<p>兩位作者的細查樣本很小，不能從 10 筆或 250 筆算出全部資料的精確錯誤率&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>作者的做法：先看能不能製造、是否真的新、是否有用途，不只看總數&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>作者的做法：拿候選結構和已知晶體資料庫比對&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>作者的建議：把「相似元素可能混在一起」這類化學知識放進預測方法&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>作者的建議：先排除不容易取得或沒有實用性的放射性化合物&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>作者的建議：依化合物種類整理資料，也用一般化學家熟悉的寫法&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+<li>整理者的建議：報告抽查結果時，同時寫出抽了幾筆、全部有幾筆，以及怎麼抽&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://escholarship.org/content/qt9qx9t3kz/qt9qx9t3kz.pdf" target="_blank" rel="noopener">Cheetham &amp; Seshadri, Artificial Intelligence Driving Materials Discovery?, Chem. Mater. 36, 3490-3495, 2024/4/8</a></li><li id="s2"><a href="https://www.theregister.com/2024/04/11/google_deepmind_material_study/" target="_blank" rel="noopener">Thomas Claburn, The Register, Boffins deem Google DeepMind&#x27;s material discoveries rather shallow, 2024/4/11</a></li><li id="s3"><a href="https://www.404media.co/google-says-it-discovered-millions-of-new-materials-with-ai-human-researchers/" target="_blank" rel="noopener">Jason Koebler, 404 Media 對 GNoME 與 A-Lab 質疑的報導, 2024/4</a></li></ol></section><div class="pn"><a href="chem-gemini-cvd.html">上一篇：Google 的 AI 幫忙設計薄膜材料的長晶條件，修好漏氣後成功率從 11.5% 升到 68%</a><a href="chem-lila-oer.html">下一篇：Lila 的自動實驗室篩了 2,942 種材料，找到能連續運作超過 1,000 小時的製氫電極</a></div></div></main></body></html>

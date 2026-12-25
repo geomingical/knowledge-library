@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MIT 的 CRESt 系統三個月試了 900 多種配方，找到較省貴金屬的燃料電池材料</title><meta name="claude:search" content="MIT 的 CRESt 系統三個月試了 900 多種配方，找到較省貴金屬的燃料電池材料。Ju Li（李巨）、Zhen Zhang、Zhichu Ren、Chia-Wei Hsu、Weibin Chen 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="MIT 的 CRESt 系統三個月試了 900 多種配方，找到較省貴金屬的燃料電池材料。Ju Li（李巨）、Zhen Zhang、Zhichu Ren、Chia-Wei Hsu、Weibin Chen 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">MIT 的 CRESt 系統三個月試了 900 多種配方，找到較省貴金屬的燃料電池材料</h1><dl class="meta"><dt>誰</dt><dd>Ju Li（李巨）、Zhen Zhang、Zhichu Ren、Chia-Wei Hsu、Weibin Chen 等</dd><dt>團隊</dt><dd>麻省理工學院（MIT）</dd><dt>領域</dt><dd>電化學・燃料電池材料與自動化實驗</dd><dt>時間</dt><dd>2025/9（報導日期；實驗期約三個月）</dd><dt>用的 AI</dt><dd>大型多模態模型、視覺語言模型與貝氏最佳化（報導沒有說是哪些模型）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>本篇依 MIT News，沒有讀到論文全文；報導說論文已刊登在 Nature（已經同行審查）</dd><dt>資料類型</dt><dd>報導（學校新聞稿）</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>燃料電池需要觸媒，也就是幫助反應進行的材料。常用的鈀和鉑很貴。</p>
+<p>把多種元素混在一起，可能更便宜又好用，但組合太多。一般的自動選實驗方法，多半只在小範圍內調比例，也只看一種數據。</p>
+<p>本篇的內容和數字都來自 MIT 自己的新聞稿，其中引言是研究團隊成員說的。</p>
+<h2>怎麼設定</h2>
+<p>CRESt 把幾種東西接在一起：文獻、配方、顯微影像、實驗數據、機器人和對話介面。研究者用一般語言下指令，不用寫程式。</p>
+<p>CRESt 全名是 Copilot for Real-world Experimental Scientists，意思是「實驗科學家的副駕駛」。</p>
+<p>使用者可以在對話介面要求它做這些事：</p>
+<ul>
+<li>為不同計畫尋找有希望的材料配方。</li>
+<li>開始準備樣品，接著做檢查和測試。</li>
+<li>分析電子顯微鏡影像、X 光繞射和其他來源的資料。</li>
+</ul>
+<p>設備包括處理液體的機器人、快速加熱合成設備、自動電化學測試站、自動電子顯微鏡和光學顯微鏡。幫浦與氣體閥門也能遠端控制，許多製程參數可以調整。一個配方最多可以放 20 種原料和底材。</p>
+<p>選實驗的方法叫貝氏最佳化：用已有結果，猜下一個最值得試的點。Ju Li 用 Netflix 推薦電影來比喻，但也指出基本版的缺點：</p>
+<blockquote>
+<p><span class="en" lang="en">“real materials have a lot more dependencies, and BO often gets lost”</span>「真實材料的牽連多得多，貝氏最佳化常常會迷路。」</p>
+</blockquote>
+<h2>一步一步怎麼做</h2>
+<p>依報導和 Ju Li 的說明，流程是：</p>
+<ul>
+<li>模型先搜尋論文，看哪些元素或原料可能有用。</li>
+<li>做實驗前，先用文獻和資料庫，把每個配方轉成一組很長的數字。</li>
+<li>用主成分分析把這組數字濃縮，只留下最能解釋性能差別的部分。搜尋範圍就變小了。</li>
+<li>在縮小的範圍內，用貝氏最佳化選下一個實驗。</li>
+<li>機器人做樣品、看影像、測性能。</li>
+<li>新數據和人的意見再交給大型語言模型，用來擴充知識，並重新劃定搜尋範圍。</li>
+</ul>
+<p>所以每一輪不只換配方，連搜尋範圍也會更新。Ju Li 舉例，會用到的資料包括過去論文寫的「鈀在這個溫度下的表現」，以及人的意見。</p>
+<p>報導沒有說明提示怎麼寫、每輪花多久、每輪做幾個配方，也沒有說明不同模型如何分工。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人決定研究目標，告訴 CRESt 何時去試新配方，也提供意見。報導說，大部分除錯仍由人做。</p>
+<p>系統找文獻、選配方、控制機器、看影像，並用文字和語音提出問題與建議。</p>
+<blockquote>
+<p><span class="en" lang="en">“CREST is an assistant, not a replacement, for human researchers”</span>「CRESt 是研究者的助手，不是替代品。」</p>
+</blockquote>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>三個月試了超過 900 種化學組成，做了 3,500 次電化學測試。</li>
+<li>找到的觸媒含八種元素。Zhen Zhang 說，做法是加入多種便宜元素，讓反應環境更好，也比較不怕一氧化碳等物質讓觸媒失效。</li>
+<li>和純鈀相比，每一美元材料換到的功率密度是 9.3 倍。這是價格和性能合在一起的指標，不是性能本身變 9.3 倍。</li>
+<li>團隊把它放進一種使用甲酸鹽的燃料電池。報導說功率密度創了紀錄，而貴金屬用量是先前裝置的四分之一。</li>
+<li>報導沒有列出功率密度的實際數值、比較條件和壽命。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>初期結果很難重複。混合或處理原料時的小差別，都可能改變結果。資料不穩，也讓「用前一次結果選下一次實驗」的方法不好用。</li>
+<li>團隊用相機和視覺語言模型監看，例如樣品形狀出現毫米大小的偏差，或移液器把東西放錯位置。模型再結合論文中的專業知識，猜原因，並用文字和語音向研究者提建議。</li>
+<li>研究者採用了其中一部分建議，結果變得比較一致。報導沒有給改善多少的數字。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>依報導，CRESt 能把文獻、選實驗和機器操作接起來，並找到一個有用的材料。</p>
+<p>它還不能獨立運作。Ju Li 說，人類研究者仍然不可缺少，這只是邁向更有彈性的自動實驗室的一步。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>團隊的做法：先用文獻縮小範圍，再讓統計方法選實驗。</li>
+<li>團隊的做法：把人的意見也當成資料，放回下一輪。</li>
+<li>團隊的做法：用相機監看自動實驗，早點發現樣品放歪或形狀不對。</li>
+<li>整理者的建議：看到「每元性能」時，也要另外查原本的性能、壽命和價格算法。</li>
+<li>整理者的建議：要引用這個案例時，回頭核對 Nature 論文，不要只引用新聞稿。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://news.mit.edu/2025/ai-system-learns-many-types-scientific-information-and-runs-experiments-discovering-new-materials-0925" target="_blank" rel="noopener">Zach Winn, MIT News, AI system learns from many types of scientific information and runs experiments to discover new materials, 2025/9/25</a></li></ol></section><div class="pn"><a href="chem-coscientist-2023.html">上一篇：2023 年的 Coscientist：GPT-4 會查文件、寫機器人程式，完成兩種已知化學反應</a><a href="chem-diode-pcb.html">下一篇：Claude 從一句話的需求，設計出三台真的能動的電子裝置</a></div></div></main></body></html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三位教授公開自己的用法：什麼可以外包、什麼時候要停、什麼自動化根本不划算</title><meta name="claude:search" content="三位教授公開自己的用法：什麼可以外包、什麼時候要停、什麼自動化根本不划算。Katerina Chatziioannou；Tim Dettmers；Joshua Gans 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="三位教授公開自己的用法：什麼可以外包、什麼時候要停、什麼自動化根本不划算。Katerina Chatziioannou；Tim Dettmers；Joshua Gans"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">三位教授公開自己的用法：什麼可以外包、什麼時候要停、什麼自動化根本不划算</h1><dl class="meta"><dt>誰</dt><dd>Katerina Chatziioannou；Tim Dettmers；Joshua Gans</dd><dt>團隊</dt><dd>各自的研究團隊（天文物理；電腦科學，卡內基美隆大學；經濟學）</dd><dt>領域</dt><dd>跨領域方法・個人使用守則</dd><dt>時間</dt><dd>2026/1 至 2026/4</dd><dt>用的 AI</dt><dd>Claude Code、ChatGPT（o1-pro、5.2 Pro）、Gemini 等</dd><dt>AI 做到哪</dt><dd>第 1 級：助手（查文獻、改寫、寫程式）</dd><dt>結果狀態</dt><dd>本人報告</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>三位都常用 AI，但態度不同。Chatziioannou 替研究團隊寫守則，怕大家交出自己不懂的東西。Dettmers 想把自己的工作盡量自動化。Gans 花一年試驗「讓 AI 帶頭、快速出論文」，最後說這個試驗失敗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼設定</h2>
+<p>Chatziioannou 的守則有四條，文章註明想法本身沒有用 AI。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>先弄清楚目標，包括「順便學會」這種沒說出口的目標。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不管東西怎麼做出來的，責任都在自己。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>多練習，並摸清模型和自己的極限。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>論文和簡報是自己的聲音，不外包。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>Dettmers 用 Claude Code 八個月，主要拿來寫作：部落格、研究計畫、會議審查意見。因為雙手有腕隧道症候群，打字會痛，大多用口述。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Gans 的規則是求快：照著想法清單一路做下去，自己滿意就送出去。中間不找同行討論，讓期刊審查來把關。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<p>Chatziioannou 判斷一件事能不能外包，方法是問：這件事的附帶目標達成了嗎？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li>已經自己做過好幾個同類模型，現在要做下一個，可以外包。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>這是第一、第二或第三個，還在學，就自己做。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>要對外分享的結果，標準更嚴：只分享自己本來就知道答案的任務，沒有先把答案告訴 AI，而且仔細查過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>Dettmers 先拿碼錶。把工作拆成步驟，量每一步花多久，再看 AI 能省哪一步，也要算進「讀 AI 寫的東西」的時間。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Dettmers 寫研究計畫的步驟如下。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ol>
+<li>挑幾份自己喜歡的計畫書，請 AI 逐句寫出每一句的功能，例如「第一句講領域」「第二句講問題為什麼重要」。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>把幾份的骨架合併成一個範本。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>AI 照範本一題一題問，Dettmers 用口述回答，常常只是隨口講。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>AI 對照範本，看缺什麼再追問。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>產生草稿，再依自己以前的文章調整語氣。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>這樣大約一個半小時可以寫出四頁。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>部落格則是口述 1 小時、AI 處理 10 分鐘、自己再改約 2 小時。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Gans 在文章開頭示範了最極端的做法：一個提示丟給 ChatGPT 5.2 Pro，19 分鐘後拿到整篇論文。Gans 說自己完全不知道裡面寫得對不對。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>Chatziioannou：AI 做重複的、已經學會的工作，也可以挑稿子的毛病。推理、寫作和最後判斷留給人。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Dettmers：人出內容、口述、修改；AI 整理成文章。Dettmers 說文章超過 95% 的文字是 AI 產生的，但自己修改的最後 5% 很重要。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Gans：人出想法，AI 推導、延伸、寫稿；人檢查推導。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>Chatziioannou 的檢驗標準是：能不能離開 AI，自己跟同事解釋為什麼要這樣改。能，才算自己的結論。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“never say something or show a plot I do not understand”</span>不懂的話不要說，不懂的圖不要秀。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>Dettmers 用計時驗證省時，不靠感覺。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Gans 讓不同模型互相找錯，也用一個專門的審稿工具，但認為這樣仍然不夠。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>Gans 的失敗最值得看，錯分成三種。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<ul>
+<li>錯在模型的前提，不在算式。Gans 把推導查得很仔細，但有些論文對「誰知道什麼」和均衡的說明不完整，等審稿人才點出來。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>平庸的想法也被做完。以前做到很辛苦時，人會停下來問值不值得。AI 讓過程變輕鬆，這個停下來的時機就不見了。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>被有自信的結果騙到。Gans 說有好幾天以為自己證出來了，其實沒有。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<p>論文也變得臃腫，因為多寫幾節延伸討論變得很容易。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>Dettmers 失敗的是電子郵件自動化。兩個月做了兩次，花了超過 100 小時，最後拿碼錶比，直接用 Gmail 還比較快。原因是分類、摘要、草稿都還是得自己看一遍。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>Chatziioannou 看過 Claude 在自己最熟的基礎統計上出錯。自己熟，所以抓得到；不熟的題目怎麼辦，Chatziioannou 說還沒有答案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Gans 那一年確實產出很多工作論文，有幾篇被接受，但沒有上頂尖期刊。結論寫得很直接：高速、少人參與的做法失敗了，原因不只是模型還不夠好，人的品味和判斷仍然重要。Gans 也說 AI 確實加快研究，會繼續用，但加上護欄。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>Dettmers 的看法比較樂觀，主張九成以上的程式和文字都該由代理來寫。這是個人意見，文章沒有對照數據。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>三篇都是個人經驗，沒有外部評估。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>外包前先問：這件事我自己會了嗎？不會，就先自己做幾次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>替團隊寫一頁守則，至少寫明：未公開的資料不能貼給 AI，看不懂的結果不能拿出來。兩條內容來自 Chatziioannou，挑這兩條放第一頁是整理者的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>稿子完成後至少放一個月再投，回頭用新的眼光看。這是 Gans 給自己定的新規矩。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>固定排幾個「要不要繼續」的時間點，並找同行討論。AI 不會替你喊停。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>想自動化某件事，先用碼錶量現在花多久，再量用了 AI 之後，記得把檢查時間算進去。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>結構固定的文件，先抽出逐句骨架，再讓 AI 來訪問你。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://kchatziioannou.github.io/UsageGuide.html" target="_blank" rel="noopener">Chatziioannou 的部落格，2026/4/6</a></li><li id="s2"><a href="https://timdettmers.com/2026/01/13/use-agents-or-be-left-behind/" target="_blank" rel="noopener">Dettmers 的部落格，2026/1/13</a></li><li id="s3"><a href="https://joshuagans.substack.com/p/reflections-on-vibe-researching" target="_blank" rel="noopener">Gans 的電子報，2026/1/3</a></li></ol></section><div class="pn"><a href="meth-prereg-superpowers.html">上一篇：替 AI 代理裝上「先登記預測再分析」的流程，再用同一套流程檢查自己有沒有用</a><a href="meth-proof-ladder.html">下一篇：天文學家用 AI 代理寫完整個分析工具，並提出六級「可信度階梯」來驗收 AI 做的數值研究</a></div></div></main></body></html>

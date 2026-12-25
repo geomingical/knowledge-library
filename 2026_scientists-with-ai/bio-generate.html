@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>科學家和多家模型分三輪重新設計 CAR 的訊號段，做出 45 個胺基酸的版本</title><meta name="claude:search" content="科學家和多家模型分三輪重新設計 CAR 的訊號段，做出 45 個胺基酸的版本。Liam Bai、Aakriti Kumar、Hetvi Desai、Jiahe Li、Dinesh de Alwis、Daria Hazuda、Gevorg Grigoryan、Wujie Wang、Jason Yi 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="科學家和多家模型分三輪重新設計 CAR 的訊號段，做出 45 個胺基酸的版本。Liam Bai、Aakriti Kumar、Hetvi Desai、Jiahe Li、Dinesh de Alwis、Daria Hazuda、Gevorg Grigoryan、Wujie Wang、Jason Yi"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">科學家和多家模型分三輪重新設計 CAR 的訊號段，做出 45 個胺基酸的版本</h1><dl class="meta"><dt>誰</dt><dd>Liam Bai、Aakriti Kumar、Hetvi Desai、Jiahe Li、Dinesh de Alwis、Daria Hazuda、Gevorg Grigoryan、Wujie Wang、Jason Yi</dd><dt>團隊</dt><dd>Generate Biomedicines</dd><dt>領域</dt><dd>生命科學・細胞治療、嵌合抗原受體（CAR）蛋白質工程</dd><dt>時間</dt><dd>2026 年，預印本 2026/10/28</dd><dt>用的 AI</dt><dd>第一輪用 Claude Opus 4.6、Claude Sonnet 4.6、GPT-5.2、Kimi K2.5、MiniMax M2.5；第二、三輪用 Claude Code（分別是 Opus 4.7 與 Opus 4.8）；回溯評估另用 GPT-6.1、Gemini 4、Claude Opus 5、Codex</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本／實驗驗證（細胞實驗）／多輪迭代</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>先用日常話說明題目。CAR-T 療法是把病人的免疫細胞改造成能認出癌細胞；CAR 就是裝在細胞表面的那個人工受體。它伸進細胞內部的那一段叫胞內區，負責把「看到癌細胞了」這個訊號往細胞裡面傳。目前核准療法用的胞內區長度是 154 個胺基酸。</p>
+<p>團隊想問幾個具體問題：這段胞內區可以壓縮到多短？把其中的無序序列拿掉，會不會犧牲活化能力或抗原依賴性（也就是沒有抗原也亂活化）？比較短的胞內區會不會讓細胞表面的受體變多？以及，實驗回饋能不能在幾輪之間引導設計的方向？</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>做法是科學家和 AI 代理一起提出修改建議，每一輪的實驗測量再指引下一輪的設計。</li>
+<li>第一輪用五種模型的代理：Claude Opus 4.6、Claude Sonnet 4.6、GPT-5.2、Kimi K2.5、MiniMax M2.5。代理可以用文獻搜尋、蛋白質註解、序列分析和預測結構，計算工具以無伺服器函式的形式在雲端執行。</li>
+<li>第二、三輪改成和 Claude Code 一起工作（分別是 Opus 4.7 和 Opus 4.8），用來解讀實驗測量並改良設計。</li>
+<li>設計以「想法」為單位整理。一個想法就是一個有書面理由的設計問題，例如某一段序列究竟是靠電荷還是靠間距發揮作用。</li>
+<li>實驗室資訊系統是自己蓋的電子實驗記錄本，Claude Code 是主要介面，只有需要一致視覺操作的工作（孔盤配置圖、流式細胞術閘門）才另外做圖形介面。例行程序寫成共用的代理技能，而不是寫死的應用程式碼，例如密碼子最佳化就是由共用技能定義流程，再依個別序列和限制調整。資料模型刻意做得很精簡，只存核心資訊，其餘關係讓代理在執行時推論。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>人先訂設計目標和參考序列，提示代理去縮短 CD3ζ、改變 ITAM 的數量與種類、加入共刺激 motif，或同時重新設計活化與共刺激元件。</li>
+<li>代理提出設計、互相比較候選序列。經過幾輪審查後，人挑出 186 個候選進入第一輪的庫篩選。代表性設計長度從 36 到 109 個胺基酸，對照的臨床版是 154 個。</li>
+<li>第一輪在報告細胞株上篩這 186 個設計，同時對抗原陽性和陰性的標靶細胞測，用來分辨「有反應」和「沒有抗原也亂活化」。186 個中有 38 個達到或超過對照的抗原驅動訊號。</li>
+<li>把第一輪的 78 個設計拿到初代 T 細胞再篩一次，測表面受體密度和抗原驅動的干擾素γ釋放。</li>
+<li>第二輪：和 Claude Code 一起，從四個在初代 T 細胞上有表現的命中設計出發，做出 15 個新設計。這 15 個分成六組改動：消去、共刺激 motif 互換、ITAM 互換、兩種 TRAF 結合 motif、錨定序列轉移、最小功能域。消去是測某一段是不是必要，互換和轉移是測不同命中設計的特徵能不能組合。</li>
+<li>其中一個設計就是把一個命中設計的錨定序列，和另一個命中設計的 ITAM 與 CD40 來源片段組合起來，得到 45 個胺基酸的 krgr–ζ1–40，比兩個親代（54 和 56 個胺基酸）都短，不到對照版的三分之一。</li>
+<li>第三輪再做 138 個新設計，以第二輪的最佳設計為比較基準。三輪合計 339 個不同的胞內區都有活性判定。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人定目標、審查候選、做所有實驗、決定每一輪要測什麼，也負責把文獻證據和前一輪結果轉成設計目標與對照。</li>
+<li>AI 提出設計、分析序列、解讀測量結果、建議下一輪方向，也在實驗記錄本裡負責把原始資料和設計變體、實驗條件連起來，做出分析和圖。</li>
+<li>一個具體的效果：測量儀器讀完之後，通常幾分鐘內就能拿著完整的分析和圖開始討論並做決定。</li>
+<li>第一輪表現最好的設計之一是由 Claude Opus 4.6 提出的。</li>
+<li>補充資料裡那張 38 個想法的表格，包含想法、代號和說明，是由 AI 代理產生的，論文有標明。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>本節的數字全部出自這份由該公司員工撰寫的預印本，尚未經過同行審查。</p>
+<ul>
+<li>篩選一律同時測抗原陽性和陰性的情況，這樣才能分辨「訊號強」和「亂訊號」。活性判定的門檻事先寫明：第一輪是達到對照的 0.25 以上，第二輪是同一片孔盤上對照的 0.5 以上，第三輪是第二輪最佳設計的 0.5 以上。</li>
+<li>第二輪的 15 個設計中，12 個表面 CAR 比對照多，6 個抗原驅動的干擾素γ釋放更多。krgr–ζ1–40 的表面表現量比它自己的親代設計高 1.5 倍，比臨床核准療法使用的第二代對照構築（文中的 BBζ）高 6.2 倍；比較的量測是初代人類 T 細胞上的細胞表面 CAR 染色，由該公司自己的團隊執行，干擾素γ是 15 個中最高的。</li>
+<li>機制有做破壞實驗驗證：在 krgr–ζ1–40 上把 CD40 來源片段的兩個關鍵殘基換掉，或把 ITAM 的兩個酪胺酸換掉，再看訊號怎麼變。</li>
+<li>有陰性對照：ITAM 酪胺酸突變成苯丙胺酸的構築，以及不給 mRNA 的組。</li>
+<li>殺傷力和細胞激素釋放分開測，而且在不同的效應細胞與標靶細胞比例下做滴定。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>團隊另外做了一個回溯評估，問語言模型對每個設計的「會不會有活性」和「會不會超過這一輪的比較基準」，分成零樣本和「把前幾輪結果放進提示」兩種條件，每個模型跑三次。</li>
+<li>結果對模型不利：模型把大部分設計都說成有活性，包括第三輪大多數其實沒有活性的變體。特異度在零樣本時只有 0.15 到 0.34，給了前幾輪結果後是 0.18 到 0.51。作者直接說這和語言模型預測實驗結果校準不佳的既有結論一致。</li>
+<li>模型整體高估活性的程度也量化了：第三輪的零樣本平均預測是 0.78，實際有活性的比例是 0.66。作者為此在比較前先把每個模型的系統性偏移扣掉。</li>
+<li>好消息是「有資料就會往對的方向修正」：把前幾輪結果放進提示後，預測平均值的移動方向和實際結果有相關（P(active) 的 Spearman 係數 0.52），而且在移動幅度 0.03 以上的想法裡，16 個有 12 個往實際結果的方向移動。</li>
+<li>但還是有失準的：每個任務各有三個想法的實際結果落在「給了資料後」的預測範圍之外，模型高估了其中幾個。</li>
+<li>作者也標明，論文裡提到的一條經驗規則是在所有篩選測完之後才回溯歸納出來的，所以只能當參考，不能當預測。這是很重要的誠實標示。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>全部停在細胞實驗，沒有動物或人體資料。</li>
+<li>模型預測實驗結果的能力明顯不夠，真正的進展來自「做實驗、看結果、再設計」的迴圈，不是靠模型事先選對。作者自己的說法是，測量仍然揭露了模型沒看到的改進空間。</li>
+<li>預印本，尚未同行審查，作者全為該公司員工。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>把每一輪的設計按「想法」分組，每個想法都要有書面理由和一個能被實驗分辨的問題。這樣失敗時知道是哪個假設錯了，而不是只知道某個序列不行。</li>
+<li>活性門檻在每一輪開始前就寫明，而且綁在同一片孔盤的對照上。</li>
+<li>一定要同時測「有抗原」和「沒有抗原」，才能把真訊號和背景雜訊分開。</li>
+<li>把例行程序寫成共用的代理技能，而不是寫死的程式。這樣邊界情況不用事先全部編碼。</li>
+<li>資料模型做得精簡，讓代理在執行時用孔盤配置圖把測量和設計變體連起來，可以把讀數到決策的時間壓到幾分鐘。</li>
+<li>回頭用自己的實驗資料去測模型的預測能力，並報告特異度而不是只報告命中率。這個案子的特異度低到 0.15，足以提醒不要讓模型代替篩選。</li>
+<li>事後才歸納出來的規則要標明是事後的，不要寫得像事前預測。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.biorxiv.org/content/10.64898/2026.10.28.762481v1.full" target="_blank" rel="noopener">Bai 等，Refactored intracellular domains enhance CAR expression and function，bioRxiv，2026/10/28</a></li></ol></section><div class="pn"><a href="bio-enveda.html">上一篇：用 Claude 審查 1061 頁手寫的藥廠生產紀錄，審查時間是人工的九分之一</a><a href="bio-ginkgo-cfps.html">下一篇：模型接上雲端機器人實驗室跑超過 36000 個反應，把蛋白質生產成本降 40%</a></div></div></main></body></html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Erdős 第 1026 題：一群人加上 Aristotle、AlphaEvolve 和文獻搜尋，48 小時內湊齊精確公式的證明</title><meta name="claude:search" content="Erdős 第 1026 題：一群人加上 Aristotle、AlphaEvolve 和文獻搜尋，48 小時內湊齊精確公式的證明。陶哲軒（Terence Tao）、Boris Alexeev、Stijn Cambie、Wouter van Doorn、Desmond Weisenberg、Koishi Chan、Lawrence Wu、Thomas Bloom 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Erdős 第 1026 題：一群人加上 Aristotle、AlphaEvolve 和文獻搜尋，48 小時內湊齊精確公式的證明。陶哲軒（Terence Tao）、Boris Alexeev、Stijn Cambie、Wouter van Doorn、Desmond Weisenberg、Koishi Chan、Lawrence Wu、Thomas Bloom"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Erdős 第 1026 題：一群人加上 Aristotle、AlphaEvolve 和文獻搜尋，48 小時內湊齊精確公式的證明</h1><dl class="meta"><dt>誰</dt><dd>陶哲軒（Terence Tao）、Boris Alexeev、Stijn Cambie、Wouter van Doorn、Desmond Weisenberg、Koishi Chan、Lawrence Wu、Thomas Bloom</dd><dt>團隊</dt><dd>erdosproblems.com 線上社群</dd><dt>領域</dt><dd>組合數學</dd><dt>時間</dt><dd>2025/9/12 提出，2025/12/7–12/8 解決</dd><dt>用的 AI</dt><dd>Harmonic Aristotle、AlphaEvolve、ChatGPT Pro、AI 深度研究工具（未寫版本）、Lean</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>本人報告；下界猜想有 Lean 證明；完整公式由陶哲軒在文章中自行重寫證明</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>可以想成分硬幣的遊戲。Alice 把一堆硬幣分成 n 疊排成一列。Bob 可以挑出一串「越來越大」或「越來越小」的疊，全部拿走。不管 Alice 怎麼分，Bob 保證能拿到多少比例？</p>
+<p>Erdős 在 1975 年的原題寫得很含糊，所以第一步其實是決定題目到底在問什麼。</p>
+<h2>怎麼設定</h2>
+<p>題目 2025 年 9 月 12 日放上 Erdős 問題網站，每題下面有留言區，任何人都能接力。網站有 AI 使用規則：可以用 AI 幫忙，但要說明；內容（數學、程式、數據、引用文獻是否真的存在）要由留言者自己、不靠 AI 仔細查過；不能太長。沒說明就用 AI 的行為則強烈不鼓勵。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>當天 Weisenberg 把題目改寫成一個清楚的數量。一小時後 Cambie 給出上界，再不到一小時 van Doorn 給出下界。版主 Bloom 接受這個解讀。</li>
+<li>隔天 Cambie 算出前幾項的精確值，猜出一般規律的一部分。之後停了將近兩個月。</li>
+<li>12 月 7 日，Alexeev 用 Aristotle 有系統地掃過 Erdős 問題。Aristotle 自己在 Lean 裡證明了這個猜想，方法是改成「矩形裝箱」問題。</li>
+<li>一小時內，Chan 用標準的放大技巧，給出另一個更短的人工證明。</li>
+<li>大家問：以前有人證過嗎？AI 深度研究沒找到。改用傳統的 Google Scholar，找到 2016 年 Tidor、Wang、Yang 的論文，裡面正好有這個結果。</li>
+<li>隔天陶哲軒想到，這題適合交給 AlphaEvolve（讓 AI 反覆改程式、找更好例子的工具）。請它找出讓 Bob 拿最少的分法。跑一小時，得到一串數值和很有規律的排列。</li>
+<li>這些小數看起來接近簡單的分數。陶哲軒用 John Cook 做的一個小網頁，把小數轉回分數，再反覆試著對齊分子分母，直到規律出現。</li>
+<li>Alexeev 把規律寫成乾淨的公式，並給出對應的構造。</li>
+<li>Wu 發現它和另一個 Erdős 問題（第 106 題，正方形裝箱）有關，再用一次 AI 深度研究。這次找到前一年 Baek、Koizumi、Ueoro 的論文，剛好補上最後一塊。</li>
+<li>陶哲軒把所有材料交給大型語言模型，請它寫出連貫的證明，再自己把關鍵論證重新推一遍，寫進文章。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>AI 做了三件事：自動證明一個猜想、用搜尋找出極端例子、找到關鍵文獻。人做了：把含糊的題目講清楚、看出數字規律、看出和另一題的關聯、判斷哪個工具適合。</p>
+<p>陶哲軒列出 7 個必要的關鍵觀察，包括：能算出有理數列、看出規律、認出它是 Erdős–Szekeres 定理的加權版、知道 1959 年 Seidenberg 的裝箱式證明、改寫成連續的正方形裝箱、知道該裝箱問題剛被解決、知道 Praton 的論文能把它推廣。沒有一個人或工具單獨擁有全部。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>Aristotle 的部分由 Lean 檢查。</li>
+<li>最後的公式由陶哲軒自己重新證明並寫出來，論證改寫自 Baek、Koizumi、Ueoro 的論文。陶哲軒提醒，語言模型寫的證明可能有幻覺，最好再做 Lean。</li>
+<li>規律的正確性有兩面互相印證：一邊是 AlphaEvolve 的上界數值，一邊是文獻推出的下界。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>「AI 解開的難題」其實 2016 年就有人證過。後來 AI 深度研究還查到，同一個猜想在 Steele 1980 年的文章裡就提過。這在 Erdős 問題上已不是第一次。</li>
+<li>AI 文獻搜尋第一次失敗，換了問法（正方形裝箱）才成功。能不能找到，取決於人有沒有先把題目翻成正確的說法（後半句是整理者的推論）。</li>
+<li>ChatGPT 畫的示意圖有幾處位置錯誤，陶哲軒手動修正。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>AI 沒有獨力做完整題。陶哲軒估計，若只有一兩位數學家和較簡單的工具，也許最後也能做到，但要幾週甚至幾個月。</p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從這次過程歸納。最後一條來自網站的 AI 規則。</p>
+<ul>
+<li>先把題目改寫成一個可以計算的量，算出前幾項。</li>
+<li>用搜尋型工具找極端例子，再把小數轉回分數，從中猜公式。</li>
+<li>每次得到證明後，立刻查「有沒有人做過」。AI 搜尋和一般學術搜尋都要用。</li>
+<li>找到新的等價說法後，用新說法再搜一次文獻。</li>
+<li>多人合作時先定好 AI 規則：要說明、要自己查過、不要太長。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://terrytao.wordpress.com/2025/12/08/the-story-of-erdos-problem-126/" target="_blank" rel="noopener">陶哲軒部落格，2025/12/8</a></li></ol></section><div class="pn"><a href="math-equational-theories.html">上一篇：陶哲軒發起的 Equational Theories：五十多人加自動證明工具，判定 2200 萬個代數蘊含關係，語言模型只幫上小忙</a><a href="math-first-proof.html">下一篇：First Proof 雙盲考試：四套 AI、十題未公開的研究題、30 位專家改考卷，合計七題及格，最弱的是跳過難步驟和亂引用</a></div></div></main></body></html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude 自己拆解任務跑完 22 個階段的抗體設計，實驗測出 20 個有效設計</title><meta name="claude:search" content="Claude 自己拆解任務跑完 22 個階段的抗體設計，實驗測出 20 個有效設計。Ezra Erives、Emilio Ferrara、Sean Michael、Nikhil Mallipeddi、Bowen Jing 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Claude 自己拆解任務跑完 22 個階段的抗體設計，實驗測出 20 個有效設計。Ezra Erives、Emilio Ferrara、Sean Michael、Nikhil Mallipeddi、Bowen Jing"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">Claude 自己拆解任務跑完 22 個階段的抗體設計，實驗測出 20 個有效設計</h1><dl class="meta"><dt>誰</dt><dd>Ezra Erives、Emilio Ferrara、Sean Michael、Nikhil Mallipeddi、Bowen Jing</dd><dt>團隊</dt><dd>Divergence Labs</dd><dt>領域</dt><dd>生命科學・抗體設計、食物過敏（IgE 與其高親和力受體）</dd><dt>時間</dt><dd>2026 年，預印本 2026/11/09</dd><dt>用的 AI</dt><dd>Claude（負責任務拆解與協調）；搭配多種生物分子生成模型、反向摺疊與共摺疊模型</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本／體外實驗驗證（生物膜干涉）／尚未組成完整雙抗原決定位分子</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>先用日常話說明題目。IgE 是引發過敏反應的那一類抗體，它會黏在免疫細胞表面的受體上待命。食物過敏的核心機制是：對無害食物抗原反應的 IgE 結合到肥大細胞和嗜鹼性球的高親和力受體上，抗原再把它們交聯，就引發反應。</p>
+<p>2024 年核准的 omalizumab 是第一個能減少多種食物過敏反應的藥。在臨床試驗中，治療 16 到 20 週後，67% 的多重食物過敏患者能耐受 600 毫克花生蛋白，安慰劑組是 7%。</p>
+<p>但它有結構性限制：在治療劑量下只中和游離的 IgE，不會把已經結合在細胞上的 IgE 拔下來，所以要等既有複合體自然代謝；皮膚上的受體陽性肥大細胞一週後沒有變化，要十週才減少。用藥也很麻煩，劑量依體重和總 IgE 決定，每兩到四週注射 75 到 600 毫克，體重或總 IgE 落在核准範圍外的病人沒有建立好的劑量。</p>
+<p>理想的藥要同時中和游離 IgE，並把已經結合在效應細胞上的 IgE 移除。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>目標分子是一個雙抗原決定位抗體，由兩隻功能不同的手臂組成：一隻「破壞臂」負責把 IgE 從受體上擠下來，一隻「錨定臂」結合在不競爭的位置，把整個分子固定在受體結合的 IgE 上。錨定臂的作用是提高破壞臂在局部的濃度，等複合體短暫鬆開時就能出手。</li>
+<li>分工策略是 Claude 協助做完文獻回顧後決定的：破壞臂走「對既有分子 sdAb026 做局部重新設計」，因為它已知有破壞活性而且有結合結構；錨定臂則走從頭設計，目的是讓幾何角度可以多樣化也可以控制。</li>
+<li>整個設計活動共 22 個自主執行的階段，其中 15 個主要用於計算設計。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>Claude 先和研究團隊一起做高階規劃，把目標拆成不同的工作階段，之後近乎自主地執行這些階段，過程中團隊持續支援。</li>
+<li>文獻回顧：Claude 把已知的破壞策略分成兩類機制。一類是在界面上直接競爭的，另一類是從遠端抗原決定位把 IgE 鎖在無法結合受體的構型。</li>
+<li>接著分析每一類適不適合做計算重新設計，並找出每一類在功能和結構上的關鍵考量，也就是計算模型必須能正確重現的東西。</li>
+<li>這一步很關鍵：Claude 主動去找公開的實驗資料，用來定量評估模型在「這個功能」上的表現好不好。它對幾個和任務相關的已解析結構做結構預測，發現模型在判斷關鍵區域開合狀態上準確度一致很高，但對遠端機制那一類的信心比較高。</li>
+<li>為了挑選下游要用的共摺疊模型，Claude 找出 sdAb026 已經實驗驗證的功能喪失突變體，用它們當校準依據，選出兩個「信心分數最能重現野生型與突變體之間破壞能力排序」的共摺疊模型。</li>
+<li>破壞臂重新設計：Claude 分析已解析的結合模式，界定出三個要做局部重新設計的範圍，分別對應受體遠端界面、受體近端界面，以及一個不在界面上的環。然後把工作再切成六個子階段，每個子階段各有一個設計範圍和一種設計方法。</li>
+<li>錨定臂從頭設計：Claude 最後提名 57 個設計做實驗驗證，包含針對不同區域的幾組。</li>
+<li>破壞臂最後送驗的是 91 個設計，先用 120 秒解離期的初篩。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人訂最終目標、全程支援、在幾個關鍵處否決或修改 Claude 的規劃，並做所有實驗。</li>
+<li>Claude 做文獻回顧與分類、任務拆解、模型挑選與校準、設計範圍界定、產生設計、提名候選。</li>
+<li>一個明確的人為介入：Claude 主張要保留第四個設計範圍（CDR1 和 CDR3 中不直接接觸界面、但推測有穩定作用的殘基），而且前幾輪也確實帶著它跑，但團隊決定把它拿掉，把資源從結合界面移到那個遠端的環。</li>
+<li>另一個調整：原本有一組反向摺疊的設計被拿掉，換成多加一個對照，最後才變成回報的 91 個設計。這代表「留一個對照位置」是人主動要求的。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>本節的數字全部出自這份由該公司員工撰寫的預印本，尚未經過同行審查。</p>
+<ul>
+<li>破壞活性用競爭式生物膜干涉測，錨定臂用標準生物膜干涉測。</li>
+<li>91 個破壞臂設計中，20 個對受體結合的 IgE 有活性，判準是解離速率超過每一個陰性對照。其中八個被帶去純化。</li>
+<li>在劑量滴定實驗中，有三個變體在有治療意義的濃度範圍（25 到 400 nM）移除的 IgE 比 omalizumab 多。</li>
+<li>從頭設計的錨定臂結合到 IgE 上多個不同的抗原決定位，表觀親和力從 3.4 到 235 nM。動力學分析顯示三個命中的結合速率相近，所以親和力的差異幾乎全來自解離速率。</li>
+<li>作者主動指出一個可能的混淆：因為 IgE 每個 Fc 區域各出現兩次，結合到相鄰固定化分子上的事件可能不是互相獨立的，所以這些親和力數值有可能被親合效應干擾。</li>
+<li>破壞效果和標準結合動力學中的結合速率沒有相關，這是一個有意義的陰性對照：代表測到的不只是「結合得更緊」。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>最重要的保留是：這些破壞臂變體整體上沒有勝過母分子 sdAb026，表現最好的變體 V1 在多數濃度下只是給出和母分子相近的反應。它們比 omalizumab 更有效，但沒有超越原本就已知有活性的母分子。</li>
+<li>作者自己列出方法學上的關鍵限制：破壞臂的設計依賴一個既有序列，等於整條路還是綁在前人的分子上。</li>
+<li>親和力測量可能被親合效應混淆，作者寫在正文裡而不是只放補充資料。</li>
+<li>第四個設計範圍被人為捨棄，這既是人的判斷，也代表 Claude 的規劃不是每一條都被採納。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>兩隻手臂各自做出來了，但完整的雙抗原決定位分子還沒組成。作者說要靠幾何分析謹慎配對兩隻手臂，才會得到後續體外與體內研究的起點。</li>
+<li>沒有細胞層級的功能試驗結果，也沒有動物實驗。</li>
+<li>預印本，尚未經過同行審查，而且作者就是開發團隊。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>在開始設計之前，先用公開的已解析結構和已知的功能喪失突變體，去檢驗「你要用的模型對這個特定功能有沒有判斷力」。這個案子用突變體的破壞能力排序來挑共摺疊模型，是很乾淨的校準做法。</li>
+<li>把設計目標拆成幾個結構上明確的範圍，每個範圍各配一種設計方法，而不是整個分子一起亂改。</li>
+<li>初篩的判準綁在陰性對照上（要超過每一個陰性對照），而不是用一個主觀門檻。</li>
+<li>保留一個「和活性無關的動力學指標」當對照，用來證明測到的現象不是單純的親和力提升。</li>
+<li>模型提議的設計範圍不一定要全收。資源有限時，可以把算力從看似穩當的界面移到比較少人試過的區域。</li>
+<li>報告時誠實寫出「只和母分子相當」，而不是只強調贏過現有藥物。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.biorxiv.org/content/10.64898/2026.11.09.765431v1.full" target="_blank" rel="noopener">Erives 等，Towards a best-in-class IgE disruptor，bioRxiv，2026/11/09</a></li></ol></section><div class="pn"><a href="bio-cohen.html">上一篇：神經科學家把 Claude 當博士後帶，完成 2.36 億次按鍵的分析</a><a href="bio-enveda.html">下一篇：用 Claude 審查 1061 頁手寫的藥廠生產紀錄，審查時間是人工的九分之一</a></div></div></main></body></html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MIT 團隊讓一群 Claude 代理從一行指令做完粒子物理分析，每題約 10 小時，只在「開箱看真實資料」前停下等人</title><meta name="claude:search" content="MIT 團隊讓一群 Claude 代理從一行指令做完粒子物理分析，每題約 10 小時，只在「開箱看真實資料」前停下等人。Eric A. Moreno、Samuel Bright-Thonney、Andrzej Novak、Dolores Garcia、Yiyang Zhao、Philip Harris 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="MIT 團隊讓一群 Claude 代理從一行指令做完粒子物理分析，每題約 10 小時，只在「開箱看真實資料」前停下等人。Eric A. Moreno、Samuel Bright-Thonney、Andrzej Novak、Dolores Garcia、Yiyang Zhao、Philip Harris"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">MIT 團隊讓一群 Claude 代理從一行指令做完粒子物理分析，每題約 10 小時，只在「開箱看真實資料」前停下等人</h1><dl class="meta"><dt>誰</dt><dd>Eric A. Moreno、Samuel Bright-Thonney、Andrzej Novak、Dolores Garcia、Yiyang Zhao、Philip Harris</dd><dt>團隊</dt><dd>麻省理工學院、美國國家科學基金會 AI 與基礎交互作用研究所、歐洲核子研究組織</dd><dt>領域</dt><dd>實驗粒子物理・公開資料分析</dd><dt>時間</dt><dd>2026/3 初版，2026/6 第三版</dd><dt>用的 AI</dt><dd>Claude Code（Claude Opus 4.8，100 萬 token 版本）；較早的分析用 Opus 4.6；另以 Codex（GPT-5.5）和 Claude Fable 5 各試一次</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本／示範性質，作者群說未達自己發表論文的查核標準</dd><dt>資料類型</dt><dd>論文／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>粒子物理的一個分析常要花研究生好幾年，其中大半是寫幾千行很像的程式。團隊想知道，這些能不能交給 AI。</p>
+<h2>怎麼設定</h2>
+<p>框架叫 JFC，意思是「只要給足背景資料」。說明文件分三塊：</p>
+<ul>
+<li><strong>方法</strong>：一個分析通常怎麼走、合作團隊怎麼層層審查。這些平常只靠口耳相傳。</li>
+<li><strong>領域慣例</strong>：用什麼工具、圖怎麼畫。工具表還明列「禁止使用」的項目。</li>
+<li><strong>代理行為</strong>：每個代理收到什麼、要交什麼，以及只能往後加、不能改的實驗日誌。</li>
+</ul>
+<p><strong>代理分工：</strong></p>
+<ul>
+<li><strong>總管</strong>：只分派，不寫程式、不讀完整資料。</li>
+<li><strong>執行者</strong>：一個通用代理，做每個階段的實作。</li>
+<li><strong>專門人員</strong>：修正、追查根源、撰寫報告、排版，共四種。</li>
+<li><strong>審查者</strong>：六種。物理審查、挑錯審查、建設性審查、版面審查、圖表檢查、參考文獻檢查。</li>
+<li><strong>仲裁者</strong>：讀完所有審查意見，判「通過」「重做」或「上報」。</li>
+</ul>
+<p>每個代理都是全新啟動，沒有先前記憶，只拿到需要的檔案。</p>
+<p><strong>最巧妙的設計</strong>：物理審查者被故意擋住，看不到方法文件和檢查表，只能憑物理知識評斷，像外部審稿人。圖表檢查者用程式抓「紅旗」，例如負的事件數；仲裁者不准把紅旗降級。</p>
+<p>文獻庫也事先整理好：ALEPH 實驗 1,503 筆目錄中，721 筆有原始檔，其中 575 份轉成可搜尋的文字。</p>
+<h2>一步一步怎麼做</h2>
+<p>人只給一段短指令，說要量什麼、資料在哪。之後依序：</p>
+<ol>
+<li><strong>策略</strong>：查文獻、定選取條件、列誤差來源，並比對 2 到 3 篇已發表的分析。</li>
+<li><strong>探索</strong>：檢查資料品質。</li>
+<li><strong>處理</strong>：挑選事件、估計背景、做封閉測試（用已知答案驗證流程）。</li>
+<li><strong>預期結果</strong>：只用模擬資料算一遍，並寫出第一版報告。</li>
+<li><strong>看 10% 的真實資料</strong>：用固定亂數抽樣，再送審。</li>
+<li><strong>停下來等人</strong>：附七項檢查清單。人選擇「同意」「要求修改」或「中止」。</li>
+<li><strong>看全部資料</strong>。</li>
+<li><strong>定稿</strong>：全部審查者再看一次。</li>
+</ol>
+<p>這叫「盲測」：先把方法固定，才看答案，避免不自覺地往想要的結果調整。</p>
+<p>每題約 10 小時，其中不少時間在等訂閱額度重置。訂閱費約每月 200 美元。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>人</strong>：寫框架、選題、在關卡決定、事後檢查。<strong>AI</strong>：策略、程式、統計、圖表、報告，連期刊短文版也是。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>九個可比較的數值中，八個和已發表結果相差不到 2 個標準差；一個差 3.4 個標準差。</li>
+<li>希格斯粒子那題，和 CMS 實驗已發表的值在誤差內相符，也用另一套程式逐點重建。但結果是 1.20 ± 1.13，誤差大到不能單獨證明訊號存在。</li>
+<li>其中一題是電子對撞中據作者所知沒有人量過的項目，沒有標準答案。作者群因此稱為「候選」，請大家檢驗。</li>
+</ul>
+<p>作者群也提醒，「差距小」有時只是因為誤差很大：希格斯那題的誤差是原論文的近三倍。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>隨便給的誤差影響答案</strong>：希格斯訊號第一次得 0.34，因為某個背景被任意給了 35% 的誤差。改用資料直接量測後變成 1.20。代理先前已量過，卻沒接進計算；後來自己發現。</li>
+<li><strong>檢查工具本身寫錯</strong>：自製的擬合檢查讓每次擬合看起來都近乎完美（0.99），換成標準方法後是 0.065，勉強通過。</li>
+<li><strong>誇大</strong>：草稿宣稱資料「高度顯著地排除」某些模型。審查代理追出原因是誤差處理過度簡化，要求改寫。</li>
+<li><strong>3.4 個標準差的偏差</strong>：追到邊緣能量點的選取效率沒修正好。</li>
+<li><strong>診斷對、但不處理</strong>：代理常在「限制」一節正確指出問題，卻沒去修。作者群說這是最典型的習慣。</li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“correct diagnosis but deferred treatment”</span>診斷正確，卻延後處理</p>
+</blockquote>
+<p>其他限制還有：埋在長文裡的指令會被忽略、同一指令每次結果不同、愛用過時的套件用法、寧可打補丁也不更新套件、看圖能力差，有些圖完全沒有意義。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>能獨立完成標準型的分析，品質粗看像研究生寫的報告。還不能發明新方法，更複雜的分析也沒有示範。每個模型只跑一次，換成 Fable 5 時，希格斯訊號的最佳值甚至是負的（仍在誤差內），所以不能拿來比模型。</p>
+<p>作者群強調，看起來正確但藏著小錯的分析，可以說比沒有分析更危險。</p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納，不是原作者的原話。</p>
+<ol>
+<li><strong>做的人和審的人分開，而且讓其中一位審查者看不到你的規則</strong>，只憑專業判斷。</li>
+<li><strong>分級意見</strong>：會被退稿的、會削弱論文的、文字小事。前兩級沒解決不能前進。</li>
+<li><strong>先用假資料走完全程，再看 10%，最後才看全部</strong>，中間由人按下同意。</li>
+<li><strong>能用程式判斷的紅旗，就不要交給 AI 判斷。</strong></li>
+<li><strong>審稿時專看「限制」一節</strong>，那裡常藏著代理已知卻沒修的問題。</li>
+<li><strong>順便檢查「檢查工具」</strong>，結果好得不像真的就要懷疑。</li>
+<li><strong>日誌也要記失敗和原因。</strong></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2603.20179" target="_blank" rel="noopener">AI Agents Can Already Autonomously Perform Experimental High Energy Physics，arXiv 2603.20179v3，2026/6/20</a></li></ol></section><div class="pn"><a href="phys-hsu.html">上一篇：Hsu 用「一個模型提出、一個模型挑錯」完成量子論文，核心想法來自 GPT-5，但隨後被指出測錯了東西</a><a href="phys-lep.html">下一篇：正負電子聯盟用 30 年前的對撞機資料，示範物理學家逐步把關、AI 寫全部程式的分析</a></div></div></main></body></html>

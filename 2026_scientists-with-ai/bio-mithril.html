@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一人公司用 Claude 跑藥物開發營運，一週把 341 頁資料包變成實驗計畫</title><meta name="claude:search" content="一人公司用 Claude 跑藥物開發營運，一週把 341 頁資料包變成實驗計畫。Cody Tranbarger 與 Mithril Medicine 團隊 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="一人公司用 Claude 跑藥物開發營運，一週把 341 頁資料包變成實驗計畫。Cody Tranbarger 與 Mithril Medicine 團隊"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">一人公司用 Claude 跑藥物開發營運，一週把 341 頁資料包變成實驗計畫</h1><dl class="meta"><dt>誰</dt><dd>Cody Tranbarger 與 Mithril Medicine 團隊</dd><dt>團隊</dt><dd>Mithril Medicine（已被 Anthropic 併購）；合作對象為多家委託研究機構</dd><dt>領域</dt><dd>生命科學・罕見病藥物開發營運（LAMA2 相關先天性肌肉失養症）</dd><dt>時間</dt><dd>2026 年，技術報告 2026/10，公司文章 2026/10/27</dd><dt>用的 AI</dt><dd>Claude（報告未列版本），以讀取信件與資料、執行程式、把信件草稿存進信箱的方式運作</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>技術報告（未經同行審查）／動物實驗已完成／營運段落由 Claude 自行彙整，有偏誤風險</dd><dt>資料類型</dt><dd>公司文章／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>LAMA2 相關先天性肌肉失養症是因為缺少 laminin-α2 造成的兒童疾病，目前沒有能改變病程的治療。在一組 42 名完全缺乏該蛋白的兒童中，只有一個能獨立行走，約一半需要夜間呼吸器，六分之一在成年前死亡。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>這個案子的 AI 重點不在發現，而在營運。文中常出現的「委託研究機構」，指的是藥廠付費委託、代為生產分子或執行實驗的外部實驗室。要測試和最佳化新構築，需要的篩選規模遠大於只做兩個工具分子的階段，而公司只有一個人。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>Claude 讀這個計畫的信件和資料、執行程式，並把信件草稿存進負責人的信箱。它不會自己寄信。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>流程固定：負責人把委託研究機構送來的東西加上一句要求交給 Claude，Claude 回傳計畫，負責人決定要不要採用，再編輯並寄出 Claude 草擬的信。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>這次分析的是一個特定的星期：生產資料送達、並要把它變成橫跨五家委託研究機構的單一計畫的那一週。待處理的面板是 113 個雙特異性抗體，由 14 個結合 laminin 的臂和 8 個結合 β-DG 的臂兩兩配對（112 個）再加一個格式對照。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>公司文章補充，這位創辦人用 Claude 管理和 11 家外部實驗室的合約、物流和實驗，也把公司營運的許多部分交給 Claude。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>第一天：團隊內部要交接兩個細胞檢定，同時和檢定委託機構之間還有 11 個未決問題。負責人用兩句話請 Claude 看最新往來信件、建議交接的下一步，並給了交接資料夾的連結。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Claude 在 96 秒後給出結論，接著給完整計畫。四個工作天內，第一天的 11 個問題全部處理完。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>黏著檢定的做法因此被寫成書面。委託機構依團隊要求畫出孔盤配置圖，Claude 從生產資料編出執行順序和材料計算，負責人審查後核准。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第四天：生產委託機構交付資料包，是一份 341 頁的報告。負責人用兩句話轉給 Claude，請它審閱、提出觀察並建議下一步。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Claude 在 2 分 40 秒後給出結論，把每一頁讀完後，在 7 分 53 秒時交出 113 個構築的視覺化綜整，排在 14 乘 8 的臂格子上。它把 82 個標為可直接篩選、7 個標為要先再純化、24 個（來自三個 laminin 結合臂）依生產標準建議暫時保留不進細胞檢定。等於每個構築在 8 分鐘內都有了建議的下一步。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第七天：Claude 原本建議 113 個構築全部做結合動力學，負責人提出質疑。Claude 在 27 秒內辯護，主張親和力數據可以顯示那三個臂值不值得繼續。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>負責人否決這個建議，依生產標準把三個臂擱置，材料留在倉儲。四分鐘後，Claude 已經把備忘錄、工作頁、執行順序和三封未寄草稿從 113 改成 89 個構築，也把這個裁決套用到三個相依步驟，每一處都標記出來等待否決。從質疑到新計畫共 7 分 36 秒，期間所有受影響的信件都還是未寄的草稿。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>裁決之後，當天有八封 Claude 草擬的信寄給三家委託研究機構和一位顧問。整週 Claude 草擬 17 封信，每封都是回應負責人的要求，其中 12 封經編輯後寄出。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人做所有判斷：採不採用計畫、要不要推翻建議、信件寄不寄、寄之前改哪裡。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>AI 做會隨面板規模膨脹的工作：讀資料、計算、草擬、把一個決定追蹤到每一個相依步驟。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Claude 交草稿時會附上 41 個它找不到書面依據的點，例如試管裝量、運送條件、收件人、檢定設定，讓負責人逐一確認、修改或刪掉。結果是有些保留、有些刪掉、一個修改。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>保留下來的包括 Claude 自己提的對照設計。例如把緩衝液對照稀釋到和最稀的樣本一樣，讓緩衝液效應以最大幅度顯現；又例如把純化過和沒純化的材料放在同一片感測晶片上，藉此估計雜質對面板其餘部分造成的誤差。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>報告自己說明：Claude 在團隊指導下做文獻搜尋、重新分析、製圖和草擬稿件。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>本節的數字全部出自這份技術報告，而報告中關於與 Claude 共事的部分是由 Claude 自行彙整的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>速度有量化：Claude 第一個答案的中位數是 96 秒，完整答案中位數 10 分鐘，委託研究機構第一次回信的中位數是 8.5 小時。所以整件事的節奏是由外部回覆和人的決定決定的，不是由模型決定。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每一封要寄出的信都經人審查核准才會到委託機構手上。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>科學本身另有驗證：兩個工具分子都以奈莫耳等級的親和力結合各自標靶，並在體外促成細胞黏著；在 dyW 小鼠身上，2+2 IgG-scFv 治療組的誘發前肢力量和握力約為對照組的兩倍。作者把這當成原理驗證。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>報告詳細檢討了六個 Claude 的錯誤。Claude 自己找到其中五個：一個是在委託機構提問後才發現，兩個是在受影響的信件寄出前發現。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>至少三個錯誤跟著人已編輯並寄出的信流到委託機構。其中一個是要求的每管材料量比檢定機構要的少，在任何試管裝填前一天內就更正。另外兩個是 Claude 在生產資料審查裡的陳述，超過四天沒被發現。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>儘管有這些錯誤，89 個構築在裁決後一週內全部寄出做兩項細胞檢定。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>利益衝突寫得很清楚：Mithril Medicine 團隊成員有人是公司的有給顧問，委託研究機構是付費的。更重要的是，報告裡「與 Claude 共事」那一節是 Claude 從自己的對話串和筆記彙整出來的，作者自己說這帶有偏誤風險，並表示已試圖用「報告錯誤」和「說明計數的限制」來降低這個風險。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>這份報告沒有經過同行審查，報告開頭就標明了。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Claude 不寄信、不做決定，所有外部溝通都要人把關。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>營運段落的數字來自 Claude 自己的紀錄，不是獨立稽核。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>科學進度停在小鼠的原理驗證，還沒有人體資料。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>公司文章由 Anthropic 發布，而該公司已併購 Mithril Medicine，利益衝突明顯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>讓模型只能把信件存成草稿、不能自己寄出。這個限制讓好幾個錯誤在寄出前就被攔下來。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>要求模型在交草稿時，主動列出「我找不到你書面指示的地方」。這份清單就是人要審查的重點，比整封重讀有效率。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>一個決定要能自動傳播到所有相依步驟，而且每一處都標記出來等人否決。這個案子裡一個裁決牽動 24 個構築和三個後續步驟。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>推翻模型建議時，先讓它講理由。這裡的辯護只花 27 秒，人聽完仍然否決，但判斷依據更清楚。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>把自己的錯誤拿出來逐一檢討，包括哪些是模型自己發現的、哪些流到了外部、多久才被發現。這是目前少見但很有價值的誠實做法。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>如果報告裡有一段是模型自己寫自己的表現，要標明偏誤風險。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/early-progress-drug-development" target="_blank" rel="noopener">Anthropic，Early progress in drug development，2026/10/27</a></li><li id="s2"><a href="https://assets.claude.com/52e1f5d50c47ca3818f56704c27cf19e59b62e77.pdf" target="_blank" rel="noopener">Tranbarger 與 Mithril Medicine 技術報告，2026/10</a></li></ol></section><div class="pn"><a href="bio-lundberg.html">上一篇：先建分子關係圖再讓 AI 選要研究哪些基因，並設計了一場和人類專家對打的前瞻比較</a><a href="bio-neurolab.html">下一篇：神經科學實驗室把 AI 使用寫成正式規範，共六條原則</a></div></div></main></body></html>

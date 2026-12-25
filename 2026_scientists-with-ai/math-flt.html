@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude 用 11 天把費馬最後定理的證明寫成電腦能逐步檢查的版本，共約 1,300 萬行</title><meta name="claude:search" content="Claude 用 11 天把費馬最後定理的證明寫成電腦能逐步檢查的版本，共約 1,300 萬行。Tianyi Peng、審閱者 Kevin Buzzard 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Claude 用 11 天把費馬最後定理的證明寫成電腦能逐步檢查的版本，共約 1,300 萬行。Tianyi Peng、審閱者 Kevin Buzzard"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Claude 用 11 天把費馬最後定理的證明寫成電腦能逐步檢查的版本，共約 1,300 萬行</h1><dl class="meta"><dt>誰</dt><dd>Tianyi Peng、審閱者 Kevin Buzzard</dd><dt>團隊</dt><dd>Anthropic、哥倫比亞大學；審閱者在倫敦帝國學院</dd><dt>領域</dt><dd>數論、形式化證明</dd><dt>時間</dt><dd>2026/8/7–8/17，9/4 公布</dd><dt>用的 AI</dt><dd>Anthropic 內部研究模型（官方說大致相當於 Claude Fable 5.1）、Claude Code 多代理環境、Prove2Me 平台、Lean 4</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>形式驗證通過（Lean 核心、comparator、nanoda）；外部專家看過；沒有新數學；尚未當成數學論文審查</dd><dt>資料類型</dt><dd>公司文章／論文／本人撰寫（審閱者部落格）</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>費馬最後定理說：n 大於 2 時，aⁿ + bⁿ = cⁿ 沒有正整數解。Wiles 在 1995 年發表證明，全文 129 頁，用了大量前人的成果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這次要做的不是重新證明，而是「形式化」：把證明的每一步改寫成程式碼，讓電腦檢查。Lean 就是做這種檢查的軟體。給人看的證明會跳過顯而易見的步驟，Lean 不行，每一步都要寫出來。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Buzzard 從 2024 年起帶一個社群計畫做同一件事，原本預期要好幾年。光是第一階段的規劃文件就有 86 頁。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係：主要資料由 Anthropic 發布，模型也是 Anthropic 自家的。Tianyi Peng同時是 Anthropic 研究員，也是 Prove2Me 平台的設計者。Buzzard 是外部審閱者。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>目標先固定。人只寫了一行：最後那個定理的 Lean 敘述。其他數學內容和 Lean 程式碼都由 Claude 寫。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>路線照 Darmon、Diamond、Taylor 整理的 Wiles 證明走，不是 Buzzard 團隊用的現代路線。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+<li>幾十個 Claude 代理同時工作。有的寫敘述，有的檢查別人的敘述，有的寫證明。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>地基是 Mathlib（Lean 的公共數學庫）。另外有 106 個檔案改寫自帝國學院的計畫和 flt-regular 計畫，來源都有列名。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<p>Anthropic 說，換用 Prove2Me 之後才成功。它做三件事。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>維護一張定理的相依圖：哪個定理要靠哪些小定理。代理看圖決定下一步做什麼，不必靠自己的記憶，多個代理也能同時工作。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把「定理怎麼說」和「怎麼證」放在不同檔案。改證明不用重新編譯整個專案，省時間也省機器。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每個定理附一段白話說明，方便搜尋和重複使用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>平台還有一條規則：敘述送出後就不能改。這樣一個代理可以先「假設」還沒證的小定理成立，寫出上層的證明。等小定理補上，上層就自動變成已證。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>起初沒有用 Prove2Me。代理很早就有小成果，但很快忘了專案進度，也不再有效合作。這段失敗的努力，佔最後證明裡非樣板程式碼的約 7%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>換成 Prove2Me 後，把最後定理放在樹頂，往下拆成一張張「卡片」。一張卡片就是一個定理敘述加上它的證明。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>開始證一個敘述之前，通常先由別的代理檢查：這句話照字面看是真的嗎？這一步及早抓到好幾個錯的敘述。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第 2 天約有 2,100 個定理完成。第 5 天晚上，Mazur 定理中需要的部分完成；那天早上共用計畫還估這部分要「1 到 3 週」。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第 6 天超過 10,000 個定理。第 8 天完成 Ribet 論證裡最核心的一步。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第 10 天，一個代理用 2 小時 16 分補完一塊原估「幾週」的缺口。原因是它先前寫過的一個證明，其實已經包含最難的部分。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第 11 天上午 Langlands–Tunnell 定理需要的情形完成。晚上 10 點 00 分 57 秒（美東時間），最後一個未證的敘述通過，樹頂跟著變成已證。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>隔天早上，團隊在平台外把 29,511 張卡片全部重新編譯。再隔一天，把整棵樹合成一個 Lean 專案再建一次。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>全程約用掉 60 億個輸出 token（token 是模型計算文字量的單位）。最後約 1,300 萬行，去掉自動產生的樣板約 1,050 萬行，另有約 53 萬 3 千個只在檔案內使用的小引理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>照 Anthropic 的說法，人的數學輸入只有偶爾幾句高層次指示。公開的有兩句。一句是催一下 Mazur 定理，要它快點完成。另一句是：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“Jacobian as a scheme sounds high priority”</span>把 Jacobian 當成概形來做，看起來要優先。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>Claude 負責拆解、寫敘述、互相審查、找替代路線、寫 Lean 證明。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>樹頂變成已證之後，團隊有人興奮地問是不是整個完成了。一個代理提醒大家，平台是一張一張檢查的，還要等獨立重查，並說在那之前誠實的說法是：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“proved on prove2me, pending the independent re-check”</span>在 prove2me 上已證，等待獨立重查。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>整個專案必須只依賴 Lean 的三條標準公理，而且完全沒有 <code>sorry</code>（代表「這裡先欠著」的記號），否則建置會失敗。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>用 comparator 工具比對：最後證出來的敘述，和一份只引用 Mathlib 的參考檔完全一樣。它也把整個證明從頭重跑一次。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>用 nanoda 再查一次。nanoda 是用另一種程式語言重寫的 Lean 核心，等於第二個獨立檢查員。它接受了所有宣告。團隊說明用了公開的小型加速修改，沒有動判斷規則。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Buzzard 也讀了很多小時程式碼。Buzzard 請代理列出所有「不是數學定義也不是定理證明」的內容，再仔細看完那大約 100 行，結論是只定義了一個方便用的新指令。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>第 3 天，另一個代理指出 Claude 的一個說法錯了：係數的分母其實沒有上限。Claude 重算後承認，放棄那條路線。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第 9 天，一個敘述被發現照原樣是錯的。改正後不到三小時，整個分支就完成。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>第 11 天上午，一個錯的引理先通過了一位審查代理，後來被另一個代理抓到。抓到的方法是把一個例子真的算出來，前一位只用推論。當時還沒有人開始寫它的證明。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>同一天晚上，離完成約一個半小時，又有代理反對 Claude 放行的一個引理。Claude 重查後承認自己弄錯方向，並決定發更正。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Buzzard 說，這件事在數學上幾乎沒告訴我們新東西，因為大家本來就相信證明是對的。它真正說明的是自動形式化已經能做到什麼程度。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>Buzzard 自己的計畫也還沒結束：還要把基本物件加進 Mathlib，並做出讓人能瀏覽現代證明的文件。Buzzard 拿到的是 5 年 100 萬英鎊。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>Claude 自己列出的缺點很具體。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>不好讀：公開時註解被拿掉，名稱是機器取的，超過 900 個檔案長過 Mathlib 的 1,500 行上限。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>不通用：裡面的 Ribet、Wiles、Mazur、Langlands–Tunnell 都是夠用就好的限縮版，不該當成一般定理的形式化來引用。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>重複多：檔案裡大約每五個定理敘述就有兩個，和別的檔案一字不差。約五分之一的證明行數是複製。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>脆弱又昂貴：升級一次 Lean 版本，7,620 個證明檔（26%）要改，其中 5,672 個（19%）得個別修。完整建置在 96 核心、512 GiB 記憶體的機器上要 5 小時 52 分。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>審查人力不夠，Mathlib 也要求提交者理解 AI 寫的內容。公開的程式庫因此註明是研究產物，不維護，也不收外部修改。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<p>費用沒有官方數字。部落格留言者 David Jao 依 API 定價估約 30 萬美元；其他留言者對真實成本看法不一。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下多為來源裡的實際做法，由整理者改寫成建議。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<ul>
+<li>先把「要證什麼」和「怎麼證」分開。人只審少數關鍵敘述，其他中間步驟交給機器檢查。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>不會讀 Lean 的人也能審敘述：請另一個沒看過原文的代理，把 Lean 翻回一般數學語言，人再拿來和原文比。Prove2Me 稱這一步為 read-back。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>進度放在外部的共用圖上，不要靠代理的記憶。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>先查敘述是真是假，再花力氣證明。查的時候真的算一個例子。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>小規模也能做。Anthropic 研究員做過小實驗：三個個人版 Claude Max 方案透過 Prove2Me，三天完成 Vinogradov 三質數定理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Prove2Me 論文列了四個社群案例：每件 3 到 9 個代理、7 到 16 天、以每月約 200 美元的訂閱費計算共 200 到 600 美元。用到 Claude 和 GPT 兩家的模型。作者強調這不是對照實驗，分不出是模型變強還是流程變好。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>平台上可直接用的指令：<code>Draft a mission proposal for &amp;lt;source&gt; and hand it to me to review.</code>、<code>Work on the next open milestone of &amp;lt;mission_name&amp;gt;.</code>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem" target="_blank" rel="noopener">Anthropic 文章，2026/9/4</a></li><li id="s2"><a href="https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf" target="_blank" rel="noopener">Anthropic，時間線與 Claude 推理節錄，2026/9</a></li><li id="s3"><a href="https://raw.githubusercontent.com/anthropics/fermats-last-theorem/main/README.md" target="_blank" rel="noopener">公開程式庫說明</a></li><li id="s4"><a href="https://arxiv.org/pdf/2608.28433" target="_blank" rel="noopener">Prove2Me 論文，arXiv，2026/8/31 版</a></li><li id="s5"><a href="https://xenaproject.wordpress.com/2026/09/04/flt-anthropic-has-beaten-me-to-it/" target="_blank" rel="noopener">Kevin Buzzard 部落格與留言，2026/9/4</a></li></ol></section><div class="pn"><a href="math-first-proof.html">上一篇：First Proof 雙盲考試：四套 AI、十題未公開的研究題、30 位專家改考卷，合計七題及格，最弱的是跳過難步驟和亂引用</a><a href="math-gemini-tcs.html">下一篇：理論電腦科學家用 Gemini Deep Think 的實作集：抓出密碼學論文致命漏洞、8 個提示寫完一篇論文、六種方法解同一個積分</a></div></div></main></body></html>

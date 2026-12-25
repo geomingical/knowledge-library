@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>耶魯團隊檢查 21 個自動研究系統：流程能自己跑完，不等於科學上站得住；沒有一個完全解決三種「塌縮」</title><meta name="claude:search" content="耶魯團隊檢查 21 個自動研究系統：流程能自己跑完，不等於科學上站得住；沒有一個完全解決三種「塌縮」。Shuai Wang、Xinyuan Tian、Pangpang Liu、Yize Zhao 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="耶魯團隊檢查 21 個自動研究系統：流程能自己跑完，不等於科學上站得住；沒有一個完全解決三種「塌縮」。Shuai Wang、Xinyuan Tian、Pangpang Liu、Yize Zhao"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">耶魯團隊檢查 21 個自動研究系統：流程能自己跑完，不等於科學上站得住；沒有一個完全解決三種「塌縮」</h1><dl class="meta"><dt>誰</dt><dd>Shuai Wang、Xinyuan Tian、Pangpang Liu、Yize Zhao</dd><dt>團隊</dt><dd>耶魯大學公共衛生學院</dd><dt>領域</dt><dd>跨領域方法・對全自動研究系統的批評</dd><dt>時間</dt><dd>2026/5</dd><dt>用的 AI</dt><dd>不適用（審查 21 個系統的公開資料）</dd><dt>AI 做到哪</dt><dd>第 1 級：助手（查文獻、改寫、寫程式）</dd><dt>結果狀態</dt><dd>預印本／立場論文</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>有些系統已經能自己想題目、做實驗、寫論文、給自己打分數。作者擔心大家因此推論「科學研究已經自動化了」。</p>
+<p>論文把兩件事分開。「流程閉合」是整個流程不靠人就能跑完一圈。「科學閉合」是成果仍要接受系統以外的檢驗。前者是真的工程成就，但不保證後者。</p>
+<h2>怎麼設定</h2>
+<p>這是一篇立場論文，加上文獻調查。作者看了超過 100 篇論文和開源專案，從中挑 21 個資訊足夠的系統逐一評分。</p>
+<p>評的是三個層面，作者稱為「三層塌縮」。</p>
+<ul>
+<li>目標塌縮：科學本來同時在乎很多事，卻只剩一個分數決定去留。</li>
+<li>驗證塌縮：檢查的人和做的人是同一個模型，或同一家的模型，或一個固定的測驗，沒有真正獨立的眼睛。</li>
+<li>接受塌縮：做出一篇像論文的檔案或一個分數就結束，沒有讓同行批評、重用、反駁的管道。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>從一百多篇論文和開源專案裡，挑出真的有「提出、執行、評估」循環的 21 個。</li>
+<li>每個系統對三個層面各給一個等級：嚴重、輕微，或已經解決。</li>
+<li>評分看的是這個設計在流程裡有沒有「把關」的作用。例如只在事後加一段審查意見，不影響去留，就不算解決。</li>
+<li>拿流程裡一定要經過外部檢查的系統當對照。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>評分由作者完成。論文的評分方法細節放在附錄，這裡只讀了正文。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>21 個系統裡，目標塌縮嚴重的有 17 個（81.0%），驗證塌縮嚴重的有 15 個（71.4%），接受塌縮嚴重的有 19 個（90.5%）。沒有任何一個完全解決其中一層。</p>
+<p>卡帕西的 autoresearch 被評為三層都嚴重，是「單一分數循環」的典型。Sakana 的 AI Scientist 在後兩層得到「輕微」，因為真的把論文送去工作坊審查。</p>
+<p>對照組說明這不是無法避免。四個對照系統都至少有一層被評為「已處理」。例如 Robin 把實驗室檢驗放進流程，結果要先經過實驗確認；CRISPR-GPT 在關鍵步驟一定要專家簽名；另一個數學案例則用 Lean（自動檢查證明的程式）加上數學家監督。</p>
+<p>作者自己也限制了結論：這些比例不能當成所有自動研究系統的普遍比例，也不能證明因果。ERA、AlphaEvolve、FunSearch 這類有明確評分的工具，作者說不在批評範圍內。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>作者認為三層會互相加強。只有一個分數，就容易自己檢查；自己檢查覺得夠了，就不會拿給外面看；最後只交出一份檔案，又回頭鼓勵只追那個分數。</p>
+<p>所以只補一個洞沒有用。多加一個指標，但仍然自己檢查，還是不行；加了外部檢查，但結果不影響去留，也不行。</p>
+<p>引用檢查只能確認文獻存在，不能確認說法是對的。請另一家的模型來審，仍然是語言模型審語言模型。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>這篇談的是設計原則，沒有做出或測試新系統。它提出的做法有沒有效，還沒有數據。</p>
+<p>作者主張的方向是「執行可以自動，但求證的權力不要交給系統自己」。</p>
+<blockquote>
+<p><span class="en" lang="en">“It is that auto-research should preserve autonomous execution while giving up epistemic self-sufficiency.”</span>重點是：自動研究應該保留自主執行的能力，但放棄「自己就能證明自己對」。</p>
+</blockquote>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>做一張「目標清單」：列出這項研究在乎的每件事，例如準確、穩定、成本、可解釋、可重現，各有什麼證據，互相衝突時怎麼決定。</li>
+<li>做一張「誰驗證過」紀錄：每個結論由誰或什麼檢查、和做的人是否獨立、看了哪些證據、檢查結果有沒有改變下一步。</li>
+<li>交付成果時，不要只交一篇文章。附上逐條結論、每條的證據、程式和資料來源、失敗的案例和已知限制。</li>
+<li>外部檢查要放在流程中間，而且能擋下結果。放在最後當附註，作用很小。</li>
+<li>看到「全自動 AI 科學家」的新聞，問三個問題：它只追一個分數嗎？誰檢查它？成果交出去之後，有人能反駁或重用嗎？（整理者的建議）</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2605.26200" target="_blank" rel="noopener">Wang 等，arXiv 2605.26200，2026/5/25</a></li></ol></section><div class="pn"><a href="meth-science-impact.html">上一篇：AI 讓個別科學家寫得更多，整體科學卻可能變窄，審查也更吃力：三份大型統計與一份反駁</a></div></div></main></body></html>

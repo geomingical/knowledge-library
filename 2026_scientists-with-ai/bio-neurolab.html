@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>神經科學實驗室把 AI 使用寫成正式規範，共六條原則</title><meta name="claude:search" content="神經科學實驗室把 AI 使用寫成正式規範，共六條原則。Nicolas Schuck；另一篇由 Benjamin Dichter 撰寫；示範者 Konrad Kording 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="神經科學實驗室把 AI 使用寫成正式規範，共六條原則。Nicolas Schuck；另一篇由 Benjamin Dichter 撰寫；示範者 Konrad Kording"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">神經科學實驗室把 AI 使用寫成正式規範，共六條原則</h1><dl class="meta"><dt>誰</dt><dd>Nicolas Schuck；另一篇由 Benjamin Dichter 撰寫；示範者 Konrad Kording</dd><dt>團隊</dt><dd>漢堡大學（Schuck 實驗室）；Dichter 為神經資料基礎建設開發者</dd><dt>領域</dt><dd>生命科學・神經科學研究流程與實驗室治理</dd><dt>時間</dt><dd>2026 年 3 月實驗室退修會起，文章 2026/8/24；另一篇 2025/8/25</dd><dt>用的 AI</dt><dd>Claude Code（示範）；文中未限定特定模型</dd><dt>AI 做到哪</dt><dd>第 1 級：助手（查文獻、改寫、寫程式）</dd><dt>結果狀態</dt><dd>本人撰寫的實驗室規範與經驗／非研究成果</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>轉折點是 2026 年 3 月的一場退修會。Konrad Kording 穿著泳褲，在大約 30 位背景多為神經科學與機器學習的主持人面前現場示範 Claude Code，用一台在大太陽下幾乎看不清楚的投影機，請它做一個網頁應用程式，幾分鐘內就能測試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>更有衝擊力的是接下來發生的事：已經習慣代理式寫程式的人（包括作者自己）在一天之內就替自己的資料做出一套複雜的新解碼流程的原型，這件事意外地震撼了實驗室其他人。之後的午餐和晚餐討論不再是各自的計畫，而是代理式寫程式會怎麼影響身為科學家的自己和實驗室的工作。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者因此意識到實驗室需要一份正式的 AI 使用規範。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>規範不是由主持人單方面頒布的。接下來幾個月，作者和團隊持續討論，也研究公共辯論的內容，再一起把規範定出來。過程中實驗室成員會把關於 AI 的部落格文章和報導貼出來，然後再聚在一起討論。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第一個被討論出來的核心問題，是「人的知識增長」和「AI 使用」之間的取捨。博士生最常提的擔憂是：AI 會壓縮深度但耗時的技能養成空間。學生本來就感受到時間壓力，要用有年限的經費競爭做出高影響力的成果；如果別人用 AI 一個接一個產出，還會有耐心讓學生照自己的步調成長嗎。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p>規範的內容是一條一條的原則：</p>
+<ol>
+<li>第一條原則把上述取捨講明：所有人都必須親手完成能建立核心智識能力的工作，例如發展問題、建立模型、寫論證。至於比較不想學、或已經很擅長的部分，可以交出去。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>寫作被視為特別滑的斜坡。AI 修潤文字可以降低非英語母語者在英語主導的學術出版體系裡的門檻，但 AI 寫作助理不只是修潤，它常常會改變內容，甚至移動論證和使用者本身的態度。因此規定是：任何文字都必須自己先寫出初稿，再交給 AI，而且要仔細注意 AI 引入的偏移。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>驗證與查核：AI 的輸出聽起來很有自信，就算是錯的也一樣，所以要知道怎麼推翻模型產生的東西。具體做法是寫程式去檢查輸出，而不是請模型自己檢查自己。作者也承認這種測試不容易設計，並點名 Russ Poldrack 等人提供了有用而具體的做法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>避免風險：參與者資料不得分享給 AI 工具；代理只能取得它需要的資料夾。藏在看起來無害的文件裡的隱藏指令是真實存在的風險，使用強大的 AI 處理內容時要小心。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>投入時間學會把工具用好，因為輸出品質很大程度取決於任務界定和提示方式。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>掛名與責任沿用期刊和研討會現在普遍採用的規則：AI 是工具，不是共同作者；「模型說的」不是辯護理由；公開的東西你全部要負責。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>另一篇文章提供了一個關於「AI 現在能做到什麼」的具體參照。作者和一個小團隊替兩個公開神經資料庫做 AI 介面，把標準的代理工具延伸到能搜尋資料庫並直接取用開放資料集。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>結果讓團隊意外：系統能重現幾個關鍵的既有發現，包括視覺皮質的方向調諧、運動皮質的方向選擇性，以及海馬迴的位置場特性，水準大約相當於一個稱職的一年級神經科學研究生。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>人的角色因此改變。作者身為主持人自述：因為自己花在資料和程式上的時間少很多，現在要判斷的不只是結果本身，還有「這個結果該信多少」。有 AI 在迴圈裡之後，這件事變得更難判斷。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>核心做法就是前面那條原則：寫腳本檢查輸出，不要請模型自我檢查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另一篇提出更制度性的要求：文件規範要明確涵蓋 AI 輔助的分析，包含提示、模型版本和迭代週期的詳細紀錄；同儕審查要演進到不只評估結果，也評估 AI 產生的方法是否恰當；研究生訓練要同時教怎麼用這些工具，以及怎麼批判性評估它們的輸出。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>最關鍵的一條是可問責：研究計畫裡的每一行程式，不論人寫的還是 AI 寫的，都必須能歸屬到某個人。實驗室要先訂清楚誰為 AI 產生的程式負責再使用它，要保留 AI 互動的稽核紀錄，而且宣稱某個分析的作者身分的人，必須真的能解釋它怎麼運作。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>在 Schuck 實驗室，透明度本身變成一種工具：現在會定期公開討論 AI 在建立某個模型或某段文字時扮演的角色，這幫助團隊辨認出哪些 AI 輔助的結果在相信之前需要更多檢視。作者稱這為對自己信心的信心。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>文中引述的具體疑慮之一是訓練受損：有研究發現，邊學寫程式邊用 AI 的開發者，在後續的學習與理解上表現較差。作者引用一篇部落格的說法來概括這個擔憂。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“The machines are fine. I am worried about us.”</span>機器沒問題。我擔心的是我們&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<ul>
+<li>提示注入是被明確點名的風險，處理方式是限制代理能看到的資料夾，並對處理外來文件保持警覺。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>AI 寫作會移動論證和使用者態度，處理方式是強制自己先寫初稿。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>這個案子不是研究成果，而是研究流程的治理，所以沒有可驗證的科學結論。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者自己說，規範最大的效果不是任何單一條文，而是建立了一種「討論 AI 使用、而不是隱藏它」的文化。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另一篇作者對能力邊界的判斷是：系統能重現已知發現，但能不能發現新東西是另一回事。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>兩篇都是個人觀點文章，不是同行審查的研究。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>把實驗室的 AI 規範做成集體討論的產物，而不是由上而下的禁令。先讓大家貼文章、再開會討論。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>明確區分「要親手做」和「可以交出去」的工作：發展問題、建立模型、寫論證屬於前者。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>文字一律自己先寫初稿再交給 AI，並檢查有沒有被改掉論證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用程式檢查模型的輸出，不要叫模型自己檢查自己。這條最容易照做，也最常被忽略。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>參與者資料不給 AI 工具；代理只掛載它需要的資料夾。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>保留提示、模型版本和迭代次數的紀錄，當成方法的一部分。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>規定每一行程式都要能歸屬到一個人，而且掛名者要能解釋它怎麼運作。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>建立「可以公開談 AI 用在哪裡」的文化，這比任何單一規則都更能提升對結果的判斷力。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.thetransmitter.org/artificial-intelligence/how-when-and-why-to-use-agentic-ai-in-our-neuroscience-labs" target="_blank" rel="noopener">Nicolas Schuck，How, when and why to use agentic AI in our neuroscience labs，The Transmitter，2026/8/24</a></li><li id="s2"><a href="https://www.thetransmitter.org/craft-and-careers/should-neuroscientists-vibe-code/" target="_blank" rel="noopener">Benjamin Dichter，Should neuroscientists vibe code?，The Transmitter，2025/8/25</a></li></ol></section><div class="pn"><a href="bio-mithril.html">上一篇：一人公司用 Claude 跑藥物開發營運，一週把 341 頁資料包變成實驗計畫</a><a href="bio-neuropipe.html">下一篇：用果蠅行為分析流程測代理：單一步驟多半做得出來，整條串起來沒成功</a></div></div></main></body></html>

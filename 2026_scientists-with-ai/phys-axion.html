@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Safdi 團隊用 Claude 寫出軸子探測器的模擬軟體，把設計成本估計壓到約一半</title><meta name="claude:search" content="Safdi 團隊用 Claude 寫出軸子探測器的模擬軟體，把設計成本估計壓到約一半。Ben Safdi、Joshua Benabou、Joshua Foster、Chiara Salemi、Orion Ning 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Safdi 團隊用 Claude 寫出軸子探測器的模擬軟體，把設計成本估計壓到約一半。Ben Safdi、Joshua Benabou、Joshua Foster、Chiara Salemi、Orion Ning"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">Safdi 團隊用 Claude 寫出軸子探測器的模擬軟體，把設計成本估計壓到約一半</h1><dl class="meta"><dt>誰</dt><dd>Ben Safdi、Joshua Benabou、Joshua Foster、Chiara Salemi、Orion Ning</dd><dt>團隊</dt><dd>加州大學柏克萊分校、勞倫斯柏克萊國家實驗室、紐約大學、威斯康辛大學麥迪遜分校</dd><dt>領域</dt><dd>粒子天文物理・暗物質（軸子）探測器設計</dd><dt>時間</dt><dd>2026 秋–12</dd><dt>用的 AI</dt><dd>Claude Opus 5.5、Claude Fable 5.1（Claude Code；後期用 Claude Tag 接 Slack）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>本人報告／預印本／程式公開／完整探測器尚未建造</dd><dt>資料類型</dt><dd>本人撰寫／論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>暗物質占宇宙物質的大部分，但沒有人知道它是什麼。Safdi 押注「軸子」，一種預測存在、還沒被找到的極輕粒子。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>要找這種軸子，需要一個甜甜圈形的超導磁鐵，好幾公尺寬，冷卻到接近絕對零度。原本估計要一億美元左右。實驗學者 Salemi 問了一個直白的問題：做到我們要的科學，最少要花多少錢？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>要回答，就得模擬很多種形狀。團隊原本用商用軟體 COMSOL，但手上的化學系授權不能在叢集上平行跑，也沒有官方的 Python 介面，所以沒辦法自動找最佳設計。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>Safdi 在實驗室的超級電腦上打開 Claude Code，用 Opus 5.5。第一段指令要求了這些事：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>寫一套獨立、開源的有限元素模擬軟體（把空間切成很多小格來算電磁場），具備設計探測器所需的全部功能。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>以開源工具 MFEM 為基礎，核心用 C++，所有功能都要有 Python 介面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另外要有圖形介面，以及給 AI 用的介面（MCP）。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每個階段都要做多次「敵對審查」，也就是另開代理專門挑錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>先讓代理讀文獻，找出答案明確的測試題。程式沒通過就不准存進專案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>Claude 沒看過 COMSOL 的原始碼，那台電腦上也沒有安裝。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li><strong>半天做出第一版。</strong> 下午有二維求解器，午夜前有三維的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>當晚換一個沒寫過這份程式的 Claude 來拆。</strong> 找到大約 20 個失敗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>每個功能都對一個標準答案。</strong> 多半是已發表的論文結果，包括團隊自己的探測器模型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>先鎖測試，再寫程式。</strong> 後來 Benabou 讓 Claude 建了一套系統，把測試先寫好並鎖住，才寫被測的程式。再叫另一個 Claude 攻擊這套系統，來回幾輪才過關。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>故意埋錯。</strong> 仿照軸子實驗在資料裡偷放假訊號的傳統，在某一次審查裡埋 72 個錯，審查代理抓到 71 個。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>幾週後開始問真正的問題</strong>：從 Python 自動掃過各種形狀，找最便宜的設計。得到的方案大約是文獻主流設計的一半價格，而且磁場不用 16 特斯拉，其中一案只要 6 特斯拉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>搬到團隊的 Slack。</strong> 後期大家在共用頻道裡和 Claude 一起開發。實驗人員補充現場條件，由 Claude 記到 GitHub，再更新模型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p><strong>規模與費用</strong>：核心 C++ 超過 13 萬行，Python 3.7 萬行，測試程式近 10 萬行，文件約 10 萬行。最後約一半的程式花了 1 萬美元的 token；Safdi 猜測全部用掉數百億個 token，加上約 10 萬 CPU 小時的驗證運算。只有一小部分 token 用在寫程式，大多數用在審查和測試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>另一條線：一小時的證明。</strong> Safdi 手算時發現，兩種形狀不同的探測器靈敏度一樣，但花了幾小時都證不出一般情況。把進行中的筆記全部交給 Fable 5.1，經過幾輪敵對審查，約一小時後拿到證明。這個結論限於理想化的探測器，而且兩者磁場能量相同。用的步驟 Safdi 沒想過，但寫出來以後很快就能自己驗證。這成為論文的核心結果之一。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>人</strong>：決定要做什麼、挑要重現哪些論文、判斷物理合不合理、補上只有實驗室的人知道的限制，例如電線從哪裡進出、工廠做得出什麼。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>Claude</strong>：全部程式、測試、文件和審查；也找出設計上的漏洞，例如感測器外殼的尖角會改變附近磁場。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>反過來的例子：Claude 一開始沒算線圈受的力。那個力大到可以把線圈扯下來甩過房間，是 Salemi 提醒才補上。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>和能手算的公式比對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>和已發表的結果比對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>換一個沒寫程式的代理，從零重建並攻擊。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>測試先鎖定、故意埋錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>最終檢驗還沒到：半公尺級的 CAL-Pathfinder 正在建造，2027 年初第一次運轉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>正負號錯。</strong> 連大一學生都很少犯：給定磁通量，回傳的電流方向相反。加入鐵之後，大小的誤差更以十億倍計。Claude 仍高興地說已驗證，因為現有的測試剛好漏掉這些情況。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>三種方法一致，仍然錯。</strong> 有一次所有檢查都通過，但一個數字差 12%。原因是三種解法共用同一個錯誤。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>自己加假設，還忘了是自己加的。</strong> 這是最貴的教訓。Safdi 要的是理想情況，Claude 卻加了幾十噸鋼架，又假設天花板只有 12 公尺，直接排除了一類設計。它還設了零件間的最小間隙，最佳化就把每個間隙縮到那個下限。放寬其中一個，成本就多出數百萬美元，名次也變了。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>經過多輪審查和多個工作階段後，這些假設的來源不見了，Claude 以為是 Safdi 指定的。花了整整一週才全部拆掉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>寫死環境。</strong> 程式送到另一個實驗室後，還一直在找柏克萊的電腦。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>一次就要答案，錯得離譜。</strong> Safdi 曾叫 Claude 一口氣搜尋整個 LIGO 重力波資料找軸子，結果完全不對。來回三天後看起來合理。研究生 Ning 再花三個月不用 AI 重做，答案幾乎一樣。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“The problem isn't that Claude made these choices: the problem is that it didn't tell me.”</span>問題不在 Claude 做了這些選擇，而在它沒有告訴我&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>Safdi 說得很直接：Claude 不會發現暗物質，但能幫忙設計和執行可能發現它的實驗。實驗的物理下限，AI 省不掉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>完整版探測器還沒有經費。文章估計，如果感測器達到預期表現，約 5,000 萬美元；用已證明的感測器則約 2 億美元。論文的估計則是磁鐵和低溫設備約 2,500 萬到 1.2 億瑞士法郎，計算範圍和文章不同，不能直接相比。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>「成本減半」是設計階段的估算，沒有實物驗證。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>利益關係</strong>：文章登在 Anthropic 網站，部分 token 由 Anthropic 提供。Safdi 將從 2027 年 1 月起擔任 Anthropic 約聘人員。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納。標「作者建議」的，原作者也這樣說過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li><strong>第一段指令就要求敵對審查和標準答案</strong>，並規定沒通過不准存檔。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>審查的代理不能是寫程式的那一個。</strong>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>先寫測試、鎖起來，再寫程式。</strong>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>自己埋幾個錯</strong>，算出審查能抓到幾成。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者建議：<strong>重要結果出來後，多開一個代理，只做一件事：找出「Claude 自己加、但我沒要求」的假設。</strong> 這是 Safdi 現在固定的做法。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>最佳化結果貼著某個下限時要警覺</strong>，去查那個下限是誰訂的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>在團隊頻道裡一起用</strong>，讓懂現場的人隨時插話。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>作者建議：<strong>題目要問清楚。</strong> 定義明確、需要大量程式或推理的題目效果最好。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/will-claude-discover-dark-matter" target="_blank" rel="noopener">Will Claude discover dark matter?（Safdi 撰寫），2026/12/22</a></li><li id="s2"><a href="https://arxiv.org/abs/2611.23374" target="_blank" rel="noopener">論文 arXiv 2611.23374，2026/11</a></li></ol></section><div class="pn"><a href="phys-als.html">上一篇：柏克萊先進光源讓語言模型代理操作真的加速器：一段話完成多階段量測，準備時間從數小時縮到幾分鐘</a><a href="phys-blackhole.html">下一篇：一群 Claude 代理在背景跑六週，解出兩個黑洞理論的老問題</a></div></div></main></body></html>

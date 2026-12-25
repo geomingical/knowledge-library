@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>理論電腦科學家用 Gemini Deep Think 的實作集：抓出密碼學論文致命漏洞、8 個提示寫完一篇論文、六種方法解同一個積分</title><meta name="claude:search" content="理論電腦科學家用 Gemini Deep Think 的實作集：抓出密碼學論文致命漏洞、8 個提示寫完一篇論文、六種方法解同一個積分。David Woodruff、Vahab Mirrokni、Lance Fortnow、Ziyi Guan、Eylon Yogev、Euiwoong Lee、Michael Brenner、Vincent Cohen-Addad 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="理論電腦科學家用 Gemini Deep Think 的實作集：抓出密碼學論文致命漏洞、8 個提示寫完一篇論文、六種方法解同一個積分。David Woodruff、Vahab Mirrokni、Lance Fortnow、Ziyi Guan、Eylon Yogev、Euiwoong Lee、Michael Brenner、Vincent Cohen-Addad 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">理論電腦科學家用 Gemini Deep Think 的實作集：抓出密碼學論文致命漏洞、8 個提示寫完一篇論文、六種方法解同一個積分</h1><dl class="meta"><dt>誰</dt><dd>David Woodruff、Vahab Mirrokni、Lance Fortnow、Ziyi Guan、Eylon Yogev、Euiwoong Lee、Michael Brenner、Vincent Cohen-Addad 等</dd><dt>團隊</dt><dd>Google Research；卡內基美隆、EPFL、巴伊蘭大學、密西根大學、哈佛、伊利諾理工等</dd><dt>領域</dt><dd>理論電腦科學、密碼學、最佳化、理論物理</dd><dt>時間</dt><dd>2026/2 發表，2026/3/6 更新</dd><dt>用的 AI</dt><dd>Google 內部進階版 Gemini Deep Think、Gemini 3 Pro（搭配 Google Antigravity 編輯器）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>預印本；各節作者自行負責正確性；密碼學漏洞由獨立專家和原作者確認</dd><dt>資料類型</dt><dd>論文／公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>這篇論文收集多位研究者各自的經驗，回答：一般用途的聊天模型，怎麼在理論研究裡真的派上用場？題目涵蓋演算法、密碼學、資訊理論、機制設計和物理。</p>
+<p>利益關係：論文由 Google Research 主導，用的是該公司的模型，整體語氣偏樂觀。下面挑過程最清楚的三個例子。</p>
+<h2>怎麼設定</h2>
+<p>多數案例是一般對話，由研究者一路引導。模型會同時探索多條證明路線，輸出前再做一長串檢查。</p>
+<h2>一步一步怎麼做</h2>
+<p><strong>例一：找出密碼學論文的漏洞</strong></p>
+<p>Guan 和 Yogev 有篇預印本，宣稱只靠一個標準假設就做出一種重要的短證明工具，算是重大突破。團隊拿它測試模型。</p>
+<p>直接請模型「檢查證明」通常只得到表面意見。團隊改用五步的自我修正提示：</p>
+<ol>
+<li>先寫一份客觀的初審，只找錯誤和改進處。</li>
+<li>批評自己的初審：每個推導都查，看有沒有幻覺，確定每個指控都站得住。</li>
+<li>根據批評，寫出修訂版。</li>
+<li>再做第二輪自我修正，確認整篇含附錄都看過。</li>
+<li>給出最後的審查意見。</li>
+</ol>
+<p>提示還要求把「完整證明」和「有缺口的部分進展」分開，並標記每個沒證明的假設。</p>
+<p>模型發現：定義要求「對每一種隨機選擇都一致」，實際構造卻只做到「高機率一致」。攻擊者可以找到那些例外來偽造證明。</p>
+<p><strong>例二：Fortnow 用 8 個提示寫完一篇論文（不算要求編譯的提示）</strong></p>
+<ol>
+<li>Fortnow 有個自己知道、但從沒寫下來的定理。用能寫程式的編輯器來做，理由是 LaTeX 也是一種程式碼。</li>
+<li>先請 AI 寫計畫檔，自己補上該引用的論文和一個推論，並指定摘要重點。</li>
+<li>說「開始」。原本以為要逐步教它證明，結果它自己想出主定理的證明。</li>
+<li>推論裡它假設了一個其實還沒解決的包含關係。Fortnow 用一句話指出，它就改對了。</li>
+<li>要求不要寫「眾所周知」，把細節補齊。再請它上 Google Scholar 更新引用版本。</li>
+</ol>
+<p><strong>例三：宇宙弦輻射的積分</strong></p>
+<ol>
+<li>把模型接上樹狀搜尋。每個節點提出一個中間式子，並寫 Python 程式和高精度數值比對。</li>
+<li>程式出錯或數值不穩，就把錯誤訊息直接丟回給模型。約 600 條候選路線，超過 80% 很早就被刪掉。</li>
+<li>找到一種解法後，明確說「不要再用這個方法」，逼它換路。最後得到六種不同方法。</li>
+<li>再交給更大的模型檢查。它發現其中一種方法的遞迴式漏了一項，改正後看出兩種方法其實等價，無窮級數可以縮成有限的式子。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>論文說得很清楚：這些成功多半不是自主完成，而是人在統籌、拆題、給方向和驗證。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>例一由兩位沒參與的密碼學家 Aayush Jain 和 Zhengzhong Jin 獨立審查，確認模型是對的，也提到它混雜了一些不太相關的指控。原作者承認錯誤，在論文加上紅字說明。</p>
+<p>例三靠數值比對。例二靠 Fortnow 自己讀。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>論文列了三種常見問題：</p>
+<ul>
+<li><strong>順著你說</strong>：請它證明一個錯的猜想，它會用含糊的話硬湊。要改問「證明或推翻」。</li>
+<li><strong>自信地算錯</strong>：漏條件、不等號方向反了、誤用定理。</li>
+<li><strong>不肯試</strong>：一旦認出是「未解問題」，它可能直接拒絕。把論文拿掉，只給題目和定義，它就會動手。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>適合的題目：能拆成可以檢查的小步驟、需要跨領域知識，或要找反例。例如 Lee 的最大切割問題，模型用了通常不在該領域工具箱裡的幾何和測度論工具。</p>
+<p>不適合的：沒有中途檢查點的長推導，以及需要從頭建立新理論的題目。</p>
+<p>作者也擔心，寫論文變快後，瓶頸會移到審稿，現有的同儕審查撐不住。</p>
+<h2>可以照著做的方法</h2>
+<p>多數是論文自己整理的技巧，由整理者挑選並改寫。</p>
+<ul>
+<li>請 AI 審稿時，用「初審、批評自己、修訂、再批評、定稿」的流程。</li>
+<li>特別請它比對「定義要求什麼」和「構造實際做到什麼」。</li>
+<li>一律寫「證明或推翻」。</li>
+<li>列出證明需要的外部定理，自己去找原文敘述，再貼回給模型。</li>
+<li>指出錯誤時要具體。往往下一輪就改對，甚至更漂亮。</li>
+<li>有了一種解法，再要求它不准用同一種，看會不會得到更簡單的。</li>
+<li>能算數值的題目，讓程式自動淘汰錯的式子。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2602.03837" target="_blank" rel="noopener">Woodruff 等，arXiv，2026/3/6 版</a></li></ol></section><div class="pn"><a href="math-flt.html">上一篇：Claude 用 11 天把費馬最後定理的證明寫成電腦能逐步檢查的版本，共約 1,300 萬行</a><a href="math-golden-library.html">下一篇：一位量子拓撲學家帶 Claude 把自己領域的 421 個重點寫進 Lean：1,819 個已證結果、約 7,700 萬行，並做出防止「定義走樣」的工具</a></div></div></main></body></html>

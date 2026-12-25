@@ -1,0 +1,86 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAI 用 Astra 設計一台小裝置並做出少量原型，但量產細節仍要多輪修改</title><meta name="claude:search" content="OpenAI 用 Astra 設計一台小裝置並做出少量原型，但量產細節仍要多輪修改。OpenAI 團隊（公司文章，沒有列出設計裝置的兩位成員姓名）；合作者 Chip Ganassi Racing、Mazda 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="OpenAI 用 Astra 設計一台小裝置並做出少量原型，但量產細節仍要多輪修改。OpenAI 團隊（公司文章，沒有列出設計裝置的兩位成員姓名）；合作者 Chip Ganassi Racing、Mazda"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">OpenAI 用 Astra 設計一台小裝置並做出少量原型，但量產細節仍要多輪修改</h1><dl class="meta"><dt>誰</dt><dd>OpenAI 團隊（公司文章，沒有列出設計裝置的兩位成員姓名）；合作者 Chip Ganassi Racing、Mazda</dd><dt>團隊</dt><dd>OpenAI</dd><dt>領域</dt><dd>機械與電子設計</dd><dt>時間</dt><dd>2026/11</dd><dt>用的 AI</dt><dd>GPT-6 Astra、Codex、ChatGPT；另有一個未命名的內部模型</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>本人報告（公司文章；沒有外部驗證）</dd><dt>資料類型</dt><dd>公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>做一台實體裝置，要同時設計外殼、電路板、零件位置和軟體。OpenAI 想測試模型能不能把這些部分接起來。</p>
+<p>這是 OpenAI 對自家模型的介紹。</p>
+<h2>怎麼設定</h2>
+<p>測試目標是做一台能和 Codex 對話的小裝置。</p>
+<p>規則是人不能直接修改設計檔。人仍然可以給指示、看結果。文章沒有公開完整對話或介入次數。</p>
+<h2>一步一步怎麼做</h2>
+<ul>
+<li>用 GPT-6 訂出裝置需要的功能。</li>
+<li>Astra 設計外觀。參考資料包括公司先前和 Work Louder 的合作產品，以及遊戲與玩具。</li>
+<li>Astra 設計外殼，以及固定內部零件的結構。</li>
+<li>Astra 選電子零件，安排電路板上的位置與連線，讓電路板能放進外殼。</li>
+<li>Astra 設計畫面，也寫出控制裝置與連接 Codex 的程式。</li>
+<li>代工廠製作少量原型。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>兩位成員把這件事當成副業，在不到一週內和 Astra 完成設計。</p>
+<p>AI 產生外觀、機械、電路和軟體設計。</p>
+<p>代工廠做實體。後續檢查與修改仍經過好幾輪。文章沒有逐項說明每次是誰發現問題、誰修改。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>代工廠在不到一個月內做出少量原型。</p>
+<p>文章沒有公開故障率、耐用度、安全認證或完整測試結果。</p>
+<p>另一項測試叫 BenchCAD 2.0。它看模型能不能重建 3D 零件，也看模型能不能辨認電路板的連線。</p>
+<p>較新的內部模型平均得 0.875，GPT-6 Astra 在最高推理設定得 0.594。這不是上述裝置的成功率，也不能算進 Astra 的裝置成果。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>Astra 沒有穩定考慮三件事：工廠做得到的尺寸限制、允許的尺寸誤差，以及組裝細節。</p>
+<p>團隊經過好幾輪檢查與修改，才讓裝置準備好製造。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>團隊做出少量原型。這不代表已經量產，也不代表 AI 可以不靠人完成產品。</p>
+<p>OpenAI 說，自家硬體團隊的模型 token 用量自 2 月以來成長 23 倍。這是使用量，不是效率提高 23 倍。</p>
+<p>Chip Ganassi Racing 正在測試把零件的 3D 掃描變成可修改的設計檔。該公司的工程師仍會檢查尺寸和能否製造。</p>
+<p>該公司研發工程師 Matthew Ortman 說，這讓自己的流程更快，也少了許多手動工作。文章沒有附計時數據。</p>
+<p>Mazda 的合作剛公布。工程師用 Astra 試不同車頭形狀，再模擬氣流。OpenAI 說，更多進展會在接下來幾個月公布。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>團隊的做法：讓同一個模型同時處理外殼與電路板，確保零件放得進去。</li>
+<li>團隊的做法：把模型沒顧到的製造細節記下來，當作下一代模型要改進的地方。</li>
+<li>合作者的做法：由熟悉零件的工程師檢查 AI 設計。</li>
+<li>整理者的建議：一開始就把工廠尺寸限制、允許誤差和組裝方法交給模型。</li>
+<li>整理者的建議：如果說「沒有人直接改檔案」，也要記錄人給了多少次指示。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://openai.com/index/accelerating-engineering-for-the-physical-world/" target="_blank" rel="noopener">OpenAI, Accelerating engineering for the physical world, 2026/11/3</a></li></ol></section><div class="pn"><a href="chem-nmr-chemdraw.html">上一篇：Anthropic 自己測：Claude 猜 NMR 光譜，準度和化學家常用的兩套軟體相當或更好</a><a href="chem-ornl-cvd.html">下一篇：橡樹嶺國家實驗室讓人和 AI 共用一套控制介面，AI 寫程式量出材料長多快</a></div></div></main></body></html>

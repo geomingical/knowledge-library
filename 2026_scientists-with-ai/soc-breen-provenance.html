@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gemini 自主跑五小時，比對約 1.54 億組圖片，追查納粹時期被迫賣出的畫；GPT 找出匿名書的作者</title><meta name="claude:search" content="Gemini 自主跑五小時，比對約 1.54 億組圖片，追查納粹時期被迫賣出的畫；GPT 找出匿名書的作者。Benjamin Breen、Mark Humphries（文中引述的案例） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Gemini 自主跑五小時，比對約 1.54 億組圖片，追查納粹時期被迫賣出的畫；GPT 找出匿名書的作者。Benjamin Breen、Mark Humphries（文中引述的案例）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">Gemini 自主跑五小時，比對約 1.54 億組圖片，追查納粹時期被迫賣出的畫；GPT 找出匿名書的作者</h1><dl class="meta"><dt>誰</dt><dd>Benjamin Breen、Mark Humphries（文中引述的案例）</dd><dt>團隊</dt><dd>Breen 個人；Humphries 為加拿大歷史學者</dd><dt>領域</dt><dd>歷史・藝術品來源調查、作者考證</dd><dt>時間</dt><dd>2026/11–12</dd><dt>用的 AI</dt><dd>Gemini 4 Neon、GPT-6.2 Astra、Claude Fable，加上代理自己架設的本機視覺模型</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>本人報告；歸還權利與作者身分仍待進一步檔案研究，未經同行審查</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>藝術品的「來源履歷」（provenance，誰在什麼時候擁有過）常有空白。其中一部分空白，是因為畫作在納粹時期被搶或被迫賣出。人工比對老照片、拍賣目錄和今天的館藏，從二戰結束以來一直有人在做，但速度很慢。</p>
+<h2>怎麼設定</h2>
+<p>Breen 起初不是要找被搶的畫。Breen 只是想測試 Gemini 4 Neon 的看圖能力：把中世紀手稿插圖切成小塊，一塊一塊看，找出不該出現在當時歐洲的動物。這件事沒有突破，不過 Gemini 能微調一個視覺模型，用來辨認老畫裡的水果和蔬菜。</p>
+<p>真正有成果的方向是 Gemini 自己提的：去翻公版的室內照片和拍賣目錄，看能不能對上博物館裡來源不明的畫。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>Gemini 在測試途中建議了這個衍生題目，Breen 讓它做下去。</li>
+<li>第一版方法會配錯。大約調整一小時後，才拿去大規模跑。文章沒有說明調整了什麼，也沒有說是誰發現配錯。</li>
+<li>Gemini 自己架起一個本機視覺模型來做初步比對，自主工作約五小時，檢查了大約 1.54 億組「畫作對照片」。</li>
+<li>Gemini 處理了數萬筆可能的配對後，碰到一組可疑的畫，再找出相關的手稿紀錄和拍賣目錄照片。</li>
+<li>把方法和檔案線索寫成報告，公開在 Breen 架的「歷史未解問題」網站。</li>
+</ol>
+<p>作者考證的例子：1876 年出版的《Opium Eating》是美國早期談鴉片成癮的書，作者一直不明。Astra 6.2 提出作者是俄亥俄州的南北戰爭老兵 Winfield Scott Neely。Breen 看過證據後，說幾乎可以確定。完整證據鏈寫在一份由 AI 撰寫的網頁上。</p>
+<p>Humphries 的例子：一本 1808 年的匿名素描本，GPT-6.2 Astra 推測作者是法國貴族 Vicomte de Chabot，並建議 Humphries 去申請一卷微縮膠片來驗證。線索來自 2014 年一篇博士論文的一個註腳。Humphries 覺得太離譜，還是去訂了。結果發現日記分成兩部分，一部分在法國的私人家族檔案，另一部分確實有微縮膠片可以訂。Breen 把這件事寫成「已認出作者」，但沒有交代膠片內容怎麼和素描本比對。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>AI：提出研究方向、寫比對流程、架視覺模型、大量比對、找檔案證據、寫報告。</li>
+<li>人：給起點、審查證據（Breen 看過 Neely 的證據）、去訂實體膠片（Humphries）。</li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“They still need to be directed toward interesting problems and a human expert must always be in the loop”</span>它們仍然需要人指向有趣的問題，而且一定要有專家在場</p>
+</blockquote>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>畫作：除了圖像相似，還找到文件。其中一組 18 世紀晚期油畫，Gemini 找到手稿紀錄，寫到 Goldschmidt 這個德國猶太家庭被迫變賣財產；也找到 1930 年代經手的拍賣目錄照片。這些畫在 1973 年由明尼亞波利斯美術館買下。</li>
+<li>另一幅畫原本是五幅一組，其中四幅登錄在失落藝術品資料庫，下落不明；第五幅在哈佛的 Busch-Reisinger 博物館。</li>
+<li>Breen 清楚說明，誰有權利要回這些畫，還需要更多檔案研究。</li>
+<li>素描本：靠訂來的微縮膠片，也就是還沒數位化的外部資料，來檢驗。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>比對初期有明顯的錯誤配對，調整約一小時後才好到可以放大。文章沒有給出錯誤率。</li>
+<li>開放式題目效果差。Breen 請一個 Astra 代理「想一個有趣的歷史研究問題」，結果幾乎是在歷史裡隨機亂走。</li>
+<li>找喬治・歐威爾的錄音失敗。Astra 和 Gemini 讀了 1940 年代的廣播節目表，也聽了好幾小時的 BBC 錄音，仍然沒有找到。</li>
+<li>模型怎麼得知素描本的線索，過程並不完全清楚。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>在這個案例裡，AI 建議了衍生的方向，並且自己跑完大規模比對，這比單純當助手更進一步。前一句是整理者的判斷。畫作的配對目前是 Breen 稱為「初步結果」的東西，文章沒有提到博物館或外部專家確認。Breen 給的提醒是，這些工作剛好都能定義成「對或錯」。提出原創論點、依賴人生經驗和人際關係的部分，還看不到同樣的進步。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>先給模型一大批固定的數位資料，再請它「看看這批資料還能回答什麼問題」。Breen 觀察到，有大量資料時模型表現好，憑空想題目時差很多。具體問法是整理者的建議。</li>
+<li>影像比對分兩層：便宜的本機模型做大量初篩，貴的模型只看篩過的配對。文章只說 Gemini 搭配本機視覺模型，分層的細節是整理者的推測。</li>
+<li>先小規模試跑，看錯誤的配對長什麼樣子，修好再放大。這是整理者的歸納。</li>
+<li>請模型提出「哪一份還沒看過的實體資料，可以證明或推翻這個說法」，然後真的去調那份資料。這是整理者從 Humphries 的例子歸納的。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://resobscura.substack.com/p/tracing-nazi-seized-artworks-using" target="_blank" rel="noopener">Res Obscura，2026/12/1</a></li></ol></section><div class="pn"><a href="soc-breen-dodo-hartlib.html">上一篇：用 AI 代理讀荷蘭東印度公司檔案和 17 世紀書信，找到渡渡鳥與牛頓煉金術來源的新線索</a><a href="soc-cipher-wave.html">下一篇：2026 年秋天，AI 一口氣解開一批歷史密碼：怎麼解、怎麼驗證、哪些還解不開</a></div></div></main></body></html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OpenAI 一次公開 722 篇 AI 數學稿：約 4,000 題、每個成果平均三小時運算，一天內撤回 3 篇</title><meta name="claude:search" content="OpenAI 一次公開 722 篇 AI 數學稿：約 4,000 題、每個成果平均三小時運算，一天內撤回 3 篇。OpenAI 團隊；研讀準黎曼猜想證明的 Maksym Radziwiłł、Alexander Dunn、Peter Sarnak；對 8 月那批提出引用質疑的 Stephen Miller、Francesco Fournier-Facio 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="OpenAI 一次公開 722 篇 AI 數學稿：約 4,000 題、每個成果平均三小時運算，一天內撤回 3 篇。OpenAI 團隊；研讀準黎曼猜想證明的 Maksym Radziwiłł、Alexander Dunn、Peter Sarnak；對 8 月那批提出引用質疑的 Stephen Miller、Francesco Fournier-Facio"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">OpenAI 一次公開 722 篇 AI 數學稿：約 4,000 題、每個成果平均三小時運算，一天內撤回 3 篇</h1><dl class="meta"><dt>誰</dt><dd>OpenAI 團隊；研讀準黎曼猜想證明的 Maksym Radziwiłł、Alexander Dunn、Peter Sarnak；對 8 月那批提出引用質疑的 Stephen Miller、Francesco Fournier-Facio</dd><dt>團隊</dt><dd>OpenAI；紐約大學、喬治亞理工、普林斯頓、葉史瓦大學、劍橋等</dd><dt>領域</dt><dd>多個數學領域、理論電腦科學</dd><dt>時間</dt><dd>2026/8/1（前一批）、2026/10/6 起</dd><dt>用的 AI</dt><dd>OpenAI 未命名內部模型（10 月）、Astra（8 月）、Lean 4</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>原始研究資料，驗證程度不一；約 42% 主要結果已形式化；3 篇撤回；8 月那批的引用問題有爭議</dd><dt>資料類型</dt><dd>公司文章／報導</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>OpenAI 原本用現成的數學題測模型，後來題目都被解完，分不出高下。團隊就改用真正沒解的研究問題來測，再把產出整批公開。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>這和「選一題、深入做」完全不同，是用大量題目去撈。成果裡很受注意的，有「準黎曼猜想」（黎曼猜想的較弱版本）和「唯一賽局猜想」（理論電腦科學二十多年的核心問題）。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup>&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>利益關係：產出數字由 OpenAI 自己提供。模型不公開，外人無法重跑。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>給模型大約 4,000 個問題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>絕大多數結果用同一套固定程序。平均每個結果用掉相當於三小時的 ChatGPT Pro 思考量。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>據發言人說，幾乎所有結果都來自一個提示詞、一個代理。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>例外包括黎曼 zeta 函數的無零點區域，以及一類 Hodge 猜想的證明。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>有些結果建立在模型自己先前的結果上。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<p>普林斯頓高等研究院的諮詢小組，曾要求實驗室公開每個結果的提示詞和計算成本。OpenAI 只給了平均計算量、嘗試的題數和 10 份縮短的推理摘要，沒有公開任何提示詞。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>模型逐題產出證明。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>把結果歸成「家族」，再挑出重要性夠的。首次公開時是 722 篇、372 個家族。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>一部分做 Lean 形式化。公開時只有 162 篇的主要結果完成，隔天增加到 719 篇中的 300 篇。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>放上 GitHub，附版本紀錄和引用規則。舊版保留。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>之後持續增修。目前目錄是 756 篇、381 個家族。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>讀懂的工作由數學家接手。準黎曼猜想的稿子有兩份：強的那份 199 頁，已通過 Lean；弱的那份 49 頁，還沒形式驗證。大家反而先讀 49 頁的，因為它短，而且是 722 篇裡唯一經過人修稿的。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<p>Sarnak 把當學期的課改成專門讀這篇。幾週後，Radziwiłł 說自己能用半頁寫出論證大綱，其他人的整理從 7 到 13 頁不等。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>模型解題和寫稿。人準備題目、分類、挑選。OpenAI 自己的說法是，這些稿子應看成原始研究資料，不是打磨好的論文，功勞和先後次序全交給數學界決定。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>準黎曼猜想的證明沒有發明新概念，而是把已有的工具接在一起。Radziwiłł 和 Dunn 在 2021 年證明的一個公式，成了關鍵材料。連兩人自己都以為這套工具不夠強。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“That was a pretty bold belief to have!”</span>敢這樣相信，真的很大膽！&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+</blockquote>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>Lean 只涵蓋約 42% 的主要結果。OpenAI 說，沒等形式化做完就公開，是諮詢小組的建議。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>Buzzard 指出，大約 290 個附 Lean 的定理中，約有 38 個的 Lean 程式根本沒寫出論文的主定理，更沒有證明它，有時只處理了中間結果。OpenAI 也沒有宣稱做到。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li>準黎曼猜想由領域專家逐步讀過，受訪者大多同意是對的。Sarnak 仍說，要等人檢查並理解所有細節才算定理。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>公開不到 24 小時，撤回 3 篇。原因是一篇稿子裡有個正負號寫錯，靠它建立的另外兩篇也跟著倒。這三篇都屬於 Hodge 猜想家族。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>同一天另外更正 14 篇、更新 13 篇的參考文獻。OpenAI 說是內部稽核發現的。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>被撤回或大改的，幾乎都不在 Lean 已驗證的範圍內。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>8 月的前一批 10 個成果（不屬於這 722 篇）中，有兩個被批評漏引。Miller 說，球堆積結果靠的一個關鍵論證，最早出現在自己和合作者 2016 年的論文，並指控這是研究不當行為；Fournier-Facio 說，群論那個結果的關鍵步驟結合了 2016 和 2019 年兩篇論文的想法，但也說 OpenAI 的數學家在論文裡已盡力標明來源，問題出在公司的宣傳稿。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>OpenAI 當時的新聞稿說這些題目至少十年沒進展，事後改了措辭。發言人說會照學術慣例小幅更新。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>寫得很難讀。Radziwiłł 說兩篇準黎曼猜想稿子的寫法，投期刊會立刻被退。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>大量撈題的方法，已經能碰到領域核心的問題。但成功率不能直接算（整理者的判讀）：題目約 4,000 個，成果經過歸併和重要性篩選，說明裡沒有寫出有多少題失敗、怎麼失敗。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>報導作者批評，驗證成本轉嫁給別人：每篇平均三小時計算，專家卻要花幾週到幾個月去查。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p>也打亂了別人的研究。Minzer 和兩位研究生已證出一個相關但不同的結果，聽到傳聞後三天內，趕著貼出 95 頁未整理好的稿子。這項工作 Minzer 前後做了七年，沒有用 AI。Minzer 擔心，用 AI 會拿掉「失敗並弄懂為什麼失敗」這個過程。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup></p>
+<p>OpenAI 後來出資 500 萬美元給西蒙斯基金會的新計畫，支持工作坊和會議，幫數學家理解 AI 產出的結果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者歸納，不是來源明文的建議。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<ul>
+<li>讀一大批 AI 成果時，先挑最短、最接近自己專長的，不一定要挑結論最強的。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>用「能不能寫成半頁」當作讀懂的測試。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+<li>看到「附 Lean」，先確認 Lean 證的是不是主定理。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li>自己跑大量題目時，要記下總題數、失敗數和提示詞。諮詢小組要求公開的，就包括提示詞和計算成本。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>發表前專門做一次引用查核：關鍵步驟以前誰做過？&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>一篇稿子被別篇依賴時，先把它查好。一個正負號就能連倒三篇。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>想找題目時，問問自己領域裡有沒有「大家覺得工具不夠強」的假設，值不值得再試一次。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://openai.com/index/sharing-ai-progress-in-mathematics/" target="_blank" rel="noopener">OpenAI 公告，2026/10/6（10/15 更新）</a></li><li id="s2"><a href="https://raw.githubusercontent.com/openai/math/main/README.md" target="_blank" rel="noopener">OpenAI 數學稿件庫說明</a></li><li id="s3"><a href="https://www.ilfoglio.it/en/science/2026/10/14/news/openai-withdraws-three-demonstrations-after-one-day-and-calls-the-mathematical-pact-into-question--410393" target="_blank" rel="noopener">Il Foglio，Enrico Bucci，2026/10/14</a></li><li id="s4"><a href="https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019/" target="_blank" rel="noopener">Quanta Magazine，2026/10/19</a></li><li id="s5"><a href="https://www.quantamagazine.org/as-ai-closed-in-on-unique-games-proof-researchers-raced-to-beat-the-machines-20261007/" target="_blank" rel="noopener">Quanta Magazine，2026/10/7</a></li><li id="s6"><a href="https://www.scientificamerican.com/article/openais-latest-math-breakthroughs-commit-research-misconduct-experts-say/" target="_blank" rel="noopener">Scientific American，2026/8/6</a></li><li id="s7"><a href="https://xenaproject.wordpress.com/2026/11/12/and-the-proof-is-checked-in-lean/" target="_blank" rel="noopener">Kevin Buzzard 部落格，2026/11/12</a></li></ol></section><div class="pn"><a href="math-navier-stokes-openai.html">上一篇：OpenAI 用大批代理，在啟動 88 小時後做出「有外力」版 Navier–Stokes 會爆掉的證明；Lean 通過，但算不算解決千禧年難題有爭議</a><a href="math-osverify.html">下一篇：OSVerify：一個 AI 專門懷疑、另一個專門判定，在 12 輪 AI 檢查都說沒問題的證明裡找出錯誤</a></div></div></main></body></html>

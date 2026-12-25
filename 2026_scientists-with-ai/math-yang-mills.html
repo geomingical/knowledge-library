@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>兩組 AI 各自構造出楊–米爾斯場的一部分；千禧年問題沒有全解，數學家正分組用 AI 讀懂上千頁的 AI 證明</title><meta name="claude:search" content="兩組 AI 各自構造出楊–米爾斯場的一部分；千禧年問題沒有全解，數學家正分組用 AI 讀懂上千頁的 AI 證明。Ethan Sussman、Levent Alpöge；OpenAI 模型與物理學家委員會；Scott Armstrong、Martin Hairer、Roland Bauerschmidt、Wojciech Dybalski、Kasia Rejzner（解讀） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="兩組 AI 各自構造出楊–米爾斯場的一部分；千禧年問題沒有全解，數學家正分組用 AI 讀懂上千頁的 AI 證明。Ethan Sussman、Levent Alpöge；OpenAI 模型與物理學家委員會；Scott Armstrong、Martin Hairer、Roland Bauerschmidt、Wojciech Dybalski、Kasia Rejzner（解讀）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">兩組 AI 各自構造出楊–米爾斯場的一部分；千禧年問題沒有全解，數學家正分組用 AI 讀懂上千頁的 AI 證明</h1><dl class="meta"><dt>誰</dt><dd>Ethan Sussman、Levent Alpöge；OpenAI 模型與物理學家委員會；Scott Armstrong、Martin Hairer、Roland Bauerschmidt、Wojciech Dybalski、Kasia Rejzner（解讀）</dd><dt>團隊</dt><dd>西北大學與 Anthropic；OpenAI；紐約大學庫朗研究所、波恩大學、亞當密茨凱維奇大學、約克大學等</dd><dt>領域</dt><dd>數學物理、量子場論</dd><dt>時間</dt><dd>2026/8–12</dd><dt>用的 AI</dt><dd>Claude（Anthropic 內部模型）；OpenAI 內部模型；Lean</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>據 Quanta 報導，兩份都有 Lean 版本；只解決一部分；專家解讀中，報導沒有提到同行審查</dd><dt>資料類型</dt><dd>報導</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>楊–米爾斯場描述把質子黏在一起的力。物理學家會用近似算，但沒有人嚴格證明這個場真的存在。這是七個千禧年問題之一。</p>
+<p>完整解答要做到三件事：</p>
+<ul>
+<li>在一小塊空間裡，把格子切得無限細，統計數值仍會趨向唯一的值。</li>
+<li>把這塊空間擴大到無限大，數值仍然穩定。</li>
+<li>證明有「質量間隙」，也就是在場裡產生波動需要一個最低能量。</li>
+</ul>
+<p>1980 年代，哈佛的 Tadeusz Balaban 花八年、寫了幾百頁，差一點完成第一步。論文太難讀，後來幾乎沒人接手。</p>
+<p>本案只有報導一個來源，沒有直接讀到兩份證明。</p>
+<h2>怎麼設定</h2>
+<p><strong>Sussman 與 Alpöge 這組</strong></p>
+<p>Sussman 估計，照 Balaban 的路做完大約要 1000 頁，人做不來。8 月 23 日看到 Alpöge 貼出將近 100 頁、大多由 Claude 寫的另一個證明，才覺得可行，就主動聯絡。</p>
+<p><strong>OpenAI 這組</strong></p>
+<p>公司讓模型試所有千禧年問題，這個構造是其中的部分結果。報導沒有說明模型怎麼跑。</p>
+<p>利益關係：Alpöge 任職 Anthropic。兩家公司在同一題上競爭。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>把 Balaban 的論文，加上近年學者改寫的易讀版，一起餵給 Claude，叫它接著做。</li>
+<li>Claude 先寫出 1000 頁的大綱。</li>
+<li>兩人讓 AI 一段一段補上大綱的缺口，最後長到 1400 頁。</li>
+<li>11 月 9 日公開文字版，11 月 20 日補上 Lean 版本。</li>
+</ol>
+<p>OpenAI 的順序不同。10 月 26 日先宣布，把成果交給一群資深物理學家「護送」。11 月 10 日公開超過 100 萬行的 Lean 程式碼和摘要，11 月 25 日才公開文字證明。</p>
+<p><strong>數學家怎麼讀懂它</strong></p>
+<ul>
+<li><strong>Armstrong</strong>：派幾十個 AI 代理把 Lean 翻回英文，幾天內得到 287 頁的粗糙版本。</li>
+<li><strong>Hairer</strong>：開一個專案，由人和 AI 一起把這份粗糙版本改得像人寫的。</li>
+<li><strong>Dybalski 與 Rejzner</strong>：組隊用公開可用的模型，另外做一個不靠大公司的證明。</li>
+<li><strong>Bauerschmidt</strong>：針對 OpenAI 10 月 6 日公布的 sigma 模型證明，開放大家加入，幾十人分段讀 250 頁，每週一線上討論。sigma 模型是較簡單的場，報導說這份證明連質量間隙也證了。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>Sussman 認為骨架來自 Balaban，AI 的作用是有足夠的技術能力把它做完。</p>
+<ul>
+<li><strong>人</strong>：判斷哪條舊路值得走、準備材料、帶著 AI 補缺口。</li>
+<li><strong>AI</strong>：寫大綱、補證明、翻成 Lean。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>據 Quanta 報導，兩份結果都有 Lean 版本，用來保證證明正確。報導沒有說明有沒有第三方重新檢查程式碼。專家另外在讀的是它到底證了什麼、有多重要。</p>
+<ul>
+<li>第一步得到肯定，這裡說的是 OpenAI 的證明。Dybalski 說進展相當可觀，曾和 Balaban 共事的 John Imbrie 稱這是很大的成就。</li>
+<li>第二步評價較低。OpenAI 只證明數值會留在某個範圍，沒有證明會趨向唯一的值。Imbrie 說這有點取巧。Sussman 這組同樣沒解決這一點。</li>
+<li>報導說 OpenAI 的證明在質量間隙上沒有進展，也沒有提到 Sussman 這組有進展。數學家猜測這一步會難得多。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>公布方式引起反感</strong>：OpenAI 先宣布、不公開，交給委員會處理，許多數學家不滿。Armstrong 公開說數學家不需要人護送。公司說是在試不同的公布方式。</li>
+<li><strong>AI 的文字很難讀</strong>：有人貼出一段讓人看不懂的 AI 文字，另一位數學家問這是真的還是在諷刺。</li>
+<li><strong>只有程式碼等於沒解釋</strong>：剛公開時只有 Lean，大家只好再用 AI 翻回英文。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>千禧年問題沒有解決，只完成了其中一段。Bauerschmidt 估計，光是把 sigma 模型的證明讀透就要好幾個月。</p>
+<p>報導也寫到工作方式改變：研究者組成更大的團隊，一起拆解 AI 給的證明，Kupiainen 把這比作採礦。</p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從報導歸納，不是受訪者明文給的建議。</p>
+<ul>
+<li>找一條「想法已經有了、只是太長沒人做完」的舊路，把原始論文和後人的易讀版一起交給 AI。</li>
+<li>先要完整大綱，再逐段補缺口，最後才形式化。</li>
+<li>拿到巨大的 AI 證明，分段分人讀，固定時間對進度，也可以用另一批 AI 幫忙翻譯。</li>
+<li>分清楚「Lean 通過」和「問題解決」。先問它到底證了哪一句。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/" target="_blank" rel="noopener">Quanta Magazine，2026/12/9</a></li></ol></section><div class="pn"><a href="math-sphere-packing-gauss.html">上一篇：Gauss 用五天補完 8 維球體堆積的 Lean 證明，兩週做完 24 維；但有專家說程式碼太難清，最後丟掉重寫</a><a href="math-zeta-two-thirds.html">下一篇：非數學家請 Claude「認真試試」黎曼猜想，沒證成，卻把線上零點比例的已知下限從 41.6% 提高到 67.2%</a></div></div></main></body></html>

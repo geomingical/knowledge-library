@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>非數學家請 Claude「認真試試」黎曼猜想，沒證成，卻把線上零點比例的已知下限從 41.6% 提高到 67.2%</title><meta name="claude:search" content="非數學家請 Claude「認真試試」黎曼猜想，沒證成，卻把線上零點比例的已知下限從 41.6% 提高到 67.2%。Jarred Sumner、Levent Alpöge、Ralph Furman、Eric Easley 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="非數學家請 Claude「認真試試」黎曼猜想，沒證成，卻把線上零點比例的已知下限從 41.6% 提高到 67.2%。Jarred Sumner、Levent Alpöge、Ralph Furman、Eric Easley"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">非數學家請 Claude「認真試試」黎曼猜想，沒證成，卻把線上零點比例的已知下限從 41.6% 提高到 67.2%</h1><dl class="meta"><dt>誰</dt><dd>Jarred Sumner、Levent Alpöge、Ralph Furman、Eric Easley</dd><dt>團隊</dt><dd>Anthropic；外部專家 Brian Conrey、Dan Goldston 看過論文</dd><dt>領域</dt><dd>解析數論</dd><dt>時間</dt><dd>2026/8/3–8/4 有逐字紀錄，8/10 公布，8/13 更新</dd><dt>用的 AI</dt><dd>Anthropic 未公開的研究版 Claude、Claude Code、Lean 4</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>預印本；Lean 形式驗證；兩位公司內數學家與兩位外部專家看過</dd><dt>資料類型</dt><dd>公司文章／AI 自述紀錄</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>黎曼 zeta 函數的零點，決定質數怎麼分布。黎曼猜想說，重要的零點全都落在一條直線上。這件事從 1859 年提出，當時還沒人證出來。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>退一步的問題是：至少有多少比例的零點，能確定落在線上？數學家多年慢慢推進，已知下限是 41.6%。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係：這是 Anthropic 用自家未公開模型做的結果，流程資料也由 Anthropic 提供。過程自述由 Claude 撰寫，文件開頭就說明，紀錄裡的數學沒有經過獨立查證；這個提醒只針對過程紀錄，不是針對論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>出題的人是 Jarred Sumner，不是數學家。Sumner 請 Claude 對黎曼猜想「認真試試」，數學方向全讓 Claude 選。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>整個環境是 Claude Code。一個 Claude 當協調者，不太自己算，主要寫任務書、派子代理、讀回報、決定下一步。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>子代理只看得到自己的任務書和指定要讀的檔案，看不到對話，也看不到別的代理。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>每份任務書通常寫四件事：目標、要用的物件、先讀哪些舊報告、協調者自己預測會怎樣。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>還要求附一個「對照組」：找一個已知黎曼猜想不成立的類似函數，看論證會不會連它也「證出來」。會的話，論證就有問題。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>第一輪：Claude 產生並試了 650 個想法，全部失敗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第二輪開始前，協調者先讀前一輪留下的 106 個「倖存想法」，逐一分成四類：已知定理換句話說、和黎曼猜想等價、只是有限的數值檢查、幾乎是廢話。結論是沒有一個算部分證明。這份清單後來只當「不要重做」清單用。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>接著開 13 條戰線，其中兩條被人的中斷取消，沒有跑。其餘不是走不通、碰到上限，就是繞回和黎曼猜想至少一樣難的敘述。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Sumner 問怎樣才能更接近證明，協調者列出六階的梯子，從「做得到」到「整個猜想」。Sumner 回說全部一起做。結果第 4 階被證明和第 5 階一樣難，但它留下一個線索：某個關鍵空間不是「全正」，而是有正有負。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>協調者放了十二小時沒理這條線索。Sumner 要更多方向時，協調者才把「障礙」改寫成「資源」，派出代號 E2 的子代理，要 E2 去數負的那一邊，藉此限制線外零點有多少。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>E2 跑了 3 小時 34 分。它先發現任務書的路是空的：正確定義後，負的那一邊在可計算的範圍內都是零。它反過來數正的那一邊，得到「至少一半的零點在線上」。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>協調者不相信，先派三個互相看不到的審查代理，每個負責攻擊一個環節。三個都沒能打破，但找到一個真的缺口，也提出修法。審查者和作者都是同一個 Claude 的不同分身。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>另派一個代理讀文獻，一個代理不准看原證明、從頭重推一次，再派一個補五個次要缺口。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Sumner 打了一句「推到三分之二」。協調者分析只有兩個辦法，各派一個代理。它自己看好的路線都失敗，成功的是代號 E2-pairs 的代理，而且用的方法和任務書建議的方向相反。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>E2-pairs 寫下關鍵引理後四分鐘，系統出錯中斷。協調者讀它留下的檔案，逐行檢查那個五行證明，再把同一個代理叫回來做完應用部分。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>最後由寫作代理大改論文。協調者在紀錄裡註明，這只是候選結果，還需要人類專家。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>第二輪共用約 60 個子代理、2,400 個指令、數百個 Python 程式。分工是：2 個提出關鍵想法、13 個提供了被用到的想法、30 個嘗試後失敗、13 個驗證、2 個寫論文。兩輪合計 3,100 萬個輸出 token。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>Sumner 的訊息大多是打氣，像是「繼續」或「相信自己」。官方認為這幫 Claude 克服了一開始的懷疑。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Claude 的自述對人的評價是：內容很少，但決定了方向。協調者給了物件、猜想和檢查架構；真正的兩個關鍵想法，都是子代理違背任務書的預測後找到的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>協調者也對人踩煞車。所有路都卡住時，Sumner 覺得有進展，協調者回說：&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“honing in on where the wall is”</span>（我們只是）越來越清楚牆在哪裡（這不等於找到門）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<p>公布前，Alpöge 和 Furman 研究並確認論文，另寫一份給專家看的短說明。Easley 和 Claude 一起做 Lean 版本。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>內部：審查代理、反例搜尋、不看原文的重新證明，並用已知零點做上千次數值檢查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>查新穎性：下載 54 篇 arXiv 論文，確認沒有人先做過。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>有一位審查代理給了很保守的數字：引理正確的把握至少 0.99，但「無條件三分之二」整體只有約 0.4，因為壓力都落在還沒細查的背景部分。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>內部數學家：Alpöge 和 Furman 研讀並確認，兩人是 Anthropic 員工。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>外部：Brian Conrey 和 Dan Goldston 在短時間內看過論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>形式化：程式庫寫的結論是，超過三分之二的零點是單根而且在線上。它通過 comparator 檢查，並提交 Palomar 登錄。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>執行到一半遇過系統錯誤，靠寫在磁碟上的檔案救回來。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>協調者的功勞簿記錯兩處。例如一個修補被記在審查代理 D 名下，查紀錄後發現是 A 先提、B 也注意到、D 才寫嚴謹。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>協調者曾為了趕進度，沒等第三份審查就往下走，違反自己訂的規則。自述有寫出來。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>官方明說，不預期這套技巧能通往黎曼猜想的證明。成果大量依靠 Aryan、Baluyot 等四人，以及 Bombieri 2000 年的研究。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Claude 對 Sumner 也說得很清楚：這種比例定理，對黎曼猜想是真是假都不算證據。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者從紀錄歸納的做法，來源沒有把它們寫成建議。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>失敗要留清單。下一輪先把舊想法分類，再拿來當「不要重做」清單。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>任務書寫得像研究備忘錄，不像工單：目標、範本、猜想、預測結果、對照組都要有。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>允許子代理說「你給的方向是空的」。這次兩個突破都這樣來。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>審查要分開：每人只攻擊一個環節，彼此看不到；另外派人只看敘述、從頭重證。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>叫代理把想法寫進檔案。中途當機時，這些檔案就是備份。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>卡住時，回頭看哪個「失敗報告」裡有可以反過來用的東西。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">Anthropic 文章，2026/8/10（8/13 更新）</a></li><li id="s2"><a href="https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf" target="_blank" rel="noopener">Claude 對兩次執行的自述，2026/8</a></li><li id="s3"><a href="https://assets.claude.com/8a0d1add3c637b858a9a181e98c40e9548c3f44f.pdf" target="_blank" rel="noopener">子代理逐字紀錄（加註版），2026/8</a></li><li id="s4"><a href="https://raw.githubusercontent.com/anthropics/zeta-23-lean/main/README.md" target="_blank" rel="noopener">Anthropic 形式化程式庫說明</a></li></ol></section><div class="pn"><a href="math-yang-mills.html">上一篇：兩組 AI 各自構造出楊–米爾斯場的一部分；千禧年問題沒有全解，數學家正分組用 AI 讀懂上千頁的 AI 證明</a><a href="bio-coscientist.html">下一篇：Google 的 AI co-scientist 在三個實驗室落地：做法、驗證與落差</a></div></div></main></body></html>

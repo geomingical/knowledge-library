@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claude 找出 668 階等十二個 Hadamard 矩陣，2000 階以內的空缺全部補上，但其中一個靠的是極大量計算</title><meta name="claude:search" content="Claude 找出 668 階等十二個 Hadamard 矩陣，2000 階以內的空缺全部補上，但其中一個靠的是極大量計算。Levent Alpöge、Philippe Voinov、Saul Reynolds-Haertle（監督與公布）；Ronan Egan、Ilias Kotsireas、Stephen London、Padraig Ó Catháin（獨立分析）；Erisa Hasani、Abhinav Nellore、Rachel Ward（研讀與修訂） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Claude 找出 668 階等十二個 Hadamard 矩陣，2000 階以內的空缺全部補上，但其中一個靠的是極大量計算。Levent Alpöge、Philippe Voinov、Saul Reynolds-Haertle（監督與公布）；Ronan Egan、Ilias Kotsireas、Stephen London、Padraig Ó Catháin（獨立分析）；Erisa Hasani、Abhinav Nellore、Rachel Ward（研讀與修訂）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Claude 找出 668 階等十二個 Hadamard 矩陣，2000 階以內的空缺全部補上，但其中一個靠的是極大量計算</h1><dl class="meta"><dt>誰</dt><dd>Levent Alpöge、Philippe Voinov、Saul Reynolds-Haertle（監督與公布）；Ronan Egan、Ilias Kotsireas、Stephen London、Padraig Ó Catháin（獨立分析）；Erisa Hasani、Abhinav Nellore、Rachel Ward（研讀與修訂）</dd><dt>團隊</dt><dd>Anthropic；都柏林城市大學、勞瑞爾大學等</dd><dt>領域</dt><dd>組合數學、設計理論</dd><dt>時間</dt><dd>2026/8/12 公布矩陣；2026/11/19 公開方法</dd><dt>用的 AI</dt><dd>Claude（Anthropic 內部模型，版本未說明）；修訂用 Claude Opus 5.5、Fable 5.1、Fable 5.2</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>矩陣可直接驗算，另有一組學者獨立分析；方法論文是未經同行審查的預印本</dd><dt>資料類型</dt><dd>論文（由 AI 撰寫）／他人論文／評測機構網頁</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>Hadamard 矩陣是一種正方形的數字表。每格只能填 +1 或 -1，任兩列互相垂直。除了很小的例子，邊長一定是 4 的倍數。猜想說，每個 4 的倍數都做得出來，至今沒人證明。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<p>數學家只能一個一個補。上一個最小空缺是 428 階，2004 年補上，之後最小的空缺就是 668 階。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>2000 階以內一共剩十二個空缺：668、716、892、1132、1244、1388、1436、1676、1772、1916、1948、1964。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>Epoch AI 把 668 階列入「未解問題」評測。給 AI 的題目很短，只要求找出矩陣並存成檔案。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<p>Anthropic 的三人用 Claude 做這件事。方法論文寫明，構造、搜尋、證明、程式和文字都出自 Claude，三人負責監督。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>利益關係：監督的三人與模型都來自 Anthropic。頁面聲明這篇不是 Anthropic 的正式出版品。後來修訂的三位學者說沒有收錢，也沒有簽保密協議。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<p>直接亂試不可能，因為符號太多。做法是先規定矩陣要有某種對稱結構，把問題縮小，再搜尋。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li><strong>先試已知方法</strong>：用四個小方塊拼成大矩陣，並要求每個小方塊有旋轉式的對稱。十二個階裡有五個符合條件：892、1132、1244、1948、1964。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>弄清楚其他七個為什麼不行</strong>：這七個階的列總和條件互相衝突，舊方法找不到合用的對稱。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>改用加邊的做法</strong>：先做一個稍小的核心，外面再補幾列幾行。核心的大小可以拆成較多小因數，搜尋就能分段做。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>寬度 4 的邊</strong>：用在 668、716、1676、1772。這是早就有的構造。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>更寬的邊</strong>：寬度 12、20、28，用在 1916、1388、1436，也另外做出第二個 668 階。論文說就所知這是新的構造。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>先解縮小版，再放大</strong>：先把核心壓縮成較小的問題，找出解，再一步步還原成完整的符號。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>配對搜尋</strong>：把四個小方塊分成兩兩一組。先列出一半的組合存進表，再拿另一半去查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>搜尋程式主要用 C、C++ 和 Python 寫，為這項工作重新寫的。早期篩選用過現成的約束求解器，但最後的矩陣都不是它找到的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>論文致謝對三位監督者的說法很直接：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“who followed it with curiosity and encouragement and made no mathematical contribution”</span>抱著好奇和鼓勵一路看著，沒有做出數學上的貢獻。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<p>這句話是 AI 寫的論文裡的說法。Epoch AI 的記法比較保留：功勞歸三個人加 Claude，暫時標為 AI 解出，如果之後得知人提供了核心想法就會改。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></p>
+<p>後來加入的三位學者讀懂構造和證明的主線，更正了該歸功給誰、該強調什麼。三人沒有重跑搜尋，也沒有逐一驗算。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<p>這類結果很容易驗：把矩陣乘上自己的轉置，看是不是等於邊長乘單位矩陣。完整資料印在論文附錄，任何人都能重算。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Egan 等四位學者拿到公布的矩陣時，還沒有任何方法說明。據綜述和方法論文，這組人從數字把背後的結構還原出來，包括那個較寬邊框的定理。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>四位學者也交代自己大量使用 Claude Code：寫分析程式、起草部分章節，再由人檢查和改寫。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li><strong>一開始沒有說方法</strong>：8 月只公布一串編碼過的符號和解碼程式，沒說怎麼找到的。方法到後來的預印本才有。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>功勞歸屬要修正</strong>：現在的版本承認，寬度 4 的四個矩陣都是 Miyamoto 舊定理的例子，拆成兩半的變數變換也不是新的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>成本紀錄不見了</strong>：修訂時手上沒有搜尋程式和紀錄，所以實際用了什麼機器、跑多久都沒寫，只能事後估算。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>資料沒有全公開</strong>：論文說補充資料還沒公開存放，搜尋程式也不在裡面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>下面的成本是修訂時由 Claude 事後估算，只算主要的配對運算，不是實際帳單。十三次搜尋的成本差很多。光是 716 階，估計要 2000 萬到 8000 萬核心小時，照目前租用牌價約 100 萬到 400 萬美元。最便宜的九次加起來不到 300 美元。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>所以論文自己說，716 階比較像是靠少數人才有的算力，不是靠新想法。真正新的寬邊構造反而很便宜，每個最多約 150 核心小時。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Hadamard 猜想本身沒有解決。綜述統計，2026 年各組人又補上 69 個一萬以下的階，還剩 61 個，最小的是 3452。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從論文、綜述和評測頁歸納，不是來源明文的建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>挑「很難找、很容易驗」的題目。答案對不對不必相信 AI。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>舊方法失敗時，先讓 AI 說清楚為什麼這幾個例子不行，再改結構，而不是只加算力。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>搜尋時就把機器、時間和程式紀錄留好。事後補很難。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>請沒參與的專家查舊文獻。這裡被改掉的主要是「這其實早就有人做過」的部分。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把「新想法」和「大量計算」分開寫，讀者才知道哪一部分能學。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://hexagonmath.org/pdf/2611.00637" target="_blank" rel="noopener">Claude，Hadamard matrices of orders 668, 716…，2026/11</a></li><li id="s2"><a href="https://hexagonmath.org/2611.00637" target="_blank" rel="noopener">同一論文的頁面與來源聲明，2026/11/19</a></li><li id="s3"><a href="https://arxiv.org/pdf/2610.27175" target="_blank" rel="noopener">Egan、Kotsireas、London、Ó Catháin 的綜述，arXiv，2026/12/13 第 3 版</a></li><li id="s4"><a href="https://epoch.ai/frontiermath/open-problems/hadamard" target="_blank" rel="noopener">Epoch AI，FrontierMath 未解問題頁</a></li></ol></section><div class="pn"><a href="math-gpt5-erdos.html">上一篇：Sawhney 與 Sellke 用 GPT‑5 查出 10 題「未解」Erdős 問題早有答案，並靠它的一個點子解出第 848 題</a><a href="math-knuth-cycles.html">下一篇：Knuth 卡了幾週的圖論問題，Claude Opus 4.6 約一小時找到奇數情形的構造，Knuth 自己補上證明</a></div></div></main></body></html>

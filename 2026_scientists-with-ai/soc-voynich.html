@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>伏尼契手稿：不宣布破解，而是用 130 個解讀假設全部失敗來說明能排除什麼</title><meta name="claude:search" content="伏尼契手稿：不宣布破解，而是用 130 個解讀假設全部失敗來說明能排除什麼。Matthew D. Schwartz 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="伏尼契手稿：不宣布破解，而是用 130 個解讀假設全部失敗來說明能排除什麼。Matthew D. Schwartz"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">伏尼契手稿：不宣布破解，而是用 130 個解讀假設全部失敗來說明能排除什麼</h1><dl class="meta"><dt>誰</dt><dd>Matthew D. Schwartz</dd><dt>團隊</dt><dd>哈佛大學；BootLoops 工具包</dd><dt>領域</dt><dd>密碼學・古文獻</dd><dt>時間</dt><dd>2026/10</dd><dt>用的 AI</dt><dd>Claude（BootLoops 計畫；此頁沒有單獨註明版本）</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>初步論文；否定性結果，適用範圍有限；尚無同行審查</dd><dt>資料類型</dt><dd>作者網站摘要、本人撰寫文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>伏尼契手稿是十五世紀的書，用沒人認得的文字寫成，約 240 頁。一百年來不斷有人宣布破解，都站不住腳。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>作者換一個問法。不問「它說什麼」，而是問兩件事：歷來提過的主要解法，能不能通過公平的考試？如果都不能，文字的統計特徵說明它是怎麼寫出來的？&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>考試規則：把每種解法變成一個機率模型，用一位抄寫者的一半頁面來調整，再用沒看過的另一半打分數。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>越有彈性、什麼都能解釋的解法，分數會自動被扣。這是為了對付「條件夠寬，什麼都讀得出來」的老毛病。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>材料是志願學者維護的公開轉寫本，共 227 個文字頁、約 38,000 個字。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>整理歷來的解法，歸成五大類，再加上混合型和 2025 年一種新的密碼。配上不同語言、不同抄寫者和不同的字母切法，共 130 個假設。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每個解題程式先考已知答案：把真的拉丁文、希伯來文、阿拉伯文用同樣方式加密，看能不能解回來。有三項沒有完全通過，相關結果都加註。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用沒看過的頁面考 130 個假設。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>檢查考試本身會不會冤枉對的答案。拿 22 份真實文本加密後再考，看真解能不能過關。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>反過來看，沒有內容的對照文本會不會誤過關。7,030 次測試中，一次都沒有。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>改問「怎麼寫的」：把幾種寫法各做成產生器，比較誰最能預測沒看過的頁面。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>這一頁沒有說明分工。計畫的「關於」頁說，Claude 有耐心逐一檢查所有情況，這是選這類題目的理由之一。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>130 個假設沒有一個通過。最接近的一種也差 1.1 個單位，用同一套語言分數來量。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>最符合的寫法是一個小循環。抄寫者大部分時候重用自己的常用字（兩位各 73% 和 77%），偶爾抄附近的字（2% 和 5%），其餘照習慣編新字（25% 和 18%）。不過第一位抄寫者「抄附近的字」那一項，無法和每頁用字本來就不同區分開來。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>公開一支小程式，能從公開轉寫本重算論文裡的兩個數字。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>作者示範了為什麼總有人宣布破解。讓程式自由搜尋「最像語言」的對應，每次都會成功。但同一頁能同時讀成希伯來文和阿拉伯文，真的解讀不可能這樣。拿沒有意義的假文本用同樣的自由度去搜，優勢就大幅縮小：希伯來文那一項從 4.1 降到 0.26，阿拉伯文從 6.3 降到 2.6。阿拉伯文剩下的優勢，來自一個在保留頁面上不合格的解讀。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>考試也有盲點，作者直接寫出來：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>只有像經文那樣的文字，而且抄寫錯誤少、屬於某幾種加密法和語言時，才能可靠地認出正確解讀。如果內容是草藥、醫療或食譜，就算解對了，大約一百次也只有一次會過關。所以「排除」不適用這些類型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>2025 年那種新密碼，解題程式在 1,370 次已知答案的測試中全部失敗，所以無法對它下任何結論。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>允許任意重排字母的解法不可能測，因為它能得出幾乎任何答案。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>沒有破解，也沒有證明手稿沒有意義。作者說寫作方式只是「最符合測量的提案」。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>仍有特徵解釋不了，例如前一個字的結尾會影響下一個字的開頭。目前沒有任何產生器做得出來。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>頁面主題和用字有微弱的關聯。作者測了七種管道，只有一種留下來，並提醒這比獨立證實弱得多。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>找到獨立評論前，請把它當作一份方法清楚的初稿。這是整理者的提醒。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>請 AI 解謎前，先讓它解一份你知道答案的同類材料。解不出來，就不能用它的「找不到」當證據。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>留一半資料不給它看，最後才拿來考。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用沒有意義的資料跑同一套流程。如果也能「找到」東西，發現就不可信。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>寫清楚否定結果適用到哪裡。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>列出試過幾種檢驗，不要只報成功的那一個。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://bootloops.ai/summaries/voynich.html" target="_blank" rel="noopener">BootLoops 網站「The Voynich Manuscript」，2026</a></li><li id="s2"><a href="https://bootloops.ai" target="_blank" rel="noopener">BootLoops 網站「關於」頁，2026</a></li></ol></section><div class="pn"><a href="soc-snyderbench.html">上一篇：盲測研究品味：2026 年的模型設計研究的能力勝過頂尖政治學者的舊作，但選題大多沒有</a><a href="soc-xu-replication.html">下一篇：一套 AI 流程自動重做 384 篇政治學論文，拿得到資料的有 92.1% 可完全或大致重現</a></div></div></main></body></html>

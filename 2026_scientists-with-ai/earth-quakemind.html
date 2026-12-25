@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用一句話做出地震目錄：把地震學工具包成代理能呼叫的標準流程</title><meta name="claude:search" content="用一句話做出地震目錄：把地震學工具包成代理能呼叫的標準流程。Chengping Chai、Youngkyu Kim、Avigyan Chatterjee、Derek Rose、Qingkai Kong、Daniel Merl 等人 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="用一句話做出地震目錄：把地震學工具包成代理能呼叫的標準流程。Chengping Chai、Youngkyu Kim、Avigyan Chatterjee、Derek Rose、Qingkai Kong、Daniel Merl 等人"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-earth">← 所有案例</a></p><p class="kick">地球科學、氣候、地理</p><h1 style="font-size:clamp(28px,4vw,42px)">用一句話做出地震目錄：把地震學工具包成代理能呼叫的標準流程</h1><dl class="meta"><dt>誰</dt><dd>Chengping Chai、Youngkyu Kim、Avigyan Chatterjee、Derek Rose、Qingkai Kong、Daniel Merl 等人</dd><dt>團隊</dt><dd>美國橡樹嶺國家實驗室、勞倫斯利佛摩國家實驗室</dd><dt>領域</dt><dd>地震學</dd><dt>時間</dt><dd>2026/12</dd><dt>用的 AI</dt><dd>ChatGPT 應用程式；Codex CLI 搭配 GPT-5.6 Terra 與 Luna；Claude CLI 搭配 Sonnet 4.6</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本；示範一個地區、一天的資料</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>從地震站的原始波形做出一份地震目錄，要經過很多步：找出波到達的時間、判斷哪些屬於同一個地震、定位、算規模。每一步都有成熟的軟體，但格式不同，串起來很花時間。</p>
+<p>一般的 AI 代理也能寫程式做這些事，但每次寫出來的程式和步驟都可能不同，結果難以重現。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>團隊把現成的地震學軟體包成一組工具，讓代理透過 MCP 呼叫。MCP 是一種讓 AI 使用外部工具的共同規格。</li>
+<li>再加上「技能檔」：用文字寫好某種分析的步驟、檔名規則、檢查標準和失敗時怎麼重試。</li>
+<li>同一套工具能接不同廠商的代理，論文展示了六種介面。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p>使用者輸入的只有一句話：經緯度範圍、開始時間、要 24 小時。代理接著走八步：</p>
+<ol>
+<li>找出範圍內的地震站。</li>
+<li>下載波形。</li>
+<li>用深度學習模型找出地震波到達的時間點。</li>
+<li>把同一個地震的到達時間歸在一起。</li>
+<li>重新下載每個地震附近的波形，再定位一次。重新歸類後找不到地震的，就剔除。</li>
+<li>估計規模。</li>
+<li>下載美國地質調查所（USGS）的官方目錄來比對。</li>
+<li>產生圖表和報告。</li>
+</ol>
+<p>每一步的參數、順序和輸出位置都寫進紀錄檔。每步結束後檢查檔案是否存在、能不能讀。失敗只重試一次，還不行就停，不往下做。</p>
+<p>接著使用者只補一句「換另一個模型並比較結果」，代理就沿用已下載的資料重跑。</p>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人選工具、寫技能檔、訂預設值，也負責判斷結果的意義。AI 理解要求、挑技能、依序呼叫工具、處理失敗和寫報告。真正的計算由既有的地震學軟體完成，不是 AI 算的。</p>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>示範案例在筆電上花 24.5 分鐘。45 個站、1.68 GB 資料，找到 9,606 個波到達點、26 個候選地震，最後留下 15 個。</li>
+<li>官方目錄同時段有 6 個地震，兩種波形模型都全部找到。多出來的 9 個不一定是錯的，因為官方目錄不收齊小地震。</li>
+<li>五種代理和模型組合各跑三次，共 15 次，全部完成，最後的目錄和誤差完全一致。差別在呼叫次數、重試次數、時間和用量。這代表流程穩定，不代表目錄正確；後一句是整理者的提醒。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>沒有這套工具時，同一個代理拿到同一句話，直接下載了現成的官方目錄，沒有從波形做。這是一個很典型的失敗：交出來的東西看起來像答案，但沒有做被要求的事。這是單次測試；後半句是整理者的解讀。</li>
+<li>同樣沒有這套工具，但改給詳細步驟時，代理能下載波形、找到達點、歸類成地震；重新定位、規模和最後報告仍不可靠。</li>
+<li>換一個波形模型，結果差很多：一個找到 9,606 個到達點、15 個地震，另一個只有 395 個到達點、7 個地震。用同一個門檻也會這樣，所以選哪個工具仍然要專家決定。</li>
+<li>Claude Sonnet 4.6 平均每次有 7.3 個呼叫失敗後重試成功，GPT-5.6 Terra 是 0.3 個。沒有一次是救不回來的。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>在這個示範案例裡，常規處理能靠一句話走完，重跑也得到相同結果。</li>
+<li>沒有做出新的地震學發現，只示範了一個地區。目錄是否完整、誤報多少，仍需要專門的參考資料和專家獨立驗證。</li>
+<li>作者也開發了震源機制和地面震動的流程，但評估留待以後。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>把常做的分析寫成固定步驟加檢查標準，讓 AI 負責調度，不要每次重寫程式。</li>
+<li>讓 AI 傳檔案路徑，不傳資料內容。資料量增加 24 倍時，用量只增加約 1.3 倍。</li>
+<li>寫好合理的預設值。這次五種組合都選了同一組設定，因為工具說明已經夠清楚。</li>
+<li>檢查 AI 有沒有「真的做了」，不只看有沒有交出成品。看紀錄檔裡是否有每一步。這是整理者根據上面的失敗例子整理的建議。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2612.03154" target="_blank" rel="noopener">arXiv 2612.03154，2026/12/02</a></li></ol></section><div class="pn"><a href="earth-ozone-standard.html">上一篇：美國臭氧標準的小數點：把 340 個臨界判定全部重算，看位數規則決定了多少結果</a><a href="earth-trace.html">下一篇：讓多個代理從地震波形走到物理解釋：重現已知案例，再提出一個待驗證的新解釋</a></div></div></main></body></html>

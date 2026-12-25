@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aletheia 與數學家合寫的五篇論文：一篇數學內容全由 AI 產生，其餘是 AI 出大方向或補關鍵一步</title><meta name="claude:search" content="Aletheia 與數學家合寫的五篇論文：一篇數學內容全由 AI 產生，其餘是 AI 出大方向或補關鍵一步。Tony Feng、Joonkyung Lee、Jaehyeon Seo、Carlo Pagano、Sang-hyun Kim、Junehyuk Jung、Thang Luong 等 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Aletheia 與數學家合寫的五篇論文：一篇數學內容全由 AI 產生，其餘是 AI 出大方向或補關鍵一步。Tony Feng、Joonkyung Lee、Jaehyeon Seo、Carlo Pagano、Sang-hyun Kim、Junehyuk Jung、Thang Luong 等"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-math">← 所有案例</a></p><p class="kick">數學、理論電腦科學</p><h1 style="font-size:clamp(28px,4vw,42px)">Aletheia 與數學家合寫的五篇論文：一篇數學內容全由 AI 產生，其餘是 AI 出大方向或補關鍵一步</h1><dl class="meta"><dt>誰</dt><dd>Tony Feng、Joonkyung Lee、Jaehyeon Seo、Carlo Pagano、Sang-hyun Kim、Junehyuk Jung、Thang Luong 等</dd><dt>團隊</dt><dd>Google DeepMind；柏克萊、延世大學、康考迪亞大學、韓國高等研究院、奧地利科技學院等</dd><dt>領域</dt><dd>算術幾何、組合數學、數論、演算法</dd><dt>時間</dt><dd>2025 下半年到 2026/3</dd><dt>用的 AI</dt><dd>Aletheia、Gemini Deep Think（IMO 金牌版與 2026/1 版）、Gemini 2.5 Deep Think；對照用 GPT‑5 Pro</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>預印本，部分已投稿；人類專家審閱</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>競賽題有標準答案、篇幅短，用高中工具就夠。研究題要翻大量文獻，證明可能長達幾十頁。這篇論文說明，怎麼把會解競賽題的模型，改成能做研究的代理。</p>
+<p>利益關係：這是 Google DeepMind 介紹自家系統的論文。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li><strong>分成三個角色</strong>：產生者、檢查者、修改者。團隊發現，把「最後答案」和「思考過程」分開，再請模型檢查，它會看出原本沒看到的漏洞。一個可能的解釋是，長長的思考過程反而讓錯的答案看起來有道理。</li>
+<li><strong>會放棄</strong>：解不出來時，它會直接說沒有解答。團隊認為研究者寧願少答幾題，也要答得準。在一套博士程度的內部題目上，它只回答不到 60%，但回答的部分有超過 82% 正確。</li>
+<li><strong>會上網查</strong>：只開放網路不夠，要專門訓練用搜尋，才能大幅減少捏造的論文。加上 Python 則只有一點點改善。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p><strong>論文一：算術幾何的「特徵權重」（AI 完成全部數學）</strong></p>
+<ol>
+<li>起點是內部測試題，答案作者群已經知道。起初沒有模型會做，加大思考量後逐漸接近，最後做對。</li>
+<li>作者看了 AI 的解法，覺得比自己的好，就用它換掉論文原本的證明。</li>
+<li>接著請 Aletheia 算一般情形。人依序問 A 型、C 型、D 型，三次都得到完整正確的解答。它用的是代數組合的技巧，原作者並不熟悉。</li>
+</ol>
+<p><strong>論文二：獨立集的不等式（AI 出大方向，人寫證明）</strong></p>
+<ol>
+<li>兩位作者先用 Gemini Deep Think 證出第一個關鍵不等式。</li>
+<li>接著問更難的推廣。Aletheia 沒給完整證明，而是給出大綱和幾個關鍵想法。</li>
+<li>作者把細節做完，有些部分只保留 AI 的敘述，自己重新想了更簡單的證明。同一個提示也問過別的模型，作者只覺得 Aletheia 的輸出有用。</li>
+</ol>
+<p><strong>論文三：推廣 Erdős 第 1051 題（人和 AI 接力）</strong></p>
+<ol>
+<li>Aletheia 解出原題。</li>
+<li>人推廣一步，再請 Gemini Deep Think 提出「有意義、有趣的推廣」。</li>
+<li>模型提出更一般的形式和不嚴謹的理由。</li>
+<li>人放寬條件、寫出嚴格證明，並找例子說明結果已是最佳。</li>
+</ol>
+<p><strong>論文四、五：人為主，AI 改善一個關鍵步驟</strong></p>
+<ul>
+<li>其中一篇研究機器學習用的決策模型。數論學家 Pagano 先手工做出一個界線，Aletheia 給出另一個論證。作者說，它在所有人類和自主嘗試中得到最好的界線，最後被採用。</li>
+<li>另一篇就是論文一的前身，AI 的證明取代了作者原本的證明。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>作者提出一套「自主程度」分級：H 是以人為主，C 是人和 AI 都不可少，A 是核心數學全由 AI 產生。論文一是 A，論文二、三是 C，論文四、五是 H。</p>
+<p>所有論文最後都由人撰寫。作者的原則是，署名代表負責，這只有人能承擔。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>由專家以自然語言審閱。論文沒有說這些結果做了 Lean 驗證。</p>
+<p>團隊也用同一批提示去問單純的 Deep Think 做對照。論文一的三個提示全部失敗，論文二較重要的那題也失敗。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>引用錯誤變得更難發現。論文真的存在，但裡面沒有它說的那個結果。</li>
+<li>題目有模糊空間時，模型會挑最容易回答的解讀，即使專家一看就知道不是那個意思。</li>
+<li>檢查者也會漏。作者說它仍比人類專家更容易出錯。</li>
+<li>作者提醒：成功是少數。這些論文是從大量研究題測試中偶然冒出來的，多數題目毫無進展。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>作者自己說，AI 的成果目前比較短、比較基礎，成功多靠巧妙的操作或大量知識，不像真正的創意。據作者所知，還沒有任何自主產生的結果達到頂尖期刊的程度。</p>
+<p>作者認為 AI 的優勢在廣度。單一領域不如專家深，但知道的領域多得多，適合「其他領域剛好有工具」的問題。</p>
+<h2>可以照著做的方法</h2>
+<p>以下由整理者從論文歸納。「人和 AI 互動卡」是作者提出的做法。</p>
+<ul>
+<li>把寫答案和查答案分成兩個對話。查的時候只給答案，不給思考過程。</li>
+<li>請模型證明你已經知道答案的結果。它的證法可能比較好。</li>
+<li>依序問一族相關的情形，先易後難。</li>
+<li>模型給不出完整證明時，大綱仍然可能有用。自己重寫證明。</li>
+<li>論文附一張「人和 AI 互動卡」，列出誰問了什麼、誰答了什麼，並公開關鍵提示和原始輸出。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2602.10177" target="_blank" rel="noopener">Feng 等〈Towards Autonomous Mathematics Research〉，arXiv，2026/3/6 版</a></li></ol></section><div class="pn"><a href="math-aletheia-erdos.html">上一篇：Google DeepMind 用 Aletheia 掃 700 題 Erdős 問題：能評分的 200 份解答裡，有意義的正解只有 13 份（6.5%），最難的是查有沒有人做過</a><a href="math-alexeev-aristotle.html">下一篇：Alexeev 的半自動流程：把 Erdős 解答自動轉成 Lean，有一次睡醒就收到新證明，並整理出三種「題目寫錯」</a></div></div></main></body></html>

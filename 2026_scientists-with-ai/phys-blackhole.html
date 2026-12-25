@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一群 Claude 代理在背景跑六週，解出兩個黑洞理論的老問題</title><meta name="claude:search" content="一群 Claude 代理在背景跑六週，解出兩個黑洞理論的老問題。Hongbin Chen 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="一群 Claude 代理在背景跑六週，解出兩個黑洞理論的老問題。Hongbin Chen"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">一群 Claude 代理在背景跑六週，解出兩個黑洞理論的老問題</h1><dl class="meta"><dt>誰</dt><dd>Hongbin Chen</dd><dt>團隊</dt><dd>Anthropic</dd><dt>領域</dt><dd>理論物理・量子重力（霍金佩吉相變、模自舉）</dd><dt>時間</dt><dd>2026/8–11</dd><dt>用的 AI</dt><dd>Claude Fable 5.2、Claude Opus 5.5、未公開的 Claude 內部研究模型；Lean 證明檢查器</dd><dt>AI 做到哪</dt><dd>第 4 級：AI 提出想法並做出新結果（人負責把關）</dd><dt>結果狀態</dt><dd>自行公開的預印本／物理學者檢查主要結果／部分經電腦形式驗證／尚未見獨立同行審查</dd><dt>資料類型</dt><dd>公司文章／論文摘要頁</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p><strong>第一題</strong>：在一種理論用的小宇宙裡，加熱到某個溫度，裡面的氣體會突然變成黑洞。這是 1983 年霍金（Hawking）和佩吉（Page）的結果，像水到沸點突然沸騰。但那個算法只在宇宙夠大時成立。宇宙縮到很小、時空變得模糊時，轉變還是突然的嗎？2003 年有人寫出能回答這題的計算，但項目多達好幾千個。據論文作者所知，一直沒人算完。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>第二題</strong>：在更簡單的小宇宙裡，最輕的黑洞最重可以多重？「自舉法」不直接解理論，而是把自相矛盾的理論排除，逐步壓低上限。數值計算暗示上限約是 c/9.1，但能證明的只到 c/8.5。（c 大致是這個宇宙有多少微小積木。）&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>兩題都不描述我們真正的宇宙，也沒有實際用途。文章自己這樣說。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<p>8 月，Anthropic 的研究員 Chen 把這件事當副業，用來測試 Claude 的能力。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>先請 Claude 列出黑洞和自舉法方面值得做的未解問題。幾小時後拿到 22 題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>各題分別開代理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>代理可以讀彼此的進度貼文，題目相關時可以合作。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>全部在背景執行，沒有特別設定，跑了大約六週。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>文章沒有公開指令內容、代理總數、token 用量或費用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>一步一步怎麼做</h2>
+<p><strong>第一題（相變）</strong>：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li>代理帶著一小群自己的分身，把大計算切成許多塊。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>幾乎每一塊都由兩個代理各自獨立算一次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>直接加總會得到無限大，所以還要小心處理發散。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>關鍵是一個係數的正負號。結果是負的，約為負 0.00148 乘上耦合常數平方，表示轉變是突然的。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ol>
+<p><strong>第二題（上限）</strong>：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li>負責的代理先重現文獻裡的數值結果。文章說，過程中發現一個以前沒人注意到的規律：c 變大時，上限怎麼微微移動。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另一個代理在做「高維空間怎麼塞球最密」的題目，數學上相關。它把這個規律變成一套方法，並先用來重現 OpenAI 模型不久前證明的球堆積結果。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>再把同一套方法搬回黑洞問題。這題先前有另一個 Claude 代理平行試過 61 次，都失敗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用到的數學工具叫「譜曲線」，在別的領域很常見。文章說，以前沒有人用在這題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>得到精確公式，數值約 9.1266，並證明這種方法不可能再壓得更低。證明「不可能更低」的這一半，沿用了 OpenAI 那份球堆積證明的策略。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>結果先寫成四份研究筆記，再合併成一篇論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p><strong>人</strong>：Chen 定出大範圍、開代理；第二題的論文，由一位物理學者給簡短指導，並檢查每一個主要結果。第一題則由物理學者提示內部模型，再用幾個已知的特殊情況檢查。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<p><strong>AI</strong>：列題目、看出規律、選方法、計算、證明、寫論文。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>論文頁上的標籤值得注意：文字「主要由 AI 產生」，人類理解程度標示為「部分」。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“Primarily AI-generated text Human understanding: some parts”</span>主要為 AI 產生的文字；人類理解程度：部分&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+</blockquote>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li><strong>第一題</strong>：幾乎每個數字都用兩種獨立方法算；能重現已知的兩迴圈溫度和幾個已知的特殊情況。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>幾週後，另一位物理學者自己也用 Claude 解同一題，方法不同，答案一樣。但那次用的也是 Claude，不算完全獨立。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li><strong>第二題</strong>：另外兩個代理各自得到同樣答案；9 月用 Lean 做形式驗證，也就是讓電腦逐行檢查證明。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>來源聲明說，公開版的 Opus 5.5 後來也獨立得到第二題的結果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>公開的失敗紀錄很少：只提到先前 61 次平行嘗試全部失敗。22 題中有 20 題的下場，文章沒有交代。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>來源之間對不太起來的地方</strong>：文章寫是「Claude Fable 5.2」注意到規律；論文頁的來源聲明寫主要結果「先由 Claude 內部研究模型自動得到」。外人因此不容易判斷，用公開版從頭做是否一樣可行。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>第一題是把已知計算做完。第二題則有新想法：看出規律，再從別處借來工具。整理者的判斷：這是等級給 4 的理由。不過題目大範圍、篩選和最後檢查仍靠人。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>第二題只處理最簡單的版本，忽略黑洞的自轉，也沒有決定哪個量子重力理論才對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p><strong>利益關係</strong>：做的人、模型和文章都屬於 Anthropic。我們沒有找到不相干的第三方對這兩篇的正式評論。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者的建議，由整理者從這個案例歸納，不是原作者的原話。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ol>
+<li><strong>先讓 AI 列二十個左右的候選題，每題開一個代理</strong>，不要一開始就押一題。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>讓代理看得到彼此的進度。</strong> 這次的突破就來自「球堆積」代理和「黑洞」代理互相借用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>先重現文獻的數字，再找規律。</strong>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>新方法先拿去解一個已知答案的題目</strong>，再用在未解的題目上。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>每一塊都算兩次</strong>，由不同代理做。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li><strong>發表時附來源聲明</strong>：哪個模型做的、人檢查了什麼、有多少是人真的懂的。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/claude-black-hole-physics" target="_blank" rel="noopener">Claude solves two open problems in the physics of black holes，2026/11/17</a></li><li id="s2"><a href="https://hexagonmath.org/2611.00174v1" target="_blank" rel="noopener">模自舉論文頁與來源聲明，2026/11/7</a></li><li id="s3"><a href="https://hexagonmath.org/2611.00175v1" target="_blank" rel="noopener">霍金佩吉相變論文頁與來源聲明，2026/11/7</a></li></ol></section><div class="pn"><a href="phys-axion.html">上一篇：Safdi 團隊用 Claude 寫出軸子探測器的模擬軟體，把設計成本估計壓到約一半</a><a href="phys-cosmicstrings.html">下一篇：宇宙弦的重力波公式：GPT-5 Pro 用 40 分鐘補上最簡單形狀缺的另一半，Google 的樹狀搜尋再解出全部</a></div></div></main></body></html>

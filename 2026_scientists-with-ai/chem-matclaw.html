@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 自己跑完材料模擬，誤差達標卻模擬太短；人補上論文與限制後才改善</title><meta name="claude:search" content="AI 自己跑完材料模擬，誤差達標卻模擬太短；人補上論文與限制後才改善。Chenmu Zhang、Boris I. Yakobson 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="AI 自己跑完材料模擬，誤差達標卻模擬太短；人補上論文與限制後才改善。Chenmu Zhang、Boris I. Yakobson"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-chem">← 所有案例</a></p><p class="kick">化學、材料、工程</p><h1 style="font-size:clamp(28px,4vw,42px)">AI 自己跑完材料模擬，誤差達標卻模擬太短；人補上論文與限制後才改善</h1><dl class="meta"><dt>誰</dt><dd>Chenmu Zhang、Boris I. Yakobson</dd><dt>團隊</dt><dd>萊斯大學（Rice University）</dd><dt>領域</dt><dd>計算材料・原子運動模擬與機器學習力場</dd><dt>時間</dt><dd>2026/4–5（第三版 2026/5/22）</dd><dt>用的 AI</dt><dd>Claude Opus 4.6（任務一、三）、GPT-5.4（任務二）；文件查詢測驗另用五個模型</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本（只有電腦計算；每種設定只跑一次）</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>材料模擬要做很多步：建結構、設參數、跑模擬、算性質、檢查結果。程式跑得完，不代表結果有物理意義。</p>
+<p>作者做了一個會寫程式的 AI 代理，叫 MatClaw。測試題都圍繞同一種材料：單層的 CuInP2S6。它是一種鐵電材料，內部的電極化方向可以用電場切換。</p>
+<h2>怎麼設定</h2>
+<p>系統只有一個代理。每一步固定輸出四欄：目前階段、計畫、程式碼、摘要。</p>
+<p>它的記憶分四層：</p>
+<ul>
+<li>目前對話，上限設為 200K token。</li>
+<li>完整的歷史紀錄檔。</li>
+<li>經驗筆記，人和代理都可以改。</li>
+<li>存計算結果的資料庫。</li>
+</ul>
+<p>系統也會先查軟體文件再寫程式。作者測了 pymatgen（一套材料分析程式庫）的 300 題選擇題。以 Gemini 3.0 Flash 為例，查文件前答對 90.0%，查文件後 98.7%。</p>
+<p>這是選擇題的分數，不是整套模擬工作的成功率。</p>
+<p>三個任務的標準答案都來自別的團隊先前訓練好的模型，不是重新做量子力學計算。</p>
+<h2>一步一步怎麼做</h2>
+<ul>
+<li>任務一：訓練一個力場，也就是用機器學習快速估算原子受力的模型。使用 Opus 4.6。</li>
+<li>第一次跑了 21 步、44 分鐘。受力平均誤差是 0.082 eV/Å，低於停止門檻 0.10，代理就停了。</li>
+<li>第二次補上原始論文和一條限制，跑了 45 步。</li>
+<li>任務二：估算材料失去鐵電性的溫度。使用 GPT-5.4。</li>
+<li>第一次跑了 17 步，得到 230±35 K。第二次在提示中要求確認結果已穩定，跑了 8 步，得到 261±10 K。</li>
+<li>任務三：找出電場與溫度如何影響材料內部邊界的移動。使用 Opus 4.6，提示直接給了衡量方式與門檻。</li>
+<li>代理用 27 步、7 輪，測了 14 個點，沒有程式錯誤。每點約 15 分鐘，合計約 3.5 小時。</li>
+</ul>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>AI 規劃步驟、寫程式、執行模擬、分析數據、寫摘要。</p>
+<p>人出題、提供模型與論文、設定限制，也負責看出結果哪裡不合理。</p>
+<p>作者把這種方式叫做「有引導的自主」：AI 負責執行，人用少量領域知識補方向。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>任務一第一次的誤差雖然達標，專家仍判定失敗。每個溫度只模擬 1 皮秒，測試資料也只取自相近的條件。</p>
+<p>作者說，熟悉這種材料的人會知道至少要約 10 皮秒，才可能看到銅原子跨過能障移動。</p>
+<p>第二次每個溫度至少跑 20 皮秒。經過兩輪改進，誤差從 0.103 降到 0.098，共用 1,226 個原子結構。</p>
+<p>第二次的誤差比第一次大，但資料裡真的出現了銅原子移動。它測的情況比較難，兩個誤差不能直接比高低。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>任務一：代理只看誤差門檻，沒有發現模擬太短。人給它原始論文，也加上「每個溫度至少 20 皮秒」。所以不是只補一句話。</li>
+<li>任務二：第一次的結果中，350 K 的有序程度（0.153）反而高於 300 K（0.101），物理上不合理。人要求檢查穩定性後，不確定範圍縮小到約三分之一。</li>
+<li>塊材另外算出 343±5 K。這是另一種系統，不能和單層的 261 K 當成同一個答案比較。塊材實驗值約 315 K，所用力場本身的預測約 340 K。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>代理能寫程式並跑完模擬。給了清楚的衡量方式時，任務三一次就完成。</p>
+<p>它不能穩定判斷模擬是否夠長、結果是否合理。兩個問題都由人發現。</p>
+<p>這些任務只各跑一到兩次，兩次之間又改了提示，所以不能算出穩定的成功率，也不能分清是哪一項補充最有效。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>作者的做法：除了誤差，也要寫下物理條件，例如最短模擬時間。</li>
+<li>作者的做法：要求代理確認結果不再隨模擬長度明顯改變。</li>
+<li>作者的做法：把相關論文交給代理，請它把學到的做法寫進經驗筆記。</li>
+<li>作者的做法：事先寫明要量什麼、多少才算有變化。</li>
+<li>整理者的建議：檢查測試資料是否只來自和訓練資料相近的條件。誤差低，可能只是題目太簡單。</li>
+<li>整理者的建議：同一設定多跑幾次，再談成功率。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2604.02688" target="_blank" rel="noopener">Zhang &amp; Yakobson, MatClaw 材料計算代理預印本, arXiv 2604.02688 v3, 2026/5/22</a></li></ol></section><div class="pn"><a href="chem-lila-oer.html">上一篇：Lila 的自動實驗室篩了 2,942 種材料，找到能連續運作超過 1,000 小時的製氫電極</a><a href="chem-nmr-chemdraw.html">下一篇：Anthropic 自己測：Claude 猜 NMR 光譜，準度和化學家常用的兩套軟體相當或更好</a></div></div></main></body></html>

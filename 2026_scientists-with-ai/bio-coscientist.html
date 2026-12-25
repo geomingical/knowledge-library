@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Google 的 AI co-scientist 在三個實驗室落地：做法、驗證與落差</title><meta name="claude:search" content="Google 的 AI co-scientist 在三個實驗室落地：做法、驗證與落差。Juraj Gottweis、Wei-Hung Weng、Vivek Natarajan 等（系統）；Gary Peltz（肝纖維化）；José Penadés、Tiago Dias da Costa（細菌）；批評者 Karin Verspoor、Kriti Gaur 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="Google 的 AI co-scientist 在三個實驗室落地：做法、驗證與落差。Juraj Gottweis、Wei-Hung Weng、Vivek Natarajan 等（系統）；Gary Peltz（肝纖維化）；José Penadés、Tiago Dias da Costa（細菌）；批評者 Karin Verspoor、Kriti Gaur"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">Google 的 AI co-scientist 在三個實驗室落地：做法、驗證與落差</h1><dl class="meta"><dt>誰</dt><dd>Juraj Gottweis、Wei-Hung Weng、Vivek Natarajan 等（系統）；Gary Peltz（肝纖維化）；José Penadés、Tiago Dias da Costa（細菌）；批評者 Karin Verspoor、Kriti Gaur</dd><dt>團隊</dt><dd>Google DeepMind 與 Google Research；史丹佛大學醫學院；倫敦帝國學院與 Fleming Initiative；批評者來自皇家墨爾本理工大學與 Elucidata</dd><dt>領域</dt><dd>生命科學・老藥新用、白血病、肝纖維化、細菌水平基因轉移</dd><dt>時間</dt><dd>系統預印本 2025/2；肝纖維化研究 2025/9/14 發表於 Advanced Science；細菌研究以預印本為來源</dd><dt>用的 AI</dt><dd>AI co-scientist（以 Gemini 2.0 為基礎的多代理系統）；比較對象含 Gemini 2.0 Pro Experimental、OpenAI o1、o3-mini-high、DeepSeek R1</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>肝纖維化研究已發表於期刊／系統論文與細菌研究本整理以預印本為來源／白血病為細胞株實驗、肝纖維化為人類肝臟類器官實驗／白血病的有效藥物只在部分細胞株有效／細菌那一例的輸入有疑慮</dd><dt>資料類型</dt><dd>論文／公司文章／報導</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>科學家面臨一個兩難：題目越來越需要很深的專業，但突破常常來自跨領域的廣度。同時文獻量暴增，一個人很難兩邊都顧。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>Google 的做法是做一套多代理系統，由科學家用自然語言給研究目標，系統產生可以實驗驗證的假說。重點不是取代人，而是放大人。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>系統以 Gemini 2.0 為基礎，底下有分工的代理：產生、審查、排名、演化、相似度比對、後設審查，上面有一個監督代理調度。架構和模型無關，可以換成更新的前沿模型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>科學家可以用自然語言指定目標，附上自己的偏好、限制，甚至直接提供自己的最佳猜測讓系統改進。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>核心機制是假說之間的 Elo 分數錦標賽，也就是像西洋棋排名那樣兩兩比較。評分會把一開始指定的條件和限制納入考量，勝負模式再回去改進下一輪的想法。整個計算可以跑好幾天，不是幾分鐘。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>系統可以用網路搜尋、論文、圖表、資料庫、其他專門 AI 系統的回饋，以及人手動提供的私有文件。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<p>急性骨髓性白血病的老藥新用：</p>
+<ol>
+<li>讓系統從 2300 種已核准藥物、橫跨 34 種癌症去找老藥新用的可能，再請腫瘤科醫師審查預測。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>系統選出 30 個候選藥物，人類腫瘤科醫師再精簡名單，最後五種進實驗室測試。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li>第一批五種是「有既有證據」的候選：binimetinib、pacritinib、cerivastatin、pravastatin、二甲基富馬酸。其中前三種抑制了細胞存活。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第二批是領域專家從系統輸出中選出的三個全新候選：nanvuranlat、KIRA6、leflunomide。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>再讓系統提出有協同作用的多藥組合，取七組在兩種細胞株上測試。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ol>
+<p>肝纖維化（史丹佛大學 Peltz 實驗室）：</p>
+<ol>
+<li>人提示系統去找針對表觀基因組調控者的老藥新用方向。系統給的假說包含三點：組蛋白修飾（特別是去乙醯化）在肌纖維母細胞分化相關基因的啟動子區域、DNA 甲基化模式的動態變化，以及應該用藥理抑制來測試這些改變的重要性。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>系統建議測三類標靶：組蛋白去乙醯酶、DNA 甲基轉移酶 1、BRD4。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>作者之一依自己的文獻回顧另外選了兩個標靶當對照：EZH2 和 SMARCA2/4，兩者都有文獻支持。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>用長在微孔裡的多譜系人類肝臟類器官，配合高內涵影像，同時連續量抗纖維化效果和藥物毒性，共測 14 種藥。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>影像分析流程把每個類器官的二十到四十張 Z 軸堆疊影像，從纖維化和細胞數兩個通道各做遮罩，抽出 18 項特徵組成矩陣，再用相關係數做熱圖來比較各種藥和正常對照的相似度。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>系統建議用單細胞 RNA 定序看整體轉錄變化，團隊照做，從 613826 個細胞取得資料。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<p>細菌的 cf-PICI（倫敦帝國學院）：</p>
+<ol>
+<li>團隊挑一個自己想了十幾年、剛做出答案但還沒公開的問題：為什麼同樣的 cf-PICI 會出現在不同細菌物種身上。當時論文正在期刊審查中，外界看不到。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>給系統的輸入刻意壓到最低：只有一頁背景，介紹噬菌體衛星，附上兩篇關鍵論文，一篇是 cf-PICI 原始發現，一篇是找衛星的計算工具。沒有用任何專門工具或私有資料庫。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>系統跑了兩天，給出五個排名過的假說。要同時記住輸入是什麼：那一頁背景附了 cf-PICI 的原始發現論文，而同一個團隊 2023 年也已經發表過「這些片段可以搭上感染病毒的尾巴傳播」這個機制，所以關鍵的前一步本來就在系統手上。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>排第一的假說就是團隊實驗確認的機制，也就是說它和未公開的答案相符；但這不是從零猜到的，而是在上述背景之上把範圍從同一宿主推到鄰近細菌。團隊自己評估了五個假說，認為其中幾個替實驗室開了新方向。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人定題目、寫提示、挑候選、設計並執行所有實驗、判斷結果。每一個階段人都在把關。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li>AI 讀文獻、產生假說、自我審查新穎性、排名、提出實驗設計建議。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>白血病那一例，系統對 KIRA6 的自評寫得還算準：它指出在急性骨髓性白血病脈絡下針對 IRE1α 以前有人做過，但沒有用這個特定藥物。這代表它對自己的新穎性判斷校準得不算差。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>Penadés 說系統能看證據、分析可能性、提問、設計實驗，提出的假說和團隊多年苦工得到的一樣，但時間少得多。&#8288;<sup><a href="#s4" aria-label="出處 4">4</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>白血病（實驗做在培養的細胞株上）：KIRA6 在 KG-1a 細胞的半抑制濃度是 10 nM，對照的非惡性 TK6 細胞是 180 nM，差 18 倍。NOMO-1 是 144 nM。所有實驗都做三次生物學重複，半抑制濃度用非線性迴歸估計。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>藥物組合用 Chou-Talalay 方法算協同或拮抗，在 MOLM-13 細胞上雙藥和三藥組合多數呈協同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>肝纖維化（實驗做在長於微孔中的多譜系人類肝臟類器官上，不是動物或人體）：系統選的三個標靶裡有兩個成立，BRD4 的三種抑制劑和組蛋白去乙醯酶抑制劑都在不造成細胞毒性的濃度下阻斷了纖維化，流式細胞術也確認。作者自己選的兩個標靶則都沒有效果，治療後的類器官看起來和沒治療的一樣。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>最突出的候選是已核准的抗癌藥 vorinostat，在實驗中阻斷了 91% 的一種損傷反應，並促進肝實質細胞再生。研究 2025 年 9 月 14 日發表在 Advanced Science。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>細菌那一例的驗證邏輯比較特別：答案是團隊已經做出來但還沒公開的，所以可以直接對照。團隊也去檢查了系統對每個假說的推理過程，認為即使是不正確的假說，思路也很好。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>團隊後來真的去追了排名第二的想法（細菌之間直接傳遞），和法國的微生物遺傳學家合作，初步資料看起來也支持。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>白血病：三個全新候選裡只有 KIRA6 有效，nanvuranlat 和 leflunomide 對 MOLM-13 幾乎沒有作用。第一批裡 pravastatin 和二甲基富馬酸也沒有作用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>KIRA6 的效果高度依賴細胞株：MOLM-13 要 1750 nM、HL-60 要 870 nM，和 KG-1a 的 10 nM 差很多。KG-1a 細胞在協同實驗裡的反應也高度依賴脈絡，有協同也有拮抗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>肝纖維化：系統選的三個標靶裡，DNA 甲基轉移酶 1 抑制劑沒有降低纖維化，而且它的細胞毒性會讓後續臨床開發走不下去。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>細菌那一例的最大疑慮在輸入。同一個團隊 2023 年就發表過「這些 DNA 片段可以搭上感染病毒的尾巴傳播」，而給系統的那一頁背景就包含 cf-PICI 的原始發現論文。也就是說，關鍵的前一步本來就在系統手上，它要做的是把範圍從同一宿主推到鄰近細菌。閱讀時要把這點算進去。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>Verspoor 的批評更基本：這些預測沒有拿去和計算生物學界幾十年來發展的專門老藥新用方法比較，所以不知道一個通用工具是不是真的比專門方法好。這篇評論也指出人類在每個階段都參與了候選的挑選。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li>另一個批評來自 Elucidata 的 Kriti Gaur，擔心過度依賴 AI 產生的假說會形成一個封閉迴圈，只是用不同的語言重新包裝既有資訊，而不是真的產生新發現。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>系統論文自己列的限制也很明確：知識來自開放取用文獻，付費牆後的重要前人研究會漏掉，而且整個體系結構性地缺少陰性實驗結果；文獻品質參差，有傳播錯誤或不可重現發現的風險；目前無法把宣稱追溯到來源裡的特定圖表或資料；繼承底層模型的事實性與幻覺問題；驗證仍屬初步；還要留意偏誤會削弱批判思考或使研究方向同質化。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>三個案例都停在細胞或類器官層級，沒有臨床試驗。Peltz 希望 vorinostat 能走到人體試驗，但那還沒發生。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>Elo 分數是系統自評，不是獨立的真實標準，作者自己在圖說裡就標明了這一點。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>系統本身不做實驗，所有濕式驗證都要人做。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+<li>系統論文和部落格由 Google 發布，兩篇驗證論文都有 Google 作者參與，利益衝突要納入考量。IEEE Spectrum 的報導與 Verspoor 的評論則是外部視角。&#8288;<sup><a href="#s5" aria-label="出處 5">5</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup>&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>用「已經做出答案但還沒公開」的問題去測 AI，是目前最乾淨的驗證設計之一，因為答案不可能從文獻裡抄到。但要同時檢查給系統的背景資料裡藏了多少關鍵前提。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup>&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>在同一批實驗裡放進人自己挑的候選當對照。肝纖維化那一例正因為這樣，才能說清楚「AI 選的有效、人選的沒效」。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>把篩選平台做成可以同時量效果和毒性，並用固定的特徵矩陣加相關係數熱圖來比較，避免只看單一指標。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>要求系統對自己的假說做新穎性自評，再由人去核對它說的「以前有人做過但沒用這個藥」是否屬實。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>不只看排名第一的假說。帝國學院的團隊去追第二名，結果也看起來可行。&#8288;<sup><a href="#s6" aria-label="出處 6">6</a></sup></li>
+<li>評估一個通用 AI 工具時，要和該領域既有的專門方法比較，否則無法判斷它的價值。&#8288;<sup><a href="#s7" aria-label="出處 7">7</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/pdf/2502.18864" target="_blank" rel="noopener">Gottweis、Weng、Natarajan 等，Towards an AI co-scientist，arXiv 2502.18864</a></li><li id="s2"><a href="https://www.biorxiv.org/content/10.1101/2025.04.29.651320v1.full" target="_blank" rel="noopener">Guan、Peltz 等肝纖維化預印本，bioRxiv，2025</a></li><li id="s3"><a href="https://www.biorxiv.org/content/10.1101/2025.02.19.639094v1.full" target="_blank" rel="noopener">Penadés、Costa 等 cf-PICI 預印本，bioRxiv，2025</a></li><li id="s4"><a href="https://www.imperial.ac.uk/news/261293/ai-cracks-superbug-problem-two-days/" target="_blank" rel="noopener">倫敦帝國學院新聞稿，2025</a></li><li id="s5"><a href="https://deepmind.google/blog/uncovering-repurposed-medicines-to-fight-liver-fibrosis/" target="_blank" rel="noopener">Google DeepMind，Uncovering repurposed medicines to fight liver fibrosis，2026/5/19</a></li><li id="s6"><a href="https://spectrum.ieee.org/ai-co-scientist" target="_blank" rel="noopener">Elie Dolgin，IEEE Spectrum，2025/9/25</a></li><li id="s7"><a href="https://menafn.com/1111142054/New-AI-Scientists-Are-Improving-But-Reveal-Their-Fundamental-Limits" target="_blank" rel="noopener">Karin Verspoor（The Conversation 轉載），2026/5/20</a></li></ol></section><div class="pn"><a href="math-zeta-two-thirds.html">上一篇：非數學家請 Claude「認真試試」黎曼猜想，沒證成，卻把線上零點比例的已知下限從 41.6% 提高到 67.2%</a><a href="bio-robin.html">下一篇：Robin 自己選題、選實驗、挑藥、分析資料，指向一個老藥的新用途</a></div></div></main></body></html>

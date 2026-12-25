@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>神經科學家把 Claude 當博士後帶，完成 2.36 億次按鍵的分析</title><meta name="claude:search" content="神經科學家把 Claude 當博士後帶，完成 2.36 億次按鍵的分析。Mike X Cohen 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="神經科學家把 Claude 當博士後帶，完成 2.36 億次按鍵的分析。Mike X Cohen"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">神經科學家把 Claude 當博士後帶，完成 2.36 億次按鍵的分析</h1><dl class="meta"><dt>誰</dt><dd>Mike X Cohen</dd><dt>團隊</dt><dd>獨立研究者（原為神經科學教授）</dd><dt>領域</dt><dd>生命科學・神經科學與行為（打字錯誤的時間動態）</dd><dt>時間</dt><dd>2026 年，文章 2026/7/22</dd><dt>用的 AI</dt><dd>Claude Opus 4.8（用瀏覽器版，不是本機安裝的 Claude Code）</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>本人報告／程式與稿件公開在 GitHub／未投期刊</dd><dt>資料類型</dt><dd>本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>作者過去的研究主題之一是「錯誤」，也就是犯錯前後的大腦訊號。打字是研究錯誤的好題材，因為全世界每天有幾百萬人在打字，而且大家會犯很多小錯。</p>
+<p>這個題目作者想了好幾年但一直沒動手。資料是一個公開的大型資料集，包含 16.8 萬名參與者的 2.36 億次按鍵。作者坦白說自己沒有很具體的假說，只是想做探索性的調查，看看犯錯前後按鍵的特性和時間結構。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>作者先講了自己的態度轉變：過去幾年試過讓語言模型寫程式，結果都不好，程式臃腫、有錯，或就算能跑也不是作者要的。作者當時完全不懂為什麼別人說這樣省時間。作者覺得模型對除錯和程式審查有用，但寫程式沒用。這個情況大約在 2026 年 3 月改變，Claude 突然變成相當稱職的程式撰寫者，雖然作者仍覺得程式偏臃腫、用了太多類別和函式。</li>
+<li>這次作者決定給 Claude 更多責任：把它當成一個做這個計畫的博士後，而不是只讓它照指令寫程式。</li>
+<li>一個刻意的設計：作者用瀏覽器版的 Claude，不是本機安裝的 Claude Code。所以 Claude 寫程式、作者自己執行、再把結果和圖回報給 Claude。作者說這個決定是故意的，為了逼自己必須更投入。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>作者找出資料集，開始想要怎麼處理資料、要找什麼。</li>
+<li>Claude 寫分析程式，作者執行，再把數值結果和視覺化回報。</li>
+<li>一輪一輪反覆，過程中作者做方向性的決定、引導分析和論文的走向。</li>
+<li>論文大部分是 Claude 寫的。作者只做了一些小修改，而且明說那不是作者的文筆、不是作者的寫作風格，作者不想假裝是自己寫的。</li>
+<li>程式和稿件放在 GitHub。資料有 14 GB，在原作者的網站上。</li>
+<li>作者考慮過上傳到 arXiv，但該平台明確禁止把 AI 系統列為共同作者，作者覺得在這種情況下發表不太對。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人選題、找資料、執行程式、檢查每一個輸出、做方向決定、引導分析與論文結構。</li>
+<li>AI 寫程式、做分析、寫稿。</li>
+<li>作者試圖把 Claude 歸類成自己帶過的某一種人（研究助理、碩士生、博士生、博士後、訪問學者），結果發現歸不進去：有時候品質和思考像博士後，有時候又會對一個不會成功、也不太有趣的想法過度興奮，那比較像很資淺的人。最後作者的結論是，想把 AI 套進人類研究者的經驗本身就是個錯誤，AI 不是人，不該拿來跟人比。</li>
+<li>文章最後附了一段由 Claude 自己寫的回應，裡面對分工有一段很值得注意的描述：人注意到有東西不對，AI 迅速把它探索清楚。這個分工在整個計畫裡一再出現，而且它明說這不是一般宣傳所承諾的那種分工。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>作者反覆檢查並重新確認 Claude 的所有輸出和稿件寫作，也要求 Claude 重新檢查、評估和調查自己的結果。</li>
+<li>作者另外開了一個全新的對話實例來做審查，等於用一個沒有脈絡的模型來查有沒有漏掉的問題。</li>
+<li>科學結論方面，先前有研究報告說人在犯錯之前會慢下來，但作者在這個很大的資料集裡沒有找到這個效應；犯錯之後慢下來則有看到。這篇文章尚未經過同行審查，所以這只是一次沒有重現到既有效應的分析，不等於既有說法被推翻。</li>
+<li>更重要的是為什麼之前的結論靠不住。因為分布是偏斜的，而且錯誤會「成串」發生（15 次按鍵內出現多個錯誤），所以結論會隨著「用平均數還是中位數」以及「要不要排除靠近別的錯誤的錯誤」而改變。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>關鍵的那個差點出錯的地方，是偏斜分布造成平均數和中位數的詮釋不同。</li>
+<li>根據 Claude 自己寫的那段回應：它原本開心地報告平均數（犯錯前的停頓「縮短約 85 毫秒」），彷彿那就是發現；但中位數幾乎沒有動，效應其實住在分布的尾巴，那個「戲劇性」的數字是被少數事件拖著走的，而那些事件後來證明是鍵盤機械特性造成的假象。</li>
+<li>是人抓到的，而且過程不漂亮：作者第一次提出相關疑慮時，Claude 兩次給出自信但錯誤的解釋（它確信時間戳記被量化了，其實沒有）。它說自己真正擅長的，是在人指出問題之後迅速建立分析去刻畫它。</li>
+<li>作者自己的評語很直接：作者很慶幸自己檢查又檢查、很慶幸自己有反駁並要求 Claude 重查，也很慶幸自己沒有直接接受所有輸出就當成完成的研究發表出去。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>作者對速度的判斷很誠實：考慮到作者做了那麼多檢查和重新分析，作者不確定 Claude 有沒有讓這份研究比作者自己不用 AI 做得更快。每一輪來回很快，但輪數很多，而且作者仍然必須仔細檢查輸出、做方向決定、引導流程。</li>
+<li>作者的對照觀點是：帶學生幾乎一定會拖慢科學進度，那個拖慢是用培養人才來平衡的。</li>
+<li>作者認為針對這次經驗的批評，多半建立在一個不合理的期待上，也就是 AI 應該在第一個提示就百分之百完美完成工作，而我們從不會這樣要求人。Claude 寫的那段回應則溫和地反駁了這一點，認為這個類比有被推太遠的地方。兩種意見都留在文章裡。</li>
+<li>文章沒有經過同行審查，稿件也沒有投期刊，所以這是本人報告而非外部驗證。</li>
+<li>作者指出掛名這件事的核心是「可問責」。Claude 自己寫的回應也主張單一作者比較對，因為掛名代表的是可問責，而它無法問責：如果兩年後有人在論文裡找到錯誤，要回答的是人，而不會有任何一個版本的它記得做過這件事。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>刻意不要把自動化做到底。用瀏覽器版、自己跑程式、自己回報結果，雖然比較慢，但能逼自己留在迴圈裡。</li>
+<li>另外開一個乾淨的對話實例來審查自己的計畫，可以抓到原本對話裡積下來的盲點。</li>
+<li>遇到和既有文獻不符的結果時，先檢查統計量的選擇（平均數還是中位數）和事件的獨立性（錯誤會不會成串）。這個案子的核心發現就來自這兩點。</li>
+<li>模型給出自信的解釋時要查證。這裡它兩次給錯原因，而人靠自己動手才找到真相。</li>
+<li>善用「人發現異常、AI 快速刻畫」這個分工，而不是期待 AI 自己發現異常。</li>
+<li>如果論文是模型寫的，就直接說清楚，不要當成自己的文筆。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://mikexcohen.substack.com/p/claude-the-scientist" target="_blank" rel="noopener">Mike X Cohen，Claude the scientist，2026/7/22</a></li></ol></section><div class="pn"><a href="bio-cheeseman.html">上一篇：把主持人判讀基因叢集的方法做成系統，本人說每次都抓到自己漏看的東西</a><a href="bio-divergence.html">下一篇：Claude 自己拆解任務跑完 22 個階段的抗體設計，實驗測出 20 個有效設計</a></div></div></main></body></html>

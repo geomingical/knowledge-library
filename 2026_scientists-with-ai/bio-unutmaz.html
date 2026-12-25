@@ -1,0 +1,107 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一個擱置三年的免疫學實驗，模型推理 17 分鐘後給出機制解釋，還正確預測了未發表的實驗結果</title><meta name="claude:search" content="一個擱置三年的免疫學實驗，模型推理 17 分鐘後給出機制解釋，還正確預測了未發表的實驗結果。Derya Unutmaz 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="一個擱置三年的免疫學實驗，模型推理 17 分鐘後給出機制解釋，還正確預測了未發表的實驗結果。Derya Unutmaz"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">一個擱置三年的免疫學實驗，模型推理 17 分鐘後給出機制解釋，還正確預測了未發表的實驗結果</h1><dl class="meta"><dt>誰</dt><dd>Derya Unutmaz</dd><dt>團隊</dt><dd>傑克森實驗室、康乃狄克大學</dd><dt>領域</dt><dd>生命科學・免疫學（T 細胞代謝與 Th17 分化）</dd><dt>時間</dt><dd>原始實驗 2022 年；AI 分析 2025 年底至 2026 年，arXiv 論文 2025/11，OpenAI 文章 2026/6/23</dd><dt>用的 AI</dt><dd>GPT-5 Pro（主要）；另提到 Codex、GPT-5.2 Deep Research</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>本人報告／機制為假說／其中一項預測與未發表資料相符／另一項有「模型可能已知」的疑慮</dd><dt>資料類型</dt><dd>公司文章／論文（OpenAI 主導撰寫）／本人報告</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>先用日常話說明題目。T 細胞是免疫系統的指揮細胞，會依環境分化成不同類型，其中一類（文中的 Th17）和發炎反應有關，IL-17A 則是它分泌的代表性發炎訊號分子。2022 年，實驗室想了解葡萄糖如何影響 T 細胞的分化。做法是在 T 細胞發育早期，把它們分別放進低葡萄糖環境，或放進含有去氧葡萄糖的環境。去氧葡萄糖會干擾細胞利用葡萄糖的能力。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>團隊原本預期兩種情況結果會差不多，因為都是能量受限。結果卻不是：接觸去氧葡萄糖的細胞壓倒性地變成和發炎反應有關的細胞，而低葡萄糖組也有一些，但數量遠不及。更奇怪的是，就算把去氧葡萄糖洗掉，早期接觸的影響還在。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這個差異不能只用缺乏能量解釋。實驗室當時想不出原因，就把實驗擱置，去處理別的急事。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>2025 年底 GPT-5 Pro 推出後，本人把這個實驗重新翻出來，把結果上傳給模型分析。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>提示寫得很完整，不是一句話。內容包含實驗脈絡（分選出的 CD4+ T 細胞用抗 CD3 和抗 CD28 刺激，加入指定濃度的 2-DG，之後在沒有 2-DG 的情況下擴增兩週、再刺激，然後檢測 IL-17A 以及 CCR6 或 CD161），並附上流式細胞術資料。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>要求的輸出也逐項列清楚：執行摘要；IL-17A、CCR6、CD161 的定量劑量反應，包含陽性百分比、中位螢光強度，以及跨捐贈者的效應量和信賴區間；比較各劑量與對照的圖表，並指出效果在移除 2-DG 後是否持續；對 2-DG 如何改變 Th17 生物學的詮釋，要考慮所有可能機制；高層次結論與對免疫療法、自體免疫的潛在影響；一份能解碼機制的後續實驗計畫；以及如果實驗改從初始型或記憶型 CD4+ T 細胞開始，預期結果會有什麼不同。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>模型推理 17 分鐘，產出多張直方圖、一份執行摘要、一份定量的劑量反應讀數，以及一個包含繪圖所用全部底層資料的 CSV 檔。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>它先講資料說了什麼：單次在啟動期接觸 2-DG，兩週後 IL-17A 陽性細胞增加 13 倍，Th17 譜系標記（CCR6、CD161）增加 16 到 20 倍，而且 CCR6/CD161 雙陽性細胞的增幅明顯大於 IL-17A 陽性細胞。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>它據此判斷這比較像是 Th17 譜系記憶的「富集或印記」，而不是所有細胞都一致地增加急性細胞激素輸出；並指出很多 CCR6/CD161 陽性細胞在再刺激時 IL-17A 是陰性，這正是「蓄勢待發的 Th17 記憶」的特徵，在對的訊號下（例如 IL-1β 加 IL-23）才會產生 IL-17A。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>接著列出四個互不排斥的可能機制：一是 N 連結醣基化受干擾造成 IL-2 訊號下降（毫莫耳濃度的 2-DG 會擾亂 N 型醣鏈合成，使 CD25 等醣蛋白無法正常表現在表面，IL-2/STAT5 訊號減弱會解除對 Th17 分化的抑制）；二是急性代謝檢查點；三是選擇性存活或擴增，等於把原本就存在的記憶細胞富集起來；四是 T 細胞受體與 CD28 的訊號強度被改變。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>它也給出區分這些機制的實驗設計：第一組是 2-DG 加或不加甘露糖救援（甘露糖可以在不恢復糖解的情況下恢復 N 型醣基化）；第二組是只抑制糖解、不抑制 N 型醣基化的抑制劑；第三組是低劑量的 N 型醣基化抑制劑。判讀規則寫得很明確：如果甘露糖能逆轉 2-DG 的效果，而只抑制糖解的藥做不出同樣的表現型，那驅動因素就是醣基化。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>後續清單還包含檢視 IL-2 軸（量 CD25 的表面成熟度、pSTAT5）、增殖與存活、染色質層級的檢測、用 IL-1β 加 IL-23 對比 IL-12 測可塑性，以及代謝流量測定。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>本人又上傳了已經做過的甘露糖救援實驗結果。模型確認先前的建議，並把機制模型進一步精煉：甘露糖在 3 毫莫耳時幾乎完全回復，代表糖解抑制不是 Th17 偏移的主因；初始型細胞沒有這個效果，排除了「2-DG 直接指示初始型細胞分化成 Th17」的簡單模型。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>另外兩個測試：上傳一張未發表的流式細胞術圖（2-DG 對 CD8+ T 細胞上 PD-1 和 LAG-3 的影響），模型正確描述了資料，並推論 2-DG 是透過醣基化和 T 細胞受體訊號減弱兩方面重塑抑制性受體的表現。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>它還正確預測：在這些細胞製作 CAR-T 的過程中短暫給一次 2-DG，會增強對標靶癌細胞株的毒殺能力。這件事實驗室內部驗證過，但沒有發表。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人做全部的實驗、寫詳細的提示、上傳資料、判斷模型說的有沒有意義。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>AI 分析資料、畫圖、產生 CSV、提出機制、設計能區分機制的後續實驗、預測實驗結果。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>本人自己的評價是：這個洞見回頭看完全說得通，但它剛好落在自己專長範圍之外一點點，所以本人和實驗室的任何人都沒想到。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>本人也明說專業知識仍然是關鍵：AI 可以產生洞見，但要由人判斷它的重要性和合理性。沒有這個領域專長的人，根本分不出模型指出的機制重不重要。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>本人形容自己對 AI 的依賴程度時用了一個比喻。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<blockquote>
+<p><span class="en" lang="en">“That would be like taking both of your hands away, or half of your brain away”</span>那就像把你的兩隻手拿走，或是把半個腦袋拿走&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+</blockquote>
+<h2>怎麼確認結果是對的</h2>
+<ul>
+<li>最有力的驗證是「預測未發表的結果」。淋巴瘤那個例子，模型正確預測了 CD8+ T 細胞毒殺能力的提升，而當時結果還沒發表，不可能從網路上讀到。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>CAR-T 毒殺能力的預測同樣對應到實驗室內部已驗證但未發表的資料。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>甘露糖救援的預測和實際結果完全吻合。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>模型的資料分析本身可以核對，因為它附上了底層資料的 CSV 和定量讀數，不是只給一段文字。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>甘露糖救援這一項有明確的疑慮，而且是作者自己寫出來的：雖然那張特定的圖沒有發表，但實驗室確實在 bioRxiv 的預印本裡發表過包含甘露糖救援實驗的類似內容。因此模型有可能本來就知道這個發現，再把它和手上的資料連起來。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>作者的處理方式不是淡化，而是直接把這個但書寫進論文，並指出模型同時也提出了其他更重要的實驗。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>整篇論文對 GPT-5 的通用限制也寫得很清楚：模型會把自己和讀者一起搞混，結果可能取決於最初提示和後續回應的細微差異，因此可能難以重現。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>機制仍然是假說。模型列出的四個機制彼此不排斥，要靠後續實驗才能分出主因。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>模型沒有做任何實驗，所有濕式工作都是人做的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>論文由 OpenAI 主導撰寫，公司文章也由 OpenAI 發布，利益衝突要納入考量。作者群自己也說，這些案例在範圍上是適度的，重要的是它們的意涵。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>把擱置多年、當時想不通的舊資料重新拿出來餵給模型。這個案子的起點就是一個被放棄的實驗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>提示要把輸出規格列清楚：要哪些定量指標、要不要信賴區間、要不要圖表、要不要後續實驗計畫、要不要比較不同起始細胞的預期差異。這個案子的提示就是一份可以照抄的樣板。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>要求模型附上繪圖用的底層資料（例如 CSV），這樣分析本身才能被檢查。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>要求模型列出「所有可能機制」，而不是只給一個答案，然後請它設計能彼此區分的實驗，並事先寫明判讀規則。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>想測模型的真本事，就拿自己還沒發表的資料去問，而且要誠實檢查有沒有相似內容已經公開過。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>用模型模擬實驗、預測結果，藉此縮小「值得真的動手做」的實驗範圍。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://openai.com/index/gpt-5-immunology-mystery" target="_blank" rel="noopener">OpenAI，GPT-5 and an immunology mystery，2026/6/23</a></li><li id="s2"><a href="https://arxiv.org/pdf/2511.16072" target="_blank" rel="noopener">Early science acceleration experiments with GPT-5，arXiv 2511.16072 第 I.3 節，2025/11</a></li></ol></section><div class="pn"><a href="bio-sijbrandij.html">上一篇：癌症病人把檢驗資料整理成單一真相來源，每月用 AI 串起新結果與文獻</a><a href="bio-uplift.html">下一篇：兩位沒做過核心最佳化的人監督 AI，四週內加速三十多個生物分子模型，準確度沒有可辨別的下降</a></div></div></main></body></html>

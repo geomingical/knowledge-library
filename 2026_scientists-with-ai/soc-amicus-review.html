@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AMICUS：用公開的檢查清單讓 AI 查論文的技術問題，頂尖期刊的論文每篇也被挑出約 12 項</title><meta name="claude:search" content="AMICUS：用公開的檢查清單讓 AI 查論文的技術問題，頂尖期刊的論文每篇也被挑出約 12 項。Andrew Little、Tak-Huen Chau 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="AMICUS：用公開的檢查清單讓 AI 查論文的技術問題，頂尖期刊的論文每篇也被挑出約 12 項。Andrew Little、Tak-Huen Chau"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">AMICUS：用公開的檢查清單讓 AI 查論文的技術問題，頂尖期刊的論文每篇也被挑出約 12 項</h1><dl class="meta"><dt>誰</dt><dd>Andrew Little、Tak-Huen Chau</dd><dt>團隊</dt><dd>Little 為 American Journal of Political Science 副主編</dd><dt>領域</dt><dd>政治學・同行審查</dd><dt>時間</dt><dd>2026/12</dd><dt>用的 AI</dt><dd>來源沒有說明</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>系統與論文草稿；尚無同行審查</dd><dt>資料類型</dt><dd>本人撰寫文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>期刊投稿暴增。Little 任副主編的期刊已經開始限制投稿數量。Little 想知道 AI 能不能幫忙，而不只是添亂。同時也想回答一個以前很難回答的問題：同行審查到底有沒有選出好論文、有沒有讓論文變好？</p>
+<h2>怎麼設定</h2>
+<p>Little 把審稿分成三件事：技術對不對、怎麼改更好、貢獻夠不夠重要。主張 AI 負責第一件，部分幫忙第二件，第三件留給人。</p>
+<p>直接把論文丟給模型找錯也有用。但 Little 和 Chau 想要一套講得出標準來源的系統，因為「該做哪些檢定」本來就有爭議，而且變得很快。</p>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>用語言模型找出近期頂尖期刊和研究所課綱常引用哪些方法論文。</li>
+<li>從那些方法論文中抽出「論文應該做什麼、報告什麼」的主張。</li>
+<li>整理成有共識的檢查清單，每種研究方法一份。</li>
+<li>每一項都寫明怎樣算通過、怎樣算不通過。例如用「差異中的差異」方法（比較兩組前後變化的差別）的論文，必須寫出它依賴的平行趨勢假設。</li>
+<li>讓系統用對應的清單逐項檢查一篇論文。</li>
+<li>另外呼叫一次模型，判斷每個問題對主要結論有多重要：嚴重、輕微或可忽略。</li>
+<li>產出作者或編輯看得懂的報告，附上修改建議。</li>
+<li>拿約 800 篇政治學預印本和約 400 篇對應的發表版本來測，研究同行審查本身。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>人決定方法、流程和怎麼用在期刊上。模型找文獻、抽主張、整理清單、逐項檢查、評嚴重度。清單有沒有經過人逐條審核，文章沒有說明。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>文章提供的是間接證據。技術分數較高的預印本比較容易發表：最低三分之一約 40% 後來發表，最高三分之一是 67%。換成前三大期刊，差距是 2% 對 15%。</p>
+<p>文章沒有報告誤報率，也就是被標出的問題有多少其實不是問題。這是整理者認為最需要補的資料。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>模型不會判斷重要性。Little 的經驗是，不管論文好壞、期刊高低，它幾乎都建議「修改後再投」。</li>
+<li>作者可能針對系統作弊。2025 年已有記者發現十多篇預印本用白色小字藏指令，要 AI 給好評。Little 建議保留一部分不公開的檢查，並處罰作弊者。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>前三大期刊的論文，中位數被標出 12 項問題，47% 至少有一項被評為重大。</li>
+<li>從預印本到發表，系統找到的問題只有約 10 到 20% 被修掉。</li>
+<li>Little 承認不能證明「修好這些問題就更容易發表」，目前只是相關。</li>
+<li>Little 另引一項大型測試：AAAI 26 會議給約 23,000 篇投稿各加一份標明是 AI 寫的審查。問卷中，作者和委員認為 AI 在找技術錯誤和提改進建議上勝過人寫的審查。</li>
+<li>文章註明看法只代表個人，不代表期刊其他編輯。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>投稿前，先把你用的研究方法的權威方法論文交給 AI，請它列出「必須報告的項目」，每項寫明通過和不通過的條件。你審過清單後，再拿來查自己的稿子。人審清單這一步是整理者補充。</li>
+<li>找問題和評嚴重度分兩次做，不要混在一起。</li>
+<li>不要請 AI 決定題目重不重要。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://freesystems.substack.com/p/ai-and-peer-review" target="_blank" rel="noopener">Free Systems 客座文章，2026/12/23</a></li></ol></section><div class="pn"><a href="soc-ai-written-papers.html">上一篇：經濟學期刊裡的 AI 寫作：低排名期刊約四成文章被判為 AI 寫，而且這些文章的引用更集中在有名的論文</a><a href="soc-ape-ideation.html">下一篇：912 篇全自動經濟學論文和頂尖期刊比：執行差一點，題目差很多</a></div></div></main></body></html>

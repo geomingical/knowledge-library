@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圖賓根團隊主張讓 AI 交出「一整群可能的模型」，不要只交最合的那一個</title><meta name="claude:search" content="圖賓根團隊主張讓 AI 交出「一整群可能的模型」，不要只交最合的那一個。Jakob Macke、Daniel Gedon、Stefan Wahl 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="圖賓根團隊主張讓 AI 交出「一整群可能的模型」，不要只交最合的那一個。Jakob Macke、Daniel Gedon、Stefan Wahl"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-meth">← 所有案例</a></p><p class="kick">全自動系統、跨領域方法</p><h1 style="font-size:clamp(28px,4vw,42px)">圖賓根團隊主張讓 AI 交出「一整群可能的模型」，不要只交最合的那一個</h1><dl class="meta"><dt>誰</dt><dd>Jakob Macke、Daniel Gedon、Stefan Wahl</dd><dt>團隊</dt><dd>圖賓根 ELLIS 研究所、圖賓根大學</dd><dt>領域</dt><dd>跨領域方法・科學模型的建立與解讀（神經科學出發）</dd><dt>時間</dt><dd>2026/11</dd><dt>用的 AI</dt><dd>文章沒有指定單一模型；談的是大型語言模型代理，加上另外訓練的神經網路</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>本人報告（方法論文章，沒有新的實驗數據）</dd><dt>資料類型</dt><dd>公司網站客座文章／本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>AI 可以很快找到一條和資料很合的方程式。但和資料很合，不等於你懂了那個系統。這篇文章談的就是中間的差距。</p>
+<p>作者用一個老故事說明。1951 年，霍奇金（Alan Hodgkin）和赫胥黎（Andrew Huxley）寫出一組方程式，描述烏賊神經細胞怎麼放電。劍橋大學的電腦停用六個月，赫胥黎只好用手搖計算機算，花了三個多星期。</p>
+<p>兩人發現，有一個變數要取四次方，曲線才合得上資料。當時不知道為什麼，只能謹慎猜測：細胞膜上的閘門可能要好幾個帶電粒子都到位才會打開。幾十年後，另一個團隊看到相關通道蛋白的結構，中間的孔真的由四個相同的部分圍成。</p>
+<p>作者的重點是：有價值的不是「四次方」這個答案，而是知道「比較簡單的版本不行」。如果 AI 只丟給你一個模型，你就少了這一塊。</p>
+<p>利益關係：三位作者拿到 Anthropic 的 AI for Science 計畫資助，文章登在 Anthropic 網站。文末感謝三位人士協助審閱和編輯，沒有寫明是哪個單位的人。</p>
+<h2>怎麼設定</h2>
+<p>作者把建立模型分成三步，每一步 AI 能幫的程度不同。</p>
+<ul>
+<li>建立：決定模型由哪些部分組成、方程式長什麼樣子。</li>
+<li>限定：調整模型裡的數字，讓它符合真實測量。</li>
+<li>解讀：問這個模型對真實世界說了什麼。</li>
+</ul>
+<p>實際工作時會來回做很多次。數字對不上，或解讀說不通，就回頭改。</p>
+<p>作者認為，目前機器在「限定」進步最多，「解讀」最難交出去。</p>
+<h2>一步一步怎麼做</h2>
+<p>先看「限定」。作者用聚餐帳單打比方：只知道總共 120 美元，不知道誰點了什麼，那就有很多種組合都說得通。模型的參數也一樣，只給一組最合的數字，等於把其他可能藏起來。</p>
+<ol>
+<li>準備一個「模擬器」，也就是能把參數放進去、跑出資料的程式。</li>
+<li>隨機選參數，跑模擬，記下結果，重複很多次。霍奇金與赫胥黎這種大小的模型大約要 100,000 次，更大的要幾百萬次。</li>
+<li>用這些結果訓練一個神經網路，讓它學會反過來推：看到某種輸出，就回答哪些參數範圍可能產生它。</li>
+<li>把真實資料交給訓練好的網路，幾秒內得到一整個分布，看得出哪些參數被資料鎖住、哪些還有很多可能、哪裡最需要再做實驗。</li>
+</ol>
+<p>這個方法叫「模擬式推論」。前期模擬可能要好幾週，但訓練完之後很快。文章提到它已經用在兩顆中子星碰撞：很快算出事件大概在天空哪個方向，讓望遠鏡來得及轉過去。</p>
+<p>再看「建立」。現在的做法是讓語言模型代理寫程式：</p>
+<ol>
+<li>給它資料，再用一般文字描述這個系統。</li>
+<li>它寫出一個或一組候選模型的程式，執行，調參數，和真實資料比較。</li>
+<li>它修改模型，例如換掉方程式的一項，再跑一次，直到夠合。</li>
+<li>不要停在第一個合的模型。要它提出很多候選，依資料支持的程度給權重；需要很多彈性才合得上的模型，分數要扣。</li>
+<li>弱的淘汰，強的再變化出新版本，最後得到一群可能的模型。</li>
+<li>看這一群模型。大家都有的特徵，很可能是資料支持的。大家意見不同的地方，就是證據不夠的地方，也是下一個實驗該做的地方。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>這篇是方法論，沒有逐一列出某個專案裡人和 AI 的分工。照文章的說法，機器在估計參數這一步進步最多，建立模型也開始做得到，而解讀最難交出去。</p>
+<p>人自己想到的模型通常只有幾個，很容易漏掉同樣說得通的其他模型。這是作者認為 AI 能補上的地方。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>文章整理了三個可以檢查的方向。後兩個是引用別人提過的想法。</p>
+<ul>
+<li>看模型的共同點和分歧，不要只看單一模型合不合。</li>
+<li>看模型能不能預測「你去干擾系統時會怎樣」，例如擋住全部或部分的鈉離子閘門。所有模型都給同樣答案，信心就高；答案不同，就是新實驗的題目。</li>
+<li>看結果有沒有幫人更懂問題。文章舉了一個設計量子實驗的 AI：它不是給一種裝置，而是寫一支短程式，能產生一整族相關實驗，物理學家可以直接從程式讀出設計原理。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<p>最主要的陷阱是只拿到一個答案。用同一份資料跑兩次代理，可能拿到兩個不同、但一樣好的模型。</p>
+<blockquote>
+<p><span class="en" lang="en">“An agent that returns only one of them is hiding the rest, just as a single best-fit set of numbers does.”</span>只交出其中一個模型的代理，等於把其他的藏起來，就像只給一組最合的數字一樣。</p>
+</blockquote>
+<p>第二個陷阱是過度解讀。單一模型看不出哪些部分真的被資料鎖住，人很容易在沒有根據的地方讀出意義。</p>
+<h2>做到哪一步，還不能做什麼</h2>
+<p>作者對現況講得很保守。這類系統到目前為止，大多是拿科學家已經知道的模型來測，看它能不能重新找到。用在沒有已知答案的題目上，證據還很少。</p>
+<p>「理解」很難寫成目標。模型合不合可以量，有沒有增加理解卻不容易量，所以也不知道怎麼叫 AI 朝這個方向努力。</p>
+<p>模型越大越難讀懂。單一神經細胞的方程式人還能想清楚，果蠅的腦有超過 100,000 個神經元，就不可能只看方程式。作者認為，到那個尺度就不該問「哪個模型才對」，要問「所有說得通的模型有什麼共同點」。</p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>請 AI 分析資料時，明講「給我五個以上不同的解釋或模型，每個都要符合資料」，不要只要一個。這是把文章的原則換成可以直接用的說法。（整理者的建議）</li>
+<li>請它列出試過但失敗的模型，以及怎麼失敗的。</li>
+<li>把結果整理成四欄：資料已經鎖住的、還沒定的、已經排除的、新冒出來的疑問。內容來自作者認為 AI 應該交的東西，分成四欄是整理者的建議。</li>
+<li>用「哪個實驗能淘汰最多模型」來排下一個實驗的順序。</li>
+<li>對需要很多彈性才合得上的模型扣分，免得選到只是比較會湊的那個。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/teaching-ai-to-build-scientific-models" target="_blank" rel="noopener">Anthropic 客座文章，Teaching AI to build scientific models，2026/11/6</a></li></ol></section><div class="pn"><a href="meth-kosmos-audit.html">上一篇：Kosmos 一次跑 12 小時做跨領域資料分析，公司報告約八成敘述正確；獨立審查三個假設，一個成立、一個不成立、一個存疑</a><a href="meth-no-reasoning.html">下一篇：兩萬五千次測試發現：AI 科學家常常做得出結果，但過程不像科學推理，68% 的紀錄忽略了自己找到的證據</a></div></div></main></body></html>

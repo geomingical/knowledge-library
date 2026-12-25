@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四個模型翻譯同一段雲物理程式：數值都合格，速度卻差了兩千倍以上</title><meta name="claude:search" content="四個模型翻譯同一段雲物理程式：數值都合格，速度卻差了兩千倍以上。Iris Linck、John Dennis、John Schreck、Karen Stengel、David John Gagne II 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="四個模型翻譯同一段雲物理程式：數值都合格，速度卻差了兩千倍以上。Iris Linck、John Dennis、John Schreck、Karen Stengel、David John Gagne II"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-earth">← 所有案例</a></p><p class="kick">地球科學、氣候、地理</p><h1 style="font-size:clamp(28px,4vw,42px)">四個模型翻譯同一段雲物理程式：數值都合格，速度卻差了兩千倍以上</h1><dl class="meta"><dt>誰</dt><dd>Iris Linck、John Dennis、John Schreck、Karen Stengel、David John Gagne II</dd><dt>團隊</dt><dd>美國國家大氣研究中心（NCAR）</dd><dt>領域</dt><dd>大氣科學・天氣與氣候模式</dd><dt>時間</dt><dd>2026/10</dd><dt>用的 AI</dt><dd>Claude Sonnet 4.6、GPT-5.4 Thinking、Gemini 3.1 Pro、Qwen2.5-32B；代理工具為 Claude Code、Codex、Gemini CLI</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本；一個小型範例</dd><dt>資料類型</dt><dd>論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>天氣和氣候模式裡有很多舊的 Fortran 程式，不能直接在 GPU 上跑。人工改寫需要少見的專業。團隊想知道，現在的模型能不能翻對，以及翻對之後跑得快不快。</p>
+<p>團隊拿 Kessler 暖雨方案來試。這是一個經典的簡化模型，計算水氣怎麼變成雲水和雨，沒有冰。它夠小，能仔細檢查；又有迴圈、門檻判斷等常見難題。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>流程名為 LAFT。原則是 AI 寫的程式不能直接收下，必須和原版比對，再根據執行結果修改。</li>
+<li>三家的代理工具拿到同一份工作說明，只換模型。Qwen 沒有代理工具，只負責翻初稿，檢查和修理由 Claude Code 代做，所以它的成績不純粹是自己的。</li>
+<li>能用固定程式做的事，不交給 AI。讀懂原始碼結構、排依賴順序、轉換資料排列方式，都由固定程式完成。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>固定程式把原始碼切成一個個小程序，整理出每個輸入輸出的型別和大小。</li>
+<li>固定程式產生「橋接層」，負責兩種語言之間的資料排列轉換。AI 只要專心翻科學計算。</li>
+<li>AI 分四趟翻譯：初稿、確認能編譯、改成平行寫法、最後檢查。每趟只有一個目標。</li>
+<li>依序過四關：格式檢查、試跑、用真實輸入完整執行、和原版比數值。只有最後一關能證明科學上正確。</li>
+<li>沒過就修，從第一關重新跑。最多修五次，還不行就中止，並留下完整的失敗紀錄。</li>
+<li>數值正確後，另一個代理量測 GPU 使用效率並提出修改。每次為了速度的改動，都要重跑全部數值檢查。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<p>AI 翻譯、修理、執行檢查和分析速度。人設計整套流程、規則和驗收標準。論文沒有說明人花了多少時間介入。</p>
+<h2>怎麼確認結果是對的</h2>
+<p>團隊把原版 Fortran 用 22 種編譯設定各編一次，發現原版自己就有 15 種不同的輸出。翻譯版和原版的差距，只要不超過「原版和自己的差距」，就算合格。</p>
+<p>結果六個變數全部合格，差距是容許範圍的 0.42 到 0.87 倍。</p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>四個版本數值都合格，速度卻差很多。在一百萬個大氣柱的規模，Gemini 版比單核心的原版快約 357 倍，GPT 版 88 倍，Claude 版 86 倍。</li>
+<li>Qwen 版在一萬個大氣柱時要 6,271.75 毫秒，比原版的 496 毫秒還慢。因為它一柱一柱依序算，沒有平行化。連修五次都沒改掉。</li>
+<li>和人工改寫的 GPU 版比，小規模時人工版較快，大規模時 Gemini 版較快。所以不能說哪種一定比較好。</li>
+<li>上述加速倍數只算核心計算，不含搬資料。在最大規模，搬進搬出估計要約 1,036 毫秒，比 Gemini 版本身的 153 毫秒長得多。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>在這組測試條件下，小型方案可以翻對。較複雜的方案還在實驗。</li>
+<li>驗收範圍只對這一組輸入、呼叫一次、這一台機器有效。特殊數值才會觸發的分支，需要另外測。</li>
+<li>每個模型只有一份成品的比較，不能當成模型的總排名。這一點是整理者的提醒。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>先量「舊方法自己有多不穩定」，再拿來當新方法的合格線。這比隨便訂一個誤差門檻有道理。後一句是整理者的看法。</li>
+<li>規則明確的事交給固定程式，AI 只做需要判斷的部分。</li>
+<li>一次只給 AI 一個目標，分幾趟做。細節埋在長提示裡，容易被忽略。</li>
+<li>訂修理次數上限，失敗也留紀錄。</li>
+<li>對和快是兩件事，要分開檢查。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2610.12662" target="_blank" rel="noopener">arXiv 2610.12662，2026/10/08</a></li></ol></section><div class="pn"><a href="earth-hydroagent.html">上一篇：讓九個前沿模型校準洪水模式：多數輸給有經驗的水文學者，常見原因是太早收工</a><a href="earth-openquake.html">下一篇：用聊天就能算地震風險：語言模型只負責派工，所有數字都由驗證過的軟體計算</a></div></div></main></body></html>

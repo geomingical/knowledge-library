@@ -1,0 +1,112 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用 Claude 審查 1061 頁手寫的藥廠生產紀錄，審查時間是人工的九分之一</title><meta name="claude:search" content="用 Claude 審查 1061 頁手寫的藥廠生產紀錄，審查時間是人工的九分之一。Enveda 的化學製造管制與品質人員（公司文章未逐一具名） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="用 Claude 審查 1061 頁手寫的藥廠生產紀錄，審查時間是人工的九分之一。Enveda 的化學製造管制與品質人員（公司文章未逐一具名）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">用 Claude 審查 1061 頁手寫的藥廠生產紀錄，審查時間是人工的九分之一</h1><dl class="meta"><dt>誰</dt><dd>Enveda 的化學製造管制與品質人員（公司文章未逐一具名）</dd><dt>團隊</dt><dd>Enveda；另有兩位外部化學製造管制與品質顧問參與人工審查</dd><dt>領域</dt><dd>生命科學・藥品化學製造管制、GMP 批次紀錄品質審查</dd><dt>時間</dt><dd>2026 年，公司文章發表於 2026 年</dd><dt>用的 AI</dt><dd>Claude Opus 4.7（主要評估）；另以 Claude Opus 5.5 重跑一次</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>公司自行發表的系統性評估（非同行審查）／有人工對照／作者為公司員工</dd><dt>資料類型</dt><dd>公司文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>先用日常話說明題目。藥廠每生產一批藥，都要留下一整套手寫與列印的生產紀錄，這份紀錄叫批次紀錄，GMP 則是規範這些流程的製造品質標準。藥品的每一個批次在送到病人手上前，品質單位要審查整份製造紀錄並決定放行或退回。一個原料藥的已執行批次紀錄可能有數百到數千頁掃描的手寫文件。這一關就是確認製造文件品質、進而確認產品品質的地方。</p>
+<p>Enveda 自己做了一套系統叫 CDP，用 Claude 模型來審這些紀錄。</p>
+<h2>怎麼設定</h2>
+<ul>
+<li>紀錄系統是通過驗證的雲端內容管理平台，受 21 CFR Part 11 規範，文件不能在沒有嚴格控管和日誌的情況下被建立、刪除或修改。</li>
+<li>因此架構上做了一層編排應用程式，放在隔離的雲端環境裡，是平台和分析之間唯一的連結。原始紀錄絕對不會被 CDP 修改，CDP 只在檔案旁邊加上自己的註解和中繼資料。</li>
+<li>分窗處理：每份文件切成連續頁面的視窗，這次評估的設定是一個視窗最多 40 頁，上限來自介面的請求大小和單次輸出量。掃描頁大小差異很大，所以視窗是依實際測得的頁面大小來裝填。還是太大的視窗會再切成兩個，而不是降低解析度，因為手寫內容需要完整解析度才讀得出來。</li>
+<li>作者坦白說，團隊沒有量測視窗大小會如何影響模型找到什麼。</li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>每份上傳的文件先分類、抽出連結用的識別碼並檢查，再找出審查時要對照的參考文件。找不到完全相符的就依固定順序試備援，例如同一份文件的另一個版本；比對越寬鬆，審查結論的信心就標得越低；如果錯誤比對會造成誤導，就把參考標為未解決。人可以在系統裡看到每份文件審查時實際用了哪些參考。</li>
+<li>每個視窗自己是一次呼叫，附上該視窗的頁面、審查提示、參考文件，以及標明頁碼範圍的標頭。</li>
+<li>一個「頁面覆蓋帳本」寫在程式裡，把每一頁指派給恰好一個視窗，並且會主動貼出通知，指出沒有被讀到的頁，以及模型自己宣告沒有評估的頁（例如趨勢圖）。</li>
+<li>一個視窗只看得到自己的頁，所以規定它不可以宣稱「整份紀錄缺少某樣東西」。它只能列出自己這幾頁顯示了什麼，再由程式替每一條標上頁碼範圍。缺漏要留到全紀錄的調和步驟才判斷。</li>
+<li>調和步驟把所有發現連同紀錄裡已載明的緩解措施一起讀。規則很硬：它只能引用已報告的證據來「降低」某個發現的等級，而且程式會檢查；它不能提高等級，也不能刪掉任何發現。</li>
+<li>最後把發現貼成分級註解，並提出一個諮詢性質的結論，而這個結論的上限由固定規則限制。每一條註解都要由審查者裁決，偏差分類和批次放行仍然屬於品質單位。</li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人決定一切。系統只貼出發現、提出諮詢性的建議結論，不做任何更多的事。每一條註解和每一個有後果的動作，都由具名的人用自己的帳號決定。</li>
+<li>AI 讀頁面、套用寫好的審查規則、產出分級的發現。</li>
+<li>設計原則是「規則，不是判斷」：把法規要求對應成固定規則，讓責任永遠不會從人轉移到模型。公司內部評估把 CDP 歸類為低風險的諮詢性工具，並由裁決者核可這個分類。</li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>本節的數字全部出自 Enveda 自己發布的文件，作者是該公司員工，沒有外部單位獨立重現。</p>
+<ul>
+<li>評估對象是一個第二期 GMP 臨床批次活動的四份已執行批次紀錄，共 1061 頁掃描、多為手寫。</li>
+<li>人工組的設計：兩組內部化學製造管制與品質人員各審兩份紀錄，兩位外部顧問共同審四份並提出一套註解。人工審查者除了紀錄、主批次紀錄和規格以外，還可以查閱前面步驟的紀錄，而 CDP 沒有拿到這些。</li>
+<li>人工審查全部完成後，才跑 CDP。每組內部人員接著去檢查自己沒審過的那兩份紀錄上 CDP 的註解。</li>
+<li>評分方式：由一位品質裁決者對所有人工和 CDP 的註解評分，確保同一把尺；再由第二個人確認每條註解「需不需要行動」的分類。</li>
+<li>結果：人工審查者提出的 11 個不同的需行動問題，CDP 在至少一次執行中全部提出。沒有任何一條被裁決為「漏掉人類的發現」，也沒有任何一條 CDP 註解引用了紀錄裡不存在的內容。</li>
+<li>CDP 另外多提出 7 個沒有任何人工審查者提到的相關發現，例如某個印刷的溫度設定點被劃掉後改低 10 度卻沒有書面確認，以及某步驟實際多加了約 30% 溶劑但敘述裡的目標值沒改（仍在印刷範圍內）。這 7 個中 CDP 給了 2 個次要、5 個資訊性，其中兩個原本被評為主要，是被調和步驟降級的。</li>
+<li>精確度也量了：人工審查者 96 條不同註解裡有 79 條（82%）不需行動；CDP 那一輪 42 條裡有 33 條（79%）不需行動。</li>
+<li>時間：這個 9.4 倍比較的是同一批四份批次紀錄、同一組驗收項目下的兩種做法，時間由該公司自己的紀錄統計。系統處理加上審查者檢查註解共 166 分鐘，未輔助的人工審查是 1553 分鐘（25.9 小時）；換算每頁是 0.16 分鐘對 1.46 分鐘。要注意兩邊做的事不完全相同：未輔助那一組是由內部兩人一組逐頁審查、時間取自工作階段紀錄，而系統輔助那一組的審查者只看系統的註解和它引用的那些頁，不是重讀全部 1061 頁。外部顧問回報自己花了 1380 分鐘。</li>
+<li>成本：1061 頁的模型呼叫依定價計算是 36.97 美元，每頁 0.035 美元。</li>
+<li>用 Claude Opus 5.5 重跑一次，結果相近。</li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>每一輪都有一次誤讀。CDP 那一輪誤讀了一處被劃掉的手寫製程中管制更正，措辭變成需要和原始資料核對。這條和另一條一起，構成該輪唯一的「需要調查」結論。</li>
+<li>作者明確指出，「沒有引用不存在內容」這個指標抓不到「誤讀但沒有產生註解」的情況。把限制講清楚，比宣稱零幻覺誠實得多。</li>
+<li>提示改版的效果有量化但也有保留：在研究用的紀錄上，連續的提示修訂讓發現數量比基準減少 54%、76%、最後 79%。作者自己說這只衡量數量，不足以證明真正的發現有被保留下來。</li>
+<li>變更管理：每個候選設定會在 12 份已知發現的紀錄上最多跑三次（包含這四份研究紀錄），每個發現都標記被幾次執行抓到。已知發現來自審查者過去對註解的決定，所以測試集反映的是人類審查者認為值得提出的東西。</li>
+<li>換模型要在沙箱裡跑約一天，觀察回答的模型、拒答率和輸出，之後要品質簽核並登錄在安裝確效紀錄裡，才能套用到正式環境。</li>
+<li>程式本身有約 3000 個自動測試，每次建置都會跑。</li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>系統只做諮詢，不能做偏差分類或批次放行，這是法規規定不能委派的職責。</li>
+<li>批次紀錄和參考文件是 Enveda 擁有的 GMP 紀錄，含專有與個人資料，不能公開，所以外部無法重現這項評估。作者的補救是把補充說明寫到足以讓別人自己重建系統的程度。</li>
+<li>利益衝突寫得很清楚：作者是 Enveda 員工，CDP 是公司自用、不是商業產品，方法公開是為了讓別人自己做。</li>
+<li>樣本只有四份紀錄、一個批次活動。</li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>把「頁面覆蓋」寫進程式，而不是信任模型說自己讀完了。有沒讀到的頁要自動貼出通知。</li>
+<li>禁止只看局部的單位下全局結論。看 40 頁的視窗不可以說整份紀錄缺東西，缺漏留到全紀錄調和步驟判斷。</li>
+<li>調和步驟只准降級不准升級，而且降級必須引用證據、由程式檢查。這樣可以避免模型在最後一步自己加戲。</li>
+<li>把法規要求翻成固定規則，讓決策權在制度上就留在人身上，而不是靠提示請模型克制。</li>
+<li>手寫文件不要為了塞進上下文而降低解析度，寧可切成更多視窗。</li>
+<li>評估時讓人先審、再跑 AI，並由同一位裁決者用同一把尺評分所有註解，才能公平比較。</li>
+<li>把「不需行動的註解」也算進去。只看抓到幾個問題會高估價值，噪音同樣要計量。</li>
+<li>換模型要走沙箱、簽核和登錄的流程，當成變更管理來處理。</li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://enveda.com/CMC-Document-Processor/" target="_blank" rel="noopener">Enveda，CMC Document Processor，2026</a></li></ol></section><div class="pn"><a href="bio-divergence.html">上一篇：Claude 自己拆解任務跑完 22 個階段的抗體設計，實驗測出 20 個有效設計</a><a href="bio-generate.html">下一篇：科學家和多家模型分三輪重新設計 CAR 的訊號段，做出 45 個胺基酸的版本</a></div></div></main></body></html>

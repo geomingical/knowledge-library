@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把七萬多行海洋模式搬到新語言：先逐行直譯，再用五級驗證把關</title><meta name="claude:search" content="把七萬多行海洋模式搬到新語言：先逐行直譯，再用五級驗證把關。Nikolay Koldunov、Suvarchal Cheedela、Sergey Danilov、Dmitry Sidorenko、Sebastian Beyer、Thomas Jung 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="把七萬多行海洋模式搬到新語言：先逐行直譯，再用五級驗證把關。Nikolay Koldunov、Suvarchal Cheedela、Sergey Danilov、Dmitry Sidorenko、Sebastian Beyer、Thomas Jung"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-earth">← 所有案例</a></p><p class="kick">地球科學、氣候、地理</p><h1 style="font-size:clamp(28px,4vw,42px)">把七萬多行海洋模式搬到新語言：先逐行直譯，再用五級驗證把關</h1><dl class="meta"><dt>誰</dt><dd>Nikolay Koldunov、Suvarchal Cheedela、Sergey Danilov、Dmitry Sidorenko、Sebastian Beyer、Thomas Jung</dd><dt>團隊</dt><dd>德國阿爾弗雷德・韋格納研究所（AWI）</dd><dt>領域</dt><dd>海洋科學・氣候模式</dd><dt>時間</dt><dd>2026/06；續篇 2026/08</dd><dt>用的 AI</dt><dd>Claude Code 搭配 Opus 4.7（第一篇）；Opus 4.8 與 Fable（續篇）</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>預印本，附多年模擬比對；尚無獨立團隊重做的報告</dd><dt>資料類型</dt><dd>論文（作者自述流程）</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>FESOM2 是研究用的全球海洋與海冰模式，也就是用電腦模擬海水和海冰怎麼動。它用 Fortran 寫成，這是一種老牌的科學計算語言。新的超級電腦主要靠 GPU（擅長大量平行計算的晶片），舊程式不能直接用。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>這次實際會用到的核心程式有 109 個檔案、約 7.4 萬行。團隊想知道，AI 能不能把它完整搬過去，而且不改變模擬出來的物理。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>第一作者以前試過一次，失敗了。原因是 AI 累積了很多「小改良」：把係數簡化、用公式取代查表、該乘的地方改成除。每一個看起來都合理，結果都要花很久除錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>怎麼設定</h2>
+<ul>
+<li>工具是 Claude Code，搭配 Opus 4.7，推理強度開到最高，並允許自動執行，不逐步詢問。地點是德國氣候計算中心的 Levante 超級電腦。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>分兩段走。第一段從 Fortran 翻成乾淨的 C。第二段從 C 翻成 C++ 加 Kokkos。Kokkos 是一套寫一次就能在不同廠牌晶片上跑的工具。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>為什麼要多一個中間站：直接翻到 GPU，會把「算式翻錯」和「平行化弄錯」混在一起。拆開後，出錯時知道該往哪裡找。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>中間站還有一個好處：原模式有大量開關，每次執行只用到一部分。AI 常猜錯哪個開關有效。翻成 C 時只保留這次要用的那一組設定，就不必再猜。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>定最重要的規則：逐行直譯，不准簡化、近似或「改進」。只允許機械式的改動，例如編號從 1 起算改成從 0 起算。這樣一來，結果只要和原版不同，就一定是翻譯錯誤，不必爭論物理上對不對。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>加一條常數規則：AI 只要說「原程式的某個數值是多少」，就必須附上檔名、行號和當場讀到的值。不准憑記憶，也不准抄註解。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每個大階段開始前，先和 AI 討論方向，再讓 AI 把計畫寫成檔案。每完成一個里程碑就在版本紀錄上做記號。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把工作拆成很多個短對話，每個只做一件小事，從計畫檔開始讀，不從長長的聊天紀錄接續。作者的經驗是，單一對話越長，速度和可靠度越差。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>另外維護兩個檔案。「教訓檔」記錄每次犯的錯和修法。「交接檔」在每次結束時寫下目前狀態、以哪一次執行為準、下一步做什麼。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第二段時，每個計算單元旁邊都留著 C 版的「雙胞胎」。執行時兩個版本用同一份輸入各算一次，最大差距必須是零。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>正確之後才談速度。先量時間花在哪裡，再動手改，而且每次改完都必須和序列版結果完全相同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>續篇用同一套流程，把模式搬到 Python 的 JAX。這個版本能一次算出「結果對每個參數有多敏感」，方便調校和接上機器學習。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人：海洋模式專家兼導演。定策略、看計畫和程式改動、批准少數刻意不直譯的部分，並抓出細微的物理和驗證錯誤。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>AI：讀原始碼、翻譯、寫測試工具、除錯、量速度、寫文件。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>有版本提交紀錄的天數，C 版是 10 天，Kokkos 版是 7 天。成品分別是 20,010 行和 30,663 行。這是有提交的天數，不等於總工時。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>驗證分成五級，由小到大：&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<ul>
+<li>第一級：單一計算單元，和 C 版雙胞胎的最大差距為零。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第二級：整個模式模擬一年，共 17,280 步，輸出檔每個位元組都相同。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第三級：多執行緒版本，只容許極小的加總順序誤差。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第四級：GPU 版每次提交前，必須先跑 20 步，逐一比對各個變數。真正的程式錯誤，會讓差距達到正常誤差的一千倍左右，所以分得開。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第五級：多年模擬，和原版比統計值。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>結果：C 版和原版跑五年，海面溫度的平均差距是 0.006°C，鹽度是 0.002 個鹽度單位，深海沒有漂移。最大的差別在海冰速度，相關係數只有約 0.92。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<p>續篇的 JAX 版跑 1958 到 2019 年的歷史模擬。它和原版之間的差距，比兩者各自和觀測的差距小兩個數量級，也就是約百分之一。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>最貴的一個錯：某個穩定用的數值原本是 0.1，被寫成 10⁻⁹。程式註解寫錯了，AI 信了註解。短測試完全看不出來，要用正式的時間步長跑到約 110 個模擬日，北極中央才開始不穩。常數規則就是因此訂的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>平行計算的邊界漏掉更新，只在某些核心數量下才出錯，而且不會報錯。團隊寫了專門的探針來抓。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>有的變數配置了、也傳送了，卻從來沒被計算，一直是零。原版在同一階段也是空的，所以比對看不出來。後來用「數值是否在合理範圍」的常駐檢查來抓。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>設定檔的值和程式裡的預設值不同，AI 傾向抄預設值，造成區域性的系統偏差。要靠多年比對才發現。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>第一次上 GPU 時，速度比 CPU 慢約 3.8 倍，因為大部分時間花在搬資料。改掉後，在高解析度的網格上變成快 1.6 到 3.7 倍（一個 GPU 節點對一個 CPU 節點）。另外有三項最佳化沒有用，直接移除。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>作者對 AI 缺點的總結是：不一直約束就會想簡化或改良；會用聽起來合理的轉述代替實際讀那一行。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>作者說，就其所知，這是第一次用大型語言模型把完整物理的海洋模式從 Fortran 搬上 GPU，並直接量測證明物理沒有跑掉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>還不能完全取代正式版。缺少中斷後續跑的功能、其他垂直座標選項，以及耦合氣候模擬需要的物理套件。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>這是一個團隊、一個模式、一種 AI 的實例，不是對照實驗。作者自己說，不能證明同一套流程對所有模式和模型都最好。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul>
+<p>本案評為第 2 級：AI 做的是把既有模式忠實搬家，沒有提出新的科學問題。這是整理者的判斷。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></p>
+<h2>可以照著做的方法</h2>
+<ul>
+<li>先要求「照抄」，再談「改進」。照抄階段的任何差異都算錯，除錯範圍會小很多。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>要 AI 引用數值時附上檔名與行號，不接受註解或轉述。查文獻數字也能套用同樣的要求；最後這句是整理者的延伸。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>驗證要用正式條件跑夠久。短測試會漏掉慢慢長大的錯。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>每一關用適合那一關的標準。能要求完全相同就要求完全相同，做不到時才用統計相似。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>用計畫檔、教訓檔、交接檔記住進度，每次對話保持短小。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2606.11356" target="_blank" rel="noopener">arXiv 2606.11356，2026/06</a></li><li id="s2"><a href="https://arxiv.org/abs/2608.01546" target="_blank" rel="noopener">arXiv 2608.01546，2026/08/02</a></li></ol></section><div class="pn"><a href="earth-hausfather.html">上一篇：氣候科學家當場示範：十幾分鐘做完一組氣候模型實驗，也當場示範說明不清楚會怎麼錯</a><a href="earth-amoc-assessment.html">下一篇：十三位氣候科學家和 Gemini 一起寫評估報告：46 小時完成，AI 初稿幾乎都留下，但關鍵判斷被人推翻</a></div></div></main></body></html>

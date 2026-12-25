@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一份提示加四次追問，64 小時設計出 31 萬多個蛋白質，測出 17 個結合物</title><meta name="claude:search" content="一份提示加四次追問，64 小時設計出 31 萬多個蛋白質，測出 17 個結合物。Noah Horwitz、Albert van Geelen、Joanna Kajderowicz、Sarah Shanehsazzadeh 等 Anthropic 團隊；合作方 Citrini Research（James van Geelen 等） 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="一份提示加四次追問，64 小時設計出 31 萬多個蛋白質，測出 17 個結合物。Noah Horwitz、Albert van Geelen、Joanna Kajderowicz、Sarah Shanehsazzadeh 等 Anthropic 團隊；合作方 Citrini Research（James van Geelen 等）"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
+header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
+header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
+header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
+a{color:var(--link);text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
+nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
+.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
+.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
+.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
+ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
+.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
+.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
+.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
+.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
+@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
+.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
+.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
+.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
+.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
+@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
+.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
+.nw td:last-child{background:none}.nw{min-width:1040px}
+@media(max-width:800px){.nw{min-width:0}}
+.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
+.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
+.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
+.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
+sup a{font-size:12px;text-decoration:none;padding:0 2px}
+.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
+.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
+.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
+.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
+.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
+.obs{max-width:46em}
+@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
+sup{line-height:0}
+</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">一份提示加四次追問，64 小時設計出 31 萬多個蛋白質，測出 17 個結合物</h1><dl class="meta"><dt>誰</dt><dd>Noah Horwitz、Albert van Geelen、Joanna Kajderowicz、Sarah Shanehsazzadeh 等 Anthropic 團隊；合作方 Citrini Research（James van Geelen 等）</dd><dt>團隊</dt><dd>Anthropic、Citrini Research；實驗由 Adaptyv Bio 與 Twist Bioscience 兩家委託研究機構執行</dd><dt>領域</dt><dd>生命科學・蛋白質設計、抗蛇毒蠍毒療法</dd><dt>時間</dt><dd>2026 年，公司文章與技術報告 2026/10/20</dd><dt>用的 AI</dt><dd>Claude Science 裡的一個內部研究模型（文章未給版本號）；設計用 12 種工具，含 RFdiffusion、RFdiffusion3、FreeBindCraft、BoltzGen、PXDesign、Mosaic 等；評估用 ESMFold2-Fast、ESMFold2、Protenix v2</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>公司技術報告／兩家實驗室實測／尚未做中和試驗／資料已公開</dd><dt>資料類型</dt><dd>公司文章／合作方本人撰寫</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<p>先用日常話說明題目。這個案子要做的是「結合物」，也就是設計一個小蛋白質，讓它能緊緊黏住蠍毒裡的毒素蛋白，理論上可以當成抗毒藥物的起點。蠍螫每年估計超過 120 萬人，死亡超過 3250 人，小孩受害最嚴重，而且多發生在醫療資源不足的地區。現有的抗毒血清多半來自免疫動物，成分不一。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>據作者所知，之前沒有人用從頭設計的方式做出對抗蠍毒的結合物。這次的做法受到另一組人針對眼鏡蛇科三指毒素做的設計。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<p>投資研究公司 Citrini Research 主動找上門，想知道 AI 能不能從一個想法一路做到可以送實驗室的包裹。公司自己編了 20 萬美元預算，原則是「能外包給模型的都外包」，人只負責審查輸出。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+<blockquote>
+<p><span class="en" lang="en">“Claude, find us a drug target. Make no mistakes.”</span>Claude，幫我們找一個藥物標靶。不要出錯&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></p>
+</blockquote>
+<h2>怎麼設定</h2>
+<ul>
+<li>用的是 Claude Science 裡的一個內部研究模型。一開始在 Citrini 自己的 AWS 機器上跑，立刻被生物安全分類器擋下。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>合作方要求繞過分類器時，Anthropic 生命科學團隊寄來一份問卷，問了超過 60 個關於安全措施的問題，而對方坦承完全沒有這些措施。於是改成到 Anthropic 辦公室，用內部網路和機器當面做提示。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>提示本身約 35 頁，是先和 Claude 一起準備出來的，之後再加四次追問。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>執行時 Claude 開出超過 300 個子代理，用了超過 300 張同時運作的 GPU。整場設計約用掉一萬多個 H100 GPU 小時。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<h2>一步一步怎麼做</h2>
+<ol>
+<li>人下第一個提示，Claude 在 64 小時內主要自主運作，中間由人下了四次追問。追問的內容包括：延伸到五種毒素都要顧、加入融合設計、在人審查前不准把任何東西送給廠商、延長某些工作。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Claude 用 12 種設計工具產生 318484 個設計，過程中把長得像毒素或像已知蛋白質的都濾掉。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>把設計和各自針對的毒素共摺疊，篩了 553052 組「設計加毒素」的配對，每組先用每個預測器的一顆隨機種子跑一次。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>其中 28451 組用至少五顆種子再跑並排名。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>評分前，Claude 先對每種毒素、每個預測器各自訂好 ipSAE（界面信心分數）的門檻。門檻至少 0.15，而且至少要是 28 到 31 個誘餌（不相關或打亂順序的蛋白質）與陰性對照的第 95 百分位。另一個分數 scDockQ 要至少 0.23，而且三個預測器都要過。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>64 小時後 Claude 交出最終的 180 個設計。多數設計（包括最強的 Cn2-B1）是在第三次追問之後才選出來的。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>在人的要求下，Claude 自己把蛋白質序列寄給 Twist Bioscience，信件上註明是 Claude 寫的。後來人和 Claude 一起又追加 31 個設計，總數到 211 個。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>兩家委託研究機構把 211 個設計全部做出來測結合。設計的分布是：每種毒素 12 個的單毒素設計、針對兩種 β 毒素的 30 個、針對三種 α 毒素的 30 個、針對全部五種毒素的 59 個單域設計和 32 個雙域融合設計。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ol>
+<h2>人做了什麼，AI 做了什麼</h2>
+<ul>
+<li>人訂題目、寫提示（和 Claude 一起）、四次追問、審查要送廠商的東西、決定加測 31 個設計，並在資料回來後訂定「算不算結合物」的標準。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Claude 選抗原表位的殘基、產生設計、共摺疊與評分、排名、訂定評分門檻、選出要測的設計，還自己發信給廠商。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>產生原始 180 個設計的整段過程，人總共只送出五則訊息。整個專案來回則是 367 則。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>Claude 事先就警告過，針對五種毒素的那組設計很可能會失敗。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>怎麼確認結果是對的</h2>
+<p>本節的數字全部出自 Anthropic 的技術報告；實驗由兩家受託的委託研究機構執行，但判準與分析都由發表方決定。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></p>
+<ul>
+<li>測量分三種：Adaptyv Bio 用表面電漿共振（SPR，把設計固定在晶片上）、Twist Bioscience 用 SPR（設計做成 Fc 融合後固定）、兩家都做反向生物膜干涉（BLI，毒素在感測器上、設計在溶液裡）。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>看過資料後，團隊訂了四條判準：兩家實驗室每一次重複都要是陽性（LqhIII 只有 Adaptyv Bio 測，就只看那家）；主篩選的每個 KD 都要 1 µM 或更緊；Twist 那邊擬合出的最大反應不得超過理論最大值；對無關蛋白質 CLEC12A 不得有高於背景的訊號。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>特異性另外查了三件事：對 CLEC12A 和卵白蛋白這兩個無關蛋白質的結合、對桿狀病毒顆粒的多反應性、以及和已知中和抗體的競爭，用來判斷結合位置是不是同一處。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>結果是 211 個裡有 17 個符合判準，每個只對一種毒素：Cn2 七個、AaH II 四個、AaH I 四個、LqhIII 兩個，Ts1 一個都沒有。其中 15 個在兩家實驗室都是陽性。最緊的 Cn2-B1 的 KD 在兩家都在個位數奈莫耳或更緊，而且會和已知在小鼠身上中和 Cn2 的抗體片段競爭。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>在兩家都是陽性的 35 個「設計加毒素」配對中，15 個通過全部四條判準，20 個沒過。沒過的 20 個裡，15 個是因為對 CLEC12A 有高於背景的訊號，3 個是對 AaH II 的 KD 超過 1 µM，1 個超過理論最大反應，最後 1 個在三次重複裡只有一次陽性。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>陽性對照也做了：對 Cn2 的三個抗體片段在三個預測器下得分 0.81 到 0.91，高於任何 Cn2 誘餌的最高 0.70。但針對其他毒素的片段就和誘餌分不太開，所以這些對照並不等價。serrumab 對 Ts1 有訊號，可是針對別種毒素做的四個抗體片段也有，因此這個對照結論不明。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul>
+<h2>哪裡出錯、怎麼處理</h2>
+<ul>
+<li>多毒素設計整組失敗。151 個多毒素設計沒有任何一個對一種以上的毒素符合判準。成功率隨毒素數量下降：單毒素 60 個裡 11 個（18%），雙 β 與三 α 合計 60 個裡 5 個（8%），針對全部五種的 91 個裡只有 1 個。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>團隊自己列出這可能來自模型能力、提示方式、可用的設計工具，或這種結合物本身是否做得出來，並沒有把責任全推給模型。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>追加的 31 個設計沒有任何一個成為結合物。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>Ts1 完全沒有結合物。報告提到該毒素的構築上有 C 端標籤，可能擋住了預測複合體中多數設計會接觸的 C 端殘基，不過另外兩種毒素的構築也有 C 端標籤卻仍測到結合，所以這個解釋不完整。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>生物安全分類器一開始擋住整個專案。處理方式不是解除限制，而是把工作移到公司內部環境進行。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<h2>做到哪一步，還不能做什麼</h2>
+<ul>
+<li>17 個結合物都還沒做中和試驗，不管是細胞環境還是活體。作者明說不宣稱做出了抗毒血清。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>一個結合物只對一種毒素有效，離「一劑對付多種毒液」還很遠。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>成本不低：光是運算就花了 49997 美元，合成、表現、純化、結合測量和可開發性測試的帳單將近 15 萬美元，預算是 20 萬美元。&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+<li>公司自己也說，一萬多個 GPU 小時遠超過多數研究者能取得的資源。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>211 個設計與其資料已公開釋出，可供他人檢驗。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup></li>
+<li>文章與技術報告由 Anthropic 發布，合作方的文章由 Citrini 自己撰寫，兩邊都有立場。&#8288;<sup><a href="#s1" aria-label="出處 1">1</a></sup>&#8288;<sup><a href="#s3" aria-label="出處 3">3</a></sup></li>
+</ul>
+<h2>可以照著做的方法</h2>
+<p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
+<ul>
+<li>評分門檻在看到任何設計分數之前就訂好，而且綁定誘餌與陰性對照的分位數，不是看了結果再挑。這是這個案子裡最值得學的一條。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>兩段式篩選：先用一顆種子大範圍篩，再把少數候選用五顆以上的種子重跑並排名，可以把算力花在刀口上。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>把同一批設計送兩家獨立實驗室，再要求「兩家每次重複都陽性」才算數，能擋掉單一平台的系統性誤差。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>一定要加無關蛋白質和多反應性的對照。這個案子裡沒通過判準的設計，多數就是栽在這裡。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>判準如果是事後才訂的，要在報告裡講清楚，否則讀者無法判斷成功率的意義。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>讓模型在送出前先把東西交給人審查，可以寫進追問裡當成硬規則。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+<li>模型事先說某個方向會失敗時，把這句話記下來，之後可以用來校準要不要相信它的判斷。&#8288;<sup><a href="#s2" aria-label="出處 2">2</a></sup></li>
+</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/claude-scorpion-toxin-binder-design" target="_blank" rel="noopener">Anthropic，Claude designs binders to scorpion toxins，2026/10/20</a></li><li id="s2"><a href="https://assets.claude.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf" target="_blank" rel="noopener">Anthropic 技術報告，2026/10/20</a></li><li id="s3"><a href="https://www.citriniresearch.com/p/citrini-therapeutics" target="_blank" rel="noopener">Citrini Research，Citrini Therapeutics，2026/10/20</a></li></ol></section><div class="pn"><a href="bio-protdesign.html">上一篇：讓模型自己跑完 15 個標靶的結合蛋白設計，外部實驗室測出 14 個成功</a><a href="bio-sijbrandij.html">下一篇：癌症病人把檢驗資料整理成單一真相來源，每月用 AI 串起新結果與文獻</a></div></div></main></body></html>
