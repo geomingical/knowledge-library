@@ -1,62 +1,71 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把主持人判讀基因叢集的方法做成系統，本人說每次都抓到自己漏看的東西</title><meta name="claude:search" content="把主持人判讀基因叢集的方法做成系統，本人說每次都抓到自己漏看的東西。Iain Cheeseman、Matteo Di Bernardo 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="把主持人判讀基因叢集的方法做成系統，本人說每次都抓到自己漏看的東西。Iain Cheeseman、Matteo Di Bernardo"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
-header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
-header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
-header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
-a{color:var(--link);text-underline-offset:3px}
-.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
-nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
-.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
-table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
-.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
-.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
-ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
-.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
-.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
-.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
-.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
-.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
-@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
-.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
-.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
-.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
-.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
-@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
-.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
-.nw td:last-child{background:none}.nw{min-width:1040px}
-@media(max-width:800px){.nw{min-width:0}}
-.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
-.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
-.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
-.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
-sup a{font-size:12px;text-decoration:none;padding:0 2px}
-.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
-.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
-.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
-.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
-.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
-.obs{max-width:46em}
-@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
-sup{line-height:0}
-</style></head><body><header><p class="back"><a href="index.html#f-bio">← 所有案例</a></p><p class="kick">生命科學、醫學</p><h1 style="font-size:clamp(28px,4vw,42px)">把主持人判讀基因叢集的方法做成系統，本人說每次都抓到自己漏看的東西</h1><dl class="meta"><dt>誰</dt><dd>Iain Cheeseman、Matteo Di Bernardo</dd><dt>團隊</dt><dd>麻省理工學院懷特黑德研究所與生物系（Cheeseman 實驗室）</dd><dt>領域</dt><dd>生命科學・細胞生物學、CRISPR 大規模影像篩選的結果判讀</dd><dt>時間</dt><dd>文章 2026/1/15 發表，系統已在實驗室日常使用</dd><dt>用的 AI</dt><dd>Claude（文章未列版本）；自建系統 MozzareLLM；上游影像分群流程 Brieflow</dd><dt>AI 做到哪</dt><dd>第 3 級：人帶領，AI 做完整個研究（方向和驗收由人決定）</dd><dt>結果狀態</dt><dd>公司文章／主持人自述／沒有量化評估或獨立重現</dd><dt>資料類型</dt><dd>公司文章／訪談</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把主持人判讀基因叢集的方法做成系統，本人說每次都抓到自己漏看的東西</title><meta name="description" content="把主持人判讀基因叢集的方法做成系統，本人說每次都抓到自己漏看的東西。Iain Cheeseman、Matteo Di Bernardo"><style>:root{color-scheme:light;--bg:#fff;--ink:#131a23;--mute:#53606e;--line:#d3dbe4;--soft:#f0f4f8;--deep:#0b3563;--on:#fff;--on2:#c5d6ea;--lime:#d6eaff;--onlime:#0b2a4d;--link:#0b4f8a;--coral:#ff6f59;--ct:#a93422}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1318;--ink:#e9eef4;--mute:#a7b4c2;--line:#36424f;--soft:#19212b;--deep:#0a2b50;--link:#9cc9f5;--ct:#ff9c8b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1318;--ink:#e9eef4;--mute:#a7b4c2;--line:#36424f;--soft:#19212b;--deep:#0a2b50;--link:#9cc9f5;--ct:#ff9c8b}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Inter,system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;font-weight:700;margin:0;text-wrap:balance}h1{font-size:clamp(30px,4.4vw,50px);line-height:1.18}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:19px;line-height:1.45}p{margin:0 0 16px}
+a{color:var(--link);text-underline-offset:4px;text-decoration-thickness:1px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+.in,.bar{padding-inline:max(16px,4vw,calc((100vw - 1160px)/2))}.in{padding-block:clamp(36px,5vw,68px)}
+.bar{position:sticky;top:0;z-index:9;background:var(--deep);color:var(--on);display:flex;align-items:center;gap:6px 28px;min-height:60px}
+.bar a{color:var(--on);text-decoration:none}.bar .home{font-weight:700;font-size:18px;margin-inline-end:auto;padding-block:12px}.bar nav{display:flex;gap:4px}.bar nav a{padding:8px 14px;border-radius:99px;font-size:16px;white-space:nowrap}.bar nav a:hover{background:#ffffff1f}.bar nav a[aria-current]{background:var(--lime);color:var(--onlime);font-weight:600}
+.deep{background:var(--deep);color:var(--on)}.deep a{color:var(--on)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px 56px;align-items:center;padding-top:clamp(24px,4vw,48px)}.hero p{font-size:18px;color:var(--on2);max-width:34em}.hero .lead{color:var(--on);font-size:20px;font-weight:600;margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid var(--on2)}.btn.a,.deep .btn.a{background:var(--lime);border-color:var(--lime);color:var(--onlime)}.btn:hover{text-decoration:underline}
+.ring{width:100%;max-width:430px;justify-self:center;display:block}.ring text{font-weight:600;font-size:17px;text-anchor:middle}
+.hd{margin-bottom:26px}.hd p{color:var(--mute);margin:8px 0 0;max-width:42em}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.goals a{display:flex;flex-direction:column;background:var(--soft);color:var(--ink);border-radius:14px;padding:20px;text-decoration:none;min-height:158px}.goals a:hover{background:var(--lime);color:var(--onlime)}.goals a:hover span{color:inherit}.goals b{font-size:19px;line-height:1.4}.goals span{color:var(--mute);font-size:15px;line-height:1.55;margin-top:4px}.goals i{font-style:normal;margin-top:auto;padding-top:12px;font-size:15px;font-weight:600}
+.path{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.path li{border-top:5px solid var(--lime);padding-top:14px}.path a{text-decoration:none;display:block}.path b{display:block;font-size:18px;line-height:1.45}.path a:hover b{text-decoration:underline}.path span{display:block;color:var(--on2);font-size:15px;line-height:1.65;margin-top:6px}.deep .hd p,.deep .end{color:var(--on2)}.deep .end a{color:var(--lime)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}.two p{margin:6px 0 0}
+.first{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.first li{border-top:1px solid var(--line)}.first a{display:block;padding:16px 0;text-decoration:none;color:var(--ink)}.first b{display:block;font-size:18px}.first a:hover b{text-decoration:underline;color:var(--link)}.first span{color:var(--mute);font-size:15px}
+.soft{background:var(--soft)}.loop{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 56px}.steps{margin:0;padding-inline-start:1.4em}.steps li{margin-bottom:12px}.steps li::marker{font-weight:700;color:var(--link)}.steps span{display:block;color:var(--mute);font-size:15px}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}details>:not(summary){max-width:46em}
+/* case finder */
+.find{padding-block:28px 0}.find h1{font-size:clamp(28px,3.4vw,40px)}.tools{padding-block:18px 14px;display:grid;gap:14px}
+.tools input,.tools select{font:inherit;font-size:16px;min-height:48px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);padding:0 20px;width:100%}.tools select{appearance:none;width:auto;min-height:44px;padding-inline-end:40px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:right 22px center,right 16px center;background-repeat:no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:inherit;cursor:pointer;margin:0}.tools select{margin:0}.chips button{font-size:16px;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);white-space:nowrap}.chips button:hover{border-color:var(--link)}.chips button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:var(--bg);font-weight:600}
+.sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stat{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0;font-weight:600}.stat button,.plain{border:0;background:none;padding:8px 0;min-height:44px;text-decoration:underline;color:var(--link);text-underline-offset:4px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cards a{display:flex;flex-direction:column;height:100%;background:var(--soft);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink)}.cards a:hover b{text-decoration:underline}.cards b{font-size:18px;line-height:1.5}.cards small{color:var(--mute);font-size:15px;line-height:1.5;margin:4px 0 14px}.tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;line-height:1.5}
+.v{padding:3px 12px;border-radius:99px;font-weight:600;font-size:14px;border:1.5px solid var(--line)}.v.a{background:var(--lime);border-color:var(--lime);color:var(--onlime)}.v.c{border-color:var(--coral);color:var(--ct)}
+.m{display:inline-flex;gap:3px;vertical-align:middle;margin-inline-end:8px}.m i{width:13px;height:8px;border-radius:2px;background:var(--line)}.m i.on{background:var(--link)}
+.more{display:block;margin:28px auto 0;min-height:50px;padding:0 28px;border-radius:99px;border:1.5px solid var(--link);background:none;color:var(--link);font-weight:600}
+/* reading */
+.top{padding-block:22px 34px}.top h1{font-size:clamp(27px,3.5vw,42px);line-height:1.28;max-width:24em}.crumb{margin:0 0 18px;font-size:16px}.crumb a{display:inline-block;padding:6px 0}.top .who{color:var(--on2);margin:14px 0 0}
+.facts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;padding-block:24px;background:var(--soft)}.facts h2{font-size:15px;font-weight:400;color:var(--mute);margin-bottom:6px}.facts p{margin:0;font-size:16px;line-height:1.6}.facts .v{display:inline-block;margin-inline-end:8px;background-color:var(--bg)}.facts .v.a{background:var(--lime)}
+.read{display:grid;grid-template-columns:230px minmax(0,46em);gap:0 64px;align-items:start}.toc{position:sticky;top:84px;font-size:16px;line-height:1.5}.toc a{display:block;padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--mute)}.toc a:hover{color:var(--ink);text-decoration:underline}.toc a.on{background:var(--soft);color:var(--ink);font-weight:600}.toc .do{background:var(--lime);color:var(--onlime);font-weight:600;margin-bottom:10px;border-radius:99px;padding:11px 18px}.toc .do.on,.toc .do:hover{background:var(--lime);color:var(--onlime)}
+article section{padding-bottom:36px}article h2{margin-bottom:14px;font-size:27px}article h3{margin:24px 0 8px}article ul,article ol{margin:0 0 16px;padding-inline-start:1.4em}article li{margin-bottom:8px}article section.doit{background:var(--lime);color:var(--onlime);border-radius:16px;padding:28px 30px 16px;margin-bottom:40px;--link:#0a447a;--soft:#bcdaf7;--line:#9cc0e4;--mute:#34506e;--bg:#eef6ff;--ink:#0b2a4d}
+blockquote{margin:18px 0;padding:18px 22px;background:var(--soft);border-radius:12px}blockquote p{margin:0}blockquote .en{display:block;font-weight:600;margin-bottom:4px}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}pre{background:var(--soft);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.6}pre code{padding:0;background:none}
+.scroll{overflow-x:auto;margin-bottom:18px}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--ink)}td code{background:none;padding:0;font:inherit;white-space:nowrap;font-variant-numeric:tabular-nums}
+sup{line-height:0}sup a{font-size:12px;text-decoration:none;padding:4px 3px}.src{font-size:16px;overflow-wrap:anywhere}.src li:target{background:var(--lime);color:var(--onlime)}.src li:target a{color:inherit}
+dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 16px;margin:0 0 20px;font-size:16px}dt{color:var(--mute)}dd{margin:0}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:15px;padding-block:24px 40px;display:flex;flex-wrap:wrap;gap:6px 26px}
+@media(max-width:1000px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goals a{min-height:130px}.path{grid-template-columns:minmax(0,1fr);gap:0}.path li{border-top:1px solid #ffffff40;padding:14px 0}.path li:first-child{border-top:5px solid var(--lime)}}
+@media(max-width:860px){html{scroll-padding-top:70px}.bar{position:static;flex-wrap:wrap;padding-block:4px 10px}.bar .home{flex:1 0 100%}.bar nav{width:100%;justify-content:space-between}.bar nav a{padding:8px 11px}.bar nav a:first-child{margin-inline-start:-4px}
+.hero,.two,.first,.loop,.cards,.facts{grid-template-columns:minmax(0,1fr)}.ring{max-width:310px}.facts{gap:16px}
+.read{display:block;padding-top:0}.toc{top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;margin-inline:calc(-1*max(16px,4vw));padding:10px max(16px,4vw);border-bottom:1px solid var(--line);margin-bottom:28px;scrollbar-width:none}.toc a,.toc .do{flex:none;margin:0;padding:9px 14px;white-space:nowrap;font-size:15px}
+article section.doit{margin-inline:-6px;padding:22px 20px 10px}th,td{min-width:5.6em;padding:10px}th:first-child,td:first-child{min-width:8em}}
+@media(max-width:480px){.goals a{padding:16px;min-height:150px}.goals b{font-size:17px}.goals span{font-size:14px}.goals{gap:10px}.bar nav a{font-size:15px;padding:8px 9px}.tools .chips::-webkit-scrollbar,.toc::-webkit-scrollbar{display:none}.tools .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px;min-height:52px;scrollbar-width:none}.tools select{flex:none}.tools{gap:6px}.find{padding-block:20px 0}.chips button{flex:none}}
+.lvls{display:grid;gap:2px;margin:0}.lvls a{display:block;text-decoration:none;padding:9px 14px;border-radius:10px}.lvls a:hover{background:#ffffff1c}.lvls b{font-size:16px}.lvls small{color:var(--on2);font-size:14px;margin-inline-start:8px}.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--lime)}.lvls a:nth-child(n+4) .dots i{background:var(--coral)}.lvls+p{font-size:14px!important;margin:10px 14px 0}
+.fields{display:flex;flex-wrap:wrap;gap:10px}.fields a{border:1.5px solid var(--line);border-radius:99px;padding:9px 18px;text-decoration:none;color:var(--ink)}.fields a:hover{border-color:var(--link);text-decoration:underline}.fields span{color:var(--mute);margin-inline-start:6px}
+.how{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.how a{display:block;padding:18px 0;border-top:1px solid #ffffff45;text-decoration:none;font-weight:600;font-size:18px;height:100%}.how a:hover{text-decoration:underline}
+.s{font-size:14px;color:var(--ink)}@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.how a{padding:14px 0}}
+</style></head><body><div class="bar"><a class="home" href="index.html">科學家怎麼用 AI</a><nav aria-label="主選單"><a href="cases.html" aria-current=page>找案例</a><a href="methods.html">十五個方法</a><a href="index.html#state">做到哪一步</a></nav></div><header class="deep"><div class="in top"><p class="crumb"><a id="back" href="cases.html?g=data">← 回到案例清單</a></p><h1>把主持人判讀基因叢集的方法做成系統，本人說每次都抓到自己漏看的東西</h1><p class="who">Iain Cheeseman、Matteo Di Bernardo</p></div></header>
+<div class="in facts"><div><h2>AI 參與程度</h2><p><span class=m aria-hidden=true><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span><b>人帶領，AI 做完整個研究</b><br>方向和驗收由人決定</p></div><div><h2>用的 AI</h2><p>Claude（文章未列版本）；自建系統 MozzareLLM；上游影像分群流程 Brieflow</p></div><div><h2>結果狀態</h2><p>公司文章／主持人自述／沒有量化評估或獨立重現</p></div></div>
+<main><div class="in read"><nav class="toc" aria-label="這一頁的內容"><a href="#m8" class=do>直接看怎麼照做</a><a href="#m1">問題</a><a href="#m2">設定</a><a href="#m3">步驟</a><a href="#m4">人和 AI 分工</a><a href="#m5">怎麼確認</a><a href="#m6">出錯和處理</a><a href="#m7">做到哪一步</a><a href="#src">出處</a></nav><article><section id="m1"><h2>要解決什麼問題</h2>
 <p>先用日常話說明題目。想知道一個基因在做什麼，常見做法是把它從細胞裡拿掉，看會壞掉什麼。基因編輯工具 CRISPR 讓這件事可以精準地大規模進行。</p>
 <p>這個實驗室用 CRISPR 在數千萬個人類細胞中剔除數千個不同的基因，然後幫每個細胞拍照，看看發生什麼變化。影像上的規律是：功能相近的基因被移除後，造成的損壞也長得相近。</p>
 <p>軟體可以偵測這些模式並自動把基因分群，實驗室也自己建了一條流程叫 Brieflow 來做這件事。但「這些分群代表什麼意思」仍然要人類專家一個基因一個基因地翻文獻：為什麼這些基因被分在一起、有什麼共同點、這是已知的生物關係還是新東西。</p>
 <p>瓶頸的規模很明確：一次篩選就能產生數百個叢集，而大多數叢集從來沒被調查過，純粹因為實驗室沒有時間、人力，也沒有關於細胞各種活動的足夠深入知識。</p>
 <p>多年來判讀工作都是主持人本人在做。對方估計自己能憑記憶說出約 5000 個基因的功能，但即使如此，要有效分析這些資料仍然要花上數百小時。</p>
-<h2>怎麼設定</h2>
+</section><section id="m2"><h2>怎麼設定</h2>
 <ul>
 <li>發起人是博士生 Di Bernardo，目標是把主持人的判讀方法自動化。</li>
 <li>關鍵在前期訪談：和主持人密切合作，弄清楚對方究竟怎麼做判讀，包含會查哪些資料來源、在找什麼模式、什麼樣的發現才算有趣。</li>
 <li>然後把這套方法做成一個以 Claude 為核心的系統，名為 MozzareLLM。</li>
 <li>系統的輸入是一組基因叢集。</li>
 </ul>
-<h2>一步一步怎麼做</h2>
+</section><section id="m3"><h2>一步一步怎麼做</h2>
 <p>系統接到一個基因叢集後，做的是專家會做的三件事。</p>
 <ol>
 <li>指出這些基因可能共享哪個生物過程。</li>
@@ -64,13 +73,13 @@ sup{line-height:0}
 <li>點出哪些值得後續追查。</li>
 </ol>
 <p>另外一個被主持人特別強調的設計是：系統會對自己的發現給出信心程度。</p>
-<h2>人做了什麼，AI 做了什麼</h2>
+</section><section id="m4"><h2>人做了什麼，AI 做了什麼</h2>
 <ul>
 <li>人提供判讀方法論（等於把隱性知識寫出來）、看結果、決定要不要投入資源追查。</li>
 <li>AI 做叢集的解釋、文獻整合、標注研究程度、排出追查優先順序，並附上信心程度。</li>
 <li>主持人說信心程度這一項很關鍵，因為它幫助自己決定要不要投入更多資源去追系統的結論。</li>
 </ul>
-<h2>怎麼確認結果是對的</h2>
+</section><section id="m5"><h2>怎麼確認結果是對的</h2>
 <p>本節的內容出自 Anthropic 自己發布的文章和其中的訪談，沒有量化評估，也沒有外部重現。</p>
 <ul>
 <li>主持人的說法是，系統持續抓到自己漏看的東西，而且這些發現是可以理解和驗證的。原話如下。</li>
@@ -81,15 +90,15 @@ sup{line-height:0}
 <ul>
 <li>建置過程中有做模型比較：Di Bernardo 測試了多個 AI 模型，文章說 Claude 表現勝過其他選項，其中一個例子是它正確辨認出一條 RNA 修飾路徑，而其他模型把那個訊號當成隨機雜訊而忽略。這個比較是公司文章的說法，沒有提供評估方法或筆數。</li>
 </ul>
-<h2>哪裡出錯、怎麼處理</h2>
+</section><section id="m6"><h2>哪裡出錯、怎麼處理</h2>
 <p>來源沒有說明這個系統出過什麼錯或怎麼處理。文章只在整體結論提到這些系統都不完美。</p>
-<h2>做到哪一步，還不能做什麼</h2>
+</section><section id="m7"><h2>做到哪一步，還不能做什麼</h2>
 <ul>
 <li>系統目前是加速既有判讀工作並額外帶出一些生物發現，但文章沒有提供命中率、錯誤率之類的量化結果，也沒有說明「抓到漏看的東西」有幾次、後來驗證了幾個。</li>
 <li>兩人的構想是把 Claude 註解過的資料集公開，讓其他領域的專家去追自己實驗室沒時間處理的叢集。舉的例子是研究粒線體的學者可以去看這個團隊標記了但從未調查的粒線體叢集。這是計畫，不是已完成的事。</li>
 <li>如果其他實驗室把這套系統用在自己的 CRISPR 實驗上，可能加速那些功能多年未知的基因的判讀與驗證。這同樣是文章的展望。</li>
 </ul>
-<h2>可以照著做的方法</h2>
+</section><section id="m8" class=doit><h2>可以照著做的方法</h2>
 <p>以下是整理者根據上述來源整理的做法建議，不是來源原文的條列。</p>
 <ul>
 <li>要自動化一位專家的判讀，第一步不是寫程式，是訪談：把對方查哪些資料來源、看什麼模式、什麼算有趣，一條一條問出來並寫下來。隱性知識不寫出來，模型只會自己亂發揮。</li>
@@ -97,4 +106,6 @@ sup{line-height:0}
 <li>區分「研究透徹」和「很少被研究」的對象，這對決定後續投入很有用。</li>
 <li>選題時先確認瓶頸在哪：這個實驗室的瓶頸在判讀而不在產生資料，所以自動化就對準判讀。</li>
 <li>建系統時實際比較多個模型，並記下具體的差異案例，而不是只憑印象選。</li>
-</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/scientists-accelerate-research" target="_blank" rel="noopener">Anthropic，How scientists are using Claude to accelerate research and discovery，2026/1/15</a></li></ol></section><div class="pn"><a href="bio-biomni.html">上一篇：史丹佛通用生醫代理 Biomni：九個月內 15000 位科學家跑了十萬個工作流程</a><a href="bio-cohen.html">下一篇：神經科學家把 Claude 當博士後帶，完成 2.36 億次按鍵的分析</a></div></div></main></body></html>
+</ul></section><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://www.anthropic.com/research/scientists-accelerate-research" target="_blank" rel="noopener">Anthropic，How scientists are using Claude to accelerate research and discovery，2026/1/15</a></li></ol></section><details><summary>案例資料：團隊、領域、時間</summary><dl style="margin-top:6px"><dt>誰</dt><dd>Iain Cheeseman、Matteo Di Bernardo</dd><dt>團隊</dt><dd>麻省理工學院懷特黑德研究所與生物系（Cheeseman 實驗室）</dd><dt>領域</dt><dd>生命科學・細胞生物學、CRISPR 大規模影像篩選的結果判讀</dd><dt>時間</dt><dd>文章 2026/1/15 發表，系統已在實驗室日常使用</dd><dt>資料類型</dt><dd>公司文章／訪談</dd></dl></details></article></div>
+<section class="soft"><div class="in"><div class="hd"><h2>接著看：分析資料</h2></div><ul class="cards" style="--soft:var(--bg)"><li data-g="data" data-l="2" data-f="bio" data-p="0" data-s="神經科學家把 claude 當博士後帶，完成 2.36 億次按鍵的分析 mike x cohen 獨立研究者（原為神經科學教授） 生命科學・神經科學與行為（打字錯誤的時間動態） claude opus 4.8（用瀏覽器版，不是本機安裝的 claude code） 生命科學、醫學 分析資料"><a href="bio-cohen.html"><b>神經科學家把 Claude 當博士後帶，完成 2.36 億次按鍵的分析</b><small>Mike X Cohen</small><span class="tags"><span class="v">生醫</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i></i><i></i><i></i></span>完成指定步驟</span><span class="s">本人報告</span></span></a></li><li data-g="code data" data-l="2" data-f="bio" data-p="0" data-s="用果蠅行為分析流程測代理：單一步驟多半做得出來，整條串起來沒成功 kai a. horstmann、ethan lin、alice a. robie、jennifer j. sun、kristin branson 康乃爾大學；霍華休斯醫學研究所 janelia 研究園區 生命科學・行為神經科學的資料分析流程、代理評估 claude-code 搭 claude-opus-4-6、codex 搭 gpt-5.4、terminus-2 搭 claude-opus-4-6、terminus-2 搭 gpt-5.4 生命科學、醫學 寫程式和跑模擬 分析資料"><a href="bio-neuropipe.html"><b>用果蠅行為分析流程測代理：單一步驟多半做得出來，整條串起來沒成功</b><small>Kai A. Horstmann、Ethan Lin、Alice A. Robie、Jennif…</small><span class="tags"><span class="v">生醫</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i></i><i></i><i></i></span>完成指定步驟</span><span class="s">已經同行審查</span></span></a></li><li data-g="data lit" data-l="1" data-f="bio" data-p="0" data-s="癌症病人把檢驗資料整理成單一真相來源，每月用 ai 串起新結果與文獻 sid sijbrandij；協助者 jacob stern gitlab 共同創辦人本人與一個小團隊，合作對象包含臨床醫師、檢驗實驗室與外部專科醫師 生命科學・個人化癌症治療、病人主導的研究流程 chatgpt（文章未列版本） 生命科學、醫學 分析資料 讀文獻和史料"><a href="bio-sijbrandij.html"><b>癌症病人把檢驗資料整理成單一真相來源，每月用 AI 串起新結果與文獻</b><small>Sid Sijbrandij</small><span class="tags"><span class="v">生醫</span><span><span class=m aria-hidden=true><i class=on></i><i></i><i></i><i></i><i></i></span>助手</span><span class="s">本人報告</span></span></a></li><li data-g="data check" data-l="2" data-f="bio" data-p="0" data-s="用 120 道人工核對的查詢測六套 ai 系統，發現抓資料這一步就先錯了 ferdous nasri、mark gurev、patrick varilly、krithik ramesh、nuala a. o&#x27;leary、jonah cool、bernhard y. renard、pardis c. sabeti、laura luebbert 等 波茨坦大學哈索普拉特納研究所、博德研究所、麻省理工學院、futurehouse、lyra labs、美國國家生物技術資訊中心、哈佛大學、霍華休斯醫學研究所、anthropic 生命科學・病毒基因組資料檢索、ai 代理評估 biomni（後端 claude sonnet 4）、edison analysis、gpt-5.2-pro、gpt-5.5、claude sonnet 4、claude opus 4.7（後四者都配網路搜尋與程式執行） 生命科學、醫學 分析資料 查錯和重現"><a href="bio-virbench.html"><b>用 120 道人工核對的查詢測六套 AI 系統，發現抓資料這一步就先錯了</b><small>Ferdous Nasri、Mark Gurev、Patrick Varilly、Krithik…</small><span class="tags"><span class="v">生醫</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i></i><i></i><i></i></span>完成指定步驟</span><span class="s">預印本</span></span></a></li></ul><p style="margin:22px 0 0"><a href="cases.html?g=data">看這一類全部 34 個案例</a></p></div></section></main><script>{const t=[...document.querySelectorAll(".toc a")],h=t.map(a=>document.getElementById(a.hash.slice(1))),box=document.querySelector(".toc");let was;const f=()=>{let c=null,y=-1e9;h.forEach((s,i)=>{const r=s.getBoundingClientRect().top;if(r<innerHeight*.3&&r>y){y=r;c=t[i]}});if(c===was)return;was=c;t.forEach(a=>{a.classList.toggle("on",a===c);a===c?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});if(c&&box.scrollWidth>box.clientWidth)box.scrollLeft=c.offsetLeft-60};addEventListener("scroll",f,{passive:true});f();
+const b=document.getElementById("back");if(b){let q="";try{q=sessionStorage.sci||""}catch{}if(q)b.href="cases.html?"+q;b.onclick=e=>{if(/\/cases\.html/.test(document.referrer)&&!location.hash&&history.length>1&&!e.metaKey&&!e.ctrlKey){e.preventDefault();history.back()}else try{sessionStorage.sciB=1}catch{}}}}</script><footer class="in foot"><a href="../index.html#collection">回到知識書庫</a><a href="index.html#method">怎麼整理的</a></footer></body></html>

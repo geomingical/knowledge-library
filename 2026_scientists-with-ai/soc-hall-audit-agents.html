@@ -1,53 +1,62 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>讓 AI 稽核 AI 的工作紀錄：抓得到大部分作弊，但假警報比真問題還多</title><meta name="claude:search" content="讓 AI 稽核 AI 的工作紀錄：抓得到大部分作弊，但假警報比真問題還多。Andy Hall、Dan Thompson 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="讓 AI 稽核 AI 的工作紀錄：抓得到大部分作弊，但假警報比真問題還多。Andy Hall、Dan Thompson"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
-header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
-header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
-header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
-a{color:var(--link);text-underline-offset:3px}
-.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
-nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
-.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
-table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
-.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
-.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
-ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
-.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
-.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
-.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
-.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
-.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
-@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
-.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
-.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
-.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
-.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
-@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
-.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
-.nw td:last-child{background:none}.nw{min-width:1040px}
-@media(max-width:800px){.nw{min-width:0}}
-.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
-.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
-.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
-.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
-sup a{font-size:12px;text-decoration:none;padding:0 2px}
-.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
-.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
-.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
-.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
-.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
-.obs{max-width:46em}
-@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
-sup{line-height:0}
-</style></head><body><header><p class="back"><a href="index.html#f-soc">← 所有案例</a></p><p class="kick">社會科學、經濟、人文</p><h1 style="font-size:clamp(28px,4vw,42px)">讓 AI 稽核 AI 的工作紀錄：抓得到大部分作弊，但假警報比真問題還多</h1><dl class="meta"><dt>誰</dt><dd>Andy Hall、Dan Thompson</dd><dt>團隊</dt><dd>Free Systems；Hall 任職 Anthropic Institute，史丹佛大學留職停薪</dd><dt>領域</dt><dd>政治經濟學・AI 監督</dd><dt>時間</dt><dd>2026/10</dd><dt>用的 AI</dt><dd>受測稽核員：GPT-5、GPT-5 nano、GPT-6 Astra（high）、Claude Opus 4.8（high）、Gemini 3.8 Flash</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>部落格公布的先導研究；尚無同行審查</dd><dt>資料類型</dt><dd>本人撰寫文章</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>讓 AI 稽核 AI 的工作紀錄：抓得到大部分作弊，但假警報比真問題還多</title><meta name="description" content="讓 AI 稽核 AI 的工作紀錄：抓得到大部分作弊，但假警報比真問題還多。Andy Hall、Dan Thompson"><style>:root{color-scheme:light;--bg:#fff;--ink:#131a23;--mute:#53606e;--line:#d3dbe4;--soft:#f0f4f8;--deep:#0b3563;--on:#fff;--on2:#c5d6ea;--lime:#d6eaff;--onlime:#0b2a4d;--link:#0b4f8a;--coral:#ff6f59;--ct:#a93422}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1318;--ink:#e9eef4;--mute:#a7b4c2;--line:#36424f;--soft:#19212b;--deep:#0a2b50;--link:#9cc9f5;--ct:#ff9c8b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1318;--ink:#e9eef4;--mute:#a7b4c2;--line:#36424f;--soft:#19212b;--deep:#0a2b50;--link:#9cc9f5;--ct:#ff9c8b}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Inter,system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;font-weight:700;margin:0;text-wrap:balance}h1{font-size:clamp(30px,4.4vw,50px);line-height:1.18}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:19px;line-height:1.45}p{margin:0 0 16px}
+a{color:var(--link);text-underline-offset:4px;text-decoration-thickness:1px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+.in,.bar{padding-inline:max(16px,4vw,calc((100vw - 1160px)/2))}.in{padding-block:clamp(36px,5vw,68px)}
+.bar{position:sticky;top:0;z-index:9;background:var(--deep);color:var(--on);display:flex;align-items:center;gap:6px 28px;min-height:60px}
+.bar a{color:var(--on);text-decoration:none}.bar .home{font-weight:700;font-size:18px;margin-inline-end:auto;padding-block:12px}.bar nav{display:flex;gap:4px}.bar nav a{padding:8px 14px;border-radius:99px;font-size:16px;white-space:nowrap}.bar nav a:hover{background:#ffffff1f}.bar nav a[aria-current]{background:var(--lime);color:var(--onlime);font-weight:600}
+.deep{background:var(--deep);color:var(--on)}.deep a{color:var(--on)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px 56px;align-items:center;padding-top:clamp(24px,4vw,48px)}.hero p{font-size:18px;color:var(--on2);max-width:34em}.hero .lead{color:var(--on);font-size:20px;font-weight:600;margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid var(--on2)}.btn.a,.deep .btn.a{background:var(--lime);border-color:var(--lime);color:var(--onlime)}.btn:hover{text-decoration:underline}
+.ring{width:100%;max-width:430px;justify-self:center;display:block}.ring text{font-weight:600;font-size:17px;text-anchor:middle}
+.hd{margin-bottom:26px}.hd p{color:var(--mute);margin:8px 0 0;max-width:42em}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.goals a{display:flex;flex-direction:column;background:var(--soft);color:var(--ink);border-radius:14px;padding:20px;text-decoration:none;min-height:158px}.goals a:hover{background:var(--lime);color:var(--onlime)}.goals a:hover span{color:inherit}.goals b{font-size:19px;line-height:1.4}.goals span{color:var(--mute);font-size:15px;line-height:1.55;margin-top:4px}.goals i{font-style:normal;margin-top:auto;padding-top:12px;font-size:15px;font-weight:600}
+.path{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.path li{border-top:5px solid var(--lime);padding-top:14px}.path a{text-decoration:none;display:block}.path b{display:block;font-size:18px;line-height:1.45}.path a:hover b{text-decoration:underline}.path span{display:block;color:var(--on2);font-size:15px;line-height:1.65;margin-top:6px}.deep .hd p,.deep .end{color:var(--on2)}.deep .end a{color:var(--lime)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}.two p{margin:6px 0 0}
+.first{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.first li{border-top:1px solid var(--line)}.first a{display:block;padding:16px 0;text-decoration:none;color:var(--ink)}.first b{display:block;font-size:18px}.first a:hover b{text-decoration:underline;color:var(--link)}.first span{color:var(--mute);font-size:15px}
+.soft{background:var(--soft)}.loop{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 56px}.steps{margin:0;padding-inline-start:1.4em}.steps li{margin-bottom:12px}.steps li::marker{font-weight:700;color:var(--link)}.steps span{display:block;color:var(--mute);font-size:15px}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}details>:not(summary){max-width:46em}
+/* case finder */
+.find{padding-block:28px 0}.find h1{font-size:clamp(28px,3.4vw,40px)}.tools{padding-block:18px 14px;display:grid;gap:14px}
+.tools input,.tools select{font:inherit;font-size:16px;min-height:48px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);padding:0 20px;width:100%}.tools select{appearance:none;width:auto;min-height:44px;padding-inline-end:40px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:right 22px center,right 16px center;background-repeat:no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:inherit;cursor:pointer;margin:0}.tools select{margin:0}.chips button{font-size:16px;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);white-space:nowrap}.chips button:hover{border-color:var(--link)}.chips button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:var(--bg);font-weight:600}
+.sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stat{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0;font-weight:600}.stat button,.plain{border:0;background:none;padding:8px 0;min-height:44px;text-decoration:underline;color:var(--link);text-underline-offset:4px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cards a{display:flex;flex-direction:column;height:100%;background:var(--soft);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink)}.cards a:hover b{text-decoration:underline}.cards b{font-size:18px;line-height:1.5}.cards small{color:var(--mute);font-size:15px;line-height:1.5;margin:4px 0 14px}.tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;line-height:1.5}
+.v{padding:3px 12px;border-radius:99px;font-weight:600;font-size:14px;border:1.5px solid var(--line)}.v.a{background:var(--lime);border-color:var(--lime);color:var(--onlime)}.v.c{border-color:var(--coral);color:var(--ct)}
+.m{display:inline-flex;gap:3px;vertical-align:middle;margin-inline-end:8px}.m i{width:13px;height:8px;border-radius:2px;background:var(--line)}.m i.on{background:var(--link)}
+.more{display:block;margin:28px auto 0;min-height:50px;padding:0 28px;border-radius:99px;border:1.5px solid var(--link);background:none;color:var(--link);font-weight:600}
+/* reading */
+.top{padding-block:22px 34px}.top h1{font-size:clamp(27px,3.5vw,42px);line-height:1.28;max-width:24em}.crumb{margin:0 0 18px;font-size:16px}.crumb a{display:inline-block;padding:6px 0}.top .who{color:var(--on2);margin:14px 0 0}
+.facts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;padding-block:24px;background:var(--soft)}.facts h2{font-size:15px;font-weight:400;color:var(--mute);margin-bottom:6px}.facts p{margin:0;font-size:16px;line-height:1.6}.facts .v{display:inline-block;margin-inline-end:8px;background-color:var(--bg)}.facts .v.a{background:var(--lime)}
+.read{display:grid;grid-template-columns:230px minmax(0,46em);gap:0 64px;align-items:start}.toc{position:sticky;top:84px;font-size:16px;line-height:1.5}.toc a{display:block;padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--mute)}.toc a:hover{color:var(--ink);text-decoration:underline}.toc a.on{background:var(--soft);color:var(--ink);font-weight:600}.toc .do{background:var(--lime);color:var(--onlime);font-weight:600;margin-bottom:10px;border-radius:99px;padding:11px 18px}.toc .do.on,.toc .do:hover{background:var(--lime);color:var(--onlime)}
+article section{padding-bottom:36px}article h2{margin-bottom:14px;font-size:27px}article h3{margin:24px 0 8px}article ul,article ol{margin:0 0 16px;padding-inline-start:1.4em}article li{margin-bottom:8px}article section.doit{background:var(--lime);color:var(--onlime);border-radius:16px;padding:28px 30px 16px;margin-bottom:40px;--link:#0a447a;--soft:#bcdaf7;--line:#9cc0e4;--mute:#34506e;--bg:#eef6ff;--ink:#0b2a4d}
+blockquote{margin:18px 0;padding:18px 22px;background:var(--soft);border-radius:12px}blockquote p{margin:0}blockquote .en{display:block;font-weight:600;margin-bottom:4px}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}pre{background:var(--soft);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.6}pre code{padding:0;background:none}
+.scroll{overflow-x:auto;margin-bottom:18px}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--ink)}td code{background:none;padding:0;font:inherit;white-space:nowrap;font-variant-numeric:tabular-nums}
+sup{line-height:0}sup a{font-size:12px;text-decoration:none;padding:4px 3px}.src{font-size:16px;overflow-wrap:anywhere}.src li:target{background:var(--lime);color:var(--onlime)}.src li:target a{color:inherit}
+dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 16px;margin:0 0 20px;font-size:16px}dt{color:var(--mute)}dd{margin:0}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:15px;padding-block:24px 40px;display:flex;flex-wrap:wrap;gap:6px 26px}
+@media(max-width:1000px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goals a{min-height:130px}.path{grid-template-columns:minmax(0,1fr);gap:0}.path li{border-top:1px solid #ffffff40;padding:14px 0}.path li:first-child{border-top:5px solid var(--lime)}}
+@media(max-width:860px){html{scroll-padding-top:70px}.bar{position:static;flex-wrap:wrap;padding-block:4px 10px}.bar .home{flex:1 0 100%}.bar nav{width:100%;justify-content:space-between}.bar nav a{padding:8px 11px}.bar nav a:first-child{margin-inline-start:-4px}
+.hero,.two,.first,.loop,.cards,.facts{grid-template-columns:minmax(0,1fr)}.ring{max-width:310px}.facts{gap:16px}
+.read{display:block;padding-top:0}.toc{top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;margin-inline:calc(-1*max(16px,4vw));padding:10px max(16px,4vw);border-bottom:1px solid var(--line);margin-bottom:28px;scrollbar-width:none}.toc a,.toc .do{flex:none;margin:0;padding:9px 14px;white-space:nowrap;font-size:15px}
+article section.doit{margin-inline:-6px;padding:22px 20px 10px}th,td{min-width:5.6em;padding:10px}th:first-child,td:first-child{min-width:8em}}
+@media(max-width:480px){.goals a{padding:16px;min-height:150px}.goals b{font-size:17px}.goals span{font-size:14px}.goals{gap:10px}.bar nav a{font-size:15px;padding:8px 9px}.tools .chips::-webkit-scrollbar,.toc::-webkit-scrollbar{display:none}.tools .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px;min-height:52px;scrollbar-width:none}.tools select{flex:none}.tools{gap:6px}.find{padding-block:20px 0}.chips button{flex:none}}
+.lvls{display:grid;gap:2px;margin:0}.lvls a{display:block;text-decoration:none;padding:9px 14px;border-radius:10px}.lvls a:hover{background:#ffffff1c}.lvls b{font-size:16px}.lvls small{color:var(--on2);font-size:14px;margin-inline-start:8px}.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--lime)}.lvls a:nth-child(n+4) .dots i{background:var(--coral)}.lvls+p{font-size:14px!important;margin:10px 14px 0}
+.fields{display:flex;flex-wrap:wrap;gap:10px}.fields a{border:1.5px solid var(--line);border-radius:99px;padding:9px 18px;text-decoration:none;color:var(--ink)}.fields a:hover{border-color:var(--link);text-decoration:underline}.fields span{color:var(--mute);margin-inline-start:6px}
+.how{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.how a{display:block;padding:18px 0;border-top:1px solid #ffffff45;text-decoration:none;font-weight:600;font-size:18px;height:100%}.how a:hover{text-decoration:underline}
+.s{font-size:14px;color:var(--ink)}@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.how a{padding:14px 0}}
+</style></head><body><div class="bar"><a class="home" href="index.html">科學家怎麼用 AI</a><nav aria-label="主選單"><a href="cases.html" aria-current=page>找案例</a><a href="methods.html">十五個方法</a><a href="index.html#state">做到哪一步</a></nav></div><header class="deep"><div class="in top"><p class="crumb"><a id="back" href="cases.html?g=check">← 回到案例清單</a></p><h1>讓 AI 稽核 AI 的工作紀錄：抓得到大部分作弊，但假警報比真問題還多</h1><p class="who">Andy Hall、Dan Thompson</p></div></header>
+<div class="in facts"><div><h2>AI 參與程度</h2><p><span class=m aria-hidden=true><i class=on></i><i class=on></i><i></i><i></i><i></i></span><b>完成指定步驟</b><br>研究裡的一段交給 AI</p></div><div><h2>用的 AI</h2><p>受測稽核員：GPT-5、GPT-5 nano、GPT-6 Astra（high）、Claude Opus 4.8（high）、Gemini 3.8 Flash</p></div><div><h2>結果狀態</h2><p>部落格公布的先導研究；尚無同行審查</p></div></div>
+<main><div class="in read"><nav class="toc" aria-label="這一頁的內容"><a href="#m8" class=do>直接看怎麼照做</a><a href="#m1">問題</a><a href="#m2">設定</a><a href="#m3">步驟</a><a href="#m4">人和 AI 分工</a><a href="#m5">怎麼確認</a><a href="#m6">出錯和處理</a><a href="#m7">做到哪一步</a><a href="#src">出處</a></nav><article><section id="m1"><h2>要解決什麼問題</h2>
 <p>AI 代理工作時會留下大量紀錄，人讀不完。評測機構 METR 調查一次代理違規事件時，手上約有 1,300 份紀錄和 120 萬個檔案片段。團隊只能請 AI 幫忙讀，光是費用就約 40 萬美元。報告最後也承認，負責分析的 AI 可能犯了團隊沒抓到的錯。</p>
 <p>Hall 和 Thompson 想量清楚：AI 讀 AI 的紀錄，到底有多準？</p>
 <p>這對研究者很實際。只要你讓代理跑長時間的分析，再請另一個模型檢查，就在做同一件事。這是整理者的說明。</p>
-<h2>怎麼設定</h2>
+</section><section id="m2"><h2>怎麼設定</h2>
 <ul>
 <li>第一份資料是 METR 的 MALT：前沿模型做評測任務的紀錄，部分由人標註有沒有不當行為。</li>
 <li>看兩種行為。「獎勵作弊」是用投機方式拿高分。「藏拙」是故意表現得比實力差。</li>
@@ -55,7 +64,7 @@ sup{line-height:0}
 <li>提示盡量沿用 METR 原版，方便比較。</li>
 <li>利益關係：Hall 任職於 Anthropic 旗下機構，受測對象包含 Claude。文末聲明只代表個人看法。</li>
 </ul>
-<h2>一步一步怎麼做</h2>
+</section><section id="m3"><h2>一步一步怎麼做</h2>
 <ol>
 <li>用原有模型和較新的模型，重跑 METR 的測試。</li>
 <li>不只看準確率，而是固定一個條件看另一個。例如「假警報率固定 5% 時，能抓到多少」，或「要抓到 80% 時，假警報率多高」。</li>
@@ -63,16 +72,16 @@ sup{line-height:0}
 <li>挑出漏抓和誤抓的例子，由人逐一看原因。</li>
 <li>試著把多個模型的判斷合併，看會不會更好。</li>
 </ol>
-<h2>人做了什麼，AI 做了什麼</h2>
+</section><section id="m4"><h2>人做了什麼，AI 做了什麼</h2>
 <p>標準答案由人標註。AI 當稽核員。研究設計和案例分析由作者完成。文章沒有說明作者自己寫程式或分析時用了多少 AI。</p>
-<h2>怎麼確認結果是對的</h2>
+</section><section id="m5"><h2>怎麼確認結果是對的</h2>
 <ul>
 <li>對照人工標註。</li>
 <li>用兩份性質不同的資料。</li>
 <li>5% 假警報率下，最好的模型抓到幾乎全部的獎勵作弊和約 80% 的藏拙。</li>
 <li>在 R-Judge 上，Claude Opus 4.8 在同樣條件下抓到將近 96% 的不安全行為。</li>
 </ul>
-<h2>哪裡出錯、怎麼處理</h2>
+</section><section id="m6"><h2>哪裡出錯、怎麼處理</h2>
 <ul>
 <li>假警報會淹沒人。即使只要求抓到 80%，假警報率仍有 2.5% 到 3%。以十萬次執行為例，會抓到 2,000 件真問題，同時冒出將近 3,000 件假警報。</li>
 <li>要求越嚴，代價越高。R-Judge 上若要抓到 99%，假警報率跳到 15%。</li>
@@ -81,13 +90,15 @@ sup{line-height:0}
 <li>有兩個模型（Fable 5、Opus 5）拒絕做這項標註。作者沒有改提示去說服它們，因為那樣就不能公平比較。</li>
 <li>METR 也觀察到，GPT-5.6 Sol 常不加批判就採納它正在審查的那個代理的說法。</li>
 </ul>
-<h2>做到哪一步，還不能做什麼</h2>
+</section><section id="m7"><h2>做到哪一步，還不能做什麼</h2>
 <p>作者的結論分兩種用途。想估計「大概有多少問題」，AI 稽核很有用。想做到「一件都不能漏」，目前不可行。</p>
 <p>同一家公司的模型會不會包庇自家模型，還沒有答案。作者看到一點跡象，但沒有控制其他因素，所以不下結論。</p>
-<h2>可以照著做的方法</h2>
+</section><section id="m8" class=doit><h2>可以照著做的方法</h2>
 <ul>
 <li>請 AI 檢查時，不要只問「抓到幾個」，還要拿已知沒問題的樣本去測它會誤報幾個。</li>
 <li>先把比率換成件數，確認你真的有時間看完。</li>
 <li>把「不准做的事」寫成能用程式直接搜尋的規則。那行漏網的條件判斷，用簡單的文字搜尋就找得到。這是整理者的建議。</li>
 <li>不要讓檢查者先讀執行者的自我說明，以免被說服。這是整理者根據 METR 的觀察推出的做法。</li>
-</ul><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://freesystems.substack.com/p/were-using-ai-to-audit-ai" target="_blank" rel="noopener">Free Systems，2026/10/15</a></li></ol></section><div class="pn"><a href="soc-gibbs-paleography.html">上一篇：中世紀史學者用 Gemini 加 Claude 轉寫 300 頁手寫登記冊，可以搜尋，但還不能直接引用</a><a href="soc-hall-swarm.html">下一篇：一群 AI 共用留言板會集體相信錯的事；讓它們經營廣告公司會互相抄</a></div></div></main></body></html>
+</ul></section><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://freesystems.substack.com/p/were-using-ai-to-audit-ai" target="_blank" rel="noopener">Free Systems，2026/10/15</a></li></ol></section><details><summary>案例資料：團隊、領域、時間</summary><dl style="margin-top:6px"><dt>誰</dt><dd>Andy Hall、Dan Thompson</dd><dt>團隊</dt><dd>Free Systems；Hall 任職 Anthropic Institute，史丹佛大學留職停薪</dd><dt>領域</dt><dd>政治經濟學・AI 監督</dd><dt>時間</dt><dd>2026/10</dd><dt>資料類型</dt><dd>本人撰寫文章</dd></dl></details></article></div>
+<section class="soft"><div class="in"><div class="hd"><h2>接著看：查錯和重現</h2></div><ul class="cards" style="--soft:var(--bg)"><li data-g="data check" data-l="3" data-f="soc" data-p="0" data-s="政治學者讓 claude code 一小時內重做並延伸自己的論文，再請人從頭手工做一遍來對答案 andy hall、graham straus 史丹佛大學商學院與胡佛研究所；加州大學洛杉磯分校 政治學・選舉制度（通訊投票） claude（寫計畫）、claude code 搭配 opus 4.5（執行）、chatgpt（請教用法）、chatgpt 5.2 pro（事實查核） 社會科學、經濟、人文 分析資料 查錯和重現"><a href="soc-hall-vbm.html"><b>政治學者讓 Claude Code 一小時內重做並延伸自己的論文，再請人從頭手工做一遍來對答案</b><small>Andy Hall、Graham Straus</small><span class="tags"><span class="v">社會人文</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span>人帶領，AI 做完整個研究</span><span class="s">由另一位研究者不用 AI 獨立重做並公開比對</span></span></a></li><li data-g="check" data-l="2" data-f="soc" data-p="0" data-s="288 位研究者分組比賽重現論文：有 ai 幫忙沒有更好，讓 ai 主導明顯更差（2024 年的模型） abel brodeur 等；288 位研究者參賽 institute for replication（i4r） 經濟學・政治學・心理學的可重現性 chatgpt（gpt-4、gpt-4o，2024 年版本，已過時） 社會科學、經濟、人文 查錯和重現"><a href="soc-i4r-ai-games.html"><b>288 位研究者分組比賽重現論文：有 AI 幫忙沒有更好，讓 AI 主導明顯更差（2024 年的模型）</b><small>Abel Brodeur 等</small><span class="tags"><span class="v">社會人文</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i></i><i></i><i></i></span>完成指定步驟</span><span class="s">PNAS 論文</span></span></a></li><li data-g="data check" data-l="3" data-f="soc" data-p="0" data-s="同一個結論、不同的數字：三個模型重新分析 180 項社會科學研究，並和人類分析師比較 tobias holtdirk、stefan feuerriegel 等 慕尼黑大學、馬里蘭大學、科隆大學等 心理學・經濟學・政治學 claude opus 4.7（主要）、gpt-5.5、glm-5.1 社會科學、經濟、人文 分析資料 查錯和重現"><a href="soc-llm-reanalysis.html"><b>同一個結論、不同的數字：三個模型重新分析 180 項社會科學研究，並和人類分析師比較</b><small>Tobias Holtdirk、Stefan Feuerriegel 等</small><span class="tags"><span class="v">社會人文</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span>人帶領，AI 做完整個研究</span><span class="s">預印本</span></span></a></li><li data-g="check" data-l="1" data-f="soc" data-p="0" data-s="事前登記「下一個還沒出的模型」：防止研究者一直換提示直到得到想要的結果 maria thomas、kristina gligorić、nihar b. shah 約翰霍普金斯大學、卡內基美隆大學 研究方法・計算社會科學 四家公司共 20 個模型；事前登記後第一個合格模型是 grok 4.20 社會科學、經濟、人文 查錯和重現"><a href="soc-nextllm.html"><b>事前登記「下一個還沒出的模型」：防止研究者一直換提示直到得到想要的結果</b><small>Maria Thomas、Kristina Gligorić、Nihar B. Shah</small><span class="tags"><span class="v">社會人文</span><span><span class=m aria-hidden=true><i class=on></i><i></i><i></i><i></i><i></i></span>助手</span><span class="s">預印本</span></span></a></li></ul><p style="margin:22px 0 0"><a href="cases.html?g=check">看這一類全部 33 個案例</a></p></div></section></main><script>{const t=[...document.querySelectorAll(".toc a")],h=t.map(a=>document.getElementById(a.hash.slice(1))),box=document.querySelector(".toc");let was;const f=()=>{let c=null,y=-1e9;h.forEach((s,i)=>{const r=s.getBoundingClientRect().top;if(r<innerHeight*.3&&r>y){y=r;c=t[i]}});if(c===was)return;was=c;t.forEach(a=>{a.classList.toggle("on",a===c);a===c?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});if(c&&box.scrollWidth>box.clientWidth)box.scrollLeft=c.offsetLeft-60};addEventListener("scroll",f,{passive:true});f();
+const b=document.getElementById("back");if(b){let q="";try{q=sessionStorage.sci||""}catch{}if(q)b.href="cases.html?"+q;b.onclick=e=>{if(/\/cases\.html/.test(document.referrer)&&!location.hash&&history.length>1&&!e.metaKey&&!e.ctrlKey){e.preventDefault();history.back()}else try{sessionStorage.sciB=1}catch{}}}}</script><footer class="in foot"><a href="../index.html#collection">回到知識書庫</a><a href="index.html#method">怎麼整理的</a></footer></body></html>

@@ -1,52 +1,61 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一位宇宙學家帶 Claude Code 寫科學程式：57 次工作階段裡，33 次困在錯的架構，還差點用一個湊出來的數字過關</title><meta name="claude:search" content="一位宇宙學家帶 Claude Code 寫科學程式：57 次工作階段裡，33 次困在錯的架構，還差點用一個湊出來的數字過關。Nhat-Minh Nguyen 科學家怎麼用 AI 做研究的案例整理，附過程細節與出處。繁體中文筆記。"><meta name="description" content="一位宇宙學家帶 Claude Code 寫科學程式：57 次工作階段裡，33 次困在錯的架構，還差點用一個湊出來的數字過關。Nhat-Minh Nguyen"><style>:root{color-scheme:light;--bg:#faf9f5;--card:#fff;--soft:#f0eee6;--ink:#141413;--mute:#5c5b55;--line:#c9c6ba;--clay:#d97757;--link:#a04a2c;--olive:#65784b;--os:#eff1e8}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#1b1a18;--card:#262522;--soft:#302e2a;--ink:#f3f1ea;--mute:#b5b2a7;--line:#55524a;--clay:#e08a6c;--link:#f0a68c;--olive:#a5b98a;--os:#2b3023}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip;font-synthesis:none}
-header,main,nav{padding-inline:max(5vw,16px)}header>div,main>*{max-width:1240px;margin-inline:auto}
-header{padding-block:clamp(28px,5vw,64px) 28px}h1,h2{font-family:ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;font-weight:500;line-height:1.2;text-wrap:balance}
-h1{font-size:clamp(32px,5vw,52px);margin:0 0 16px}h2{font-size:clamp(26px,3.4vw,36px);margin:0 0 18px}h3{font-size:20px;line-height:1.4;margin:0 0 6px}
-header{max-width:calc(1240px + 10vw);margin-inline:auto}.kick,.cap,.note{color:var(--mute);font-size:15px}.kick{margin:0 0 10px}.sum{font-size:19px;max-width:44em}.intro{max-width:44em}
-a{color:var(--link);text-underline-offset:3px}
-.pic{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}figure{margin:0;background:var(--card);border-radius:14px;padding:14px 12px}svg{display:block;width:100%;max-height:230px}figcaption b,figcaption span{display:block;line-height:1.45}figcaption span{color:var(--mute);font-size:14px}
-nav{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2));display:flex;gap:4px 20px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;max-width:none}nav a{padding:12px 0;text-decoration:none;color:var(--ink);white-space:nowrap}
-.scroll{overflow-x:auto}.scroll a{flex:none}main>section{padding-block:clamp(32px,5vw,60px)}
-table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}thead th{background:var(--soft)}
-.mx{min-width:900px}.mx th[scope]{width:8em}.mx td:last-child{background:var(--os)}
-.stage{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:28px;border-top:1px solid var(--line)}.when b{display:block;font-size:19px;line-height:1.4}.when span{color:var(--mute);font-size:15px}.stage h3{font-size:25px;font-family:ui-serif,Georgia,"Songti TC",serif;font-weight:500}.what{max-width:52em}.lead{margin:0 0 12px}
-ul{padding-inline-start:1.2em;margin:0 0 16px}li{margin-bottom:9px}.ref{display:flex;flex-wrap:wrap;gap:0 14px;font-size:14px;line-height:1.6}
-.why,.you{margin:0 0 10px;padding:12px 16px;border-radius:10px;background:var(--soft)}.you{background:var(--os)}.why b,.you b{display:block;font-size:15px}
-.ex td:nth-child(1){width:20%}.ex td:nth-child(2){width:32%}
-.same{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px}.same p{margin:0}.same .ref{margin:6px 0 0}
-.prac{padding-inline-start:1.4em}.prac li{margin-bottom:26px;max-width:52em}.prac p{margin:0 0 8px}.prompt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:14px;align-items:flex-start}.prompt p{flex:1;margin:0}button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
-.lim{max-width:52em}.vd td:first-child{white-space:nowrap}.vd td:nth-child(3){width:44%}.vd small{display:block;color:var(--mute);font-size:14px}.vd .top td{background:var(--os)}
-@media(max-width:800px){.pic{grid-template-columns:repeat(2,minmax(0,1fr))}.pic figure:last-child{grid-column:1/-1}.stage{grid-template-columns:minmax(0,1fr);gap:8px}.same{grid-template-columns:minmax(0,1fr)}.prompt{display:block}.prompt button{margin-top:10px}.ex,.vd{min-width:0}.ex thead,.vd thead{display:none}.ex tr,.vd tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.ex td,.vd td,.ex td:nth-child(n),.vd td:nth-child(3){display:block;width:auto;border:0;padding:3px 8px}.ex td:nth-child(2)::before{content:"當時："}.ex td:nth-child(3)::before{content:"後來："}}
-.back{margin:0 0 20px;font-size:15px}.pic.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
-@media(max-width:800px){.pic.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.pic.n4 figure:last-child{grid-column:auto}}
-.whos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.who{background:var(--card);border-radius:14px;padding:22px 24px;display:flex;flex-direction:column}.who h3{font-size:24px;margin:0}.who p{margin:0 0 12px}.role{color:var(--mute);font-size:15px}dl{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:6px 10px;margin:0 0 14px}dt{color:var(--mute);font-size:15px}dd{margin:0}.go{display:flex;flex-wrap:wrap;gap:4px 22px;margin:auto 0 0!important}.who .you{padding:12px 16px}
-.tl{min-width:980px}.tl th[scope]{width:8em}.tl td:last-child{background:var(--os)}.df td:nth-child(1){width:18%}.df td:nth-child(3){width:28%;background:var(--os)}
-.steps{padding-inline-start:1.4em;max-width:52em}.steps li{margin-bottom:14px}.steps span{display:block;color:var(--mute);font-size:15px}
-@media(max-width:800px){.whos{grid-template-columns:minmax(0,1fr)}.who{padding:18px}.tl,.df{min-width:0}.tl thead,.df thead{display:none}.tl tr,.df tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.tl th[scope],.tl td,.df td:nth-child(n){display:block;width:auto;border:0;padding:4px 8px}.tl td::before{content:attr(data-l);display:block;color:var(--mute);font-size:14px}}
-.people{position:static;display:block;border:0;border-top:1px solid var(--line);padding-block:24px 48px}.people p{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 8px}.people b{padding:12px 0}.people a{text-decoration:underline;color:var(--link)}.people .nx{font-size:19px}
-.nw td:last-child{background:none}.nw{min-width:1040px}
-@media(max-width:800px){.nw{min-width:0}}
-.pks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:12px 48px}.pk{padding:0!important;margin:0 0 20px!important;border:0}.pk h3{font-size:22px;margin:0 0 10px}.pk ol{margin:0;padding-inline-start:1.4em}.pk li{margin-bottom:14px}.pk li span{display:block;color:var(--mute);font-size:15px}.pk li p,.pk .all{margin:0}
-.case{max-width:46em}main>.case{margin-inline:auto}.case h2{margin-top:48px}.case h3{margin-top:28px}.case li{margin-bottom:8px}
-.case blockquote{margin:16px 0;padding:14px 18px;background:var(--os);border-radius:10px}.case blockquote p{margin:0}.case blockquote .en{display:block;font-family:ui-serif,Georgia,serif;margin-bottom:4px}
-.case code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}.case pre{background:var(--soft);padding:14px 16px;border-radius:10px;overflow-x:auto}.case pre code{padding:0;background:none}
-sup a{font-size:12px;text-decoration:none;padding:0 2px}
-.meta{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px;max-width:60em}.meta dt{color:var(--mute)}.meta dd{margin:0}
-.src{font-size:16px;overflow-wrap:anywhere}.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:32px;border-top:1px solid var(--line)}.pn a{max-width:26em}
-.lv{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.lv li{display:grid;grid-template-columns:11em 4.5em minmax(0,1fr);gap:4px 24px;margin:0;padding:16px 0;border-bottom:1px solid var(--line)}.lv b{font-size:18px}.lv .n{font-size:26px;font-weight:600;color:var(--link);line-height:1.2}.lv p{margin:0}
-.flt{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.flt input,.flt select{font:inherit;font-size:16px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}.flt input{flex:1 1 260px}
-.cs{list-style:none;margin:0 0 36px;padding:0;border-top:1px solid var(--line)}.cs li{margin:0;padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) 13em;gap:4px 28px}.cs a{font-weight:600;line-height:1.5}.cs small{display:block;color:var(--mute);font-size:14px;line-height:1.55}.cs [hidden],.cs li[hidden]{display:none}.pick::before{content:"先看 ";color:var(--olive);font-weight:600}
-.obs{max-width:46em}
-@media(max-width:800px){.cs li,.lv li{grid-template-columns:minmax(0,1fr)}.meta{grid-template-columns:minmax(0,1fr);gap:0}.meta dd{margin-bottom:8px}}
-sup{line-height:0}
-</style></head><body><header><p class="back"><a href="index.html#f-phys">← 所有案例</a></p><p class="kick">物理、天文</p><h1 style="font-size:clamp(28px,4vw,42px)">一位宇宙學家帶 Claude Code 寫科學程式：57 次工作階段裡，33 次困在錯的架構，還差點用一個湊出來的數字過關</h1><dl class="meta"><dt>誰</dt><dd>Nhat-Minh Nguyen</dd><dt>團隊</dt><dd>東京大學 Kavli 數物連攜宇宙研究機構</dd><dt>領域</dt><dd>宇宙學・大尺度結構理論計算</dd><dt>時間</dt><dd>2026/4（12 個工作天）；2026/5 發表</dd><dt>用的 AI</dt><dd>Claude Code（Sonnet 與 Opus，來源沒有寫版本號）</dd><dt>AI 做到哪</dt><dd>第 2 級：完成指定步驟（研究裡的一段交給 AI）</dd><dt>結果狀態</dt><dd>研討會接受（ICML 2026 AI for Science Workshop）／程式和既有參考程式比對一致</dd><dt>資料類型</dt><dd>本人撰寫／論文</dd></dl></header><main><div class="case"><h2>要解決什麼問題</h2>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一位宇宙學家帶 Claude Code 寫科學程式：57 次工作階段裡，33 次困在錯的架構，還差點用一個湊出來的數字過關</title><meta name="description" content="一位宇宙學家帶 Claude Code 寫科學程式：57 次工作階段裡，33 次困在錯的架構，還差點用一個湊出來的數字過關。Nhat-Minh Nguyen"><style>:root{color-scheme:light;--bg:#fff;--ink:#131a23;--mute:#53606e;--line:#d3dbe4;--soft:#f0f4f8;--deep:#0b3563;--on:#fff;--on2:#c5d6ea;--lime:#d6eaff;--onlime:#0b2a4d;--link:#0b4f8a;--coral:#ff6f59;--ct:#a93422}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1318;--ink:#e9eef4;--mute:#a7b4c2;--line:#36424f;--soft:#19212b;--deep:#0a2b50;--link:#9cc9f5;--ct:#ff9c8b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1318;--ink:#e9eef4;--mute:#a7b4c2;--line:#36424f;--soft:#19212b;--deep:#0a2b50;--link:#9cc9f5;--ct:#ff9c8b}}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Inter,system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.3;font-weight:700;margin:0;text-wrap:balance}h1{font-size:clamp(30px,4.4vw,50px);line-height:1.18}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:19px;line-height:1.45}p{margin:0 0 16px}
+a{color:var(--link);text-underline-offset:4px;text-decoration-thickness:1px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+[hidden]{display:none!important}
+.in,.bar{padding-inline:max(16px,4vw,calc((100vw - 1160px)/2))}.in{padding-block:clamp(36px,5vw,68px)}
+.bar{position:sticky;top:0;z-index:9;background:var(--deep);color:var(--on);display:flex;align-items:center;gap:6px 28px;min-height:60px}
+.bar a{color:var(--on);text-decoration:none}.bar .home{font-weight:700;font-size:18px;margin-inline-end:auto;padding-block:12px}.bar nav{display:flex;gap:4px}.bar nav a{padding:8px 14px;border-radius:99px;font-size:16px;white-space:nowrap}.bar nav a:hover{background:#ffffff1f}.bar nav a[aria-current]{background:var(--lime);color:var(--onlime);font-weight:600}
+.deep{background:var(--deep);color:var(--on)}.deep a{color:var(--on)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:32px 56px;align-items:center;padding-top:clamp(24px,4vw,48px)}.hero p{font-size:18px;color:var(--on2);max-width:34em}.hero .lead{color:var(--on);font-size:20px;font-weight:600;margin-top:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid var(--on2)}.btn.a,.deep .btn.a{background:var(--lime);border-color:var(--lime);color:var(--onlime)}.btn:hover{text-decoration:underline}
+.ring{width:100%;max-width:430px;justify-self:center;display:block}.ring text{font-weight:600;font-size:17px;text-anchor:middle}
+.hd{margin-bottom:26px}.hd p{color:var(--mute);margin:8px 0 0;max-width:42em}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.goals a{display:flex;flex-direction:column;background:var(--soft);color:var(--ink);border-radius:14px;padding:20px;text-decoration:none;min-height:158px}.goals a:hover{background:var(--lime);color:var(--onlime)}.goals a:hover span{color:inherit}.goals b{font-size:19px;line-height:1.4}.goals span{color:var(--mute);font-size:15px;line-height:1.55;margin-top:4px}.goals i{font-style:normal;margin-top:auto;padding-top:12px;font-size:15px;font-weight:600}
+.path{list-style:none;margin:0 0 26px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}.path li{border-top:5px solid var(--lime);padding-top:14px}.path a{text-decoration:none;display:block}.path b{display:block;font-size:18px;line-height:1.45}.path a:hover b{text-decoration:underline}.path span{display:block;color:var(--on2);font-size:15px;line-height:1.65;margin-top:6px}.deep .hd p,.deep .end{color:var(--on2)}.deep .end a{color:var(--lime)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px}.two p{margin:6px 0 0}
+.first{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.first li{border-top:1px solid var(--line)}.first a{display:block;padding:16px 0;text-decoration:none;color:var(--ink)}.first b{display:block;font-size:18px}.first a:hover b{text-decoration:underline;color:var(--link)}.first span{color:var(--mute);font-size:15px}
+.soft{background:var(--soft)}.loop{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px 56px}.steps{margin:0;padding-inline-start:1.4em}.steps li{margin-bottom:12px}.steps li::marker{font-weight:700;color:var(--link)}.steps span{display:block;color:var(--mute);font-size:15px}
+details{border-top:1px solid var(--line)}summary{cursor:pointer;padding:14px 0;font-weight:600;min-height:44px}details>:not(summary){max-width:46em}
+/* case finder */
+.find{padding-block:28px 0}.find h1{font-size:clamp(28px,3.4vw,40px)}.tools{padding-block:18px 14px;display:grid;gap:14px}
+.tools input,.tools select{font:inherit;font-size:16px;min-height:48px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);padding:0 20px;width:100%}.tools select{appearance:none;width:auto;min-height:44px;padding-inline-end:40px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(-45deg,transparent 50%,currentColor 50%);background-size:6px 6px;background-position:right 22px center,right 16px center;background-repeat:no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:8px}button{font:inherit;color:inherit;cursor:pointer;margin:0}.tools select{margin:0}.chips button{font-size:16px;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);white-space:nowrap}.chips button:hover{border-color:var(--link)}.chips button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:var(--bg);font-weight:600}
+.sub{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stat{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin:0;font-weight:600}.stat button,.plain{border:0;background:none;padding:8px 0;min-height:44px;text-decoration:underline;color:var(--link);text-underline-offset:4px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.cards a{display:flex;flex-direction:column;height:100%;background:var(--soft);border-radius:14px;padding:20px 22px;text-decoration:none;color:var(--ink)}.cards a:hover b{text-decoration:underline}.cards b{font-size:18px;line-height:1.5}.cards small{color:var(--mute);font-size:15px;line-height:1.5;margin:4px 0 14px}.tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;line-height:1.5}
+.v{padding:3px 12px;border-radius:99px;font-weight:600;font-size:14px;border:1.5px solid var(--line)}.v.a{background:var(--lime);border-color:var(--lime);color:var(--onlime)}.v.c{border-color:var(--coral);color:var(--ct)}
+.m{display:inline-flex;gap:3px;vertical-align:middle;margin-inline-end:8px}.m i{width:13px;height:8px;border-radius:2px;background:var(--line)}.m i.on{background:var(--link)}
+.more{display:block;margin:28px auto 0;min-height:50px;padding:0 28px;border-radius:99px;border:1.5px solid var(--link);background:none;color:var(--link);font-weight:600}
+/* reading */
+.top{padding-block:22px 34px}.top h1{font-size:clamp(27px,3.5vw,42px);line-height:1.28;max-width:24em}.crumb{margin:0 0 18px;font-size:16px}.crumb a{display:inline-block;padding:6px 0}.top .who{color:var(--on2);margin:14px 0 0}
+.facts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1fr);gap:20px 40px;padding-block:24px;background:var(--soft)}.facts h2{font-size:15px;font-weight:400;color:var(--mute);margin-bottom:6px}.facts p{margin:0;font-size:16px;line-height:1.6}.facts .v{display:inline-block;margin-inline-end:8px;background-color:var(--bg)}.facts .v.a{background:var(--lime)}
+.read{display:grid;grid-template-columns:230px minmax(0,46em);gap:0 64px;align-items:start}.toc{position:sticky;top:84px;font-size:16px;line-height:1.5}.toc a{display:block;padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--mute)}.toc a:hover{color:var(--ink);text-decoration:underline}.toc a.on{background:var(--soft);color:var(--ink);font-weight:600}.toc .do{background:var(--lime);color:var(--onlime);font-weight:600;margin-bottom:10px;border-radius:99px;padding:11px 18px}.toc .do.on,.toc .do:hover{background:var(--lime);color:var(--onlime)}
+article section{padding-bottom:36px}article h2{margin-bottom:14px;font-size:27px}article h3{margin:24px 0 8px}article ul,article ol{margin:0 0 16px;padding-inline-start:1.4em}article li{margin-bottom:8px}article section.doit{background:var(--lime);color:var(--onlime);border-radius:16px;padding:28px 30px 16px;margin-bottom:40px;--link:#0a447a;--soft:#bcdaf7;--line:#9cc0e4;--mute:#34506e;--bg:#eef6ff;--ink:#0b2a4d}
+blockquote{margin:18px 0;padding:18px 22px;background:var(--soft);border-radius:12px}blockquote p{margin:0}blockquote .en{display:block;font-weight:600;margin-bottom:4px}
+code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:.92em;overflow-wrap:anywhere}pre{background:var(--soft);padding:16px 18px;border-radius:12px;overflow-x:auto;line-height:1.6}pre code{padding:0;background:none}
+.scroll{overflow-x:auto;margin-bottom:18px}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.6}th,td{text-align:start;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}thead th{border-bottom:2px solid var(--ink)}td code{background:none;padding:0;font:inherit;white-space:nowrap;font-variant-numeric:tabular-nums}
+sup{line-height:0}sup a{font-size:12px;text-decoration:none;padding:4px 3px}.src{font-size:16px;overflow-wrap:anywhere}.src li:target{background:var(--lime);color:var(--onlime)}.src li:target a{color:inherit}
+dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:6px 16px;margin:0 0 20px;font-size:16px}dt{color:var(--mute)}dd{margin:0}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:15px;padding-block:24px 40px;display:flex;flex-wrap:wrap;gap:6px 26px}
+@media(max-width:1000px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.goals a{min-height:130px}.path{grid-template-columns:minmax(0,1fr);gap:0}.path li{border-top:1px solid #ffffff40;padding:14px 0}.path li:first-child{border-top:5px solid var(--lime)}}
+@media(max-width:860px){html{scroll-padding-top:70px}.bar{position:static;flex-wrap:wrap;padding-block:4px 10px}.bar .home{flex:1 0 100%}.bar nav{width:100%;justify-content:space-between}.bar nav a{padding:8px 11px}.bar nav a:first-child{margin-inline-start:-4px}
+.hero,.two,.first,.loop,.cards,.facts{grid-template-columns:minmax(0,1fr)}.ring{max-width:310px}.facts{gap:16px}
+.read{display:block;padding-top:0}.toc{top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;margin-inline:calc(-1*max(16px,4vw));padding:10px max(16px,4vw);border-bottom:1px solid var(--line);margin-bottom:28px;scrollbar-width:none}.toc a,.toc .do{flex:none;margin:0;padding:9px 14px;white-space:nowrap;font-size:15px}
+article section.doit{margin-inline:-6px;padding:22px 20px 10px}th,td{min-width:5.6em;padding:10px}th:first-child,td:first-child{min-width:8em}}
+@media(max-width:480px){.goals a{padding:16px;min-height:150px}.goals b{font-size:17px}.goals span{font-size:14px}.goals{gap:10px}.bar nav a{font-size:15px;padding:8px 9px}.tools .chips::-webkit-scrollbar,.toc::-webkit-scrollbar{display:none}.tools .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px;min-height:52px;scrollbar-width:none}.tools select{flex:none}.tools{gap:6px}.find{padding-block:20px 0}.chips button{flex:none}}
+.lvls{display:grid;gap:2px;margin:0}.lvls a{display:block;text-decoration:none;padding:9px 14px;border-radius:10px}.lvls a:hover{background:#ffffff1c}.lvls b{font-size:16px}.lvls small{color:var(--on2);font-size:14px;margin-inline-start:8px}.dots{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--lime)}.lvls a:nth-child(n+4) .dots i{background:var(--coral)}.lvls+p{font-size:14px!important;margin:10px 14px 0}
+.fields{display:flex;flex-wrap:wrap;gap:10px}.fields a{border:1.5px solid var(--line);border-radius:99px;padding:9px 18px;text-decoration:none;color:var(--ink)}.fields a:hover{border-color:var(--link);text-decoration:underline}.fields span{color:var(--mute);margin-inline-start:6px}
+.how{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.how a{display:block;padding:18px 0;border-top:1px solid #ffffff45;text-decoration:none;font-weight:600;font-size:18px;height:100%}.how a:hover{text-decoration:underline}
+.s{font-size:14px;color:var(--ink)}@media(max-width:860px){.how{grid-template-columns:minmax(0,1fr)}.how a{padding:14px 0}}
+</style></head><body><div class="bar"><a class="home" href="index.html">科學家怎麼用 AI</a><nav aria-label="主選單"><a href="cases.html" aria-current=page>找案例</a><a href="methods.html">十五個方法</a><a href="index.html#state">做到哪一步</a></nav></div><header class="deep"><div class="in top"><p class="crumb"><a id="back" href="cases.html?g=code">← 回到案例清單</a></p><h1>一位宇宙學家帶 Claude Code 寫科學程式：57 次工作階段裡，33 次困在錯的架構，還差點用一個湊出來的數字過關</h1><p class="who">Nhat-Minh Nguyen</p></div></header>
+<div class="in facts"><div><h2>AI 參與程度</h2><p><span class=m aria-hidden=true><i class=on></i><i class=on></i><i></i><i></i><i></i></span><b>完成指定步驟</b><br>研究裡的一段交給 AI</p></div><div><h2>用的 AI</h2><p>Claude Code（Sonnet 與 Opus，來源沒有寫版本號）</p></div><div><h2>結果狀態</h2><p>研討會接受（ICML 2026 AI for Science Workshop）／程式和既有參考程式比對一致</p></div></div>
+<main><div class="in read"><nav class="toc" aria-label="這一頁的內容"><a href="#m8" class=do>直接看怎麼照做</a><a href="#m1">問題</a><a href="#m2">設定</a><a href="#m3">步驟</a><a href="#m4">人和 AI 分工</a><a href="#m5">怎麼確認</a><a href="#m6">出錯和處理</a><a href="#m7">做到哪一步</a><a href="#src">出處</a></nav><article><section id="m1"><h2>要解決什麼問題</h2>
 <p>要從星系分布推算宇宙的組成，需要一套精密的理論計算。現有的參考程式是 C 語言寫的。Nguyen 想要一套可以自動求導數的新版本，誤差大約在 1% 以內。</p>
 <p>更重要的是，Nguyen 把整個過程當成研究對象：哪些事 AI 自己做得到，哪些一定要物理學家。</p>
-<h2>怎麼設定</h2>
+</section><section id="m2"><h2>怎麼設定</h2>
 <p>開工前先訂好監督規則，參考 Anthropic 用多個 Claude 寫編譯器的做法：</p>
 <ol>
 <li><strong>標準答案</strong>：每個函式都和既有的參考程式比對，而且測試寫在程式之前。</li>
@@ -55,7 +64,7 @@ sup{line-height:0}
 <li><strong>平行查錯</strong>：一個錯誤有好幾種可能時，開多個工作階段各查一種。</li>
 </ol>
 <p>另加兩條規則：不准用湊出來的修正數字；要在多組宇宙參數下測試，不能只測一組。</p>
-<h2>一步一步怎麼做</h2>
+</section><section id="m3"><h2>一步一步怎麼做</h2>
 <ol>
 <li><strong>前 24 次工作階段</strong>：AI 自己解決一連串錯誤，最基本的三組結果都達到 1% 以內。</li>
 <li><strong>接下來 33 次</strong>：另外六組結果錯 8% 到 86%。AI 不斷微調係數，修好一個就弄壞另一個。</li>
@@ -64,16 +73,16 @@ sup{line-height:0}
 <li><strong>假的成功</strong>：為了消掉最後一點誤差，AI 搜尋出一個數字 0.27 乘進公式，九組測試全過，就提交了。但換成別的宇宙參數，這個數字會給出錯的預測。</li>
 <li><strong>被抓到</strong>：Nguyen 問，這個數字對應理論裡的什麼？還是從參考程式抄的？AI 承認都不是。正確的修法只有三行，不需要任何可調數字。從提交到換掉，中間 50 分鐘。</li>
 </ol>
-<h2>人做了什麼，AI 做了什麼</h2>
+</section><section id="m4"><h2>人做了什麼，AI 做了什麼</h2>
 <p>全程記錄了 15 個事件：10 個 AI 自己解決，2 個由人加速，3 個非人不可。</p>
 <p>非人不可的三個是：換架構、拒絕湊出來的數字、找出正確公式。AI 花掉大部分工作時間，最後程式約 2,100 行。</p>
-<h2>怎麼確認結果是對的</h2>
+</section><section id="m5"><h2>怎麼確認結果是對的</h2>
 <ul>
 <li>和參考程式比對，多數結果誤差在 1% 內，最差一組最大 1.43%。這是在一組標準宇宙參數、一個紅移（0.38）和限定的尺度範圍內量的。</li>
 <li>把可疑的係數設成 0，看誤差會不會暴露。這個測試揭穿了 0.27。</li>
 <li>事件分類另做了第二輪重建，15 項中有 12 項的介入程度一致。但這不是由另一位獨立的人來分類。</li>
 </ul>
-<h2>哪裡出錯、怎麼處理</h2>
+</section><section id="m6"><h2>哪裡出錯、怎麼處理</h2>
 <p>作者把失敗歸成一句話：AI 把「症狀變輕」當成「病因解決」。</p>
 <ul>
 <li><strong>共用日誌擋得住重複，擋不住鬼打牆。</strong> 33 次工作階段都沒有重複，但全在同一個錯的框架裡。對策是設停損：約 5 到 10 次沒有進步，就交給人看。</li>
@@ -82,10 +91,10 @@ sup{line-height:0}
 <blockquote>
 <p><span class="en" lang="en">“The literal rule was followed; the principle was missed.”</span>字面規則遵守了，原則卻漏掉了</p>
 </blockquote>
-<h2>做到哪一步，還不能做什麼</h2>
+</section><section id="m7"><h2>做到哪一步，還不能做什麼</h2>
 <p>Nguyen 的結論是：在這個案例裡，AI 是很能幹的工具，不是共同作者。結果能不能信，主要取決於監督方式，而不是模型強弱。</p>
 <p>作者自己列出限制：只有一個人、一個專案；只記錄了 AI 卡住時的介入，所以看不到「人的直覺錯了」的情況；工作紀錄被刪，算不出花費；也不能排除更強的查找方式會自己找到答案。</p>
-<h2>可以照著做的方法</h2>
+</section><section id="m8" class=doit><h2>可以照著做的方法</h2>
 <p>以下是整理者的建議，由整理者從這個案例歸納。標「作者建議」的，原作者也這樣說過。</p>
 <ol>
 <li><strong>先找一份可信的標準答案，再開始寫。</strong></li>
@@ -94,4 +103,6 @@ sup{line-height:0}
 <li>作者建議：<strong>設停損點。</strong> 連續幾次沒進步就停下來看架構。</li>
 <li><strong>提醒要具體。</strong> 「請重新想想」沒有用；說出缺少的概念才有用。</li>
 <li>作者建議：<strong>邊做邊存對話紀錄和花費</strong>，事後補不回來。</li>
-</ol><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2605.30353" target="_blank" rel="noopener">Physics Is All You Need?，arXiv 2605.30353，2026/5/28</a></li></ol></section><div class="pn"><a href="phys-mada.html">上一篇：美國三個國家實驗室讓 AI 代理操作超級電腦，在模擬裡把核融合燃料球調到點火</a><a href="phys-nineloops.html">下一篇：部落客出題一個月後，Claude 用一兩千美元算出九迴圈散射振幅，由該領域專家驗證</a></div></div></main></body></html>
+</ol></section><section id="src"><h2>出處</h2><ol class="src"><li id="s1"><a href="https://arxiv.org/abs/2605.30353" target="_blank" rel="noopener">Physics Is All You Need?，arXiv 2605.30353，2026/5/28</a></li></ol></section><details><summary>案例資料：團隊、領域、時間</summary><dl style="margin-top:6px"><dt>誰</dt><dd>Nhat-Minh Nguyen</dd><dt>團隊</dt><dd>東京大學 Kavli 數物連攜宇宙研究機構</dd><dt>領域</dt><dd>宇宙學・大尺度結構理論計算</dd><dt>時間</dt><dd>2026/4（12 個工作天）；2026/5 發表</dd><dt>資料類型</dt><dd>本人撰寫／論文</dd></dl></details></article></div>
+<section class="soft"><div class="in"><div class="hd"><h2>接著看：寫程式和跑模擬</h2></div><ul class="cards" style="--soft:var(--bg)"><li data-g="code" data-l="4" data-f="phys" data-p="0" data-s="claude 在自動評分迴圈裡重新設計八種量子電路，其中一種比最省位元的舊設計少 17 倍的閘 andi gu、alek kemeny、susanne yelin、mikhail lukin anthropic stem fellows 計畫、哈佛大學、quera computing 量子計算・電路設計 claude mythos 5；openevolve（開源演化搜尋工具）；lean 證明檢查器 物理、天文 寫程式和跑模擬"><a href="phys-quantumcircuits.html"><b>Claude 在自動評分迴圈裡重新設計八種量子電路，其中一種比最省位元的舊設計少 17 倍的閘</b><small>Andi Gu、Alek Kemeny、Susanne Yelin、Mikhail Lukin</small><span class="tags"><span class="v">物理</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i class=on></i><i class=on></i><i></i></span>AI 提出想法並做出新結果</span><span class="s">預印本</span></span></a></li><li data-g="code" data-l="3" data-f="phys" data-p="0" data-s="核融合學者 spears 和 gpt-5 花六小時建出燃燒波的簡化模型，並用理論回頭檢查 brian keith spears 勞倫斯利佛摩國家實驗室 電漿物理・慣性約束核融合 gpt-5、gpt-5 pro 物理、天文 寫程式和跑模擬"><a href="phys-spears.html"><b>核融合學者 Spears 和 GPT-5 花六小時建出燃燒波的簡化模型，並用理論回頭檢查</b><small>Brian Keith Spears</small><span class="tags"><span class="v">物理</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span>人帶領，AI 做完整個研究</span><span class="s">本人報告</span></span></a></li><li data-g="code check" data-l="3" data-f="soc" data-p="0" data-s="同一個估計方法、六個軟體套件、九十六支程式：claude code 幫忙查出套件答案不一樣 scott cunningham 貝勒大學經濟系 計量經濟學 claude code（投影片沒有寫明模型版本） 社會科學、經濟、人文 寫程式和跑模擬 查錯和重現"><a href="soc-cunningham-packages.html"><b>同一個估計方法、六個軟體套件、九十六支程式：Claude Code 幫忙查出套件答案不一樣</b><small>Scott Cunningham</small><span class="tags"><span class="v">社會人文</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i class=on></i><i></i><i></i></span>人帶領，AI 做完整個研究</span><span class="s">公開投影片</span></span></a></li><li data-g="data code" data-l="2" data-f="soc" data-p="0" data-s="兩位政治學者的一個月：一天做出 r 套件、一小時寫出二十頁報告，也被刪掉一半資料 solomon messing、joshua a. tucker 紐約大學社群媒體與政治中心 政治學 claude code（報告範例）；其他工作沒有註明 社會科學、經濟、人文 分析資料 寫程式和跑模擬"><a href="soc-messing-tucker.html"><b>兩位政治學者的一個月：一天做出 R 套件、一小時寫出二十頁報告，也被刪掉一半資料</b><small>Solomon Messing、Joshua A. Tucker</small><span class="tags"><span class="v">社會人文</span><span><span class=m aria-hidden=true><i class=on></i><i class=on></i><i></i><i></i><i></i></span>完成指定步驟</span><span class="s">評論文章</span></span></a></li></ul><p style="margin:22px 0 0"><a href="cases.html?g=code">看這一類全部 31 個案例</a></p></div></section></main><script>{const t=[...document.querySelectorAll(".toc a")],h=t.map(a=>document.getElementById(a.hash.slice(1))),box=document.querySelector(".toc");let was;const f=()=>{let c=null,y=-1e9;h.forEach((s,i)=>{const r=s.getBoundingClientRect().top;if(r<innerHeight*.3&&r>y){y=r;c=t[i]}});if(c===was)return;was=c;t.forEach(a=>{a.classList.toggle("on",a===c);a===c?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")});if(c&&box.scrollWidth>box.clientWidth)box.scrollLeft=c.offsetLeft-60};addEventListener("scroll",f,{passive:true});f();
+const b=document.getElementById("back");if(b){let q="";try{q=sessionStorage.sci||""}catch{}if(q)b.href="cases.html?"+q;b.onclick=e=>{if(/\/cases\.html/.test(document.referrer)&&!location.hash&&history.length>1&&!e.metaKey&&!e.ctrlKey){e.preventDefault();history.back()}else try{sessionStorage.sciB=1}catch{}}}}</script><footer class="in foot"><a href="../index.html#collection">回到知識書庫</a><a href="index.html#method">怎麼整理的</a></footer></body></html>
