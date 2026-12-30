@@ -39,6 +39,7 @@
   .sources h2 { font-size: 24px; }
   .talk a { overflow-wrap: anywhere; }
   .talk h3 { scroll-margin-top: 20px; }
+  .talk h4 { font-size: 1.05em; margin: 1.6em 0 .4em; }
   .ts { font: .86em var(--mono); white-space: nowrap; }
   .subtoc { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 6px; }
   .subtoc a { font-size: 13.5px; line-height: 1.5; padding: 7px 13px; border: 1px solid var(--g300); border-radius: 999px; text-decoration: none; background: var(--paper); }
@@ -73,7 +74,7 @@
 <p>同名專案很多：OrcaSlicer（3D 列印切片）、hundredrabbits/Orca（esoteric 程式語言）、orca-app/orca（Wasm）等都和本文無關。本文只談 stablyai/orca。</p>
 </blockquote>
 </div>
-      <nav class="toc" aria-label="本頁目錄"><ol><li><a href="#s1"><span class="no">01</span><span class="t">安裝與設定</span></a></li><li><a href="#s2"><span class="no">02</span><span class="t">核心工作流程：三個 agent 賽跑同一個任務</span></a></li><li><a href="#s3"><span class="no">03</span><span class="t">主要功能</span></a></li><li><a href="#s4"><span class="no">04</span><span class="t">技巧與踩雷（官方文件、疑難排解與評測者經驗）</span></a></li><li><a href="#s5"><span class="no">05</span><span class="t">優勢：和替代方案比</span></a></li><li><a href="#s6"><span class="no">06</span><span class="t">大家怎麼用</span></a></li><li><a href="#founders"><span class="no">07</span><span class="t">創辦人自己怎麼用 Orca（五場演講與訪談筆記）</span></a></li><li><a href="#s7"><span class="no">08</span><span class="t">參考清單</span></a></li></ol></nav>
+      <nav class="toc" aria-label="本頁目錄"><ol><li><a href="#s1"><span class="no">01</span><span class="t">安裝與設定</span></a></li><li><a href="#s2"><span class="no">02</span><span class="t">核心工作流程：三個 agent 賽跑同一個任務</span></a></li><li><a href="#s3"><span class="no">03</span><span class="t">主要功能</span></a></li><li><a href="#s4"><span class="no">04</span><span class="t">技巧與踩雷（官方文件、疑難排解與評測者經驗）</span></a></li><li><a href="#s5"><span class="no">05</span><span class="t">優勢：和替代方案比</span></a></li><li><a href="#s6"><span class="no">06</span><span class="t">大家怎麼用</span></a></li><li><a href="#founders"><span class="no">07</span><span class="t">創辦人自己怎麼用 Orca（六場演講與訪談筆記）</span></a></li><li><a href="#s7"><span class="no">08</span><span class="t">參考清單</span></a></li></ol></nav>
     </section>
     <div class="article"><section class="talk" id="s1"><h2>1. 安裝與設定</h2>
 <h3>桌面版（macOS／Windows／Linux）</h3>
@@ -300,7 +301,7 @@ yay -S stably-orca-bin
 <p>Orca 由 Stably AI 的兩位共同創辦人帶隊開發：執行長梁津晶（Jinjing Liang）和 Neil Parker。梁津晶以前在 Google Chrome 做發版基礎設施，Neil Parker 以前在 Uber 的安全團隊（<a class="ts" href="https://www.youtube.com/watch?v=B_A7PWjUa_Q&amp;t=213s">3:33</a>）。這一節整理兩位在 YouTube 上的公開內容，全部讀過逐字稿或字幕，重點放在「自己怎麼用」。</p>
 <blockquote>
 <p>三件事先知道：一、下面的數字和成效都是創辦人自述，沒有第三方查核。二、兩場中文訪談的主持人立正，在 8 月訪談後投資了 Orca，節目裡有主動揭露。三、Orca 改版很快，操作細節以官方文件為準。</p>
-</blockquote><nav class="subtoc" aria-label="創辦人筆記目錄"><a href="#f1">先看哪幾部</a><a href="#f2">為什麼會做出 Orca</a><a href="#f3">從 ticket 到 PR：每一步都是一個迴圈</a><a href="#f4">同時開好幾件工作，實際怎麼做</a><a href="#f5">12 月的一天：Bots 接手哪些事</a><a href="#f6">幾個月內，說法怎麼變</a><a href="#f7">省錢：兩位創辦人的作法</a><a href="#f8">創辦人自己承認的問題</a><a href="#f9">適合誰，靠什麼賺錢</a><a href="#f10">如果你想照著試</a></nav>
+</blockquote><nav class="subtoc" aria-label="創辦人筆記目錄"><a href="#f1">先看哪幾部</a><a href="#f2">為什麼會做出 Orca</a><a href="#f3">從 ticket 到 PR：每一步都是一個迴圈</a><a href="#f4">同時開好幾件工作，實際怎麼做</a><a href="#f5">12 月的一天：Bots 接手哪些事</a><a href="#f6">幾個月內，說法怎麼變</a><a href="#f7">省錢：兩位創辦人的作法</a><a href="#f8">創辦人自己承認的問題</a><a href="#f9">適合誰，靠什麼賺錢</a><a href="#advice">給想創業的人</a><a href="#f10">如果你想照著試</a></nav>
 <h3 id="f1">先看哪幾部</h3>
 <div class="table-wrap"><table class="data">
 <thead>
@@ -338,6 +339,12 @@ yay -S stably-orca-bin
 </tr>
 <tr>
 <td data-l="順序">5</td>
+<td data-l="影片"><a href="https://www.youtube.com/watch?v=PcsdNYfR6Ag">What Changes After You Join YC?</a>（英文 Podcast，48 分鐘，2026-08-29 上傳）</td>
+<td data-l="為什麼看">想創業的人先看這部。談 YC、怎麼面對大公司競爭、不花錢的行銷，沒有現場示範</td>
+<td data-l="從哪裡開始"><a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1682s">28:02</a> 一次派 20 件工作；<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=2318s">38:38</a> 行銷作法</td>
+</tr>
+<tr>
+<td data-l="順序">6</td>
 <td data-l="影片"><a href="https://www.youtube.com/watch?v=dHoE7vK331Q&amp;t=959s">SF AI Demo Night</a>（英文，2026-11-18 上傳，梁津晶的段落約 10 分鐘）</td>
 <td data-l="為什麼看">時間最短，看早期的 Orca 長什麼樣</td>
 <td data-l="從哪裡開始"><a class="ts" href="https://www.youtube.com/watch?v=dHoE7vK331Q&amp;t=959s">15:59</a> 開始</td>
@@ -347,9 +354,9 @@ yay -S stably-orca-bin
 <p>想看沒剪過的 12 月直播，<a href="https://www.youtube.com/watch?v=cNn7L4-tmKs">完整版有 2 小時 15 分</a>。Stably 官方頻道另有兩支短片：<a href="https://www.youtube.com/watch?v=MEpTaaAWnA8">Orca 上 Product Hunt 的宣傳片</a>（2026-04-09），以及前一個產品的<a href="https://www.youtube.com/watch?v=p-cjcxjTH-E">介紹片</a>（2025-07-08），都是宣傳性質。</p>
 <h3 id="f2">為什麼會做出 Orca</h3>
 <ul>
-<li><strong>第一個產品是婚禮直播。</strong> 收入和使用者都在成長，也靠它進了 YC。但婚禮辦完就不會再用，每個月都得重新找客人，梁津晶說這是「非常危險的境況」（<a class="ts" href="https://www.youtube.com/watch?v=LZlbXApG60E&amp;t=1987s">33:07</a>）。</li>
+<li><strong>第一個產品是婚禮直播。</strong> 收入和使用者都在成長，也靠它進了 YC。但婚禮辦完就不會再用，每個月都得重新找客人，梁津晶說這是「非常危險的境況」（<a class="ts" href="https://www.youtube.com/watch?v=LZlbXApG60E&amp;t=1987s">33:07</a>）。 學到的教訓是留存：要做使用者每天都會用的東西（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=525s">8:45</a>）。</li>
 <li><strong>第二個產品是 Stably，用 AI 做軟體測試。</strong> 有企業客戶，後來發現通用的 coding agent 正在取代很多專用工具，所以把力氣轉到更通用的東西（<a class="ts" href="https://www.youtube.com/watch?v=LZlbXApG60E&amp;t=1987s">33:07</a>）。</li>
-<li><strong>Orca 來自兩個觸發點。</strong> 測試產品的使用者說，你們管理 agent 的方式不錯，能不能拿來管一般的 coding agent。團隊自己也在找更好的終端機（<a class="ts" href="https://www.youtube.com/watch?v=LZlbXApG60E&amp;t=1026s">17:06</a>）。</li>
+<li><strong>Orca 來自兩個觸發點。</strong> 測試產品的使用者說，你們管理 agent 的方式不錯，能不能拿來做測試以外的開發工作（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=614s">10:14</a>）。團隊自己也在找更好的終端機（<a class="ts" href="https://www.youtube.com/watch?v=LZlbXApG60E&amp;t=1026s">17:06</a>）。</li>
 <li><strong>當時的終端機有三個問題。</strong> 不以 worktree 為中心；看不出哪個 agent 在做事、哪個在等你；一更新，正在跑的 session 就全沒了（<a class="ts" href="https://www.youtube.com/watch?v=LZlbXApG60E&amp;t=1026s">17:06</a>）。Orca 的三個核心功能就是對著這三點做的。</li>
 <li><strong>worktree 一開始是不得不做。</strong> 以前同時開三個 Cursor 視窗，電腦就撐不住，人也看不過來（<a class="ts" href="https://www.youtube.com/watch?v=cNn7L4-tmKs&amp;t=5969s">1:39:29</a>）。</li>
 </ul>
@@ -394,6 +401,14 @@ yay -S stably-orca-bin
 </tbody>
 </table></div>
 <p>等待時不要盯著看。側邊欄變黃代表有 agent 在等你回答，處理完就去看下一件（<a class="ts" href="https://www.youtube.com/watch?v=dsAwV8Tfm_c&amp;t=1676s">27:56</a>）。</p>
+<p><strong>熟練之後，可以一次派 20 件。</strong> 梁津晶在 8 月上架的 Podcast 裡描述使用者常見的流程（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1682s">28:02</a>）：</p>
+<ol>
+<li>列好今天要做的事，例如 Linear ticket、GitHub issue、等著審的 PR。</li>
+<li>只開一個 agent，叫它用 Orca 的 orchestration 功能開 20 個 worktree，一個負責一件。</li>
+<li>每件先由 Claude、Codex、Grok 各自提設計、互相挑戰，再實作。PR 審查改用比較便宜的 agent（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1727s">28:47</a>）。</li>
+<li>agent 有疑問才來問人，人進去解除卡住的地方。送出的 PR 已被不同 agent 審過 10 到 20 次（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1770s">29:30</a>）。</li>
+</ol>
+<p>這段是口頭描述，沒有示範。12 月的說法也已改成多數審一、兩輪就夠，見<a href="#f6">後面的比較</a>。</p>
 <p>其他可以直接用的做法：</p>
 <ul>
 <li><strong>給 agent 三樣東西：背景、工具、清楚的目標。</strong> 缺了背景，它不是一直來問你，就是自己亂猜（<a class="ts" href="https://www.youtube.com/watch?v=dsAwV8Tfm_c&amp;t=88s">1:28</a>）。</li>
@@ -402,6 +417,8 @@ yay -S stably-orca-bin
 <li><strong>port 互相衝突時，</strong> 可以用 Vercel 的 portless 這類工具，或每個 worktree 開一台雲端 VM。Neil Parker 建議先從 worktree 開始，不必一下就上雲端（<a class="ts" href="https://www.youtube.com/watch?v=dsAwV8Tfm_c&amp;t=518s">8:38</a>）。</li>
 <li><strong>請 AI「當我五歲」講解。</strong> 同時推五件事時，回頭看長篇技術報告很難進入狀況，Neil Parker 很常用這一句（<a class="ts" href="https://www.youtube.com/watch?v=dsAwV8Tfm_c&amp;t=607s">10:07</a>）。</li>
 <li><strong>安排一個專門抽查的 agent。</strong> 梁津晶會讓它隨機挑一個檔案，很兇地質問「為什麼要這樣改」。原本的 agent 有時會承認那不是最好的設計（<a class="ts" href="https://www.youtube.com/watch?v=B_A7PWjUa_Q&amp;t=4359s">1:12:39</a>）。</li>
+<li><strong>換一個 agent 接手。</strong> Orca 會把對話紀錄留在本機。Codex 或 Claude 的額度用完時，有人會找出那段紀錄，交給另一個還有額度的 agent 繼續做（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1886s">31:26</a>）。</li>
+<li><strong>自動任務跑完，還能進去改。</strong> 梁津晶用 Grok 定時修測試，不喜歡它的寫法，就打開同一段對話要求重寫（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=2091s">34:51</a>）。</li>
 </ul>
 <h3 id="f5">12 月的一天：Bots 接手哪些事</h3>
 <p>以下來自 12 月 18 日的直播。那時團隊剛從四人變五人，每天早上十點開晨會。</p>
@@ -429,7 +446,7 @@ yay -S stably-orca-bin
 <tr>
 <td data-l="主題">同時跑多少</td>
 <td data-l="7 月的演講">示範三件，建議從三到五件開始練</td>
-<td data-l="8 月的訪談（9 月上架）">手上有 400 多個 worktree，其中 200 多個按固定流程自動跑（<a class="ts" href="https://www.youtube.com/watch?v=LZlbXApG60E&amp;t=1550s">25:50</a>）</td>
+<td data-l="8 月的訪談（9 月上架）">手上有 400 多個 worktree，其中 200 多個按固定流程自動跑（<a class="ts" href="https://www.youtube.com/watch?v=LZlbXApG60E&amp;t=1550s">25:50</a>）。同月上架的 Podcast 則舉一次派 20 件的例子（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1705s">28:25</a>）</td>
 <td data-l="12 月的直播">9 月曾同時跑 400 個 agent，現在約 100 個（<a class="ts" href="https://www.youtube.com/watch?v=cNn7L4-tmKs&amp;t=900s">15:00</a>）</td>
 </tr>
 <tr>
@@ -462,6 +479,7 @@ yay -S stably-orca-bin
 <li><strong>長任務要留紀錄。</strong> 請 agent 邊做邊更新一份本機的 Markdown，免得忘了做到哪裡、又重做一遍（<a class="ts" href="https://www.youtube.com/watch?v=dsAwV8Tfm_c&amp;t=2978s">49:38</a>）。</li>
 <li><strong>強的模型寫測試計畫，便宜的模型照著點。</strong> 偏離計畫就停下來，可以避免一直繞圈（<a class="ts" href="https://www.youtube.com/watch?v=dsAwV8Tfm_c&amp;t=3459s">57:39</a>）。</li>
 <li><strong>有時貴的反而省。</strong> 有個 Windows 啟動太慢的問題，用另一個也不錯的模型試了好幾天都沒解決，換成更強的模型就修好了，總花費反而比較低（<a class="ts" href="https://www.youtube.com/watch?v=dsAwV8Tfm_c&amp;t=3635s">1:00:35</a>）。</li>
+<li><strong>用開源模型，要看是誰在代管。</strong> 同一個模型，快取命中率會讓費用差很多。梁津晶以 Kimi 為例：原廠自己代管大約 95% 以上，有些第三方不到 10%，實際花費就會高很多（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=2225s">37:05</a>）。這是口頭估計，選供應商前請自己比對帳單。</li>
 <li><strong>刪掉沒用的測試。</strong> AI 很愛加測試，叫它別加還是會加，所以團隊有一個 bot 專門刪（<a class="ts" href="https://www.youtube.com/watch?v=cNn7L4-tmKs&amp;t=5228s">1:27:08</a>）。</li>
 </ul>
 <p>實際花多少？8 月的說法是，若照 API 價格算，每個月要好幾萬，但實際上是每家各買一、兩個 200 美元的方案（<a class="ts" href="https://www.youtube.com/watch?v=LZlbXApG60E&amp;t=1645s">27:25</a>）。12 月則說訂閱「超級多」，沒有透露數量，換算成 API 至少是每月幾萬美元（<a class="ts" href="https://www.youtube.com/watch?v=cNn7L4-tmKs&amp;t=5056s">1:24:16</a>）。這是全職做 Orca 的團隊的用量，不適合當成一般人的預算。用多個帳號之前，也請先看各家的使用條款。</p>
@@ -475,6 +493,18 @@ yay -S stably-orca-bin
 <h3 id="f9">適合誰，靠什麼賺錢</h3>
 <p>梁津晶說 Orca 最初是為專業使用者設計的，和它最常被比較的 T3 Code 以單一對話為主，比較好上手；同時要管的事一多，才需要 Orca 這種分區管理（<a class="ts" href="https://www.youtube.com/watch?v=cNn7L4-tmKs&amp;t=2045s">34:05</a>）。立正在直播裡補了一句很實際的話：生產力工具不能憑空生出需求，想提高 100 倍，得先有 100 件事要做（<a class="ts" href="https://www.youtube.com/watch?v=cNn7L4-tmKs&amp;t=6525s">1:48:45</a>）。</p>
 <p>收入計畫有兩個：賣給企業的授權版，以及準備推出的 Orca Cloud，把多家雲端主機整合起來賣。梁津晶說開源這一點怎麼都不會改（<a class="ts" href="https://www.youtube.com/watch?v=cNn7L4-tmKs&amp;t=7729s">2:08:49</a>、<a class="ts" href="https://www.youtube.com/watch?v=cNn7L4-tmKs&amp;t=7889s">2:11:29</a>）。</p>
+<h3 id="advice">給想創業的人：競爭、行銷與選題</h3>
+<p>這一段都來自 8 月上架的 Podcast。</p>
+<ul>
+<li><strong>大公司推出一樣的功能怎麼辦？</strong> 梁津晶說，以前大家也總問「Google 來做怎麼辦」，但 Google 做不完所有事（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1111s">18:31</a>）。Orca 選的位置是不綁定任何一家：有些企業刻意不把工具全買在同一家，怕日後被漲價，甚至變成競爭對手（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1180s">19:40</a>）。</li>
+<li><strong>開源不一定是賣點。</strong> 拿來直接用的工具，企業多半選大家都在用的，開不開源差別不大。要在上面繼續開發的框架，開源才重要，因為企業需要自己改（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1270s">21:10</a>）。</li>
+<li><strong>不把別人當對手，就有寫不完的題材。</strong> 每次有新工具推出，連 Claude Code 的新功能也算，團隊都當成可以分享用法的機會。梁津晶說這是 Orca 行銷「最大的秘密」（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=2341s">39:01</a>）。</li>
+<li><strong>每天跟使用者深談。</strong> YC 的 Michael Seibel 常問團隊有沒有跟使用者談話，線上聊天不算，要每天談一小時。要問的是：我們是不是對方現在最有幫助的東西（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1523s">25:23</a>）？</li>
+<li><strong>先看一般消費者市場。</strong> 這是給新創業者的第一個建議。賣給企業常要半年到一年才簽下第一張合約，隔年還可能被換掉；賣給消費者一、兩週就知道有沒有人買單（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=2681s">44:41</a>）。</li>
+</ul>
+<p>最後一點要保留地看。梁津晶自己做的是開發工具，也先說明看法可能有偏見（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=2500s">41:40</a>）；主持人當場提出不同經驗，認為消費者產品初期很難規劃成長（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=2635s">43:55</a>）。節目提到有人很快賺到幾百萬美元，但沒有給出名字或數字來源。</p>
+<h4>「效率提高 100 倍」有根據嗎？</h4>
+<p>節目在 Spotify 上的標題是「How to 100X Your Development Efficiency?」。梁津晶的依據是團隊每天合併幾十個大型 PR，別家公司可能一週才 10 個（<a class="ts" href="https://www.youtube.com/watch?v=PcsdNYfR6Ag&amp;t=1614s">26:54</a>）。這是內部數字，而且 PR 數量不等於成果，當成口號看比較合適。</p>
 <h3 id="f10">如果你想照著試</h3>
 <p>這是本文根據以上內容整理的順序，不是創辦人給的官方步驟。</p>
 <ol>
@@ -516,8 +546,8 @@ yay -S stably-orca-bin
 </ul></section></div>
     <section class="sources article" id="sources" aria-labelledby="sources-title">
       <h2 id="sources-title">來源與說明</h2>
-      <p><strong>來源：</strong>stablyai/orca 的 README 與 repo、官方文件 orca.dev/docs（安裝、指令與功能描述以官方文件為準）、GitHub 上的社群外掛，YouTube 上的 Orca 教學與評測，以及創辦人的五場公開演講與訪談（清單見第 8 節）。評測者的看法屬個人經驗，與官方文件有出入時以文件為準。</p>
-      <p><strong>創辦人筆記：</strong>以自己的話整理，附時間連結。英文影片依 YouTube 自動字幕，中文訪談依主持人公開的<a href="https://www.lizheng.ai/guests/jinjing-liang/2026-09-18">8 月訪談全文</a>與<a href="https://www.superlinear.academy/c/recording/orca-jinjing-live-20261218">12 月直播文字稿</a>；中文引文由簡體轉為繁體，時間可能差幾秒。另有一集 Podcast <a href="https://open.spotify.com/episode/24glbMUDmqZpRtkTo9PVYR">How to 100X Your Development Efficiency?</a>（The West Coast Builders），找不到 YouTube 版，沒有納入。</p>
+      <p><strong>來源：</strong>stablyai/orca 的 README 與 repo、官方文件 orca.dev/docs（安裝、指令與功能描述以官方文件為準）、GitHub 上的社群外掛，YouTube 上的 Orca 教學與評測，以及創辦人的六場公開演講與訪談（清單見第 8 節）。評測者的看法屬個人經驗，與官方文件有出入時以文件為準。</p>
+      <p><strong>創辦人筆記：</strong>以自己的話整理，附時間連結。英文影片依 YouTube 自動字幕，中文訪談依主持人公開的<a href="https://www.lizheng.ai/guests/jinjing-liang/2026-09-18">8 月訪談全文</a>與<a href="https://www.superlinear.academy/c/recording/orca-jinjing-live-20261218">12 月直播文字稿</a>；中文引文由簡體轉為繁體，時間可能差幾秒。Podcast《The West Coast Builders》這一集在 <a href="https://open.spotify.com/episode/24glbMUDmqZpRtkTo9PVYR">Spotify</a> 和 <a href="https://www.youtube.com/watch?v=PcsdNYfR6Ag">YouTube</a> 的標題不同，時間連結以 YouTube 版為準。</p>
       <p><strong>注意：</strong>Orca 幾乎每天發版，文件中的功能與介面名稱可能已變動；以官方文件與 changelog 為準。版本與 star 數為 2026 年 12 月 30 日查詢結果，影片觀看數與外掛 star 數為 12 月 12 日查詢結果。</p>
       <p>整理日期：2026 年 12 月 12 日；12 月 30 日加入創辦人筆記並更新部分說明。</p>
     </section>
